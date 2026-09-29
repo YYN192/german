@@ -1,0 +1,260 @@
+{
+  "errors": [
+    {
+      "id": "err-01",
+      "sentence": "Du heißst Anna.",
+      "correct": false,
+      "reason": "Stem in -ß: du adds only -t.",
+      "wrongToken": "heißst",
+      "fix": "heißt",
+      "verbId": "verb-heissen",
+      "person": "du"
+    },
+    {
+      "id": "err-02",
+      "sentence": "Er fahrt nach Berlin.",
+      "correct": false,
+      "reason": "a → ä in du and er/sie/es.",
+      "wrongToken": "fahrt",
+      "fix": "fährt",
+      "verbId": "verb-fahren",
+      "person": "erSieEs"
+    },
+    {
+      "id": "err-03",
+      "sentence": "Ihr fährt schnell.",
+      "correct": false,
+      "reason": "No vowel change for ihr.",
+      "wrongToken": "fährt",
+      "fix": "fahrt",
+      "verbId": "verb-fahren",
+      "person": "ihr"
+    },
+    {
+      "id": "err-04",
+      "sentence": "Ihr bildt Sätze.",
+      "correct": false,
+      "reason": "Stem in -d: add -e-.",
+      "wrongToken": "bildt",
+      "fix": "bildet",
+      "verbId": "verb-bilden",
+      "person": "ihr"
+    },
+    {
+      "id": "err-05",
+      "sentence": "Du zeichnst ein Quadrat.",
+      "correct": false,
+      "reason": "Consonant + n: add -e-.",
+      "wrongToken": "zeichnst",
+      "fix": "zeichnest",
+      "verbId": "verb-zeichnen",
+      "person": "du"
+    },
+    {
+      "id": "err-06",
+      "sentence": "Ich lächel.",
+      "correct": false,
+      "reason": "-eln verbs: ich …le.",
+      "wrongToken": "lächel",
+      "fix": "lächle",
+      "verbId": "verb-laecheln",
+      "person": "ich"
+    },
+    {
+      "id": "err-07",
+      "sentence": "Du lest ein Buch.",
+      "correct": false,
+      "reason": "e → ie in du and er/sie/es.",
+      "wrongToken": "lest",
+      "fix": "liest",
+      "verbId": "verb-lesen",
+      "person": "du"
+    },
+    {
+      "id": "err-08",
+      "sentence": "Er sprecht Deutsch.",
+      "correct": false,
+      "reason": "e → i in du and er/sie/es.",
+      "wrongToken": "sprecht",
+      "fix": "spricht",
+      "verbId": "verb-sprechen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "err-09",
+      "sentence": "Du ist Obst.",
+      "correct": false,
+      "reason": "essen → du isst (ist means \"is\").",
+      "wrongToken": "ist",
+      "fix": "isst",
+      "verbId": "verb-essen",
+      "person": "du"
+    },
+    {
+      "id": "err-10",
+      "sentence": "Er nehmt das Buch.",
+      "correct": false,
+      "reason": "nehmen: du nimmst, er nimmt.",
+      "wrongToken": "nehmt",
+      "fix": "nimmt",
+      "verbId": "verb-nehmen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "err-11",
+      "sentence": "Ihr sind sehr nett.",
+      "correct": false,
+      "reason": "sein: ihr seid.",
+      "wrongToken": "sind",
+      "fix": "seid",
+      "verbId": "verb-sein",
+      "person": "ihr"
+    },
+    {
+      "id": "err-12",
+      "sentence": "Er weißt es.",
+      "correct": false,
+      "reason": "wissen: er weiß (no ending).",
+      "wrongToken": "weißt",
+      "fix": "weiß",
+      "verbId": "verb-wissen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "err-13",
+      "sentence": "Du laufst schnell.",
+      "correct": false,
+      "reason": "au → äu in du and er/sie/es.",
+      "wrongToken": "laufst",
+      "fix": "läufst",
+      "verbId": "verb-laufen",
+      "person": "du"
+    },
+    {
+      "id": "err-14",
+      "sentence": "Ihr schlaft lange.",
+      "correct": true,
+      "reason": "No vowel change for ihr: correct.",
+      "verbId": "verb-schlafen",
+      "person": "ihr"
+    },
+    {
+      "id": "err-15",
+      "sentence": "Du reist nach Berlin.",
+      "correct": true,
+      "reason": "Stem in -s: du reist. Correct.",
+      "verbId": "verb-reisen",
+      "person": "du"
+    },
+    {
+      "id": "err-16",
+      "sentence": "Er tanzt gut.",
+      "correct": true,
+      "reason": "Correct.",
+      "verbId": "verb-tanzen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "err-17",
+      "sentence": "Wir wissen das.",
+      "correct": true,
+      "reason": "Correct.",
+      "verbId": "verb-wissen",
+      "person": "wir"
+    },
+    {
+      "id": "err-18",
+      "sentence": "Das Mond scheint.",
+      "correct": false,
+      "reason": "der Mond.",
+      "wrongToken": "Das",
+      "fix": "Der",
+      "nounId": "noun-mond"
+    },
+    {
+      "id": "err-19",
+      "sentence": "Der Kind spielt.",
+      "correct": false,
+      "reason": "das Kind (young beings → das).",
+      "wrongToken": "Der",
+      "fix": "Das",
+      "nounId": "noun-kind"
+    },
+    {
+      "id": "err-20",
+      "sentence": "Die Obst ist frisch.",
+      "correct": false,
+      "reason": "das Obst.",
+      "wrongToken": "Die",
+      "fix": "Das",
+      "nounId": "noun-obst"
+    },
+    {
+      "id": "err-21",
+      "sentence": "Das Freiheit ist schön.",
+      "correct": false,
+      "reason": "-heit → die.",
+      "wrongToken": "Das",
+      "fix": "Die",
+      "nounId": "noun-freiheit"
+    },
+    {
+      "id": "err-22",
+      "sentence": "Die Übung ist einfach.",
+      "correct": true,
+      "reason": "-ung → die: correct.",
+      "nounId": "noun-uebung"
+    },
+    {
+      "id": "err-23",
+      "sentence": "Wie heißen du?",
+      "correct": false,
+      "reason": "du → -t here (stem in -ß).",
+      "wrongToken": "heißen",
+      "fix": "heißt",
+      "verbId": "verb-heissen",
+      "person": "du"
+    },
+    {
+      "id": "err-24",
+      "sentence": "Wie geht es Ihnen, Herr Weber?",
+      "correct": true,
+      "reason": "Formal: correct.",
+      "phraseId": "phrase-wie-geht-es-ihnen"
+    },
+    {
+      "id": "err-25",
+      "sentence": "Hallo, Herr Weber! Wie geht es dir?",
+      "correct": false,
+      "reason": "Herr Weber → formal: Ihnen (register mismatch).",
+      "wrongToken": "dir",
+      "fix": "Ihnen",
+      "phraseId": "phrase-wie-geht-es-ihnen"
+    },
+    {
+      "id": "err-26",
+      "sentence": "Der Woche hat sieben Tage.",
+      "correct": false,
+      "reason": "die Woche (an exception to the time rule).",
+      "wrongToken": "Der",
+      "fix": "Die",
+      "nounId": "noun-woche"
+    },
+    {
+      "id": "err-27",
+      "sentence": "Das Mädchen ist nett.",
+      "correct": true,
+      "reason": "-chen → das (even for a girl).",
+      "nounId": "noun-maedchen"
+    },
+    {
+      "id": "err-28",
+      "sentence": "Die Bier ist kalt.",
+      "correct": false,
+      "reason": "das Bier (an exception to the alcohol rule).",
+      "wrongToken": "Die",
+      "fix": "Das",
+      "nounId": "noun-bier"
+    }
+  ]
+}

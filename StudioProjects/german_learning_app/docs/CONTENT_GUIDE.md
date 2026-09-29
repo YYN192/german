@@ -1,0 +1,309 @@
+# Content guide: adding a lesson
+
+All German in Stufe lives in `assets/content/**.json`. The app and its
+exercises contain no German words (apart from the articles der/die/das and
+the pronoun labels). Adding **Lesson 2** means adding JSON files and nothing
+else: no Dart code changes.
+
+After any content change, run:
+
+```bash
+flutter test test/content
+```
+
+The integrity test (§8.4 of the brief) checks ids, references, noun
+plurals, verb tables, cloze gaps, minimal pairs, gender rules, guides and
+more. It names the file and item when something is wrong.
+
+## 1. Files
+
+`assets/content/course.json` is the index:
+
+```json
+{
+  "contentVersion": "1.1.0",
+  "lessons": [
+    {
+      "id": "lesson01",
+      "title": "Unit 1 — First Steps",
+      "subtitle": "Alphabet · Sounds · Articles · Pronouns · Present tense",
+      "files": ["lesson01/nouns.json", "lesson01/verbs.json", "…"],
+      "topics": [
+        { "id": "alphabet", "title": "The German alphabet", "subtitle": "Letter names, umlauts and ß" }
+      ]
+    }
+  ]
+}
+```
+
+- Topics appear in the Learn tab in this order, and new items are
+  introduced in this order.
+- `files` lists every file of the lesson (a topic may also have its own
+  `files`). Each file is loaded once.
+- Bump `contentVersion` whenever content changes; it is written into
+  backups.
+- Also add the new folder to `pubspec.yaml` under `flutter: assets:`
+  (e.g. `- assets/content/lesson02/`). That is a one-line asset listing, not
+  code.
+
+Each content file is a JSON object. It may contain any of these keys; the
+loader merges them all:
+
+| Key | What it holds |
+|---|---|
+| `items` | Content items (nouns, verbs, …; see §2) |
+| `guides` | Guide cards per topic (§4) |
+| `sentences` | Sentence bank for cloze, the sentence builder and translation (§3.1) |
+| `errors` | "Spot the error" bank (§3.2) |
+| `pronounSwaps` | E17 sentences (§3.3) |
+| `situations` | E19 du/ihr/Sie situations |
+| `subjectContexts` | E18 "which sie?" sentences |
+| `animalFamilies` | E24 families |
+| `spellingWords` | Words for the spelling dictation (E08) |
+| `timeBands` | Part-of-day bands (E20) |
+
+## 2. Items
+
+Every item has:
+
+| Field | Notes |
+|---|---|
+| `kind` | `noun`, `verb`, `word`, `letter`, `soundRule`, `minimalPair`, `genderRule`, `phrase`, `chunk`, `sequenceSet`, `pronoun` |
+| `id` | Stable, kebab-case, **never reused** (progress is keyed on it). Convention: `noun-<lemma>`, `verb-<infinitive>`, `word-<word>` with ä→ae, ö→oe, ü→ue, ß→ss |
+| `topicIds` | One or more topic ids from `course.json`. An item in several topics is **one** item with several ids |
+| `english` | The English gloss shown in prompts. Make it unambiguous: two items must not share an English gloss unless their German answer is the same |
+| `englishAlternatives` | Other glosses (used to keep multiple-choice distractors fair) |
+| `added` | `true` for German written for Stufe rather than taken from the course material |
+
+### noun
+
+```json
+{ "kind": "noun", "id": "noun-kind", "topicIds": ["alphabet_words", "gender_das"],
+  "lemma": "Kind", "gender": "neuter", "number": "both",
+  "plural": "Kinder", "pluralPattern": "er",
+  "english": "child", "englishAlternatives": ["kid"],
+  "ruleIds": ["rule-das-young"],
+  "examples": [ { "de": "Das Kind spielt.", "en": "The child is playing.",
+                  "cloze": [ { "gap": "Das Kind" } ] } ] }
+```
+
+- `gender`: `masculine` / `feminine` / `neuter`. Omit it only for plural-only
+  nouns (`"number": "pluralOnly"`).
+- `number`: `both`, `singularOnly` or `pluralOnly`.
+- `plural` is required when `number` is `both`, unless the plural is not
+  practised (`"practisePlural": false`, e.g. months). `pluralAlternatives`
+  lists other accepted plurals.
+- `pluralPattern` must match the singular → plural change: `e`, `umlautE`,
+  `er`, `umlautEr`, `en` (-n or -en), `nen` (-in → -innen), `s`, `none`,
+  `umlautOnly`, `irregular`. The test derives it and complains if it
+  differs.
+- `hint`: a category hint when the English is ambiguous (`"school/grammar"`).
+- `ruleIds`: gender rules this noun illustrates **or breaks**. If it breaks
+  one, it must be in that rule's `exceptionNounIds`.
+- `examples[].cloze[].gap`: an exact substring of the sentence that is fair
+  to gap. Only gap nominative *der/die/das* phrases or article-less nouns;
+  never nouns after prepositions or in the accusative/dative.
+- `properNoun: true` → gender practice only (brands, mountains, countries).
+  `usuallyNoArticle: true` for countries and cities.
+- `isTransferOnly: true` → never scheduled; used to test a gender rule on an
+  unseen word (E06). Transfer nouns need only `lemma`, `gender`, `english`
+  and `ruleIds`.
+- `nominalisedFrom`: for *das Lesen* etc., the source word (`"lesen"`),
+  used by E23.
+
+### verb
+
+```json
+{ "kind": "verb", "id": "verb-lesen", "topicIds": ["verbs_vowel_change"],
+  "infinitive": "lesen", "english": "to read", "group": "eToIe",
+  "present": { "ich": ["lese"], "du": ["liest"], "erSieEs": ["liest"],
+               "wir": ["lesen"], "ihr": ["lest"], "sieSie": ["lesen"] },
+  "principalParts": { "praeteritum": "las", "partizip2": "gelesen", "auxiliary": "haben" } }
+```
+
+- `group`: `regular`, `sibilantStem`, `dentalStem`, `elnStem`, `aToAe`,
+  `eToI`, `eToIe`, `irregular` (the *teaching* category).
+- `present`: every person, each a list of accepted forms; the first is
+  canonical (`"du": ["bäckst", "backst"]`).
+- The test checks every non-irregular table against the rule engine.
+  If a verb has a cell the rules cannot produce, list it in `overrides`
+  (`"overrides": { "du": "nimmst", "erSieEs": "nimmt" }`).
+- `meaningOnly: true` → only meaning/production are practised.
+- `principalParts` is shown in the word detail only.
+
+### word, phrase, chunk, pronoun
+
+```json
+{ "kind": "word", "id": "word-gut", "topicIds": ["sound_words"], "german": "gut",
+  "pos": "adjective", "english": "good; well" }
+{ "kind": "phrase", "id": "phrase-wie-heisst-du", "topicIds": ["du_sie"],
+  "german": "Wie heißt du?", "register": "informal",
+  "english": "What's your name? (informal)", "pairId": "phrase-wie-heissen-sie" }
+{ "kind": "chunk", "id": "chunk-aus-der-schweiz", "topicIds": ["countries"],
+  "german": "Ich komme aus der Schweiz.", "english": "I'm from Switzerland.",
+  "note": "…" }
+{ "kind": "pronoun", "id": "pron-wir", "topicIds": ["pronouns"], "pronoun": "wir",
+  "person": "wir", "english": "we" }
+```
+
+`pos`: `adjective`, `adverb`, `number`, `pronoun`, `function`,
+`interjection`. `register`: `informal`, `formal`, `neutral`; paired phrases
+point at each other with `pairId`. `accepted` lists other correct answers.
+
+### letter, soundRule, minimalPair
+
+```json
+{ "kind": "letter", "id": "letter-h", "topicIds": ["alphabet"], "glyph": "H",
+  "spokenName": "Ha", "ipa": "haː", "hint": "\"hah\"", "english": "H",
+  "confusableIds": [] }
+{ "kind": "soundRule", "id": "sr-final-g", "topicIds": ["sounds"], "spelling": "-g (end)",
+  "position": "wordFinal", "ipa": "k", "hint": "final g sounds like k",
+  "english": "-g (end) → [k]", "examples": ["Ta[g]"], "confusableIds": ["sr-g", "sr-ig"] }
+{ "kind": "minimalPair", "id": "mp-zahlen-zaehlen", "topicIds": ["sounds"],
+  "a": "zahlen", "b": "zählen", "aEnglish": "to pay", "bEnglish": "to count",
+  "english": "to pay / to count", "contrast": "a vs ä", "soundRuleId": "sr-ae-long",
+  "aIsLessonWord": true, "bIsLessonWord": true }
+```
+
+- `spokenName` is what text-to-speech says (never the bare glyph).
+- Sound-rule `examples` mark the demonstrated letters with `[ ]`.
+  `length` (`long`/`short`) marks vowel rules for the long/short quiz.
+  `confusableIds` are the other sounds offered as options.
+- Minimal pairs must be ≤ 2 edits apart; set `"wideEdit": true` if a pair
+  deliberately differs more.
+
+### genderRule, sequenceSet
+
+```json
+{ "kind": "genderRule", "id": "rule-die-suffixes", "topicIds": ["gender_die"],
+  "gender": "feminine", "english": "Nouns ending in -ie, -heit, … are die",
+  "reliability": "always", "suffixes": ["ie", "heit", "keit", "ung", "schaft", "ei"],
+  "exampleNounIds": ["noun-uebung"], "exceptionNounIds": [], "note": "…" }
+{ "kind": "sequenceSet", "id": "seq-weekdays", "topicIds": ["calendar"],
+  "english": "The days of the week", "orderedItemIds": ["noun-montag", "…"] }
+```
+
+`reliability`: `always`, `almostAlways`, `usually`, `tendency`. Every noun
+listed must carry the rule in its `ruleIds`, and vice versa.
+
+## 3. Banks
+
+### 3.1 sentences
+
+```json
+{ "id": "sent-34", "de": "Er liest ein Buch.", "en": "He is reading a book.",
+  "accepted": [], "verbId": "verb-lesen", "person": "erSieEs",
+  "nounIds": ["noun-buch"],
+  "almost": [ { "text": "…", "reason": "…" } ],
+  "mistakes": [ { "text": "…", "reason": "…" } ],
+  "builder": false }
+```
+
+Only these curated sentences are used for translation (E27); nothing is
+generated. `accepted` = other correct translations; `almost` = answers
+graded "almost" with a reason; `mistakes` = common wrong answers with a
+reason. `builder: true` makes it a word-tile exercise (E26) where word
+order is the point. `clozeOnly: true` limits a sentence to verb cloze.
+
+### 3.2 errors (E16)
+
+```json
+{ "id": "err-01", "sentence": "Du heißst Anna.", "correct": false,
+  "wrongToken": "heißst", "fix": "heißt", "reason": "Stem in -ß: du adds only -t.",
+  "verbId": "verb-heissen", "person": "du" }
+```
+
+Link each entry to a `verbId` + `person`, a `nounId` or a `phraseId`.
+
+### 3.3 Other banks
+
+```json
+"pronounSwaps": [ { "id": "swap-01", "sentence": "Der Computer ist neu.",
+                    "subject": "Der Computer", "answer": "Er",
+                    "pronounId": "pron-er", "nounId": "noun-computer" } ]
+"situations": [ { "id": "sit-01", "situation": "Your best friend", "answer": "du", "reason": "…" } ]
+"subjectContexts": [ { "id": "ctx-01", "sentence": "Sie kommen aus Sofia.",
+                       "context": "You're talking to your teacher.", "meaning": "formal" } ]
+"animalFamilies": [ { "id": "family-pferd", "umbrellaId": "noun-pferd", "maleId": "noun-hengst",
+                      "femaleId": "noun-stute", "youngId": "noun-fohlen" } ]
+"timeBands": [ { "fromHour": 6, "toHour": 10, "itemId": "noun-morgen" } ]
+```
+
+## 4. Guides
+
+One guide per topic, 3–8 cards, each ≤ 90 words of English. The first
+card is a `tryFirst` question and the last a `practise` card.
+
+```json
+{ "topicId": "alphabet", "cards": [
+  { "type": "tryFirst", "prompt": "How do you think Germans say W?",
+    "options": ["double-u", "vay", "wee"], "answer": 1,
+    "explanation": "…", "audio": "…", "revealAudio": "We" },
+  { "type": "text", "title": "Umlauts", "body": "Text with **bold** and *italic*.",
+    "examples": [ { "de": "Käse", "en": "cheese" } ] },
+  { "type": "table", "title": "…", "columns": ["Singular", "Plural"],
+    "rows": [["der Mann", "die Männer"]], "audioColumns": [0, 1], "note": "…" },
+  { "type": "reference", "ref": "letters", "title": "Letter names" },
+  { "type": "verbTable", "title": "e → ie", "verbIds": ["verb-lesen", "verb-sehen"] },
+  { "type": "practise", "exercises": ["E09", "E08"] } ] }
+```
+
+- `audio` plays with the question; `revealAudio` after the answer.
+- `reference` renders from content: `letters`, `soundRules`, `genderRules`
+  (with optional `gender`), `verbList` (with `ids`).
+- `verbTable` renders conjugation tables with the endings highlighted.
+
+## 5. Worked example: Lesson 2
+
+Say Lesson 2 adds the topic "Family" with two nouns and one verb.
+
+1. Create `assets/content/lesson02/family.json`:
+
+   ```json
+   {
+     "items": [
+       { "kind": "noun", "id": "noun-tochter", "topicIds": ["family"],
+         "lemma": "Tochter", "gender": "feminine", "number": "both",
+         "plural": "Töchter", "pluralPattern": "umlautOnly",
+         "english": "daughter", "ruleIds": ["rule-die-female-beings"] },
+       { "kind": "noun", "id": "noun-sohn", "topicIds": ["family"],
+         "lemma": "Sohn", "gender": "masculine", "number": "both",
+         "plural": "Söhne", "pluralPattern": "umlautE",
+         "english": "son", "ruleIds": ["rule-der-male-beings"] },
+       { "kind": "verb", "id": "verb-besuchen", "topicIds": ["family"],
+         "infinitive": "besuchen", "english": "to visit", "group": "regular",
+         "present": { "ich": ["besuche"], "du": ["besuchst"], "erSieEs": ["besucht"],
+                      "wir": ["besuchen"], "ihr": ["besucht"], "sieSie": ["besuchen"] } }
+     ],
+     "guides": [
+       { "topicId": "family", "cards": [
+         { "type": "tryFirst", "prompt": "Tochter: which article?",
+           "options": ["der", "die", "das"], "answer": 1,
+           "explanation": "die: female beings are die." },
+         { "type": "text", "title": "Family words", "body": "…" },
+         { "type": "practise", "exercises": ["E01", "E03", "E04", "E05"] } ] }
+     ]
+   }
+   ```
+
+   Note: *der Sohn* already exists in Lesson 1 as a **transfer** noun
+   (`noun-sohn`). Ids must be unique, so either promote the existing item
+   (remove `isTransferOnly`, add the topic id) or pick a new id. Never reuse
+   an id for a different word.
+
+2. In the gender rules file, add the new nouns to the rules'
+   `exampleNounIds` (the test checks both directions).
+
+3. Add the lesson to `course.json`:
+
+   ```json
+   { "id": "lesson02", "title": "Unit 2 — Family", "subtitle": "…",
+     "files": ["lesson02/family.json"],
+     "topics": [ { "id": "family", "title": "Family", "subtitle": "…" } ] }
+   ```
+
+4. Add `- assets/content/lesson02/` to `pubspec.yaml`, bump
+   `contentVersion`, and run `flutter test test/content`.
+
+The new topic appears in Learn, its nouns and verb get the same facets and
+exercises as Lesson 1 items, and existing progress is untouched.

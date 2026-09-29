@@ -1,0 +1,1223 @@
+{
+  "items": [
+    {
+      "kind": "soundRule",
+      "id": "sr-a-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "a, aa, ah",
+      "position": "any",
+      "ipa": "aː",
+      "hint": "long \"ah\" (father)",
+      "english": "a, aa, ah → [aː]",
+      "examples": [
+        "N[a]me",
+        "Ehep[aa]r",
+        "Z[ah]l"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-a-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-a-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "a (+ double consonant)",
+      "position": "any",
+      "ipa": "a",
+      "hint": "short \"a\", clipped",
+      "english": "a (+ double consonant) → [a]",
+      "examples": [
+        "d[a]nke",
+        "[a]lle"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-a-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-b",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "b, bb",
+      "position": "any",
+      "ipa": "b",
+      "hint": "as in English",
+      "english": "b, bb → [b]",
+      "examples": [
+        "[B]uch",
+        "Ho[bb]y"
+      ],
+      "confusableIds": [
+        "sr-final-b"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-final-b",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-b (end of word/syllable)",
+      "position": "wordFinal",
+      "ipa": "p",
+      "hint": "a final b sounds like p",
+      "english": "-b (end of word/syllable) → [p]",
+      "examples": [
+        "Ver[b]"
+      ],
+      "confusableIds": [
+        "sr-b"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ch-ich",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ch after i, e, ä, ö, ü, ei, eu, or a consonant",
+      "position": "afterFrontVowel",
+      "ipa": "ç",
+      "hint": "hiss \"h\" with the tongue high, like the h in \"huge\" said sharply",
+      "english": "ch after i, e, ä, ö, ü, ei, eu, or a consonant → [ç]",
+      "examples": [
+        "i[ch]",
+        "mi[ch]",
+        "Bü[ch]er",
+        "Nä[ch]te"
+      ],
+      "confusableIds": [
+        "sr-ch-ach",
+        "sr-sch"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ch-ach",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ch after a, o, u, au",
+      "position": "afterBackVowel",
+      "ipa": "x",
+      "hint": "throaty, like Scottish \"loch\"",
+      "english": "ch after a, o, u, au → [x]",
+      "examples": [
+        "ma[ch]en",
+        "ko[ch]en",
+        "Bu[ch]",
+        "Na[ch]t"
+      ],
+      "confusableIds": [
+        "sr-ch-ich",
+        "sr-k"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-chs",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "chs",
+      "position": "any",
+      "ipa": "ks",
+      "hint": "\"ks\"",
+      "english": "chs → [ks]",
+      "examples": [
+        "se[chs]"
+      ],
+      "confusableIds": [
+        "sr-ch-ich",
+        "sr-x"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-d",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "d",
+      "position": "any",
+      "ipa": "d",
+      "hint": "as in English",
+      "english": "d → [d]",
+      "examples": [
+        "[d]u",
+        "Stun[d]e"
+      ],
+      "confusableIds": [
+        "sr-final-d"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-final-d",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-d, -dt (end)",
+      "position": "wordFinal",
+      "ipa": "t",
+      "hint": "final d/dt sounds like t",
+      "english": "-d, -dt (end) → [t]",
+      "examples": [
+        "Lan[d]",
+        "Sta[dt]"
+      ],
+      "confusableIds": [
+        "sr-d"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-e-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "e, ee, eh",
+      "position": "any",
+      "ipa": "eː",
+      "hint": "long pure \"ay\"",
+      "english": "e, ee, eh → [eː]",
+      "examples": [
+        "l[e]sen",
+        "T[ee]",
+        "s[eh]r"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-e-short",
+        "sr-e-schwa"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-e-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "e (+ double consonant / cluster)",
+      "position": "any",
+      "ipa": "ɛ",
+      "hint": "\"e\" in \"bed\"",
+      "english": "e (+ double consonant / cluster) → [ɛ]",
+      "examples": [
+        "H[e]ft",
+        "[e]ssen"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-e-long",
+        "sr-e-schwa"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-e-schwa",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "unstressed -e",
+      "position": "wordFinal",
+      "ipa": "ə",
+      "hint": "weak \"uh\" (sofa)",
+      "english": "unstressed -e → [ə]",
+      "examples": [
+        "dank[e]",
+        "Stund[e]"
+      ],
+      "confusableIds": [
+        "sr-e-short",
+        "sr-er-final"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-er-final",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "unstressed -er at the end",
+      "position": "wordFinal",
+      "ipa": "ɐ",
+      "hint": "short \"uh\", no r sound",
+      "english": "unstressed -er at the end → [ɐ]",
+      "examples": [
+        "Butt[er]",
+        "Mutt[er]",
+        "Vat[er]"
+      ],
+      "confusableIds": [
+        "sr-e-schwa",
+        "sr-r"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-f",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "f, ff",
+      "position": "any",
+      "ipa": "f",
+      "hint": "as in English",
+      "english": "f, ff → [f]",
+      "examples": [
+        "[f]ahren",
+        "tre[ff]en"
+      ],
+      "confusableIds": [
+        "sr-v-f",
+        "sr-w"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-g",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "g",
+      "position": "any",
+      "ipa": "ɡ",
+      "hint": "always hard (go), never \"gem\"",
+      "english": "g → [ɡ]",
+      "examples": [
+        "[g]ut",
+        "sa[g]en"
+      ],
+      "confusableIds": [
+        "sr-final-g",
+        "sr-j"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-final-g",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-g (end)",
+      "position": "wordFinal",
+      "ipa": "k",
+      "hint": "final g sounds like k",
+      "english": "-g (end) → [k]",
+      "examples": [
+        "Ta[g]"
+      ],
+      "confusableIds": [
+        "sr-g",
+        "sr-ig"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ig",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-ig (end)",
+      "position": "wordFinal",
+      "ipa": "ɪç",
+      "hint": "\"-ich\"",
+      "english": "-ig (end) → [ɪç]",
+      "examples": [
+        "bill[ig]",
+        "Kön[ig]"
+      ],
+      "confusableIds": [
+        "sr-final-g",
+        "sr-g"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-h",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "h at the start of a syllable",
+      "position": "syllableInitial",
+      "ipa": "h",
+      "hint": "as in English",
+      "english": "h at the start of a syllable → [h]",
+      "examples": [
+        "[H]aus",
+        "[h]aben"
+      ],
+      "confusableIds": [
+        "sr-h-silent"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-h-silent",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "h after a vowel",
+      "position": "any",
+      "ipa": "(silent)",
+      "hint": "not pronounced: makes the vowel long",
+      "english": "h after a vowel → [(silent)]",
+      "examples": [
+        "Za[h]l",
+        "se[h]r",
+        "i[h]n",
+        "wo[h]nen",
+        "U[h]r"
+      ],
+      "confusableIds": [
+        "sr-h"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-i-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "i, ie, ih, ieh",
+      "position": "any",
+      "ipa": "iː",
+      "hint": "long \"ee\"",
+      "english": "i, ie, ih, ieh → [iː]",
+      "examples": [
+        "K[i]no",
+        "s[ie]ben",
+        "[ih]n",
+        "s[ieh]t"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-i-short",
+        "sr-ei"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-i-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "i",
+      "position": "any",
+      "ipa": "ɪ",
+      "hint": "\"i\" in \"bit\"",
+      "english": "i → [ɪ]",
+      "examples": [
+        "[i]n",
+        "b[i]tte"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-i-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-j",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "j",
+      "position": "any",
+      "ipa": "j",
+      "hint": "English y (yes)",
+      "english": "j → [j]",
+      "examples": [
+        "[j]a",
+        "[J]acke"
+      ],
+      "confusableIds": [
+        "sr-g"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-k",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "k, ck",
+      "position": "any",
+      "ipa": "k",
+      "hint": "as in English",
+      "english": "k, ck → [k]",
+      "examples": [
+        "[K]uchen",
+        "ba[ck]en"
+      ],
+      "confusableIds": [
+        "sr-g",
+        "sr-ch-ach"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-l",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "l, ll",
+      "position": "any",
+      "ipa": "l",
+      "hint": "a clear l, tongue forward",
+      "english": "l, ll → [l]",
+      "examples": [
+        "[l]eben",
+        "bi[ll]ig"
+      ],
+      "confusableIds": [
+        "sr-r"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-o-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "o, oh, oo",
+      "position": "any",
+      "ipa": "oː",
+      "hint": "pure \"oh\", no w-glide",
+      "english": "o, oh, oo → [oː]",
+      "examples": [
+        "[o]der",
+        "w[oh]nen",
+        "B[oo]t"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-o-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-o-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "o",
+      "position": "any",
+      "ipa": "ɔ",
+      "hint": "\"o\" in British \"hot\"",
+      "english": "o → [ɔ]",
+      "examples": [
+        "k[o]mmen",
+        "K[o]mma"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-o-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ph",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ph",
+      "position": "any",
+      "ipa": "f",
+      "hint": "\"f\"",
+      "english": "ph → [f]",
+      "examples": [
+        "Al[ph]abet"
+      ],
+      "confusableIds": [
+        "sr-f",
+        "sr-b"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-qu",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "qu",
+      "position": "any",
+      "ipa": "kv",
+      "hint": "\"kv\", not \"kw\"",
+      "english": "qu → [kv]",
+      "examples": [
+        "be[qu]em",
+        "[Qu]elle",
+        "[Qu]adrat"
+      ],
+      "confusableIds": [
+        "sr-k",
+        "sr-w"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-r",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "r, rh, rr",
+      "position": "any",
+      "ipa": "ʁ",
+      "hint": "throaty r at the back of the mouth (gargle-light)",
+      "english": "r, rh, rr → [ʁ]",
+      "examples": [
+        "[r]ichtig",
+        "[Rh]ythmus",
+        "He[rr]"
+      ],
+      "confusableIds": [
+        "sr-er-final",
+        "sr-l"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-s-voiced",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "s before a vowel",
+      "position": "syllableInitial",
+      "ipa": "z",
+      "hint": "English z",
+      "english": "s before a vowel → [z]",
+      "examples": [
+        "[s]ehr",
+        "zu[s]ammen",
+        "[S]uppe",
+        "Va[s]e"
+      ],
+      "confusableIds": [
+        "sr-s-voiceless",
+        "sr-z"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-s-voiceless",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "s, ss (end or after a short vowel)",
+      "position": "any",
+      "ipa": "s",
+      "hint": "English s",
+      "english": "s, ss (end or after a short vowel) → [s]",
+      "examples": [
+        "Hau[s]",
+        "Adre[ss]e"
+      ],
+      "confusableIds": [
+        "sr-s-voiced",
+        "sr-eszett"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-eszett",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ß (after a long vowel/diphthong)",
+      "position": "any",
+      "ipa": "s",
+      "hint": "sharp s",
+      "english": "ß (after a long vowel/diphthong) → [s]",
+      "examples": [
+        "hei[ß]",
+        "hei[ß]en"
+      ],
+      "confusableIds": [
+        "sr-s-voiced",
+        "sr-s-voiceless"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-sch",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "sch",
+      "position": "any",
+      "ipa": "ʃ",
+      "hint": "English sh",
+      "english": "sch → [ʃ]",
+      "examples": [
+        "[sch]ön",
+        "[sch]on"
+      ],
+      "confusableIds": [
+        "sr-ch-ich",
+        "sr-s-voiceless"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-sp-initial",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "sp- at the start of a word/syllable",
+      "position": "wordInitial",
+      "ipa": "ʃp",
+      "hint": "\"shp\"",
+      "english": "sp- at the start of a word/syllable → [ʃp]",
+      "examples": [
+        "[sp]rechen",
+        "[sp]ielen"
+      ],
+      "confusableIds": [
+        "sr-sp-medial",
+        "sr-st-initial"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-sp-medial",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-sp- inside a word",
+      "position": "any",
+      "ipa": "sp",
+      "hint": "\"sp\"",
+      "english": "-sp- inside a word → [sp]",
+      "examples": [
+        "We[sp]e"
+      ],
+      "confusableIds": [
+        "sr-sp-initial"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-st-initial",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "st- at the start",
+      "position": "wordInitial",
+      "ipa": "ʃt",
+      "hint": "\"sht\"",
+      "english": "st- at the start → [ʃt]",
+      "examples": [
+        "[st]ehen",
+        "[St]unde",
+        "[St]adt"
+      ],
+      "confusableIds": [
+        "sr-st-medial",
+        "sr-sp-initial"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-st-medial",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-st inside/end",
+      "position": "any",
+      "ipa": "st",
+      "hint": "\"st\"",
+      "english": "-st inside/end → [st]",
+      "examples": [
+        "Po[st]",
+        "Herb[st]"
+      ],
+      "confusableIds": [
+        "sr-st-initial"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-t",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "t, tt, th",
+      "position": "any",
+      "ipa": "t",
+      "hint": "th is just t, never English th",
+      "english": "t, tt, th → [t]",
+      "examples": [
+        "[T]ee",
+        "bi[tt]e",
+        "[Th]eater"
+      ],
+      "confusableIds": [
+        "sr-d",
+        "sr-final-d"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-tion",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "-tion",
+      "position": "wordFinal",
+      "ipa": "tsi̯oːn",
+      "hint": "\"tsyohn\"",
+      "english": "-tion → [tsi̯oːn]",
+      "examples": [
+        "Informa[tion]"
+      ],
+      "confusableIds": [
+        "sr-z",
+        "sr-sch"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-u-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "u, uh",
+      "position": "any",
+      "ipa": "uː",
+      "hint": "long \"oo\"",
+      "english": "u, uh → [uː]",
+      "examples": [
+        "J[u]li",
+        "[Uh]r"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-u-short",
+        "sr-ue-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-u-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "u",
+      "position": "any",
+      "ipa": "ʊ",
+      "hint": "\"u\" in \"put\"",
+      "english": "u → [ʊ]",
+      "examples": [
+        "S[u]ppe",
+        "M[u]tter"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-u-long",
+        "sr-ue-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-v-f",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "v (native German words)",
+      "position": "any",
+      "ipa": "f",
+      "hint": "\"f\"",
+      "english": "v (native German words) → [f]",
+      "examples": [
+        "[v]ier",
+        "[V]ater",
+        "[V]ogel"
+      ],
+      "confusableIds": [
+        "sr-v-v",
+        "sr-w"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-v-v",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "v (foreign words)",
+      "position": "any",
+      "ipa": "v",
+      "hint": "\"v\"",
+      "english": "v (foreign words) → [v]",
+      "examples": [
+        "[V]okal",
+        "[V]ase"
+      ],
+      "confusableIds": [
+        "sr-v-f",
+        "sr-w"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-w",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "w",
+      "position": "any",
+      "ipa": "v",
+      "hint": "English v",
+      "english": "w → [v]",
+      "examples": [
+        "[W]asser",
+        "z[w]ei",
+        "[W]urm"
+      ],
+      "confusableIds": [
+        "sr-v-f",
+        "sr-v-v"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-x",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "x",
+      "position": "any",
+      "ipa": "ks",
+      "hint": "\"ks\"",
+      "english": "x → [ks]",
+      "examples": [
+        "Te[x]t",
+        "He[x]e"
+      ],
+      "confusableIds": [
+        "sr-chs",
+        "sr-z"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-y-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "y (long)",
+      "position": "any",
+      "ipa": "yː",
+      "hint": "like long ü",
+      "english": "y (long) → [yː]",
+      "examples": [
+        "T[y]p"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-y-short",
+        "sr-j"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-y-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "y (short)",
+      "position": "any",
+      "ipa": "ʏ",
+      "hint": "like short ü",
+      "english": "y (short) → [ʏ]",
+      "examples": [
+        "Rh[y]thmus"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-y-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-z",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "z, tz",
+      "position": "any",
+      "ipa": "ts",
+      "hint": "\"ts\" (cats)",
+      "english": "z, tz → [ts]",
+      "examples": [
+        "[z]ahlen",
+        "[Z]oo",
+        "[z]wei"
+      ],
+      "confusableIds": [
+        "sr-s-voiced",
+        "sr-x"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ae-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ä, äh",
+      "position": "any",
+      "ipa": "ɛː",
+      "hint": "long \"e\" as in \"bed\"",
+      "english": "ä, äh → [ɛː]",
+      "examples": [
+        "K[ä]se",
+        "erz[äh]len",
+        "z[äh]len"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-ae-short",
+        "sr-a-long",
+        "sr-e-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ae-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ä",
+      "position": "any",
+      "ipa": "ɛ",
+      "hint": "\"e\" in \"bed\"",
+      "english": "ä → [ɛ]",
+      "examples": [
+        "S[ä]tze"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-ae-long",
+        "sr-a-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-aeu",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "äu",
+      "position": "any",
+      "ipa": "ɔʏ",
+      "hint": "\"oy\" (boy)",
+      "english": "äu → [ɔʏ]",
+      "examples": [
+        "H[äu]ser"
+      ],
+      "confusableIds": [
+        "sr-au",
+        "sr-ei"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-eu",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "eu",
+      "position": "any",
+      "ipa": "ɔʏ",
+      "hint": "\"oy\" (boy)",
+      "english": "eu → [ɔʏ]",
+      "examples": [
+        "h[eu]te",
+        "L[eu]te"
+      ],
+      "confusableIds": [
+        "sr-au",
+        "sr-ei"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ai",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ai",
+      "position": "any",
+      "ipa": "aɪ",
+      "hint": "\"eye\" (rare spelling)",
+      "english": "ai → [aɪ]",
+      "examples": [
+        "M[ai]"
+      ],
+      "confusableIds": [
+        "sr-ie",
+        "sr-a-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ei",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ei",
+      "position": "any",
+      "ipa": "aɪ",
+      "hint": "\"eye\": ei is always \"eye\"",
+      "english": "ei → [aɪ]",
+      "examples": [
+        "[Ei]",
+        "S[ei]te",
+        "zw[ei]"
+      ],
+      "confusableIds": [
+        "sr-ie",
+        "sr-eu"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ie",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ie",
+      "position": "any",
+      "ipa": "iː",
+      "hint": "\"ee\": ie is always \"ee\" (the reverse of ei!)",
+      "english": "ie → [iː]",
+      "examples": [
+        "s[ie]ben",
+        "Z[ie]ge"
+      ],
+      "confusableIds": [
+        "sr-ei",
+        "sr-i-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-au",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "au",
+      "position": "any",
+      "ipa": "aʊ",
+      "hint": "\"ow\" (house)",
+      "english": "au → [aʊ]",
+      "examples": [
+        "H[au]s",
+        "Fr[au]"
+      ],
+      "confusableIds": [
+        "sr-eu",
+        "sr-aeu"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-oe-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ö, öh",
+      "position": "any",
+      "ipa": "øː",
+      "hint": "\"ay\" with rounded lips",
+      "english": "ö, öh → [øː]",
+      "examples": [
+        "h[ö]ren",
+        "M[öh]re",
+        "sch[ö]n"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-oe-short",
+        "sr-o-long",
+        "sr-e-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-oe-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ö",
+      "position": "any",
+      "ipa": "œ",
+      "hint": "\"e\" in \"bed\" with rounded lips",
+      "english": "ö → [œ]",
+      "examples": [
+        "m[ö]chten",
+        "W[ö]rter"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-oe-long",
+        "sr-o-short"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ue-long",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ü, üh",
+      "position": "any",
+      "ipa": "yː",
+      "hint": "\"ee\" with rounded lips",
+      "english": "ü, üh → [yː]",
+      "examples": [
+        "T[ü]r",
+        "k[üh]l",
+        "[Ü]bung"
+      ],
+      "length": "long",
+      "confusableIds": [
+        "sr-ue-short",
+        "sr-u-long",
+        "sr-i-long"
+      ]
+    },
+    {
+      "kind": "soundRule",
+      "id": "sr-ue-short",
+      "topicIds": [
+        "sounds"
+      ],
+      "spelling": "ü",
+      "position": "any",
+      "ipa": "ʏ",
+      "hint": "\"i\" in \"bit\" with rounded lips",
+      "english": "ü → [ʏ]",
+      "examples": [
+        "m[ü]ssen"
+      ],
+      "length": "short",
+      "confusableIds": [
+        "sr-ue-long",
+        "sr-u-short"
+      ]
+    }
+  ]
+}

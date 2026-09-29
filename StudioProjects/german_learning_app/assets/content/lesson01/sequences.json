@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "kind": "sequenceSet",
+      "id": "seq-weekdays",
+      "topicIds": [
+        "calendar"
+      ],
+      "english": "The days of the week",
+      "orderedItemIds": [
+        "noun-montag",
+        "noun-dienstag",
+        "noun-mittwoch",
+        "noun-donnerstag",
+        "noun-freitag",
+        "noun-samstag",
+        "noun-sonntag"
+      ]
+    },
+    {
+      "kind": "sequenceSet",
+      "id": "seq-months",
+      "topicIds": [
+        "calendar"
+      ],
+      "english": "The months",
+      "orderedItemIds": [
+        "noun-januar",
+        "noun-februar",
+        "noun-maerz",
+        "noun-april",
+        "noun-mai",
+        "noun-juni",
+        "noun-juli",
+        "noun-august",
+        "noun-september",
+        "noun-oktober",
+        "noun-november",
+        "noun-dezember"
+      ]
+    },
+    {
+      "kind": "sequenceSet",
+      "id": "seq-seasons",
+      "topicIds": [
+        "calendar"
+      ],
+      "english": "The seasons",
+      "orderedItemIds": [
+        "noun-fruehling",
+        "noun-sommer",
+        "noun-herbst",
+        "noun-winter"
+      ]
+    },
+    {
+      "kind": "sequenceSet",
+      "id": "seq-times-of-day",
+      "topicIds": [
+        "calendar"
+      ],
+      "english": "The times of day",
+      "orderedItemIds": [
+        "noun-morgen",
+        "noun-vormittag",
+        "noun-mittag",
+        "noun-nachmittag",
+        "noun-abend",
+        "noun-nacht"
+      ]
+    },
+    {
+      "kind": "sequenceSet",
+      "id": "seq-numbers-1-12",
+      "topicIds": [
+        "calendar"
+      ],
+      "english": "Numbers 1–12",
+      "orderedItemIds": [
+        "word-eins",
+        "word-zwei",
+        "word-drei",
+        "word-vier",
+        "word-fuenf",
+        "word-sechs",
+        "word-sieben",
+        "word-acht",
+        "word-neun",
+        "word-zehn",
+        "word-elf",
+        "word-zwoelf"
+      ]
+    },
+    {
+      "kind": "sequenceSet",
+      "id": "seq-how-are-you",
+      "topicIds": [
+        "du_sie"
+      ],
+      "english": "Answers to Wie geht's?, from best to worst",
+      "orderedItemIds": [
+        "phrase-sehr-gut-danke",
+        "phrase-gut-danke",
+        "phrase-auch-gut",
+        "phrase-es-geht",
+        "phrase-nicht-so-gut"
+      ]
+    }
+  ],
+  "timeBands": [
+    {
+      "fromHour": 6,
+      "toHour": 10,
+      "itemId": "noun-morgen"
+    },
+    {
+      "fromHour": 10,
+      "toHour": 12,
+      "itemId": "noun-vormittag"
+    },
+    {
+      "fromHour": 12,
+      "toHour": 14,
+      "itemId": "noun-mittag"
+    },
+    {
+      "fromHour": 14,
+      "toHour": 18,
+      "itemId": "noun-nachmittag"
+    },
+    {
+      "fromHour": 18,
+      "toHour": 22,
+      "itemId": "noun-abend"
+    },
+    {
+      "fromHour": 22,
+      "toHour": 6,
+      "itemId": "noun-nacht"
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "items": [
+    {
+      "kind": "pronoun",
+      "id": "pron-ich",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "ich",
+      "person": "ich",
+      "english": "I"
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-du",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "du",
+      "person": "du",
+      "english": "you (one person, informal)",
+      "englishAlternatives": [
+        "you"
+      ]
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-er",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "er",
+      "person": "erSieEs",
+      "english": "he; it (for der-words)",
+      "englishAlternatives": [
+        "he",
+        "it"
+      ]
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-sie-she",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "sie",
+      "person": "erSieEs",
+      "english": "she; it (for die-words)",
+      "englishAlternatives": [
+        "she",
+        "it"
+      ]
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-es",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "es",
+      "person": "erSieEs",
+      "english": "it (for das-words)",
+      "englishAlternatives": [
+        "it"
+      ]
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-wir",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "wir",
+      "person": "wir",
+      "english": "we"
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-ihr",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "ihr",
+      "person": "ihr",
+      "english": "you (several people, informal)",
+      "englishAlternatives": [
+        "you all",
+        "you"
+      ]
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-sie-they",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "sie",
+      "person": "sieSie",
+      "english": "they"
+    },
+    {
+      "kind": "pronoun",
+      "id": "pron-sie-formal",
+      "topicIds": [
+        "pronouns"
+      ],
+      "pronoun": "Sie",
+      "person": "sieSie",
+      "english": "you (formal; one or several people)",
+      "englishAlternatives": [
+        "you"
+      ]
+    }
+  ],
+  "pronounSwaps": [
+    {
+      "id": "swap-01",
+      "sentence": "Der Computer ist neu.",
+      "subject": "Der Computer",
+      "answer": "Er",
+      "pronounId": "pron-er",
+      "nounId": "noun-computer"
+    },
+    {
+      "id": "swap-02",
+      "sentence": "Die Uhr ist kaputt.",
+      "subject": "Die Uhr",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she",
+      "nounId": "noun-uhr"
+    },
+    {
+      "id": "swap-03",
+      "sentence": "Das Kind spielt.",
+      "subject": "Das Kind",
+      "answer": "Es",
+      "pronounId": "pron-es",
+      "nounId": "noun-kind"
+    },
+    {
+      "id": "swap-04",
+      "sentence": "Der Vogel singt.",
+      "subject": "Der Vogel",
+      "answer": "Er",
+      "pronounId": "pron-er",
+      "nounId": "noun-vogel"
+    },
+    {
+      "id": "swap-05",
+      "sentence": "Die Lampe leuchtet.",
+      "subject": "Die Lampe",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she",
+      "nounId": "noun-lampe"
+    },
+    {
+      "id": "swap-06",
+      "sentence": "Das Pferd läuft schnell.",
+      "subject": "Das Pferd",
+      "answer": "Es",
+      "pronounId": "pron-es",
+      "nounId": "noun-pferd"
+    },
+    {
+      "id": "swap-07",
+      "sentence": "Der Mond scheint.",
+      "subject": "Der Mond",
+      "answer": "Er",
+      "pronounId": "pron-er",
+      "nounId": "noun-mond"
+    },
+    {
+      "id": "swap-08",
+      "sentence": "Die Katze schläft.",
+      "subject": "Die Katze",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she",
+      "nounId": "noun-katze"
+    },
+    {
+      "id": "swap-09",
+      "sentence": "Das Buch ist gut.",
+      "subject": "Das Buch",
+      "answer": "Es",
+      "pronounId": "pron-es",
+      "nounId": "noun-buch"
+    },
+    {
+      "id": "swap-10",
+      "sentence": "Der Tee ist heiß.",
+      "subject": "Der Tee",
+      "answer": "Er",
+      "pronounId": "pron-er",
+      "nounId": "noun-tee"
+    },
+    {
+      "id": "swap-11",
+      "sentence": "Die Suppe ist heiß.",
+      "subject": "Die Suppe",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she",
+      "nounId": "noun-suppe"
+    },
+    {
+      "id": "swap-12",
+      "sentence": "Das Haus ist schön.",
+      "subject": "Das Haus",
+      "answer": "Es",
+      "pronounId": "pron-es",
+      "nounId": "noun-haus"
+    },
+    {
+      "id": "swap-13",
+      "sentence": "Max und ich lernen Deutsch.",
+      "subject": "Max und ich",
+      "answer": "Wir",
+      "pronounId": "pron-wir"
+    },
+    {
+      "id": "swap-14",
+      "sentence": "Anna und ich wohnen in Sofia.",
+      "subject": "Anna und ich",
+      "answer": "Wir",
+      "pronounId": "pron-wir"
+    },
+    {
+      "id": "swap-15",
+      "sentence": "Du und Anna tanzt gut.",
+      "subject": "Du und Anna",
+      "answer": "Ihr",
+      "pronounId": "pron-ihr"
+    },
+    {
+      "id": "swap-16",
+      "sentence": "Du und Max kommt aus Berlin.",
+      "subject": "Du und Max",
+      "answer": "Ihr",
+      "pronounId": "pron-ihr"
+    },
+    {
+      "id": "swap-17",
+      "sentence": "Frau Weber kommt aus Österreich.",
+      "subject": "Frau Weber",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she"
+    },
+    {
+      "id": "swap-18",
+      "sentence": "Herr Sauer wohnt in Berlin.",
+      "subject": "Herr Sauer",
+      "answer": "Er",
+      "pronounId": "pron-er"
+    },
+    {
+      "id": "swap-19",
+      "sentence": "Frau und Herr Schumacher sind nett.",
+      "subject": "Frau und Herr Schumacher",
+      "answer": "Sie",
+      "pronounId": "pron-sie-they"
+    },
+    {
+      "id": "swap-20",
+      "sentence": "Die Eltern sind sehr nett.",
+      "subject": "Die Eltern",
+      "answer": "Sie",
+      "pronounId": "pron-sie-they",
+      "nounId": "noun-eltern"
+    },
+    {
+      "id": "swap-21",
+      "sentence": "Die Ferien sind kurz.",
+      "subject": "Die Ferien",
+      "answer": "Sie",
+      "pronounId": "pron-sie-they",
+      "nounId": "noun-ferien"
+    },
+    {
+      "id": "swap-22",
+      "sentence": "Die Kinder spielen im Park.",
+      "subject": "Die Kinder",
+      "answer": "Sie",
+      "pronounId": "pron-sie-they",
+      "nounId": "noun-kind"
+    },
+    {
+      "id": "swap-23",
+      "sentence": "Der Elefant ist groß.",
+      "subject": "Der Elefant",
+      "answer": "Er",
+      "pronounId": "pron-er",
+      "nounId": "noun-elefant"
+    },
+    {
+      "id": "swap-24",
+      "sentence": "Die Übung ist einfach.",
+      "subject": "Die Übung",
+      "answer": "Sie",
+      "pronounId": "pron-sie-she",
+      "nounId": "noun-uebung"
+    }
+  ],
+  "situations": [
+    {
+      "id": "sit-01",
+      "situation": "Your best friend",
+      "answer": "du",
+      "reason": "Friends use du."
+    },
+    {
+      "id": "sit-02",
+      "situation": "Your new teacher",
+      "answer": "Sie",
+      "reason": "Teachers get Sie."
+    },
+    {
+      "id": "sit-03",
+      "situation": "Two classmates",
+      "answer": "ihr",
+      "reason": "Several people you would each call du → ihr."
+    },
+    {
+      "id": "sit-04",
+      "situation": "A police officer",
+      "answer": "Sie",
+      "reason": "Officials get Sie."
+    },
+    {
+      "id": "sit-05",
+      "situation": "Your little cousin",
+      "answer": "du",
+      "reason": "Family and children get du."
+    },
+    {
+      "id": "sit-06",
+      "situation": "The bakery assistant",
+      "answer": "Sie",
+      "reason": "Shop staff get Sie."
+    },
+    {
+      "id": "sit-07",
+      "situation": "Your friend's parents, first meeting",
+      "answer": "Sie",
+      "reason": "Adults you don't know get Sie."
+    },
+    {
+      "id": "sit-08",
+      "situation": "Your teammates",
+      "answer": "ihr",
+      "reason": "Several people you would each call du → ihr."
+    },
+    {
+      "id": "sit-09",
+      "situation": "Your grandmother",
+      "answer": "du",
+      "reason": "Family gets du."
+    },
+    {
+      "id": "sit-10",
+      "situation": "A customer (you work in a shop)",
+      "answer": "Sie",
+      "reason": "Customers get Sie: a professional setting."
+    },
+    {
+      "id": "sit-11",
+      "situation": "You meet your friend's grandmother",
+      "answer": "Sie",
+      "reason": "An adult you don't know: Sie. When unsure, use Sie."
+    },
+    {
+      "id": "sit-12",
+      "situation": "A classmate",
+      "answer": "du",
+      "reason": "Classmates use du."
+    },
+    {
+      "id": "sit-13",
+      "situation": "Two police officers",
+      "answer": "Sie",
+      "reason": "Sie is formal for one or several people."
+    }
+  ],
+  "subjectContexts": [
+    {
+      "id": "ctx-01",
+      "sentence": "Sie kommen aus Sofia.",
+      "context": "You're talking to your teacher.",
+      "meaning": "formal"
+    },
+    {
+      "id": "ctx-02",
+      "sentence": "Sie kommt aus Österreich.",
+      "context": "You're talking about Frau Weber.",
+      "meaning": "she",
+      "added": true
+    },
+    {
+      "id": "ctx-03",
+      "sentence": "Sie wohnen in Berlin.",
+      "context": "You're talking about your parents.",
+      "meaning": "they",
+      "added": true
+    },
+    {
+      "id": "ctx-04",
+      "sentence": "Wie heißen Sie?",
+      "context": "You're asking a shop assistant.",
+      "meaning": "formal",
+      "added": true
+    },
+    {
+      "id": "ctx-05",
+      "sentence": "Sie tanzen sehr gut.",
+      "context": "You're talking about Max and Anna.",
+      "meaning": "they",
+      "added": true
+    },
+    {
+      "id": "ctx-06",
+      "sentence": "Sie spielt im Park.",
+      "context": "You're talking about Anna.",
+      "meaning": "she",
+      "added": true
+    },
+    {
+      "id": "ctx-07",
+      "sentence": "Sie sind sehr nett.",
+      "context": "You're talking to Herr and Frau Schumacher.",
+      "meaning": "formal",
+      "added": true
+    }
+  ]
+}

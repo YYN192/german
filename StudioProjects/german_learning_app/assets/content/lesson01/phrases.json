@@ -1,0 +1,322 @@
+{
+  "items": [
+    {
+      "kind": "phrase",
+      "id": "phrase-hallo-max",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Hallo, Max!",
+      "register": "informal",
+      "english": "Hi Max! (to a friend)",
+      "pairId": "phrase-guten-tag-herr-weber"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-guten-tag-herr-weber",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Guten Tag, Herr Weber!",
+      "register": "formal",
+      "english": "Good day, Mr Weber!",
+      "pairId": "phrase-hallo-max",
+      "accepted": [
+        "Guten Morgen, Herr Weber!"
+      ]
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-hallo-joerg",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Hallo, Jörg!",
+      "register": "informal",
+      "english": "Hi Jörg! (to a friend)",
+      "pairId": "phrase-guten-tag-herr-sauer"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-guten-tag-herr-sauer",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Guten Tag, Herr Sauer!",
+      "register": "formal",
+      "english": "Good day, Mr Sauer!",
+      "pairId": "phrase-hallo-joerg",
+      "accepted": [
+        "Guten Morgen, Herr Sauer!"
+      ]
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-guten-morgen",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Guten Morgen!",
+      "register": "formal",
+      "english": "Good morning!"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-guten-tag-frau-weber",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Guten Tag, Frau Weber!",
+      "register": "formal",
+      "english": "Good day, Mrs Weber!",
+      "accepted": [
+        "Guten Morgen, Frau Weber!"
+      ]
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-tschues",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Tschüs!",
+      "register": "informal",
+      "english": "Bye!",
+      "pairId": "phrase-auf-wiedersehen",
+      "accepted": [
+        "Tschüss!"
+      ]
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-auf-wiedersehen",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Auf Wiedersehen!",
+      "register": "formal",
+      "english": "Goodbye! (formal)",
+      "pairId": "phrase-tschues"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-wie-heisst-du",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Wie heißt du?",
+      "register": "informal",
+      "english": "What's your name? (informal)",
+      "pairId": "phrase-wie-heissen-sie"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-wie-heissen-sie",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Wie heißen Sie?",
+      "register": "formal",
+      "english": "What's your name? (formal)",
+      "pairId": "phrase-wie-heisst-du"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-woher-kommst-du",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Woher kommst du?",
+      "register": "informal",
+      "english": "Where are you from? (informal)",
+      "pairId": "phrase-woher-kommen-sie"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-woher-kommen-sie",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Woher kommen Sie?",
+      "register": "formal",
+      "english": "Where are you from? (formal)",
+      "pairId": "phrase-woher-kommst-du"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-wie-geht-es-dir",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Wie geht es dir?",
+      "register": "informal",
+      "english": "How are you? (informal)",
+      "pairId": "phrase-wie-geht-es-ihnen",
+      "accepted": [
+        "Wie geht's dir?",
+        "Wie geht's?"
+      ]
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-wie-geht-es-ihnen",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Wie geht es Ihnen?",
+      "register": "formal",
+      "english": "How are you? (formal)",
+      "pairId": "phrase-wie-geht-es-dir"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-sehr-gut-danke",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Sehr gut, danke!",
+      "register": "neutral",
+      "english": "Very well, thanks!"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-gut-danke",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Gut, danke!",
+      "register": "neutral",
+      "english": "Good, thanks!"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-auch-gut",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Auch gut!",
+      "register": "neutral",
+      "english": "Good too! (reply to \"…und dir?\")"
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-es-geht",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Es geht.",
+      "register": "neutral",
+      "english": "So-so."
+    },
+    {
+      "kind": "phrase",
+      "id": "phrase-nicht-so-gut",
+      "topicIds": [
+        "du_sie"
+      ],
+      "german": "Nicht so gut.",
+      "register": "neutral",
+      "english": "Not so good."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-deutschland",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus Deutschland.",
+      "english": "I'm from Germany.",
+      "note": "Most countries take no article: aus Deutschland, aus Bulgarien."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-bulgarien",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus Bulgarien.",
+      "english": "I'm from Bulgaria.",
+      "note": "Most countries take no article: aus Deutschland, aus Bulgarien."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-oesterreich",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus Österreich.",
+      "english": "I'm from Austria.",
+      "note": "Most countries take no article: aus Deutschland, aus Bulgarien."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-der-schweiz",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus der Schweiz.",
+      "english": "I'm from Switzerland.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-der-tuerkei",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus der Türkei.",
+      "english": "I'm from Turkey.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-den-usa",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus den USA.",
+      "english": "I'm from the USA.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-den-niederlanden",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus den Niederlanden.",
+      "english": "I'm from the Netherlands.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-dem-iran",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus dem Iran.",
+      "english": "I'm from Iran.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-dem-irak",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus dem Irak.",
+      "english": "I'm from Iraq.",
+      "note": "After aus, die → der, plural die → den (+n), der → dem. That is the dative case, coming in a later unit. For now, learn these as fixed phrases."
+    },
+    {
+      "kind": "chunk",
+      "id": "chunk-aus-sofia",
+      "topicIds": [
+        "countries"
+      ],
+      "german": "Ich komme aus Sofia.",
+      "english": "I'm from Sofia.",
+      "note": "Cities take no article: aus Sofia, aus Berlin."
+    }
+  ]
+}

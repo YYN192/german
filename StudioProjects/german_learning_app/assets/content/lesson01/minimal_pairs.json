@@ -1,0 +1,373 @@
+{
+  "items": [
+    {
+      "kind": "minimalPair",
+      "id": "mp-zahlen-zaehlen",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "zahlen",
+      "b": "zählen",
+      "aEnglish": "to pay",
+      "bEnglish": "to count",
+      "english": "to pay / to count",
+      "contrast": "a vs ä",
+      "soundRuleId": "sr-ae-long",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-schon-schoen",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "schon",
+      "b": "schön",
+      "aEnglish": "already",
+      "bEnglish": "beautiful",
+      "english": "already / beautiful",
+      "contrast": "o vs ö",
+      "soundRuleId": "sr-oe-long",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-koma-komma",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Koma",
+      "b": "Komma",
+      "aEnglish": "coma",
+      "bEnglish": "comma",
+      "english": "coma / comma",
+      "contrast": "long vs short o",
+      "soundRuleId": "sr-o-short",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-mutter-muetter",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Mutter",
+      "b": "Mütter",
+      "aEnglish": "mother",
+      "bEnglish": "mothers",
+      "english": "mother / mothers",
+      "contrast": "u vs ü (short)",
+      "soundRuleId": "sr-ue-short",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-vater-vaeter",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Vater",
+      "b": "Väter",
+      "aEnglish": "father",
+      "bEnglish": "fathers",
+      "english": "father / fathers",
+      "contrast": "a vs ä",
+      "soundRuleId": "sr-ae-long",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-bruder-brueder",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Bruder",
+      "b": "Brüder",
+      "aEnglish": "brother",
+      "bEnglish": "brothers",
+      "english": "brother / brothers",
+      "contrast": "u vs ü (long)",
+      "soundRuleId": "sr-ue-long",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-buch-buecher",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Buch",
+      "b": "Bücher",
+      "aEnglish": "book",
+      "bEnglish": "books",
+      "english": "book / books",
+      "contrast": "ach-sound vs ich-sound",
+      "soundRuleId": "sr-ch-ich",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true,
+      "wideEdit": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-nacht-naechte",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Nacht",
+      "b": "Nächte",
+      "aEnglish": "night",
+      "bEnglish": "nights",
+      "english": "night / nights",
+      "contrast": "ach vs ich",
+      "soundRuleId": "sr-ch-ach",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-vier-wir",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "vier",
+      "b": "wir",
+      "aEnglish": "four",
+      "bEnglish": "we",
+      "english": "four / we",
+      "contrast": "v = [f] vs w = [v]",
+      "soundRuleId": "sr-v-f",
+      "aIsLessonWord": true,
+      "bIsLessonWord": true
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-zoo-so",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Zoo",
+      "b": "so",
+      "aEnglish": "zoo",
+      "bEnglish": "so",
+      "english": "zoo / so",
+      "contrast": "z = [ts] vs s = [z]",
+      "soundRuleId": "sr-z",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-lied-leid",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Lied",
+      "b": "Leid",
+      "aEnglish": "song",
+      "bEnglish": "sorrow",
+      "english": "song / sorrow",
+      "contrast": "ie vs ei",
+      "soundRuleId": "sr-ie",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-biene-beine",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Biene",
+      "b": "Beine",
+      "aEnglish": "bee",
+      "bEnglish": "legs",
+      "english": "bee / legs",
+      "contrast": "ie vs ei",
+      "soundRuleId": "sr-ei",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-stadt-staat",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Stadt",
+      "b": "Staat",
+      "aEnglish": "city",
+      "bEnglish": "state",
+      "english": "city / state",
+      "contrast": "short vs long a",
+      "soundRuleId": "sr-a-long",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-mitte-miete",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Mitte",
+      "b": "Miete",
+      "aEnglish": "middle",
+      "bEnglish": "rent",
+      "english": "middle / rent",
+      "contrast": "short vs long i",
+      "soundRuleId": "sr-i-long",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-offen-ofen",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "offen",
+      "b": "Ofen",
+      "aEnglish": "open",
+      "bEnglish": "oven",
+      "english": "open / oven",
+      "contrast": "short vs long o",
+      "soundRuleId": "sr-o-long",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-huette-huete",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Hütte",
+      "b": "Hüte",
+      "aEnglish": "hut",
+      "bEnglish": "hats",
+      "english": "hut / hats",
+      "contrast": "short vs long ü",
+      "soundRuleId": "sr-ue-long",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-bitte-bitter",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "bitte",
+      "b": "bitter",
+      "aEnglish": "please",
+      "bEnglish": "bitter",
+      "english": "please / bitter",
+      "contrast": "-e [ə] vs -er [ɐ]",
+      "soundRuleId": "sr-er-final",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-reisen-reissen",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "reisen",
+      "b": "reißen",
+      "aEnglish": "to travel",
+      "bEnglish": "to tear",
+      "english": "to travel / to tear",
+      "contrast": "s = [z] vs ß = [s]",
+      "soundRuleId": "sr-eszett",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-kuchen-kuechen",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Kuchen",
+      "b": "Küchen",
+      "aEnglish": "cake",
+      "bEnglish": "kitchens",
+      "english": "cake / kitchens",
+      "contrast": "u vs ü + ach vs ich",
+      "soundRuleId": "sr-ch-ich",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-leute-laute",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Leute",
+      "b": "Laute",
+      "aEnglish": "people",
+      "bEnglish": "sounds",
+      "english": "people / sounds",
+      "contrast": "eu = [ɔʏ] vs au = [aʊ]",
+      "soundRuleId": "sr-eu",
+      "aIsLessonWord": true,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-den-denn",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "den",
+      "b": "denn",
+      "aEnglish": "the (accusative)",
+      "bEnglish": "because",
+      "english": "the (accusative) / because",
+      "contrast": "long vs short e",
+      "soundRuleId": "sr-e-short",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-tier-teer",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "Tier",
+      "b": "Teer",
+      "aEnglish": "animal",
+      "bEnglish": "tar",
+      "english": "animal / tar",
+      "contrast": "ie vs ee",
+      "soundRuleId": "sr-e-long",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    },
+    {
+      "kind": "minimalPair",
+      "id": "mp-kann-kahn",
+      "topicIds": [
+        "sounds"
+      ],
+      "a": "kann",
+      "b": "Kahn",
+      "aEnglish": "can",
+      "bEnglish": "barge",
+      "english": "can / barge",
+      "contrast": "short a vs long a (h)",
+      "soundRuleId": "sr-h-silent",
+      "aIsLessonWord": false,
+      "bIsLessonWord": false
+    }
+  ]
+}

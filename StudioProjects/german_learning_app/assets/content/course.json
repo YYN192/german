@@ -1,1 +1,113 @@
-{"contentVersion":"0.0.0","lessons":[]}
+{
+  "contentVersion": "1.0.0",
+  "lessons": [
+    {
+      "id": "lesson01",
+      "title": "Unit 1 — First Steps",
+      "subtitle": "Alphabet · Sounds · Articles · Pronouns · Present tense",
+      "files": [
+        "lesson01/alphabet.json",
+        "lesson01/sounds.json",
+        "lesson01/minimal_pairs.json",
+        "lesson01/nouns.json",
+        "lesson01/transfer_nouns.json",
+        "lesson01/verbs.json",
+        "lesson01/words.json",
+        "lesson01/pronouns.json",
+        "lesson01/phrases.json",
+        "lesson01/gender_rules.json",
+        "lesson01/sequences.json",
+        "lesson01/sentences.json",
+        "lesson01/error_bank.json",
+        "lesson01/guides.json"
+      ],
+      "topics": [
+        {
+          "id": "alphabet",
+          "title": "The German alphabet",
+          "subtitle": "Letter names, umlauts and ß"
+        },
+        {
+          "id": "alphabet_words",
+          "title": "A–Z words",
+          "subtitle": "A word for every letter"
+        },
+        {
+          "id": "sounds",
+          "title": "Letters & sounds",
+          "subtitle": "How German spelling sounds"
+        },
+        {
+          "id": "sound_words",
+          "title": "Sound-rule words",
+          "subtitle": "Words that show the sound rules"
+        },
+        {
+          "id": "nouns_basics",
+          "title": "Nouns: capitals, gender, plural",
+          "subtitle": "der, die, das and the plural"
+        },
+        {
+          "id": "gender_der",
+          "title": "Which nouns are der",
+          "subtitle": "Rules and exceptions"
+        },
+        {
+          "id": "gender_die",
+          "title": "Which nouns are die",
+          "subtitle": "Rules and exceptions"
+        },
+        {
+          "id": "gender_das",
+          "title": "Which nouns are das",
+          "subtitle": "Rules and exceptions"
+        },
+        {
+          "id": "calendar",
+          "title": "Days, months, seasons, times of day",
+          "subtitle": "Time words and their order"
+        },
+        {
+          "id": "compass_weather",
+          "title": "Directions & weather",
+          "subtitle": "The compass and the weather"
+        },
+        {
+          "id": "countries",
+          "title": "Countries & \"Ich komme aus…\"",
+          "subtitle": "Where are you from?"
+        },
+        {
+          "id": "pronouns",
+          "title": "Personal pronouns",
+          "subtitle": "ich, du, er, sie, es …"
+        },
+        {
+          "id": "du_sie",
+          "title": "du or Sie? Greetings & small talk",
+          "subtitle": "Informal and formal"
+        },
+        {
+          "id": "verbs_regular",
+          "title": "Regular present tense",
+          "subtitle": "Endings -e, -st, -t, -en, -t, -en"
+        },
+        {
+          "id": "verbs_special_stems",
+          "title": "Stems in -s/-ß/-z, -t/-d, -eln",
+          "subtitle": "Rules that make verbs easier to say"
+        },
+        {
+          "id": "verbs_vowel_change",
+          "title": "Vowel-changing verbs",
+          "subtitle": "a → ä, e → i, e → ie"
+        },
+        {
+          "id": "verbs_irregular",
+          "title": "sein, haben, wissen",
+          "subtitle": "The irregular three"
+        }
+      ]
+    }
+  ]
+}

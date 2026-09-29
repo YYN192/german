@@ -1,0 +1,438 @@
+{
+  "items": [
+    {
+      "kind": "letter",
+      "id": "letter-a",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "A",
+      "spokenName": "A",
+      "ipa": "aː",
+      "hint": "\"ah\"",
+      "english": "A",
+      "confusableIds": [
+        "letter-r",
+        "letter-e"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-b",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "B",
+      "spokenName": "Be",
+      "ipa": "beː",
+      "hint": "\"bay\" (no y-glide at the end)",
+      "english": "B"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-c",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "C",
+      "spokenName": "Ce",
+      "ipa": "tseː",
+      "hint": "\"tsay\"",
+      "english": "C",
+      "confusableIds": [
+        "letter-z",
+        "letter-s"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-d",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "D",
+      "spokenName": "De",
+      "ipa": "deː",
+      "hint": "\"day\"",
+      "english": "D"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-e",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "E",
+      "spokenName": "E",
+      "ipa": "eː",
+      "hint": "\"ay\", held, pure",
+      "english": "E",
+      "confusableIds": [
+        "letter-i",
+        "letter-a"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-f",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "F",
+      "spokenName": "Eff",
+      "ipa": "ɛf",
+      "hint": "\"eff\"",
+      "english": "F",
+      "confusableIds": [
+        "letter-v",
+        "letter-w"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-g",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "G",
+      "spokenName": "Ge",
+      "ipa": "ɡeː",
+      "hint": "\"gay\" (hard g)",
+      "english": "G",
+      "confusableIds": [
+        "letter-j",
+        "letter-k"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-h",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "H",
+      "spokenName": "Ha",
+      "ipa": "haː",
+      "hint": "\"hah\"",
+      "english": "H"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-i",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "I",
+      "spokenName": "I",
+      "ipa": "iː",
+      "hint": "\"ee\"",
+      "english": "I",
+      "confusableIds": [
+        "letter-e",
+        "letter-ue"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-j",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "J",
+      "spokenName": "Jott",
+      "ipa": "jɔt",
+      "hint": "\"yot\"",
+      "english": "J",
+      "confusableIds": [
+        "letter-g",
+        "letter-y"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-k",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "K",
+      "spokenName": "Ka",
+      "ipa": "kaː",
+      "hint": "\"kah\"",
+      "english": "K"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-l",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "L",
+      "spokenName": "El",
+      "ipa": "ɛl",
+      "hint": "\"el\"",
+      "english": "L"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-m",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "M",
+      "spokenName": "Em",
+      "ipa": "ɛm",
+      "hint": "\"em\"",
+      "english": "M"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-n",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "N",
+      "spokenName": "En",
+      "ipa": "ɛn",
+      "hint": "\"en\"",
+      "english": "N"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-o",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "O",
+      "spokenName": "O",
+      "ipa": "oː",
+      "hint": "\"oh\", pure, no w-glide",
+      "english": "O"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-p",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "P",
+      "spokenName": "Pe",
+      "ipa": "peː",
+      "hint": "\"pay\"",
+      "english": "P"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-q",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Q",
+      "spokenName": "Ku",
+      "ipa": "kuː",
+      "hint": "\"koo\"",
+      "english": "Q"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-r",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "R",
+      "spokenName": "Er",
+      "ipa": "ɛʁ",
+      "hint": "\"air\" with a throaty r",
+      "english": "R",
+      "confusableIds": [
+        "letter-a",
+        "letter-ae"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-s",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "S",
+      "spokenName": "Es",
+      "ipa": "ɛs",
+      "hint": "\"ess\"",
+      "english": "S"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-t",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "T",
+      "spokenName": "Te",
+      "ipa": "teː",
+      "hint": "\"tay\"",
+      "english": "T"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-u",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "U",
+      "spokenName": "U",
+      "ipa": "uː",
+      "hint": "\"oo\"",
+      "english": "U"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-v",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "V",
+      "spokenName": "Vau",
+      "ipa": "faʊ",
+      "hint": "\"fow\" (rhymes with now)",
+      "english": "V",
+      "confusableIds": [
+        "letter-f",
+        "letter-w"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-w",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "W",
+      "spokenName": "We",
+      "ipa": "veː",
+      "hint": "\"vay\"",
+      "english": "W",
+      "confusableIds": [
+        "letter-v",
+        "letter-f"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-x",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "X",
+      "spokenName": "Ix",
+      "ipa": "ɪks",
+      "hint": "\"iks\"",
+      "english": "X"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-y",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Y",
+      "spokenName": "Ypsilon",
+      "ipa": "ˈʏpsilɔn",
+      "hint": "\"ÜP-see-lon\"",
+      "english": "Y",
+      "confusableIds": [
+        "letter-ue",
+        "letter-j"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-z",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Z",
+      "spokenName": "Zett",
+      "ipa": "tsɛt",
+      "hint": "\"tset\"",
+      "english": "Z",
+      "confusableIds": [
+        "letter-c",
+        "letter-s"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-ae",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Ä",
+      "spokenName": "Ä",
+      "ipa": "ɛː",
+      "hint": "like e in \"bed\", but long",
+      "english": "Ä"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-oe",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Ö",
+      "spokenName": "Ö",
+      "ipa": "øː",
+      "hint": "say \"ay\" while rounding your lips",
+      "english": "Ö"
+    },
+    {
+      "kind": "letter",
+      "id": "letter-ue",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "Ü",
+      "spokenName": "Ü",
+      "ipa": "yː",
+      "hint": "say \"ee\" while rounding your lips",
+      "english": "Ü",
+      "confusableIds": [
+        "letter-y",
+        "letter-u"
+      ]
+    },
+    {
+      "kind": "letter",
+      "id": "letter-ss",
+      "topicIds": [
+        "alphabet"
+      ],
+      "glyph": "ß",
+      "spokenName": "Eszett",
+      "ipa": "ɛsˈtsɛt",
+      "hint": "\"ess-TSET\"; sounds like a sharp s",
+      "english": "ß"
+    }
+  ],
+  "spellingWords": [
+    "Haus",
+    "Buch",
+    "Kind",
+    "Tee",
+    "Zoo",
+    "Vater",
+    "Uhr",
+    "Käse",
+    "Tür",
+    "heiß",
+    "Quadrat",
+    "Yeti",
+    "Xylophon",
+    "Sofia",
+    "Anna",
+    "Maria",
+    "Weber",
+    "Schumacher",
+    "Max",
+    "Jörg"
+  ]
+}

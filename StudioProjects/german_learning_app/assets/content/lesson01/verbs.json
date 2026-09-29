@@ -1,0 +1,1944 @@
+{
+  "items": [
+    {
+      "kind": "verb",
+      "id": "verb-heissen",
+      "topicIds": [
+        "alphabet_words",
+        "verbs_special_stems"
+      ],
+      "infinitive": "heißen",
+      "english": "to be called; to mean",
+      "englishAlternatives": [
+        "to be called",
+        "to mean"
+      ],
+      "group": "sibilantStem",
+      "present": {
+        "ich": [
+          "heiße"
+        ],
+        "du": [
+          "heißt"
+        ],
+        "erSieEs": [
+          "heißt"
+        ],
+        "wir": [
+          "heißen"
+        ],
+        "ihr": [
+          "heißt"
+        ],
+        "sieSie": [
+          "heißen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "hieß",
+        "partizip2": "geheißen",
+        "auxiliary": "haben"
+      },
+      "examples": [
+        {
+          "de": "Ich heiße Maria und komme aus Sofia.",
+          "en": "My name is Maria and I'm from Sofia."
+        }
+      ]
+    },
+    {
+      "kind": "verb",
+      "id": "verb-lernen",
+      "topicIds": [
+        "verbs_regular"
+      ],
+      "infinitive": "lernen",
+      "english": "to learn",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "lerne"
+        ],
+        "du": [
+          "lernst"
+        ],
+        "erSieEs": [
+          "lernt"
+        ],
+        "wir": [
+          "lernen"
+        ],
+        "ihr": [
+          "lernt"
+        ],
+        "sieSie": [
+          "lernen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-wohnen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "wohnen",
+      "english": "to live (reside)",
+      "englishAlternatives": [
+        "to live",
+        "to reside"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "wohne"
+        ],
+        "du": [
+          "wohnst"
+        ],
+        "erSieEs": [
+          "wohnt"
+        ],
+        "wir": [
+          "wohnen"
+        ],
+        "ihr": [
+          "wohnt"
+        ],
+        "sieSie": [
+          "wohnen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "wohnte",
+        "partizip2": "gewohnt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-kommen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "kommen",
+      "english": "to come",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "komme"
+        ],
+        "du": [
+          "kommst"
+        ],
+        "erSieEs": [
+          "kommt"
+        ],
+        "wir": [
+          "kommen"
+        ],
+        "ihr": [
+          "kommt"
+        ],
+        "sieSie": [
+          "kommen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "kam",
+        "partizip2": "gekommen",
+        "auxiliary": "sein"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-leben",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "leben",
+      "english": "to live (be alive)",
+      "englishAlternatives": [
+        "to live",
+        "to be alive"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "lebe"
+        ],
+        "du": [
+          "lebst"
+        ],
+        "erSieEs": [
+          "lebt"
+        ],
+        "wir": [
+          "leben"
+        ],
+        "ihr": [
+          "lebt"
+        ],
+        "sieSie": [
+          "leben"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "lebte",
+        "partizip2": "gelebt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-hoeren",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "hören",
+      "english": "to hear; to listen",
+      "englishAlternatives": [
+        "to hear",
+        "to listen"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "höre"
+        ],
+        "du": [
+          "hörst"
+        ],
+        "erSieEs": [
+          "hört"
+        ],
+        "wir": [
+          "hören"
+        ],
+        "ihr": [
+          "hört"
+        ],
+        "sieSie": [
+          "hören"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "hörte",
+        "partizip2": "gehört",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-spielen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "spielen",
+      "english": "to play",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "spiele"
+        ],
+        "du": [
+          "spielst"
+        ],
+        "erSieEs": [
+          "spielt"
+        ],
+        "wir": [
+          "spielen"
+        ],
+        "ihr": [
+          "spielt"
+        ],
+        "sieSie": [
+          "spielen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "spielte",
+        "partizip2": "gespielt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-singen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "singen",
+      "english": "to sing",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "singe"
+        ],
+        "du": [
+          "singst"
+        ],
+        "erSieEs": [
+          "singt"
+        ],
+        "wir": [
+          "singen"
+        ],
+        "ihr": [
+          "singt"
+        ],
+        "sieSie": [
+          "singen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "sang",
+        "partizip2": "gesungen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-machen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "machen",
+      "english": "to do, to make",
+      "englishAlternatives": [
+        "to do",
+        "to make"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "mache"
+        ],
+        "du": [
+          "machst"
+        ],
+        "erSieEs": [
+          "macht"
+        ],
+        "wir": [
+          "machen"
+        ],
+        "ihr": [
+          "macht"
+        ],
+        "sieSie": [
+          "machen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "machte",
+        "partizip2": "gemacht",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-kochen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "kochen",
+      "english": "to cook",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "koche"
+        ],
+        "du": [
+          "kochst"
+        ],
+        "erSieEs": [
+          "kocht"
+        ],
+        "wir": [
+          "kochen"
+        ],
+        "ihr": [
+          "kocht"
+        ],
+        "sieSie": [
+          "kochen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "kochte",
+        "partizip2": "gekocht",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sagen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "sagen",
+      "english": "to say",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "sage"
+        ],
+        "du": [
+          "sagst"
+        ],
+        "erSieEs": [
+          "sagt"
+        ],
+        "wir": [
+          "sagen"
+        ],
+        "ihr": [
+          "sagt"
+        ],
+        "sieSie": [
+          "sagen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "sagte",
+        "partizip2": "gesagt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-zahlen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "zahlen",
+      "english": "to pay",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "zahle"
+        ],
+        "du": [
+          "zahlst"
+        ],
+        "erSieEs": [
+          "zahlt"
+        ],
+        "wir": [
+          "zahlen"
+        ],
+        "ihr": [
+          "zahlt"
+        ],
+        "sieSie": [
+          "zahlen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "zahlte",
+        "partizip2": "gezahlt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-zaehlen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "zählen",
+      "english": "to count",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "zähle"
+        ],
+        "du": [
+          "zählst"
+        ],
+        "erSieEs": [
+          "zählt"
+        ],
+        "wir": [
+          "zählen"
+        ],
+        "ihr": [
+          "zählt"
+        ],
+        "sieSie": [
+          "zählen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "zählte",
+        "partizip2": "gezählt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-kennen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "kennen",
+      "english": "to know (a person or place)",
+      "englishAlternatives": [
+        "to know",
+        "to be familiar with"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "kenne"
+        ],
+        "du": [
+          "kennst"
+        ],
+        "erSieEs": [
+          "kennt"
+        ],
+        "wir": [
+          "kennen"
+        ],
+        "ihr": [
+          "kennt"
+        ],
+        "sieSie": [
+          "kennen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "kannte",
+        "partizip2": "gekannt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-erzaehlen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "erzählen",
+      "english": "to tell, to narrate",
+      "englishAlternatives": [
+        "to tell",
+        "to narrate"
+      ],
+      "group": "regular",
+      "present": {
+        "ich": [
+          "erzähle"
+        ],
+        "du": [
+          "erzählst"
+        ],
+        "erSieEs": [
+          "erzählt"
+        ],
+        "wir": [
+          "erzählen"
+        ],
+        "ihr": [
+          "erzählt"
+        ],
+        "sieSie": [
+          "erzählen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "erzählte",
+        "partizip2": "erzählt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-stehen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "stehen",
+      "english": "to stand",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "stehe"
+        ],
+        "du": [
+          "stehst"
+        ],
+        "erSieEs": [
+          "steht"
+        ],
+        "wir": [
+          "stehen"
+        ],
+        "ihr": [
+          "steht"
+        ],
+        "sieSie": [
+          "stehen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-schwimmen",
+      "topicIds": [
+        "sound_words",
+        "verbs_regular"
+      ],
+      "infinitive": "schwimmen",
+      "english": "to swim",
+      "group": "regular",
+      "present": {
+        "ich": [
+          "schwimme"
+        ],
+        "du": [
+          "schwimmst"
+        ],
+        "erSieEs": [
+          "schwimmt"
+        ],
+        "wir": [
+          "schwimmen"
+        ],
+        "ihr": [
+          "schwimmt"
+        ],
+        "sieSie": [
+          "schwimmen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-tanzen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "tanzen",
+      "english": "to dance",
+      "group": "sibilantStem",
+      "present": {
+        "ich": [
+          "tanze"
+        ],
+        "du": [
+          "tanzt"
+        ],
+        "erSieEs": [
+          "tanzt"
+        ],
+        "wir": [
+          "tanzen"
+        ],
+        "ihr": [
+          "tanzt"
+        ],
+        "sieSie": [
+          "tanzen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-reisen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "reisen",
+      "english": "to travel",
+      "group": "sibilantStem",
+      "present": {
+        "ich": [
+          "reise"
+        ],
+        "du": [
+          "reist"
+        ],
+        "erSieEs": [
+          "reist"
+        ],
+        "wir": [
+          "reisen"
+        ],
+        "ihr": [
+          "reist"
+        ],
+        "sieSie": [
+          "reisen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-bilden",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "bilden",
+      "english": "to form, to build",
+      "englishAlternatives": [
+        "to form",
+        "to build"
+      ],
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "bilde"
+        ],
+        "du": [
+          "bildest"
+        ],
+        "erSieEs": [
+          "bildet"
+        ],
+        "wir": [
+          "bilden"
+        ],
+        "ihr": [
+          "bildet"
+        ],
+        "sieSie": [
+          "bilden"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-zeichnen",
+      "topicIds": [
+        "sound_words",
+        "verbs_special_stems"
+      ],
+      "infinitive": "zeichnen",
+      "english": "to draw",
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "zeichne"
+        ],
+        "du": [
+          "zeichnest"
+        ],
+        "erSieEs": [
+          "zeichnet"
+        ],
+        "wir": [
+          "zeichnen"
+        ],
+        "ihr": [
+          "zeichnet"
+        ],
+        "sieSie": [
+          "zeichnen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-bummeln",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "bummeln",
+      "english": "to stroll",
+      "group": "elnStem",
+      "present": {
+        "ich": [
+          "bummle"
+        ],
+        "du": [
+          "bummelst"
+        ],
+        "erSieEs": [
+          "bummelt"
+        ],
+        "wir": [
+          "bummeln"
+        ],
+        "ihr": [
+          "bummelt"
+        ],
+        "sieSie": [
+          "bummeln"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sammeln",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "sammeln",
+      "english": "to collect",
+      "group": "elnStem",
+      "present": {
+        "ich": [
+          "sammle"
+        ],
+        "du": [
+          "sammelst"
+        ],
+        "erSieEs": [
+          "sammelt"
+        ],
+        "wir": [
+          "sammeln"
+        ],
+        "ihr": [
+          "sammelt"
+        ],
+        "sieSie": [
+          "sammeln"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-klingeln",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "klingeln",
+      "english": "to ring (a bell)",
+      "englishAlternatives": [
+        "to ring"
+      ],
+      "group": "elnStem",
+      "present": {
+        "ich": [
+          "klingle"
+        ],
+        "du": [
+          "klingelst"
+        ],
+        "erSieEs": [
+          "klingelt"
+        ],
+        "wir": [
+          "klingeln"
+        ],
+        "ihr": [
+          "klingelt"
+        ],
+        "sieSie": [
+          "klingeln"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-laecheln",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "lächeln",
+      "english": "to smile",
+      "group": "elnStem",
+      "present": {
+        "ich": [
+          "lächle"
+        ],
+        "du": [
+          "lächelst"
+        ],
+        "erSieEs": [
+          "lächelt"
+        ],
+        "wir": [
+          "lächeln"
+        ],
+        "ihr": [
+          "lächelt"
+        ],
+        "sieSie": [
+          "lächeln"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-schlafen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "schlafen",
+      "english": "to sleep",
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "schlafe"
+        ],
+        "du": [
+          "schläfst"
+        ],
+        "erSieEs": [
+          "schläft"
+        ],
+        "wir": [
+          "schlafen"
+        ],
+        "ihr": [
+          "schlaft"
+        ],
+        "sieSie": [
+          "schlafen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-fahren",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "fahren",
+      "english": "to drive; to travel, go (by vehicle)",
+      "englishAlternatives": [
+        "to drive",
+        "to go",
+        "to travel"
+      ],
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "fahre"
+        ],
+        "du": [
+          "fährst"
+        ],
+        "erSieEs": [
+          "fährt"
+        ],
+        "wir": [
+          "fahren"
+        ],
+        "ihr": [
+          "fahrt"
+        ],
+        "sieSie": [
+          "fahren"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "fuhr",
+        "partizip2": "gefahren",
+        "auxiliary": "sein"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-waschen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "waschen",
+      "english": "to wash",
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "wasche"
+        ],
+        "du": [
+          "wäschst"
+        ],
+        "erSieEs": [
+          "wäscht"
+        ],
+        "wir": [
+          "waschen"
+        ],
+        "ihr": [
+          "wascht"
+        ],
+        "sieSie": [
+          "waschen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-gefallen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "gefallen",
+      "english": "to please (\"to be liked\")",
+      "englishAlternatives": [
+        "to please",
+        "to be liked"
+      ],
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "gefalle"
+        ],
+        "du": [
+          "gefällst"
+        ],
+        "erSieEs": [
+          "gefällt"
+        ],
+        "wir": [
+          "gefallen"
+        ],
+        "ihr": [
+          "gefallt"
+        ],
+        "sieSie": [
+          "gefallen"
+        ]
+      },
+      "notes": "Used as \"Das gefällt mir.\" (I like that.) Learn it as a chunk; mir comes later."
+    },
+    {
+      "kind": "verb",
+      "id": "verb-braten",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "braten",
+      "english": "to fry, to roast",
+      "englishAlternatives": [
+        "to fry",
+        "to roast"
+      ],
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "brate"
+        ],
+        "du": [
+          "brätst"
+        ],
+        "erSieEs": [
+          "brät"
+        ],
+        "wir": [
+          "braten"
+        ],
+        "ihr": [
+          "bratet"
+        ],
+        "sieSie": [
+          "braten"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-backen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "backen",
+      "english": "to bake",
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "backe"
+        ],
+        "du": [
+          "bäckst",
+          "backst"
+        ],
+        "erSieEs": [
+          "bäckt",
+          "backt"
+        ],
+        "wir": [
+          "backen"
+        ],
+        "ihr": [
+          "backt"
+        ],
+        "sieSie": [
+          "backen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "backte",
+        "partizip2": "gebacken",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-laufen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "laufen",
+      "english": "to run; to walk",
+      "englishAlternatives": [
+        "to run",
+        "to walk"
+      ],
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "laufe"
+        ],
+        "du": [
+          "läufst"
+        ],
+        "erSieEs": [
+          "läuft"
+        ],
+        "wir": [
+          "laufen"
+        ],
+        "ihr": [
+          "lauft"
+        ],
+        "sieSie": [
+          "laufen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sprechen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "sprechen",
+      "english": "to speak",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "spreche"
+        ],
+        "du": [
+          "sprichst"
+        ],
+        "erSieEs": [
+          "spricht"
+        ],
+        "wir": [
+          "sprechen"
+        ],
+        "ihr": [
+          "sprecht"
+        ],
+        "sieSie": [
+          "sprechen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-helfen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "helfen",
+      "english": "to help",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "helfe"
+        ],
+        "du": [
+          "hilfst"
+        ],
+        "erSieEs": [
+          "hilft"
+        ],
+        "wir": [
+          "helfen"
+        ],
+        "ihr": [
+          "helft"
+        ],
+        "sieSie": [
+          "helfen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "half",
+        "partizip2": "geholfen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-nehmen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "nehmen",
+      "english": "to take",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "nehme"
+        ],
+        "du": [
+          "nimmst"
+        ],
+        "erSieEs": [
+          "nimmt"
+        ],
+        "wir": [
+          "nehmen"
+        ],
+        "ihr": [
+          "nehmt"
+        ],
+        "sieSie": [
+          "nehmen"
+        ]
+      },
+      "overrides": {
+        "du": "nimmst",
+        "erSieEs": "nimmt"
+      },
+      "principalParts": {
+        "praeteritum": "nahm",
+        "partizip2": "genommen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-geben",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "geben",
+      "english": "to give",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "gebe"
+        ],
+        "du": [
+          "gibst"
+        ],
+        "erSieEs": [
+          "gibt"
+        ],
+        "wir": [
+          "geben"
+        ],
+        "ihr": [
+          "gebt"
+        ],
+        "sieSie": [
+          "geben"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "gab",
+        "partizip2": "gegeben",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-essen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "essen",
+      "english": "to eat",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "esse"
+        ],
+        "du": [
+          "isst"
+        ],
+        "erSieEs": [
+          "isst"
+        ],
+        "wir": [
+          "essen"
+        ],
+        "ihr": [
+          "esst"
+        ],
+        "sieSie": [
+          "essen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "aß",
+        "partizip2": "gegessen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-vergessen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "vergessen",
+      "english": "to forget",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "vergesse"
+        ],
+        "du": [
+          "vergisst"
+        ],
+        "erSieEs": [
+          "vergisst"
+        ],
+        "wir": [
+          "vergessen"
+        ],
+        "ihr": [
+          "vergesst"
+        ],
+        "sieSie": [
+          "vergessen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "vergaß",
+        "partizip2": "vergessen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-treffen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "treffen",
+      "english": "to meet",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "treffe"
+        ],
+        "du": [
+          "triffst"
+        ],
+        "erSieEs": [
+          "trifft"
+        ],
+        "wir": [
+          "treffen"
+        ],
+        "ihr": [
+          "trefft"
+        ],
+        "sieSie": [
+          "treffen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "traf",
+        "partizip2": "getroffen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-lesen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "lesen",
+      "english": "to read",
+      "group": "eToIe",
+      "present": {
+        "ich": [
+          "lese"
+        ],
+        "du": [
+          "liest"
+        ],
+        "erSieEs": [
+          "liest"
+        ],
+        "wir": [
+          "lesen"
+        ],
+        "ihr": [
+          "lest"
+        ],
+        "sieSie": [
+          "lesen"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "las",
+        "partizip2": "gelesen",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sehen",
+      "topicIds": [
+        "sound_words",
+        "verbs_vowel_change"
+      ],
+      "infinitive": "sehen",
+      "english": "to see",
+      "group": "eToIe",
+      "present": {
+        "ich": [
+          "sehe"
+        ],
+        "du": [
+          "siehst"
+        ],
+        "erSieEs": [
+          "sieht"
+        ],
+        "wir": [
+          "sehen"
+        ],
+        "ihr": [
+          "seht"
+        ],
+        "sieSie": [
+          "sehen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sein",
+      "topicIds": [
+        "verbs_irregular"
+      ],
+      "infinitive": "sein",
+      "english": "to be",
+      "group": "irregular",
+      "present": {
+        "ich": [
+          "bin"
+        ],
+        "du": [
+          "bist"
+        ],
+        "erSieEs": [
+          "ist"
+        ],
+        "wir": [
+          "sind"
+        ],
+        "ihr": [
+          "seid"
+        ],
+        "sieSie": [
+          "sind"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-haben",
+      "topicIds": [
+        "sound_words",
+        "verbs_irregular"
+      ],
+      "infinitive": "haben",
+      "english": "to have",
+      "group": "irregular",
+      "present": {
+        "ich": [
+          "habe"
+        ],
+        "du": [
+          "hast"
+        ],
+        "erSieEs": [
+          "hat"
+        ],
+        "wir": [
+          "haben"
+        ],
+        "ihr": [
+          "habt"
+        ],
+        "sieSie": [
+          "haben"
+        ]
+      },
+      "principalParts": {
+        "praeteritum": "hatte",
+        "partizip2": "gehabt",
+        "auxiliary": "haben"
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-wissen",
+      "topicIds": [
+        "verbs_irregular"
+      ],
+      "infinitive": "wissen",
+      "english": "to know (a fact)",
+      "englishAlternatives": [
+        "to know"
+      ],
+      "group": "irregular",
+      "present": {
+        "ich": [
+          "weiß"
+        ],
+        "du": [
+          "weißt"
+        ],
+        "erSieEs": [
+          "weiß"
+        ],
+        "wir": [
+          "wissen"
+        ],
+        "ihr": [
+          "wisst"
+        ],
+        "sieSie": [
+          "wissen"
+        ]
+      }
+    },
+    {
+      "kind": "verb",
+      "id": "verb-moechten",
+      "topicIds": [
+        "sound_words"
+      ],
+      "infinitive": "möchten",
+      "english": "would like",
+      "group": "irregular",
+      "present": {
+        "ich": [
+          "möchte"
+        ],
+        "du": [
+          "möchtest"
+        ],
+        "erSieEs": [
+          "möchte"
+        ],
+        "wir": [
+          "möchten"
+        ],
+        "ihr": [
+          "möchtet"
+        ],
+        "sieSie": [
+          "möchten"
+        ]
+      },
+      "meaningOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-muessen",
+      "topicIds": [
+        "sound_words"
+      ],
+      "infinitive": "müssen",
+      "english": "must, to have to",
+      "englishAlternatives": [
+        "must",
+        "to have to"
+      ],
+      "group": "irregular",
+      "present": {
+        "ich": [
+          "muss"
+        ],
+        "du": [
+          "musst"
+        ],
+        "erSieEs": [
+          "muss"
+        ],
+        "wir": [
+          "müssen"
+        ],
+        "ihr": [
+          "müsst"
+        ],
+        "sieSie": [
+          "müssen"
+        ]
+      },
+      "meaningOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-arbeiten",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "arbeiten",
+      "english": "to work",
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "arbeite"
+        ],
+        "du": [
+          "arbeitest"
+        ],
+        "erSieEs": [
+          "arbeitet"
+        ],
+        "wir": [
+          "arbeiten"
+        ],
+        "ihr": [
+          "arbeitet"
+        ],
+        "sieSie": [
+          "arbeiten"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-finden",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "finden",
+      "english": "to find",
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "finde"
+        ],
+        "du": [
+          "findest"
+        ],
+        "erSieEs": [
+          "findet"
+        ],
+        "wir": [
+          "finden"
+        ],
+        "ihr": [
+          "findet"
+        ],
+        "sieSie": [
+          "finden"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-oeffnen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "öffnen",
+      "english": "to open",
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "öffne"
+        ],
+        "du": [
+          "öffnest"
+        ],
+        "erSieEs": [
+          "öffnet"
+        ],
+        "wir": [
+          "öffnen"
+        ],
+        "ihr": [
+          "öffnet"
+        ],
+        "sieSie": [
+          "öffnen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-rechnen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "rechnen",
+      "english": "to calculate",
+      "group": "dentalStem",
+      "present": {
+        "ich": [
+          "rechne"
+        ],
+        "du": [
+          "rechnest"
+        ],
+        "erSieEs": [
+          "rechnet"
+        ],
+        "wir": [
+          "rechnen"
+        ],
+        "ihr": [
+          "rechnet"
+        ],
+        "sieSie": [
+          "rechnen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sitzen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "sitzen",
+      "english": "to sit",
+      "group": "sibilantStem",
+      "present": {
+        "ich": [
+          "sitze"
+        ],
+        "du": [
+          "sitzt"
+        ],
+        "erSieEs": [
+          "sitzt"
+        ],
+        "wir": [
+          "sitzen"
+        ],
+        "ihr": [
+          "sitzt"
+        ],
+        "sieSie": [
+          "sitzen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-kuessen",
+      "topicIds": [
+        "verbs_special_stems"
+      ],
+      "infinitive": "küssen",
+      "english": "to kiss",
+      "group": "sibilantStem",
+      "present": {
+        "ich": [
+          "küsse"
+        ],
+        "du": [
+          "küsst"
+        ],
+        "erSieEs": [
+          "küsst"
+        ],
+        "wir": [
+          "küssen"
+        ],
+        "ihr": [
+          "küsst"
+        ],
+        "sieSie": [
+          "küssen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-tragen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "tragen",
+      "english": "to carry; to wear",
+      "group": "aToAe",
+      "present": {
+        "ich": [
+          "trage"
+        ],
+        "du": [
+          "trägst"
+        ],
+        "erSieEs": [
+          "trägt"
+        ],
+        "wir": [
+          "tragen"
+        ],
+        "ihr": [
+          "tragt"
+        ],
+        "sieSie": [
+          "tragen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-werfen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "werfen",
+      "english": "to throw",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "werfe"
+        ],
+        "du": [
+          "wirfst"
+        ],
+        "erSieEs": [
+          "wirft"
+        ],
+        "wir": [
+          "werfen"
+        ],
+        "ihr": [
+          "werft"
+        ],
+        "sieSie": [
+          "werfen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-sterben",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "sterben",
+      "english": "to die",
+      "group": "eToI",
+      "present": {
+        "ich": [
+          "sterbe"
+        ],
+        "du": [
+          "stirbst"
+        ],
+        "erSieEs": [
+          "stirbt"
+        ],
+        "wir": [
+          "sterben"
+        ],
+        "ihr": [
+          "sterbt"
+        ],
+        "sieSie": [
+          "sterben"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-empfehlen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "empfehlen",
+      "english": "to recommend",
+      "group": "eToIe",
+      "present": {
+        "ich": [
+          "empfehle"
+        ],
+        "du": [
+          "empfiehlst"
+        ],
+        "erSieEs": [
+          "empfiehlt"
+        ],
+        "wir": [
+          "empfehlen"
+        ],
+        "ihr": [
+          "empfehlt"
+        ],
+        "sieSie": [
+          "empfehlen"
+        ]
+      },
+      "isTransferOnly": true
+    },
+    {
+      "kind": "verb",
+      "id": "verb-stehlen",
+      "topicIds": [
+        "verbs_vowel_change"
+      ],
+      "infinitive": "stehlen",
+      "english": "to steal",
+      "group": "eToIe",
+      "present": {
+        "ich": [
+          "stehle"
+        ],
+        "du": [
+          "stiehlst"
+        ],
+        "erSieEs": [
+          "stiehlt"
+        ],
+        "wir": [
+          "stehlen"
+        ],
+        "ihr": [
+          "stehlt"
+        ],
+        "sieSie": [
+          "stehlen"
+        ]
+      },
+      "isTransferOnly": true
+    }
+  ]
+}

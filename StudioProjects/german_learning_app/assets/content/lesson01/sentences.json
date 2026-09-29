@@ -1,0 +1,549 @@
+{
+  "sentences": [
+    {
+      "id": "sent-01",
+      "de": "Ich lerne Deutsch.",
+      "en": "I am learning German.",
+      "verbId": "verb-lernen",
+      "person": "ich"
+    },
+    {
+      "id": "sent-02",
+      "de": "Du wohnst in Sofia.",
+      "en": "You live in Sofia.",
+      "verbId": "verb-wohnen",
+      "person": "du"
+    },
+    {
+      "id": "sent-03",
+      "de": "Er kommt aus der Schweiz.",
+      "en": "He comes from Switzerland.",
+      "accepted": [
+        "Er ist aus der Schweiz."
+      ],
+      "verbId": "verb-kommen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-04",
+      "de": "Wir spielen im Park.",
+      "en": "We are playing in the park.",
+      "accepted": [
+        "Im Park spielen wir."
+      ],
+      "verbId": "verb-spielen",
+      "person": "wir",
+      "builder": true
+    },
+    {
+      "id": "sent-05",
+      "de": "Ihr hört Musik.",
+      "en": "You (all) are listening to music.",
+      "verbId": "verb-hoeren",
+      "person": "ihr"
+    },
+    {
+      "id": "sent-06",
+      "de": "Sie singen ein Lied.",
+      "en": "They are singing a song.",
+      "verbId": "verb-singen",
+      "person": "sieSie"
+    },
+    {
+      "id": "sent-07",
+      "de": "Das Kind schläft.",
+      "en": "The child is sleeping.",
+      "verbId": "verb-schlafen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-kind"
+      ]
+    },
+    {
+      "id": "sent-08",
+      "de": "Der Vogel singt ein Lied.",
+      "en": "The bird is singing a song.",
+      "verbId": "verb-singen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-vogel"
+      ]
+    },
+    {
+      "id": "sent-09",
+      "de": "Ich heiße Maria.",
+      "en": "My name is Maria.",
+      "verbId": "verb-heissen",
+      "person": "ich"
+    },
+    {
+      "id": "sent-10",
+      "de": "Wie heißt du?",
+      "en": "What's your name? (informal)",
+      "verbId": "verb-heissen",
+      "person": "du"
+    },
+    {
+      "id": "sent-11",
+      "de": "Wie heißen Sie?",
+      "en": "What's your name? (formal)",
+      "verbId": "verb-heissen",
+      "person": "sieSie"
+    },
+    {
+      "id": "sent-12",
+      "de": "Du tanzt sehr gut.",
+      "en": "You dance very well.",
+      "verbId": "verb-tanzen",
+      "person": "du"
+    },
+    {
+      "id": "sent-13",
+      "de": "Er reist nach Berlin.",
+      "en": "He is travelling to Berlin.",
+      "mistakes": [
+        {
+          "text": "Er fährt nach Berlin.",
+          "reason": "Grammatical, but fährt comes from fahren (to drive, to go by vehicle). This sentence practises reisen (to travel): er reist."
+        }
+      ],
+      "verbId": "verb-reisen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-14",
+      "de": "Ihr bildet Sätze.",
+      "en": "You (all) are forming sentences.",
+      "verbId": "verb-bilden",
+      "person": "ihr",
+      "nounIds": [
+        "noun-satz"
+      ]
+    },
+    {
+      "id": "sent-15",
+      "de": "Sie zeichnet ein Quadrat.",
+      "en": "She is drawing a square.",
+      "verbId": "verb-zeichnen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-quadrat"
+      ]
+    },
+    {
+      "id": "sent-16",
+      "de": "Ich sammle Bilder.",
+      "en": "I collect pictures.",
+      "almost": [
+        {
+          "text": "Ich sammele Bilder.",
+          "reason": "Standard German: ich sammle (the -e- of -eln drops in the ich form)."
+        }
+      ],
+      "verbId": "verb-sammeln",
+      "person": "ich",
+      "nounIds": [
+        "noun-bild"
+      ]
+    },
+    {
+      "id": "sent-17",
+      "de": "Es klingelt.",
+      "en": "Someone is ringing (the doorbell).",
+      "verbId": "verb-klingeln",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-18",
+      "de": "Die Königin lächelt.",
+      "en": "The queen is smiling.",
+      "verbId": "verb-laecheln",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-koenigin"
+      ]
+    },
+    {
+      "id": "sent-19",
+      "de": "Wir bummeln durch die Stadt.",
+      "en": "We are strolling through the city.",
+      "accepted": [
+        "Durch die Stadt bummeln wir."
+      ],
+      "verbId": "verb-bummeln",
+      "person": "wir",
+      "nounIds": [
+        "noun-stadt"
+      ],
+      "builder": true
+    },
+    {
+      "id": "sent-20",
+      "de": "Du fährst sehr schnell.",
+      "en": "You drive very fast.",
+      "verbId": "verb-fahren",
+      "person": "du"
+    },
+    {
+      "id": "sent-21",
+      "de": "Er schläft lange.",
+      "en": "He sleeps for a long time.",
+      "verbId": "verb-schlafen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-22",
+      "de": "Sie wäscht die Jacke.",
+      "en": "She is washing the jacket.",
+      "verbId": "verb-waschen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-jacke"
+      ]
+    },
+    {
+      "id": "sent-23",
+      "de": "Das gefällt mir.",
+      "en": "I like that.",
+      "verbId": "verb-gefallen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-24",
+      "de": "Er läuft schnell.",
+      "en": "He runs fast.",
+      "verbId": "verb-laufen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "sent-25",
+      "de": "Du bäckst Kuchen.",
+      "en": "You bake cake.",
+      "accepted": [
+        "Du backst Kuchen."
+      ],
+      "verbId": "verb-backen",
+      "person": "du",
+      "nounIds": [
+        "noun-kuchen"
+      ]
+    },
+    {
+      "id": "sent-26",
+      "de": "Die Mutter brät Fisch.",
+      "en": "Mother is frying fish.",
+      "verbId": "verb-braten",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-mutter",
+        "noun-fisch"
+      ]
+    },
+    {
+      "id": "sent-27",
+      "de": "Sprichst du Deutsch?",
+      "en": "Do you speak German?",
+      "verbId": "verb-sprechen",
+      "person": "du"
+    },
+    {
+      "id": "sent-28",
+      "de": "Das Kind hilft.",
+      "en": "The child is helping.",
+      "verbId": "verb-helfen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-kind"
+      ]
+    },
+    {
+      "id": "sent-29",
+      "de": "Du nimmst das Buch.",
+      "en": "You take the book.",
+      "verbId": "verb-nehmen",
+      "person": "du",
+      "nounIds": [
+        "noun-buch"
+      ]
+    },
+    {
+      "id": "sent-30",
+      "de": "Es gibt Suppe.",
+      "en": "There is soup.",
+      "verbId": "verb-geben",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-suppe"
+      ]
+    },
+    {
+      "id": "sent-31",
+      "de": "Du isst Obst.",
+      "en": "You eat fruit.",
+      "verbId": "verb-essen",
+      "person": "du",
+      "nounIds": [
+        "noun-obst"
+      ]
+    },
+    {
+      "id": "sent-32",
+      "de": "Ihr esst Suppe.",
+      "en": "You (all) are eating soup.",
+      "verbId": "verb-essen",
+      "person": "ihr",
+      "nounIds": [
+        "noun-suppe"
+      ]
+    },
+    {
+      "id": "sent-33",
+      "de": "Du vergisst die Adresse.",
+      "en": "You forget the address.",
+      "verbId": "verb-vergessen",
+      "person": "du",
+      "nounIds": [
+        "noun-adresse"
+      ]
+    },
+    {
+      "id": "sent-34",
+      "de": "Er liest ein Buch.",
+      "en": "He is reading a book.",
+      "verbId": "verb-lesen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-buch"
+      ]
+    },
+    {
+      "id": "sent-35",
+      "de": "Siehst du das Haus?",
+      "en": "Do you see the house?",
+      "verbId": "verb-sehen",
+      "person": "du",
+      "nounIds": [
+        "noun-haus"
+      ]
+    },
+    {
+      "id": "sent-36",
+      "de": "Ich bin Student.",
+      "en": "I am a student.",
+      "accepted": [
+        "Ich bin Studentin."
+      ],
+      "verbId": "verb-sein",
+      "person": "ich",
+      "nounIds": [
+        "noun-student"
+      ]
+    },
+    {
+      "id": "sent-37",
+      "de": "Du bist sehr nett.",
+      "en": "You are very nice.",
+      "verbId": "verb-sein",
+      "person": "du"
+    },
+    {
+      "id": "sent-38",
+      "de": "Ihr seid sehr nett.",
+      "en": "You (all) are very nice.",
+      "verbId": "verb-sein",
+      "person": "ihr"
+    },
+    {
+      "id": "sent-39",
+      "de": "Die Ferien sind kurz.",
+      "en": "The holidays are short.",
+      "verbId": "verb-sein",
+      "person": "sieSie",
+      "nounIds": [
+        "noun-ferien"
+      ]
+    },
+    {
+      "id": "sent-40",
+      "de": "Weißt du das?",
+      "en": "Do you know that?",
+      "verbId": "verb-wissen",
+      "person": "du"
+    },
+    {
+      "id": "sent-41",
+      "de": "Ich weiß es nicht.",
+      "en": "I don't know.",
+      "accepted": [
+        "Ich weiß das nicht."
+      ],
+      "verbId": "verb-wissen",
+      "person": "ich"
+    },
+    {
+      "id": "sent-42",
+      "de": "Hast du ein Heft?",
+      "en": "Do you have a notebook?",
+      "verbId": "verb-haben",
+      "person": "du",
+      "nounIds": [
+        "noun-heft"
+      ]
+    },
+    {
+      "id": "sent-43",
+      "de": "Wir haben Ferien.",
+      "en": "We have holidays.",
+      "verbId": "verb-haben",
+      "person": "wir",
+      "nounIds": [
+        "noun-ferien"
+      ]
+    },
+    {
+      "id": "sent-44",
+      "de": "Meine Eltern sind sehr nett.",
+      "en": "My parents are very nice.",
+      "verbId": "verb-sein",
+      "person": "sieSie",
+      "nounIds": [
+        "noun-eltern"
+      ]
+    },
+    {
+      "id": "sent-45",
+      "de": "Heute ist Montag.",
+      "en": "Today is Monday.",
+      "mistakes": [
+        {
+          "text": "Montag ist heute.",
+          "reason": "Montag ist heute is grammatical, but it means something else here. Put the time word first: Heute ist Montag."
+        }
+      ],
+      "verbId": "verb-sein",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-montag"
+      ],
+      "builder": true
+    },
+    {
+      "id": "sent-46",
+      "de": "Im Winter ist es kalt.",
+      "en": "In winter it's cold.",
+      "accepted": [
+        "Es ist im Winter kalt."
+      ],
+      "verbId": "verb-sein",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-winter"
+      ],
+      "builder": true
+    },
+    {
+      "id": "sent-47",
+      "de": "Am Abend liest er ein Buch.",
+      "en": "In the evening he reads a book.",
+      "accepted": [
+        "Er liest am Abend ein Buch."
+      ],
+      "verbId": "verb-lesen",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-abend",
+        "noun-buch"
+      ],
+      "builder": true
+    },
+    {
+      "id": "sent-48",
+      "de": "Der Elefant ist sehr groß.",
+      "en": "The elephant is very big.",
+      "verbId": "verb-sein",
+      "person": "erSieEs",
+      "nounIds": [
+        "noun-elefant"
+      ]
+    },
+    {
+      "id": "sent-49",
+      "de": "Woher kommen Sie?",
+      "en": "Where are you from? (formal)",
+      "verbId": "verb-kommen",
+      "person": "sieSie"
+    },
+    {
+      "id": "sent-50",
+      "de": "Wie geht es dir?",
+      "en": "How are you? (informal)",
+      "accepted": [
+        "Wie geht's dir?",
+        "Wie geht's?"
+      ]
+    },
+    {
+      "id": "sent-51",
+      "de": "Wir sprechen schon gut Deutsch.",
+      "en": "We already speak German well.",
+      "almost": [
+        {
+          "text": "Wir sprechen schon gut deutsch.",
+          "reason": "The language is a noun here: Deutsch, with a capital D."
+        }
+      ],
+      "verbId": "verb-sprechen",
+      "person": "wir"
+    },
+    {
+      "id": "sent-52",
+      "de": "Sprechen Sie bitte lauter!",
+      "en": "Please speak louder! (formal)",
+      "accepted": [
+        "Sprechen Sie lauter, bitte!"
+      ],
+      "verbId": "verb-sprechen",
+      "person": "sieSie"
+    },
+    {
+      "id": "sent-sprechen-1",
+      "de": "Wer spricht jetzt?",
+      "en": "Who is speaking now?",
+      "verbId": "verb-sprechen",
+      "person": "erSieEs",
+      "clozeOnly": true
+    },
+    {
+      "id": "sent-sprechen-2",
+      "de": "Sprecht ihr eine Fremdsprache?",
+      "en": "Do you (all) speak a foreign language?",
+      "verbId": "verb-sprechen",
+      "person": "ihr",
+      "clozeOnly": true
+    },
+    {
+      "id": "sent-sprechen-3",
+      "de": "Ich spreche nicht lange.",
+      "en": "I won't speak for long.",
+      "verbId": "verb-sprechen",
+      "person": "ich",
+      "clozeOnly": true
+    },
+    {
+      "id": "sent-sprechen-4",
+      "de": "Ihre Tochter spricht schon gut.",
+      "en": "Your (formal) daughter already speaks well.",
+      "verbId": "verb-sprechen",
+      "person": "erSieEs",
+      "clozeOnly": true
+    },
+    {
+      "id": "sent-sprechen-5",
+      "de": "Der Gast spricht kein Deutsch.",
+      "en": "The guest doesn't speak German.",
+      "verbId": "verb-sprechen",
+      "person": "erSieEs",
+      "clozeOnly": true
+    }
+  ]
+}

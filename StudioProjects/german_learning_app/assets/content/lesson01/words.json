@@ -1,0 +1,463 @@
+{
+  "items": [
+    {
+      "kind": "word",
+      "id": "word-danke",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "danke",
+      "pos": "interjection",
+      "english": "thank you",
+      "englishAlternatives": [
+        "thanks"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-alle",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "alle",
+      "pos": "pronoun",
+      "english": "all, everyone",
+      "englishAlternatives": [
+        "all",
+        "everyone",
+        "everybody"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-alles",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "alles",
+      "pos": "pronoun",
+      "english": "everything"
+    },
+    {
+      "kind": "word",
+      "id": "word-ich",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "ich",
+      "pos": "pronoun",
+      "english": "I"
+    },
+    {
+      "kind": "word",
+      "id": "word-mich",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "mich",
+      "pos": "pronoun",
+      "english": "me"
+    },
+    {
+      "kind": "word",
+      "id": "word-du",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "du",
+      "pos": "pronoun",
+      "english": "you (informal)",
+      "englishAlternatives": [
+        "you"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-sechs",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "german": "sechs",
+      "pos": "number",
+      "english": "six"
+    },
+    {
+      "kind": "word",
+      "id": "word-sehr",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "sehr",
+      "pos": "adverb",
+      "english": "very"
+    },
+    {
+      "kind": "word",
+      "id": "word-gut",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "gut",
+      "pos": "adjective",
+      "english": "good; well",
+      "englishAlternatives": [
+        "good",
+        "well"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-ihn",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "ihn",
+      "pos": "pronoun",
+      "english": "him"
+    },
+    {
+      "kind": "word",
+      "id": "word-sieben",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "german": "sieben",
+      "pos": "number",
+      "english": "seven"
+    },
+    {
+      "kind": "word",
+      "id": "word-in",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "in",
+      "pos": "function",
+      "english": "in"
+    },
+    {
+      "kind": "word",
+      "id": "word-bitte",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "bitte",
+      "pos": "interjection",
+      "english": "please; you're welcome",
+      "englishAlternatives": [
+        "please",
+        "you're welcome"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-billig",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "billig",
+      "pos": "adjective",
+      "english": "cheap"
+    },
+    {
+      "kind": "word",
+      "id": "word-ja",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "ja",
+      "pos": "interjection",
+      "english": "yes"
+    },
+    {
+      "kind": "word",
+      "id": "word-nein",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "nein",
+      "pos": "interjection",
+      "english": "no"
+    },
+    {
+      "kind": "word",
+      "id": "word-oder",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "oder",
+      "pos": "function",
+      "english": "or"
+    },
+    {
+      "kind": "word",
+      "id": "word-bequem",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "bequem",
+      "pos": "adjective",
+      "english": "comfortable"
+    },
+    {
+      "kind": "word",
+      "id": "word-richtig",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "richtig",
+      "pos": "adjective",
+      "english": "correct, right",
+      "englishAlternatives": [
+        "correct",
+        "right"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-zusammen",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "zusammen",
+      "pos": "adverb",
+      "english": "together"
+    },
+    {
+      "kind": "word",
+      "id": "word-heiss",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "heiß",
+      "pos": "adjective",
+      "english": "hot"
+    },
+    {
+      "kind": "word",
+      "id": "word-vier",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "german": "vier",
+      "pos": "number",
+      "english": "four"
+    },
+    {
+      "kind": "word",
+      "id": "word-zwei",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "german": "zwei",
+      "pos": "number",
+      "english": "two"
+    },
+    {
+      "kind": "word",
+      "id": "word-heute",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "heute",
+      "pos": "adverb",
+      "english": "today"
+    },
+    {
+      "kind": "word",
+      "id": "word-kuehl",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "kühl",
+      "pos": "adjective",
+      "english": "cool"
+    },
+    {
+      "kind": "word",
+      "id": "word-schoen",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "schön",
+      "pos": "adjective",
+      "english": "beautiful, nice",
+      "englishAlternatives": [
+        "beautiful",
+        "nice",
+        "pretty"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-schon",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "schon",
+      "pos": "adverb",
+      "english": "already"
+    },
+    {
+      "kind": "word",
+      "id": "word-eben",
+      "topicIds": [
+        "sound_words"
+      ],
+      "german": "eben",
+      "pos": "adverb",
+      "english": "just (now); flat, even",
+      "englishAlternatives": [
+        "just",
+        "just now",
+        "flat",
+        "even"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-lecker",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "german": "lecker",
+      "pos": "adjective",
+      "english": "tasty",
+      "englishAlternatives": [
+        "delicious"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-nett",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "german": "nett",
+      "pos": "adjective",
+      "english": "nice, kind",
+      "englishAlternatives": [
+        "nice",
+        "kind"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-kurz",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "german": "kurz",
+      "pos": "adjective",
+      "english": "short"
+    },
+    {
+      "kind": "word",
+      "id": "word-kaputt",
+      "topicIds": [
+        "pronouns"
+      ],
+      "german": "kaputt",
+      "pos": "adjective",
+      "english": "broken"
+    },
+    {
+      "kind": "word",
+      "id": "word-einfach",
+      "topicIds": [
+        "pronouns"
+      ],
+      "german": "einfach",
+      "pos": "adjective",
+      "english": "easy, simple",
+      "englishAlternatives": [
+        "easy",
+        "simple"
+      ]
+    },
+    {
+      "kind": "word",
+      "id": "word-eins",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "eins",
+      "pos": "number",
+      "english": "one"
+    },
+    {
+      "kind": "word",
+      "id": "word-drei",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "drei",
+      "pos": "number",
+      "english": "three"
+    },
+    {
+      "kind": "word",
+      "id": "word-fuenf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "fünf",
+      "pos": "number",
+      "english": "five"
+    },
+    {
+      "kind": "word",
+      "id": "word-acht",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "acht",
+      "pos": "number",
+      "english": "eight"
+    },
+    {
+      "kind": "word",
+      "id": "word-neun",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "neun",
+      "pos": "number",
+      "english": "nine"
+    },
+    {
+      "kind": "word",
+      "id": "word-zehn",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "zehn",
+      "pos": "number",
+      "english": "ten"
+    },
+    {
+      "kind": "word",
+      "id": "word-elf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "elf",
+      "pos": "number",
+      "english": "eleven"
+    },
+    {
+      "kind": "word",
+      "id": "word-zwoelf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "german": "zwölf",
+      "pos": "number",
+      "english": "twelve"
+    }
+  ]
+}

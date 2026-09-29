@@ -1,0 +1,4929 @@
+{
+  "items": [
+    {
+      "kind": "noun",
+      "id": "noun-ameise",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Ameise",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Ameisen",
+      "pluralPattern": "en",
+      "english": "ant",
+      "examples": [
+        {
+          "de": "Eine kleine Ameise läuft auf dem Tisch.",
+          "en": "A small ant is running across the table."
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bild",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Bild",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Bilder",
+      "pluralPattern": "er",
+      "english": "picture",
+      "examples": [
+        {
+          "de": "An der Wand hängt ein schönes Bild.",
+          "en": "A beautiful picture hangs on the wall."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-computer",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Computer",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Computer",
+      "pluralPattern": "none",
+      "english": "computer",
+      "examples": [
+        {
+          "de": "Ich spiele oft am Computer.",
+          "en": "I often play on the computer."
+        },
+        {
+          "de": "Der Computer ist neu.",
+          "en": "The computer is new.",
+          "cloze": [
+            {
+              "gap": "Der Computer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-dach",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Dach",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Dächer",
+      "pluralPattern": "umlautEr",
+      "english": "roof",
+      "examples": [
+        {
+          "de": "Der Vogel sitzt auf dem roten Dach.",
+          "en": "The bird is sitting on the red roof."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-elefant",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Elefant",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Elefanten",
+      "pluralPattern": "en",
+      "english": "elephant",
+      "examples": [
+        {
+          "de": "Der Elefant ist sehr groß und grau.",
+          "en": "The elephant is very big and grey.",
+          "cloze": [
+            {
+              "gap": "Der Elefant"
+            }
+          ]
+        },
+        {
+          "de": "Der Elefant ist groß.",
+          "en": "The elephant is big.",
+          "cloze": [
+            {
+              "gap": "Der Elefant"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fisch",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Fisch",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Fische",
+      "pluralPattern": "e",
+      "english": "fish",
+      "examples": [
+        {
+          "de": "Der Fisch schwimmt im klaren Wasser.",
+          "en": "The fish is swimming in the clear water.",
+          "cloze": [
+            {
+              "gap": "Der Fisch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-gans",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Gans",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Gänse",
+      "pluralPattern": "umlautE",
+      "english": "goose",
+      "examples": [
+        {
+          "de": "Auf der Wiese läuft eine weiße Gans.",
+          "en": "A white goose is walking on the meadow."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-hexe",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Hexe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Hexen",
+      "pluralPattern": "en",
+      "english": "witch",
+      "examples": [
+        {
+          "de": "Die Hexe fliegt auf einem Besen.",
+          "en": "The witch flies on a broom.",
+          "cloze": [
+            {
+              "gap": "Die Hexe"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-igel",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Igel",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Igel",
+      "pluralPattern": "none",
+      "english": "hedgehog",
+      "examples": [
+        {
+          "de": "Im Garten sehe ich einen kleinen Igel.",
+          "en": "I see a little hedgehog in the garden."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-jacke",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Jacke",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Jacken",
+      "pluralPattern": "en",
+      "english": "jacket",
+      "examples": [
+        {
+          "de": "Es ist kalt, ich ziehe meine warme Jacke an.",
+          "en": "It's cold, I'm putting on my warm jacket."
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kind",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das",
+        "nouns_basics"
+      ],
+      "lemma": "Kind",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Kinder",
+      "pluralPattern": "er",
+      "english": "child",
+      "englishAlternatives": [
+        "kid"
+      ],
+      "examples": [
+        {
+          "de": "Das kleine Kind spielt im Park.",
+          "en": "The little child is playing in the park.",
+          "cloze": [
+            {
+              "gap": "Kind"
+            }
+          ]
+        },
+        {
+          "de": "Das Kind spielt.",
+          "en": "The child is playing.",
+          "cloze": [
+            {
+              "gap": "Das Kind"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-das-young",
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lampe",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Lampe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Lampen",
+      "pluralPattern": "en",
+      "english": "lamp",
+      "examples": [
+        {
+          "de": "Die Lampe auf dem Schreibtisch leuchtet hell.",
+          "en": "The lamp on the desk shines brightly.",
+          "cloze": [
+            {
+              "gap": "Die Lampe"
+            }
+          ]
+        },
+        {
+          "de": "Die Lampe leuchtet.",
+          "en": "The lamp is shining.",
+          "cloze": [
+            {
+              "gap": "Die Lampe"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mond",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Mond",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Monde",
+      "pluralPattern": "e",
+      "english": "moon",
+      "examples": [
+        {
+          "de": "In der Nacht scheint der Mond am Himmel.",
+          "en": "At night the moon shines in the sky."
+        },
+        {
+          "de": "Der Mond scheint.",
+          "en": "The moon is shining.",
+          "cloze": [
+            {
+              "gap": "Der Mond"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nest",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Nest",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Nester",
+      "pluralPattern": "er",
+      "english": "nest",
+      "examples": [
+        {
+          "de": "Im Baum gibt es ein kleines Vogelnest.",
+          "en": "There is a little bird's nest in the tree."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-obst",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das",
+        "nouns_basics"
+      ],
+      "lemma": "Obst",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "fruit (collective)",
+      "englishAlternatives": [
+        "fruit"
+      ],
+      "examples": [
+        {
+          "de": "Frisches Obst ist sehr gesund für den Körper.",
+          "en": "Fresh fruit is very healthy for the body.",
+          "cloze": [
+            {
+              "gap": "Obst"
+            }
+          ]
+        },
+        {
+          "de": "Das Obst ist sehr lecker.",
+          "en": "(The) fruit is very tasty.",
+          "cloze": [
+            {
+              "gap": "Das Obst"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pferd",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Pferd",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Pferde",
+      "pluralPattern": "e",
+      "english": "horse",
+      "examples": [
+        {
+          "de": "Das braune Pferd läuft schnell über das Feld.",
+          "en": "The brown horse runs fast across the field.",
+          "cloze": [
+            {
+              "gap": "Pferd"
+            }
+          ]
+        },
+        {
+          "de": "Das Pferd läuft schnell.",
+          "en": "The horse runs fast.",
+          "cloze": [
+            {
+              "gap": "Das Pferd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-quadrat",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Quadrat",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Quadrate",
+      "pluralPattern": "e",
+      "english": "square",
+      "examples": [
+        {
+          "de": "Zeichne bitte ein großes Quadrat ins Heft!",
+          "en": "Please draw a big square in your notebook!"
+        }
+      ],
+      "ruleIds": [
+        "rule-der-foreign-suffix"
+      ],
+      "notes": "Exception: nouns in -at are usually der."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-rucksack",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Rucksack",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Rucksäcke",
+      "pluralPattern": "umlautE",
+      "english": "backpack",
+      "englishAlternatives": [
+        "rucksack"
+      ],
+      "examples": [
+        {
+          "de": "Ich packe meine Bücher in den Rucksack.",
+          "en": "I'm packing my books into the backpack."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-skorpion",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Skorpion",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Skorpione",
+      "pluralPattern": "e",
+      "english": "scorpion",
+      "examples": [
+        {
+          "de": "Der Skorpion lebt in heißen Wüsten.",
+          "en": "The scorpion lives in hot deserts.",
+          "cloze": [
+            {
+              "gap": "Der Skorpion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tiger",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Tiger",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Tiger",
+      "pluralPattern": "none",
+      "english": "tiger",
+      "examples": [
+        {
+          "de": "Der Tiger hat schwarze Streifen im Fell.",
+          "en": "The tiger has black stripes in its fur.",
+          "cloze": [
+            {
+              "gap": "Der Tiger"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-uhr",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Uhr",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Uhren",
+      "pluralPattern": "en",
+      "english": "clock, watch; o'clock",
+      "englishAlternatives": [
+        "clock",
+        "watch",
+        "o'clock"
+      ],
+      "examples": [
+        {
+          "de": "Wie viel Uhr ist es? Meine Uhr zeigt drei Uhr.",
+          "en": "What time is it? My watch says three o'clock."
+        },
+        {
+          "de": "Die Uhr ist kaputt.",
+          "en": "The clock is broken.",
+          "cloze": [
+            {
+              "gap": "Die Uhr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vogel",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Vogel",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Vögel",
+      "pluralPattern": "umlautOnly",
+      "english": "bird",
+      "examples": [
+        {
+          "de": "Ein kleiner Vogel singt ein schönes Lied.",
+          "en": "A little bird is singing a beautiful song."
+        },
+        {
+          "de": "Der Vogel singt.",
+          "en": "The bird is singing.",
+          "cloze": [
+            {
+              "gap": "Der Vogel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wurm",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Wurm",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Würmer",
+      "pluralPattern": "umlautEr",
+      "english": "worm",
+      "examples": [
+        {
+          "de": "Nach dem Regen kriecht ein Wurm aus der Erde.",
+          "en": "After the rain a worm crawls out of the ground."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-xylophon",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Xylophon",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Xylophone",
+      "pluralPattern": "e",
+      "english": "xylophone",
+      "examples": [
+        {
+          "de": "Das Kind spielt Musik auf dem Xylophon.",
+          "en": "The child plays music on the xylophone."
+        }
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-yeti",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Yeti",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Yetis",
+      "pluralPattern": "s",
+      "english": "yeti",
+      "examples": [
+        {
+          "de": "Der Yeti ist eine legendäre Gestalt im Schnee.",
+          "en": "The yeti is a legendary figure in the snow.",
+          "cloze": [
+            {
+              "gap": "Der Yeti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ziege",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Ziege",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Ziegen",
+      "pluralPattern": "en",
+      "english": "goat",
+      "examples": [
+        {
+          "de": "Die weiße Ziege frisst frisches Gras.",
+          "en": "The white goat is eating fresh grass.",
+          "cloze": [
+            {
+              "gap": "Ziege"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zoo",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Zoo",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Zoos",
+      "pluralPattern": "s",
+      "english": "zoo",
+      "examples": [
+        {
+          "de": "Der Zoo in Sofia ist sehr schön.",
+          "en": "The zoo in Sofia is very nice.",
+          "cloze": [
+            {
+              "gap": "Der Zoo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-aerger",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "Ärger",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "annoyance, anger; trouble",
+      "englishAlternatives": [
+        "annoyance",
+        "anger",
+        "trouble"
+      ],
+      "examples": [
+        {
+          "de": "Es gab viel Ärger wegen der Verspätung.",
+          "en": "There was a lot of trouble because of the delay."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-oel",
+      "topicIds": [
+        "alphabet_words",
+        "gender_das"
+      ],
+      "lemma": "Öl",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Öle",
+      "pluralPattern": "e",
+      "english": "oil (cooking or motor)",
+      "englishAlternatives": [
+        "oil"
+      ],
+      "examples": [
+        {
+          "de": "Das Öl ist sehr heiß.",
+          "en": "The oil is very hot.",
+          "cloze": [
+            {
+              "gap": "Das Öl"
+            }
+          ],
+          "added": true
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-uebung",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Übung",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Übungen",
+      "pluralPattern": "en",
+      "english": "exercise",
+      "hint": "school/grammar",
+      "examples": [
+        {
+          "de": "Diese Grammatikübung ist sehr einfach.",
+          "en": "This grammar exercise is very easy."
+        },
+        {
+          "de": "Die Übung ist einfach.",
+          "en": "The exercise is easy.",
+          "cloze": [
+            {
+              "gap": "Die Übung"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-koenig",
+      "topicIds": [
+        "alphabet_words",
+        "gender_der"
+      ],
+      "lemma": "König",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Könige",
+      "pluralPattern": "e",
+      "english": "king",
+      "examples": [
+        {
+          "de": "Der König ist alt.",
+          "en": "The king is old.",
+          "cloze": [
+            {
+              "gap": "Der König"
+            }
+          ],
+          "added": true
+        }
+      ],
+      "ruleIds": [
+        "rule-der-ig-ich-ling",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-koenigin",
+      "topicIds": [
+        "alphabet_words",
+        "gender_die"
+      ],
+      "lemma": "Königin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Königinnen",
+      "pluralPattern": "nen",
+      "english": "queen",
+      "examples": [
+        {
+          "de": "Die Königin winkt den Menschen freundlich zu.",
+          "en": "The queen waves to the people in a friendly way.",
+          "cloze": [
+            {
+              "gap": "Die Königin"
+            }
+          ]
+        },
+        {
+          "de": "Die Königin lächelt.",
+          "en": "The queen is smiling.",
+          "cloze": [
+            {
+              "gap": "Die Königin"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-name",
+      "topicIds": [
+        "sound_words",
+        "gender_der"
+      ],
+      "lemma": "Name",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Namen",
+      "pluralPattern": "en",
+      "english": "name",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ehepaar",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Ehepaar",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Ehepaare",
+      "pluralPattern": "e",
+      "english": "married couple"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zahl",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Zahl",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Zahlen",
+      "pluralPattern": "en",
+      "english": "number",
+      "hint": "a figure"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-buch",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Buch",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Bücher",
+      "pluralPattern": "umlautEr",
+      "english": "book",
+      "examples": [
+        {
+          "de": "Das Buch ist gut.",
+          "en": "The book is good.",
+          "cloze": [
+            {
+              "gap": "Das Buch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-hobby",
+      "topicIds": [
+        "sound_words",
+        "gender_das"
+      ],
+      "lemma": "Hobby",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Hobbys",
+      "pluralPattern": "s",
+      "english": "hobby",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-verb",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Verb",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Verben",
+      "pluralPattern": "en",
+      "english": "verb"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-stunde",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Stunde",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Stunden",
+      "pluralPattern": "en",
+      "english": "hour; lesson (60 min)",
+      "englishAlternatives": [
+        "hour",
+        "lesson"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-land",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Land",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Länder",
+      "pluralPattern": "umlautEr",
+      "english": "country",
+      "englishAlternatives": [
+        "land"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-stadt",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Stadt",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Städte",
+      "pluralPattern": "umlautE",
+      "english": "city, town",
+      "englishAlternatives": [
+        "city",
+        "town"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tee",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Tee",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Tees",
+      "pluralPattern": "s",
+      "english": "tea",
+      "examples": [
+        {
+          "de": "Der Tee ist heiß.",
+          "en": "The tea is hot.",
+          "cloze": [
+            {
+              "gap": "Der Tee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-heft",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Heft",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Hefte",
+      "pluralPattern": "e",
+      "english": "notebook, exercise book",
+      "englishAlternatives": [
+        "notebook",
+        "exercise book"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tag",
+      "topicIds": [
+        "sound_words",
+        "gender_der",
+        "calendar"
+      ],
+      "lemma": "Tag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Tage",
+      "pluralPattern": "e",
+      "english": "day",
+      "ruleIds": [
+        "rule-der-time",
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-haus",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Haus",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Häuser",
+      "pluralPattern": "umlautEr",
+      "english": "house",
+      "examples": [
+        {
+          "de": "Das Haus ist schön.",
+          "en": "The house is beautiful.",
+          "cloze": [
+            {
+              "gap": "Das Haus"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kino",
+      "topicIds": [
+        "sound_words",
+        "gender_das"
+      ],
+      "lemma": "Kino",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Kinos",
+      "pluralPattern": "s",
+      "english": "cinema",
+      "englishAlternatives": [
+        "movie theater"
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kuchen",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Kuchen",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Kuchen",
+      "pluralPattern": "none",
+      "english": "cake"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-montag",
+      "topicIds": [
+        "sound_words",
+        "calendar",
+        "gender_der"
+      ],
+      "lemma": "Montag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Montage",
+      "pluralPattern": "e",
+      "english": "Monday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-boot",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Boot",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Boote",
+      "pluralPattern": "e",
+      "english": "boat"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pause",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Pause",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Pausen",
+      "pluralPattern": "en",
+      "english": "break",
+      "hint": "a rest",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-puppe",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Puppe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Puppen",
+      "pluralPattern": "en",
+      "english": "doll",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-alphabet",
+      "topicIds": [
+        "sound_words",
+        "gender_das"
+      ],
+      "lemma": "Alphabet",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Alphabete",
+      "pluralPattern": "e",
+      "english": "alphabet",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-quelle",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Quelle",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Quellen",
+      "pluralPattern": "en",
+      "english": "spring (water source); source",
+      "englishAlternatives": [
+        "spring",
+        "source"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-rhythmus",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Rhythmus",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Rhythmen",
+      "pluralPattern": "irregular",
+      "english": "rhythm"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-herr",
+      "topicIds": [
+        "sound_words",
+        "gender_der"
+      ],
+      "lemma": "Herr",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Herren",
+      "pluralPattern": "en",
+      "english": "gentleman; Mr",
+      "englishAlternatives": [
+        "gentleman",
+        "Mr"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ],
+      "notes": "A \"weak noun\" (des Herrn): more about that in a later unit."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-adresse",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Adresse",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Adressen",
+      "pluralPattern": "en",
+      "english": "address",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-typ",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Typ",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Typen",
+      "pluralPattern": "en",
+      "english": "type; guy (colloquial)",
+      "englishAlternatives": [
+        "type",
+        "guy"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-suppe",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Suppe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Suppen",
+      "pluralPattern": "en",
+      "english": "soup",
+      "examples": [
+        {
+          "de": "Die Suppe ist heiß.",
+          "en": "The soup is hot.",
+          "cloze": [
+            {
+              "gap": "Die Suppe"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-theater",
+      "topicIds": [
+        "sound_words",
+        "gender_das"
+      ],
+      "lemma": "Theater",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Theater",
+      "pluralPattern": "none",
+      "english": "theatre",
+      "englishAlternatives": [
+        "theater"
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-information",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Information",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Informationen",
+      "pluralPattern": "en",
+      "english": "information"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-juli",
+      "topicIds": [
+        "sound_words",
+        "calendar"
+      ],
+      "lemma": "Juli",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "July",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vokal",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Vokal",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Vokale",
+      "pluralPattern": "e",
+      "english": "vowel"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vase",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Vase",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Vasen",
+      "pluralPattern": "en",
+      "english": "vase",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vater",
+      "topicIds": [
+        "sound_words",
+        "gender_der"
+      ],
+      "lemma": "Vater",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Väter",
+      "pluralPattern": "umlautOnly",
+      "english": "father",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wasser",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Wasser",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Wasser",
+      "pluralPattern": "none",
+      "english": "water"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-text",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Text",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Texte",
+      "pluralPattern": "e",
+      "english": "text"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kaese",
+      "topicIds": [
+        "sound_words",
+        "gender_der"
+      ],
+      "lemma": "Käse",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Käse",
+      "pluralPattern": "none",
+      "english": "cheese",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-satz",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Satz",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Sätze",
+      "pluralPattern": "umlautE",
+      "english": "sentence"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mai",
+      "topicIds": [
+        "sound_words",
+        "calendar"
+      ],
+      "lemma": "Mai",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "May",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ei",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Ei",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Eier",
+      "pluralPattern": "er",
+      "english": "egg"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-seite",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Seite",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Seiten",
+      "pluralPattern": "en",
+      "english": "page; side",
+      "englishAlternatives": [
+        "page",
+        "side"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-butter",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Butter",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "butter"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mutter",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Mutter",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Mütter",
+      "pluralPattern": "umlautOnly",
+      "english": "mother",
+      "examples": [
+        {
+          "de": "Die Mutter brät Fisch.",
+          "en": "Mother is frying fish.",
+          "cloze": [
+            {
+              "gap": "Die Mutter"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-leute",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Leute",
+      "number": "pluralOnly",
+      "english": "people"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-moehre",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Möhre",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Möhren",
+      "pluralPattern": "en",
+      "english": "carrot",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tuer",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Tür",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Türen",
+      "pluralPattern": "en",
+      "english": "door"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wespe",
+      "topicIds": [
+        "sound_words",
+        "gender_die"
+      ],
+      "lemma": "Wespe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Wespen",
+      "pluralPattern": "en",
+      "english": "wasp",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-post",
+      "topicIds": [
+        "sound_words"
+      ],
+      "lemma": "Post",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "post office; mail",
+      "englishAlternatives": [
+        "post office",
+        "mail",
+        "post"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mann",
+      "topicIds": [
+        "nouns_basics",
+        "gender_der"
+      ],
+      "lemma": "Mann",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Männer",
+      "pluralPattern": "umlautEr",
+      "english": "man",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-frau",
+      "topicIds": [
+        "nouns_basics",
+        "gender_die"
+      ],
+      "lemma": "Frau",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Frauen",
+      "pluralPattern": "en",
+      "english": "woman; Mrs",
+      "englishAlternatives": [
+        "woman",
+        "Mrs"
+      ],
+      "ruleIds": [
+        "rule-die-female-beings",
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-baum",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "lemma": "Baum",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Bäume",
+      "pluralPattern": "umlautE",
+      "english": "tree"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lehrer",
+      "topicIds": [
+        "nouns_basics",
+        "gender_der"
+      ],
+      "lemma": "Lehrer",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Lehrer",
+      "pluralPattern": "none",
+      "english": "(male) teacher",
+      "englishAlternatives": [
+        "teacher"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eltern",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "lemma": "Eltern",
+      "number": "pluralOnly",
+      "english": "parents",
+      "examples": [
+        {
+          "de": "Die Eltern sind sehr nett.",
+          "en": "The parents are very nice.",
+          "cloze": [
+            {
+              "gap": "Die Eltern"
+            }
+          ]
+        },
+        {
+          "de": "Meine Eltern sind sehr nett.",
+          "en": "My parents are very nice."
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ferien",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "lemma": "Ferien",
+      "number": "pluralOnly",
+      "english": "holidays, vacation",
+      "englishAlternatives": [
+        "holidays",
+        "vacation"
+      ],
+      "examples": [
+        {
+          "de": "Die Ferien in Bulgarien sind kurz.",
+          "en": "The holidays in Bulgaria are short.",
+          "cloze": [
+            {
+              "gap": "Die Ferien"
+            }
+          ]
+        },
+        {
+          "de": "Die Ferien sind kurz.",
+          "en": "The holidays are short.",
+          "cloze": [
+            {
+              "gap": "Die Ferien"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-buchstabe",
+      "topicIds": [
+        "nouns_basics",
+        "gender_der"
+      ],
+      "lemma": "Buchstabe",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Buchstaben",
+      "pluralPattern": "en",
+      "english": "letter (of the alphabet)",
+      "englishAlternatives": [
+        "letter"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending",
+        "rule-das-letters"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-junge",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Junge",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Jungen",
+      "pluralPattern": "en",
+      "english": "boy",
+      "ruleIds": [
+        "rule-der-male-beings",
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bruder",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Bruder",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Brüder",
+      "pluralPattern": "umlautOnly",
+      "english": "brother",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nachbar",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Nachbar",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Nachbarn",
+      "pluralPattern": "en",
+      "english": "(male) neighbour",
+      "englishAlternatives": [
+        "neighbour",
+        "neighbor"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schueler",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Schüler",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Schüler",
+      "pluralPattern": "none",
+      "english": "(male) pupil",
+      "englishAlternatives": [
+        "pupil",
+        "student (school)"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-loewe",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Löwe",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Löwen",
+      "pluralPattern": "en",
+      "english": "lion",
+      "ruleIds": [
+        "rule-der-male-beings",
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-hahn",
+      "topicIds": [
+        "gender_der",
+        "gender_das"
+      ],
+      "lemma": "Hahn",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Hähne",
+      "pluralPattern": "umlautE",
+      "english": "rooster",
+      "englishAlternatives": [
+        "cock"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kater",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Kater",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Kater",
+      "pluralPattern": "none",
+      "english": "tomcat",
+      "englishAlternatives": [
+        "male cat"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-arzt",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Arzt",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Ärzte",
+      "pluralPattern": "umlautE",
+      "english": "(male) doctor",
+      "englishAlternatives": [
+        "doctor"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-politiker",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Politiker",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Politiker",
+      "pluralPattern": "none",
+      "english": "(male) politician",
+      "englishAlternatives": [
+        "politician"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-verkaeufer",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Verkäufer",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Verkäufer",
+      "pluralPattern": "none",
+      "english": "(male) shop assistant, salesman",
+      "englishAlternatives": [
+        "shop assistant",
+        "salesman"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-techniker",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Techniker",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Techniker",
+      "pluralPattern": "none",
+      "english": "(male) technician",
+      "englishAlternatives": [
+        "technician"
+      ],
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bau",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Bau",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Bauten",
+      "pluralPattern": "irregular",
+      "english": "building; construction",
+      "englishAlternatives": [
+        "building",
+        "construction"
+      ],
+      "ruleIds": [
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kopf",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Kopf",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Köpfe",
+      "pluralPattern": "umlautE",
+      "english": "head",
+      "ruleIds": [
+        "rule-der-monosyllabic"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pfirsich",
+      "topicIds": [
+        "gender_der",
+        "gender_die"
+      ],
+      "lemma": "Pfirsich",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Pfirsiche",
+      "pluralPattern": "e",
+      "english": "peach",
+      "ruleIds": [
+        "rule-der-ig-ich-ling",
+        "rule-die-plants-fruit"
+      ],
+      "notes": "Exception: fruits are usually die, but the -ich rule wins."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zwilling",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Zwilling",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Zwillinge",
+      "pluralPattern": "e",
+      "english": "twin",
+      "ruleIds": [
+        "rule-der-ig-ich-ling"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-demonstrant",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Demonstrant",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Demonstranten",
+      "pluralPattern": "en",
+      "english": "demonstrator, protester",
+      "englishAlternatives": [
+        "demonstrator",
+        "protester"
+      ],
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-student",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Student",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Studenten",
+      "pluralPattern": "en",
+      "english": "(male) student",
+      "englishAlternatives": [
+        "student"
+      ],
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kandidat",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Kandidat",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Kandidaten",
+      "pluralPattern": "en",
+      "english": "candidate",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-optimist",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Optimist",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Optimisten",
+      "pluralPattern": "en",
+      "english": "optimist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-friseur",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Friseur",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Friseure",
+      "pluralPattern": "e",
+      "english": "hairdresser",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-biologe",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Biologe",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Biologen",
+      "pluralPattern": "en",
+      "english": "biologist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pianist",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Pianist",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Pianisten",
+      "pluralPattern": "en",
+      "english": "pianist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ingenieur",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Ingenieur",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Ingenieure",
+      "pluralPattern": "e",
+      "english": "engineer",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wind",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "lemma": "Wind",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Winde",
+      "pluralPattern": "e",
+      "english": "wind",
+      "ruleIds": [
+        "rule-der-weather"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-passat",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "lemma": "Passat",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Passate",
+      "pluralPattern": "e",
+      "english": "trade wind",
+      "ruleIds": [
+        "rule-der-weather"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-brise",
+      "topicIds": [
+        "gender_der",
+        "compass_weather",
+        "gender_die"
+      ],
+      "lemma": "Brise",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Brisen",
+      "pluralPattern": "en",
+      "english": "breeze",
+      "ruleIds": [
+        "rule-der-weather",
+        "rule-die-e-ending"
+      ],
+      "notes": "Exception: winds are usually der."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-regen",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "lemma": "Regen",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "rain",
+      "ruleIds": [
+        "rule-der-weather"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schnee",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "lemma": "Schnee",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "snow",
+      "ruleIds": [
+        "rule-der-weather"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-hagel",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "lemma": "Hagel",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "hail",
+      "ruleIds": [
+        "rule-der-weather"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-musala",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Musala",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Musala (Bulgaria's highest peak)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mont-blanc",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Mont Blanc",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Mont Blanc (mountain)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-opel",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Opel",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Opel (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fiat",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Fiat",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Fiat (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mercedes",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Mercedes",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Mercedes (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bmw",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "BMW",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "BMW (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wein",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Wein",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Weine",
+      "pluralPattern": "e",
+      "english": "wine",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schnaps",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Schnaps",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Schnäpse",
+      "pluralPattern": "umlautE",
+      "english": "schnapps; spirits (e.g. rakia)",
+      "englishAlternatives": [
+        "schnapps",
+        "spirits"
+      ],
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-whisky",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Whisky",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Whiskys",
+      "pluralPattern": "s",
+      "english": "whisky",
+      "englishAlternatives": [
+        "whiskey"
+      ],
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wodka",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Wodka",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Wodkas",
+      "pluralPattern": "s",
+      "english": "vodka",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bier",
+      "topicIds": [
+        "gender_der",
+        "gender_das"
+      ],
+      "lemma": "Bier",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Biere",
+      "pluralPattern": "e",
+      "english": "beer",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "notes": "Exception: alcoholic drinks are usually der."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-diamant",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Diamant",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Diamanten",
+      "pluralPattern": "en",
+      "english": "diamond",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-topas",
+      "topicIds": [
+        "gender_der"
+      ],
+      "lemma": "Topas",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Topase",
+      "pluralPattern": "e",
+      "english": "topaz",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schwester",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Schwester",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Schwestern",
+      "pluralPattern": "en",
+      "english": "sister",
+      "ruleIds": [
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-freundin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Freundin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Freundinnen",
+      "pluralPattern": "nen",
+      "english": "(female) friend; girlfriend",
+      "englishAlternatives": [
+        "friend",
+        "girlfriend"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nachbarin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Nachbarin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Nachbarinnen",
+      "pluralPattern": "nen",
+      "english": "(female) neighbour",
+      "englishAlternatives": [
+        "neighbour",
+        "neighbor"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schuelerin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Schülerin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Schülerinnen",
+      "pluralPattern": "nen",
+      "english": "(female) pupil",
+      "englishAlternatives": [
+        "pupil"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-aerztin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Ärztin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Ärztinnen",
+      "pluralPattern": "nen",
+      "english": "(female) doctor",
+      "englishAlternatives": [
+        "doctor"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-verkaeuferin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Verkäuferin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Verkäuferinnen",
+      "pluralPattern": "nen",
+      "english": "(female) shop assistant",
+      "englishAlternatives": [
+        "shop assistant",
+        "saleswoman"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lehrerin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Lehrerin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Lehrerinnen",
+      "pluralPattern": "nen",
+      "english": "(female) teacher",
+      "englishAlternatives": [
+        "teacher"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-politikerin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Politikerin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Politikerinnen",
+      "pluralPattern": "nen",
+      "english": "(female) politician",
+      "englishAlternatives": [
+        "politician"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-technikerin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Technikerin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Technikerinnen",
+      "pluralPattern": "nen",
+      "english": "(female) technician",
+      "englishAlternatives": [
+        "technician"
+      ],
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kuh",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Kuh",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Kühe",
+      "pluralPattern": "umlautE",
+      "english": "cow",
+      "ruleIds": [
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-loewin",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Löwin",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Löwinnen",
+      "pluralPattern": "nen",
+      "english": "lioness",
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ente",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Ente",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Enten",
+      "pluralPattern": "en",
+      "english": "duck",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-henne",
+      "topicIds": [
+        "gender_die",
+        "gender_das"
+      ],
+      "lemma": "Henne",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Hennen",
+      "pluralPattern": "en",
+      "english": "hen",
+      "ruleIds": [
+        "rule-die-female-beings",
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-katze",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Katze",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Katzen",
+      "pluralPattern": "en",
+      "english": "cat",
+      "examples": [
+        {
+          "de": "Die Katze schläft.",
+          "en": "The cat is sleeping.",
+          "cloze": [
+            {
+              "gap": "Die Katze"
+            }
+          ]
+        }
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eiche",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Eiche",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Eichen",
+      "pluralPattern": "en",
+      "english": "oak",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tanne",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Tanne",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Tannen",
+      "pluralPattern": "en",
+      "english": "fir tree",
+      "englishAlternatives": [
+        "fir"
+      ],
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-weide",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Weide",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Weiden",
+      "pluralPattern": "en",
+      "english": "willow; pasture",
+      "englishAlternatives": [
+        "willow",
+        "pasture"
+      ],
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tulpe",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Tulpe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Tulpen",
+      "pluralPattern": "en",
+      "english": "tulip",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nelke",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Nelke",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Nelken",
+      "pluralPattern": "en",
+      "english": "carnation",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-rose",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Rose",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Rosen",
+      "pluralPattern": "en",
+      "english": "rose",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kirsche",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Kirsche",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Kirschen",
+      "pluralPattern": "en",
+      "english": "cherry",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-aprikose",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Aprikose",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Aprikosen",
+      "pluralPattern": "en",
+      "english": "apricot",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-erdbeere",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Erdbeere",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Erdbeeren",
+      "pluralPattern": "en",
+      "english": "strawberry",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-banane",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Banane",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Bananen",
+      "pluralPattern": "en",
+      "english": "banana",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-birne",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Birne",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Birnen",
+      "pluralPattern": "en",
+      "english": "pear",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pflaume",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Pflaume",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Pflaumen",
+      "pluralPattern": "en",
+      "english": "plum",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-traube",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Traube",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Trauben",
+      "pluralPattern": "en",
+      "english": "grape",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-apfel",
+      "topicIds": [
+        "gender_die",
+        "gender_der"
+      ],
+      "lemma": "Apfel",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Äpfel",
+      "pluralPattern": "umlautOnly",
+      "english": "apple",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "notes": "Exception: fruits are usually die."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-reise",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Reise",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Reisen",
+      "pluralPattern": "en",
+      "english": "trip, journey",
+      "englishAlternatives": [
+        "trip",
+        "journey"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-treppe",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Treppe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Treppen",
+      "pluralPattern": "en",
+      "english": "stairs, staircase",
+      "englishAlternatives": [
+        "stairs",
+        "staircase"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-stufe",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Stufe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Stufen",
+      "pluralPattern": "en",
+      "english": "step; level",
+      "englishAlternatives": [
+        "step",
+        "level"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kette",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Kette",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Ketten",
+      "pluralPattern": "en",
+      "english": "necklace; chain",
+      "englishAlternatives": [
+        "necklace",
+        "chain"
+      ],
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-silbe",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Silbe",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Silben",
+      "pluralPattern": "en",
+      "english": "syllable",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-freiheit",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Freiheit",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Freiheiten",
+      "pluralPattern": "en",
+      "english": "freedom",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-gesundheit",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Gesundheit",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "health",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-dankbarkeit",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Dankbarkeit",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "gratitude",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ewigkeit",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Ewigkeit",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Ewigkeiten",
+      "pluralPattern": "en",
+      "english": "eternity",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-freundschaft",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Freundschaft",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Freundschaften",
+      "pluralPattern": "en",
+      "english": "friendship",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wissenschaft",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Wissenschaft",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Wissenschaften",
+      "pluralPattern": "en",
+      "english": "science",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-buecherei",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Bücherei",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Büchereien",
+      "pluralPattern": "en",
+      "english": "(small public) library",
+      "englishAlternatives": [
+        "library"
+      ],
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-baeckerei",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Bäckerei",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Bäckereien",
+      "pluralPattern": "en",
+      "english": "bakery",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-dienstag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Dienstag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Dienstage",
+      "pluralPattern": "e",
+      "english": "Tuesday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mittwoch",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Mittwoch",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Mittwoche",
+      "pluralPattern": "e",
+      "english": "Wednesday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-donnerstag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Donnerstag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Donnerstage",
+      "pluralPattern": "e",
+      "english": "Thursday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-freitag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Freitag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Freitage",
+      "pluralPattern": "e",
+      "english": "Friday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-samstag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Samstag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Samstage",
+      "pluralPattern": "e",
+      "english": "Saturday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sonntag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Sonntag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Sonntage",
+      "pluralPattern": "e",
+      "english": "Sunday",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-woche",
+      "topicIds": [
+        "calendar",
+        "gender_die"
+      ],
+      "lemma": "Woche",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Wochen",
+      "pluralPattern": "en",
+      "english": "week",
+      "ruleIds": [
+        "rule-der-time",
+        "rule-die-e-ending"
+      ],
+      "notes": "Exception: time words are usually der."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-januar",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Januar",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "January",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-februar",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Februar",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "February",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-maerz",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "März",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "March",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-april",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "April",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "April",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-juni",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Juni",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "June",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-august",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "August",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "August",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-september",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "September",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "September",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-oktober",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Oktober",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "October",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-november",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "November",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "November",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-dezember",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Dezember",
+      "gender": "masculine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "December",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fruehling",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Frühling",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Frühlinge",
+      "pluralPattern": "e",
+      "english": "spring (season)",
+      "englishAlternatives": [
+        "spring"
+      ],
+      "ruleIds": [
+        "rule-der-time",
+        "rule-der-ig-ich-ling"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sommer",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Sommer",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Sommer",
+      "pluralPattern": "none",
+      "english": "summer",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-herbst",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Herbst",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Herbste",
+      "pluralPattern": "e",
+      "english": "autumn, fall",
+      "englishAlternatives": [
+        "autumn",
+        "fall"
+      ],
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-winter",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Winter",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Winter",
+      "pluralPattern": "none",
+      "english": "winter",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-morgen",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Morgen",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Morgen",
+      "pluralPattern": "none",
+      "english": "morning",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vormittag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Vormittag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Vormittage",
+      "pluralPattern": "e",
+      "english": "late morning",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mittag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Mittag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Mittage",
+      "pluralPattern": "e",
+      "english": "midday, noon",
+      "englishAlternatives": [
+        "midday",
+        "noon"
+      ],
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nachmittag",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Nachmittag",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Nachmittage",
+      "pluralPattern": "e",
+      "english": "afternoon",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-abend",
+      "topicIds": [
+        "calendar"
+      ],
+      "lemma": "Abend",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Abende",
+      "pluralPattern": "e",
+      "english": "evening",
+      "ruleIds": [
+        "rule-der-time"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nacht",
+      "topicIds": [
+        "calendar",
+        "gender_die"
+      ],
+      "lemma": "Nacht",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Nächte",
+      "pluralPattern": "umlautE",
+      "english": "night",
+      "ruleIds": [
+        "rule-der-time"
+      ],
+      "notes": "Exception: times of day are usually der."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-norden",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Norden",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "north",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nordosten",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Nordosten",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "northeast",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-osten",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Osten",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "east",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-suedosten",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Südosten",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "southeast",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sueden",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Süden",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "south",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-suedwesten",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Südwesten",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "southwest",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-westen",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Westen",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "west",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nordwesten",
+      "topicIds": [
+        "compass_weather"
+      ],
+      "lemma": "Nordwesten",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "northwest",
+      "ruleIds": [
+        "rule-der-compass"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-deutschland",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Deutschland",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Germany",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-oesterreich",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Österreich",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Austria",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-bulgarien",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Bulgarien",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Bulgaria",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-afrika",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Afrika",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Africa",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-amerika",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Amerika",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "America",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-australien",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Australien",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Australia",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-europa",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Europa",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Europe",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-berlin",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Berlin",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Berlin",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sofia",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Sofia",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "Sofia",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-antarktis",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Antarktis",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "Antarctica",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Exception: continents are usually das."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schweiz",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Schweiz",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "Switzerland",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Exception: countries are usually das. Always used with the article."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tuerkei",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Türkei",
+      "gender": "feminine",
+      "number": "singularOnly",
+      "english": "Turkey",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Exception: countries are usually das. Always used with the article."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-usa",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "USA",
+      "number": "pluralOnly",
+      "english": "the USA",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Plural: die USA (always with the article)."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-niederlande",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Niederlande",
+      "number": "pluralOnly",
+      "english": "the Netherlands",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Plural: die Niederlande (always with the article)."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-iran",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Iran",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Iran",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Exception: countries are usually das."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-irak",
+      "topicIds": [
+        "countries"
+      ],
+      "lemma": "Irak",
+      "gender": "masculine",
+      "number": "singularOnly",
+      "english": "Iraq",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "properNoun": true,
+      "notes": "Exception: countries are usually das."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-baby",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Baby",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Babys",
+      "pluralPattern": "s",
+      "english": "baby",
+      "ruleIds": [
+        "rule-das-young"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fohlen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Fohlen",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Fohlen",
+      "pluralPattern": "none",
+      "english": "foal",
+      "ruleIds": [
+        "rule-das-young"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kueken",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Küken",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Küken",
+      "pluralPattern": "none",
+      "english": "chick",
+      "ruleIds": [
+        "rule-das-young"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ferkel",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Ferkel",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Ferkel",
+      "pluralPattern": "none",
+      "english": "piglet",
+      "ruleIds": [
+        "rule-das-young"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eisen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Eisen",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "iron",
+      "ruleIds": [
+        "rule-das-metals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-blei",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Blei",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "lead (metal)",
+      "englishAlternatives": [
+        "lead"
+      ],
+      "ruleIds": [
+        "rule-das-metals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-natrium",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Natrium",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "sodium",
+      "ruleIds": [
+        "rule-das-metals"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lesen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Lesen",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "reading",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "lesen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-spielen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Spielen",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "playing",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "spielen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lernen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Lernen",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "learning",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "lernen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-essen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Essen",
+      "gender": "neuter",
+      "number": "both",
+      "practisePlural": false,
+      "english": "eating; food, meal",
+      "englishAlternatives": [
+        "eating",
+        "food",
+        "meal"
+      ],
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "essen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-gute",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Gute",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "the good (thing)",
+      "englishAlternatives": [
+        "the good"
+      ],
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "gut"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schoene",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Schöne",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "beauty, the beautiful (thing)",
+      "englishAlternatives": [
+        "beauty",
+        "the beautiful"
+      ],
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "nominalisedFrom": "schön"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kaninchen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Kaninchen",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Kaninchen",
+      "pluralPattern": "none",
+      "english": "rabbit",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kaetzchen",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Kätzchen",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Kätzchen",
+      "pluralPattern": "none",
+      "english": "kitten",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ],
+      "notes": "← die Katze"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-buechlein",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Büchlein",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Büchlein",
+      "pluralPattern": "none",
+      "english": "little book",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ],
+      "notes": "← das Buch"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ereignis",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Ereignis",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Ereignisse",
+      "pluralPattern": "e",
+      "english": "event",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schicksal",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Schicksal",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Schicksale",
+      "pluralPattern": "e",
+      "english": "fate",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eigentum",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Eigentum",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "property, ownership",
+      "englishAlternatives": [
+        "property",
+        "ownership"
+      ],
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-reichtum",
+      "topicIds": [
+        "gender_das",
+        "gender_der"
+      ],
+      "lemma": "Reichtum",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Reichtümer",
+      "pluralPattern": "umlautEr",
+      "english": "wealth",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ],
+      "notes": "Exception: -tum nouns are usually das."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-duett",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Duett",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Duette",
+      "pluralPattern": "e",
+      "english": "duet",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-parlament",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Parlament",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Parlamente",
+      "pluralPattern": "e",
+      "english": "parliament",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-museum",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Museum",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Museen",
+      "pluralPattern": "irregular",
+      "english": "museum",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-praktikum",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Praktikum",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Praktika",
+      "pluralPattern": "irregular",
+      "english": "internship",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-stipendium",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Stipendium",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Stipendien",
+      "pluralPattern": "irregular",
+      "english": "scholarship",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-studium",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Studium",
+      "gender": "neuter",
+      "number": "singularOnly",
+      "english": "university studies",
+      "englishAlternatives": [
+        "studies"
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "notes": "Plural Studien = studies, research (a different meaning)."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-klima",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Klima",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Klimas",
+      "pluralAlternatives": [
+        "Klimate"
+      ],
+      "pluralPattern": "s",
+      "english": "climate",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-auto",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Auto",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Autos",
+      "pluralPattern": "s",
+      "english": "car",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tempo",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Tempo",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Tempos",
+      "pluralPattern": "s",
+      "english": "speed, pace",
+      "englishAlternatives": [
+        "speed",
+        "pace",
+        "tempo"
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-konto",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Konto",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Konten",
+      "pluralPattern": "irregular",
+      "english": "bank account",
+      "englishAlternatives": [
+        "account"
+      ],
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-hengst",
+      "topicIds": [
+        "gender_das",
+        "gender_der"
+      ],
+      "lemma": "Hengst",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Hengste",
+      "pluralPattern": "e",
+      "english": "stallion",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-stute",
+      "topicIds": [
+        "gender_das",
+        "gender_die"
+      ],
+      "lemma": "Stute",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Stuten",
+      "pluralPattern": "en",
+      "english": "mare",
+      "ruleIds": [
+        "rule-die-female-beings",
+        "rule-die-e-ending"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-huhn",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Huhn",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Hühner",
+      "pluralPattern": "umlautEr",
+      "english": "chicken"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schwein",
+      "topicIds": [
+        "gender_das"
+      ],
+      "lemma": "Schwein",
+      "gender": "neuter",
+      "number": "both",
+      "plural": "Schweine",
+      "pluralPattern": "e",
+      "english": "pig"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eber",
+      "topicIds": [
+        "gender_das",
+        "gender_der"
+      ],
+      "lemma": "Eber",
+      "gender": "masculine",
+      "number": "both",
+      "plural": "Eber",
+      "pluralPattern": "none",
+      "english": "boar",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sau",
+      "topicIds": [
+        "gender_das",
+        "gender_die"
+      ],
+      "lemma": "Sau",
+      "gender": "feminine",
+      "number": "both",
+      "plural": "Säue",
+      "pluralAlternatives": [
+        "Sauen"
+      ],
+      "pluralPattern": "umlautE",
+      "english": "sow",
+      "ruleIds": [
+        "rule-die-female-beings"
+      ],
+      "notes": "Säue = farm pigs; Sauen is used for wild boar."
+    },
+    {
+      "kind": "noun",
+      "id": "noun-eins",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Eins",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) one",
+      "englishAlternatives": [
+        "the one"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zwei",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Zwei",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) two",
+      "englishAlternatives": [
+        "the two"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-drei",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Drei",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) three",
+      "englishAlternatives": [
+        "the three"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-vier",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Vier",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) four",
+      "englishAlternatives": [
+        "the four"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fuenf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Fünf",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) five",
+      "englishAlternatives": [
+        "the five"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sechs",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Sechs",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) six",
+      "englishAlternatives": [
+        "the six"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sieben",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Sieben",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) seven",
+      "englishAlternatives": [
+        "the seven"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-acht",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Acht",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) eight",
+      "englishAlternatives": [
+        "the eight"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-neun",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Neun",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) nine",
+      "englishAlternatives": [
+        "the nine"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zehn",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Zehn",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) ten",
+      "englishAlternatives": [
+        "the ten"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-elf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Elf",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) eleven",
+      "englishAlternatives": [
+        "the eleven"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zwoelf",
+      "topicIds": [
+        "gender_die"
+      ],
+      "lemma": "Zwölf",
+      "gender": "feminine",
+      "number": "both",
+      "practisePlural": false,
+      "english": "the (number) twelve",
+      "englishAlternatives": [
+        "the twelve"
+      ],
+      "ruleIds": [
+        "rule-die-numbers"
+      ]
+    }
+  ],
+  "animalFamilies": [
+    {
+      "id": "family-pferd",
+      "umbrellaId": "noun-pferd",
+      "maleId": "noun-hengst",
+      "femaleId": "noun-stute",
+      "youngId": "noun-fohlen"
+    },
+    {
+      "id": "family-huhn",
+      "umbrellaId": "noun-huhn",
+      "maleId": "noun-hahn",
+      "femaleId": "noun-henne",
+      "youngId": "noun-kueken"
+    },
+    {
+      "id": "family-schwein",
+      "umbrellaId": "noun-schwein",
+      "maleId": "noun-eber",
+      "femaleId": "noun-sau",
+      "youngId": "noun-ferkel"
+    }
+  ]
+}

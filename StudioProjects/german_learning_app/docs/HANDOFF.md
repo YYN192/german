@@ -5,8 +5,16 @@ brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
 
 ## Status
 
-- **Milestone:** M0 (skeleton) done.
-- **In progress:** M1 (content).
+- **Done:** M0 (skeleton), M1 content layer: every §9 list is in
+  `assets/content/lesson01/*.json`, parsed into domain entities
+  (`lib/features/content/`), with `predictPresent`, the plural-pattern
+  checker, the §8.4 integrity test and a §9 coverage test.
+- **Next:** M2 (SRS core). The M1 "debug screen with counts per topic and
+  kind" is built together with the Settings screen (it reads the same
+  `Curriculum`).
+- **Content generator:** the JSON was generated once from the §9 tables by a
+  throwaway script; the JSON files are now the source of truth. Edit them
+  directly (see `docs/CONTENT_GUIDE.md`).
 
 ## How to work on the project
 

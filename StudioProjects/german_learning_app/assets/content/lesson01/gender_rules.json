@@ -1,0 +1,743 @@
+{
+  "items": [
+    {
+      "kind": "genderRule",
+      "id": "rule-der-male-beings",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Male people, male animals, male jobs are der",
+      "reliability": "almostAlways",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-elefant",
+        "noun-tiger",
+        "noun-koenig",
+        "noun-herr",
+        "noun-vater",
+        "noun-mann",
+        "noun-lehrer",
+        "noun-junge",
+        "noun-bruder",
+        "noun-nachbar",
+        "noun-schueler",
+        "noun-loewe",
+        "noun-hahn",
+        "noun-kater",
+        "noun-arzt",
+        "noun-politiker",
+        "noun-verkaeufer",
+        "noun-techniker",
+        "noun-demonstrant",
+        "noun-student",
+        "noun-kandidat",
+        "noun-optimist",
+        "noun-friseur",
+        "noun-biologe",
+        "noun-pianist",
+        "noun-ingenieur",
+        "noun-hengst",
+        "noun-eber",
+        "noun-lehrling",
+        "noun-praktikant",
+        "noun-praesident",
+        "noun-patient",
+        "noun-soldat",
+        "noun-tourist",
+        "noun-journalist",
+        "noun-psychologe",
+        "noun-onkel",
+        "noun-sohn",
+        "noun-opa"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-time",
+      "topicIds": [
+        "gender_der",
+        "calendar"
+      ],
+      "english": "Days, months, seasons and times of day are der",
+      "reliability": "almostAlways",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-tag",
+        "noun-montag",
+        "noun-juli",
+        "noun-mai",
+        "noun-dienstag",
+        "noun-mittwoch",
+        "noun-donnerstag",
+        "noun-freitag",
+        "noun-samstag",
+        "noun-sonntag",
+        "noun-januar",
+        "noun-februar",
+        "noun-maerz",
+        "noun-april",
+        "noun-juni",
+        "noun-august",
+        "noun-september",
+        "noun-oktober",
+        "noun-november",
+        "noun-dezember",
+        "noun-fruehling",
+        "noun-sommer",
+        "noun-herbst",
+        "noun-winter",
+        "noun-morgen",
+        "noun-vormittag",
+        "noun-mittag",
+        "noun-nachmittag",
+        "noun-abend"
+      ],
+      "exceptionNounIds": [
+        "noun-woche",
+        "noun-nacht"
+      ],
+      "note": "Watch out: die Nacht, die Woche."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-compass",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "english": "Compass directions are der",
+      "reliability": "always",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-norden",
+        "noun-nordosten",
+        "noun-osten",
+        "noun-suedosten",
+        "noun-sueden",
+        "noun-suedwesten",
+        "noun-westen",
+        "noun-nordwesten"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-weather",
+      "topicIds": [
+        "gender_der",
+        "compass_weather"
+      ],
+      "english": "Winds and precipitation are der",
+      "reliability": "usually",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-wind",
+        "noun-passat",
+        "noun-regen",
+        "noun-schnee",
+        "noun-hagel",
+        "noun-sturm",
+        "noun-taifun",
+        "noun-monsun",
+        "noun-nieselregen"
+      ],
+      "exceptionNounIds": [
+        "noun-brise"
+      ],
+      "note": "Watch out: die Brise."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-brands-mountains",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Car brands and most mountain names are der",
+      "reliability": "usually",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-musala",
+        "noun-mont-blanc",
+        "noun-opel",
+        "noun-fiat",
+        "noun-mercedes",
+        "noun-bmw",
+        "noun-audi",
+        "noun-porsche",
+        "noun-everest",
+        "noun-olymp"
+      ],
+      "exceptionNounIds": [
+        "noun-zugspitze"
+      ],
+      "note": "Watch out: die Zugspitze."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-alcohol-minerals",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Alcoholic drinks, minerals and gemstones are der",
+      "reliability": "usually",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-wein",
+        "noun-schnaps",
+        "noun-whisky",
+        "noun-wodka",
+        "noun-diamant",
+        "noun-topas",
+        "noun-rum",
+        "noun-sekt",
+        "noun-likoer",
+        "noun-quarz",
+        "noun-rubin"
+      ],
+      "exceptionNounIds": [
+        "noun-bier"
+      ],
+      "note": "Watch out: das Bier."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-monosyllabic",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Many one-syllable nouns with no ending are der",
+      "reliability": "tendency",
+      "gender": "masculine",
+      "exampleNounIds": [
+        "noun-tag",
+        "noun-bau",
+        "noun-kopf"
+      ],
+      "exceptionNounIds": [
+        "noun-kind",
+        "noun-haus",
+        "noun-frau"
+      ],
+      "note": "Only a tendency: das Kind, die Frau, das Haus are one syllable too."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-ig-ich-ling",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Nouns ending in -ig, -ich, -ling are der",
+      "reliability": "almostAlways",
+      "gender": "masculine",
+      "suffixes": [
+        "ig",
+        "ich",
+        "ling"
+      ],
+      "exampleNounIds": [
+        "noun-koenig",
+        "noun-pfirsich",
+        "noun-zwilling",
+        "noun-fruehling",
+        "noun-honig",
+        "noun-essig",
+        "noun-teppich",
+        "noun-schmetterling",
+        "noun-lehrling"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-der-foreign-suffix",
+      "topicIds": [
+        "gender_der"
+      ],
+      "english": "Foreign endings -ant, -ent, -at, -ist, -eur, -loge are der (mostly people)",
+      "reliability": "usually",
+      "gender": "masculine",
+      "suffixes": [
+        "ant",
+        "ent",
+        "at",
+        "ist",
+        "eur",
+        "loge"
+      ],
+      "exampleNounIds": [
+        "noun-elefant",
+        "noun-demonstrant",
+        "noun-student",
+        "noun-kandidat",
+        "noun-optimist",
+        "noun-friseur",
+        "noun-biologe",
+        "noun-pianist",
+        "noun-ingenieur",
+        "noun-praktikant",
+        "noun-praesident",
+        "noun-patient",
+        "noun-soldat",
+        "noun-tourist",
+        "noun-journalist",
+        "noun-psychologe"
+      ],
+      "exceptionNounIds": [
+        "noun-quadrat",
+        "noun-resultat"
+      ],
+      "note": "Watch out: das Quadrat, das Resultat."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-female-beings",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Female people, female animals, female jobs are die",
+      "reliability": "almostAlways",
+      "gender": "feminine",
+      "exampleNounIds": [
+        "noun-koenigin",
+        "noun-mutter",
+        "noun-frau",
+        "noun-schwester",
+        "noun-freundin",
+        "noun-nachbarin",
+        "noun-schuelerin",
+        "noun-aerztin",
+        "noun-verkaeuferin",
+        "noun-lehrerin",
+        "noun-politikerin",
+        "noun-technikerin",
+        "noun-kuh",
+        "noun-loewin",
+        "noun-henne",
+        "noun-stute",
+        "noun-sau",
+        "noun-studentin",
+        "noun-pianistin",
+        "noun-kandidatin"
+      ],
+      "exceptionNounIds": [
+        "noun-maedchen"
+      ],
+      "note": "Watch out: das Mädchen (-chen wins)."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-female-in",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Nouns ending in -in (female form; plural -innen) are die",
+      "reliability": "always",
+      "gender": "feminine",
+      "suffixes": [
+        "in"
+      ],
+      "exampleNounIds": [
+        "noun-koenigin",
+        "noun-freundin",
+        "noun-nachbarin",
+        "noun-schuelerin",
+        "noun-aerztin",
+        "noun-verkaeuferin",
+        "noun-lehrerin",
+        "noun-politikerin",
+        "noun-technikerin",
+        "noun-loewin",
+        "noun-studentin",
+        "noun-pianistin",
+        "noun-kandidatin"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-plants-fruit",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Most trees, flowers and fruits are die",
+      "reliability": "usually",
+      "gender": "feminine",
+      "exampleNounIds": [
+        "noun-eiche",
+        "noun-tanne",
+        "noun-weide",
+        "noun-tulpe",
+        "noun-nelke",
+        "noun-rose",
+        "noun-kirsche",
+        "noun-aprikose",
+        "noun-erdbeere",
+        "noun-banane",
+        "noun-birne",
+        "noun-pflaume",
+        "noun-traube",
+        "noun-birke",
+        "noun-zitrone",
+        "noun-orange",
+        "noun-lilie"
+      ],
+      "exceptionNounIds": [
+        "noun-pfirsich",
+        "noun-apfel",
+        "noun-ahorn"
+      ],
+      "note": "Watch out: der Apfel, der Pfirsich (the -ich rule wins), der Ahorn."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-numbers",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Numbers used as nouns are die",
+      "reliability": "always",
+      "gender": "feminine",
+      "exampleNounIds": [
+        "noun-eins",
+        "noun-zwei",
+        "noun-drei",
+        "noun-vier",
+        "noun-fuenf",
+        "noun-sechs",
+        "noun-sieben",
+        "noun-acht",
+        "noun-neun",
+        "noun-zehn",
+        "noun-elf",
+        "noun-zwoelf"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-e-ending",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Most two-syllable nouns ending in -e are die",
+      "reliability": "usually",
+      "gender": "feminine",
+      "suffixes": [
+        "e"
+      ],
+      "exampleNounIds": [
+        "noun-ameise",
+        "noun-hexe",
+        "noun-jacke",
+        "noun-lampe",
+        "noun-ziege",
+        "noun-stunde",
+        "noun-pause",
+        "noun-puppe",
+        "noun-quelle",
+        "noun-adresse",
+        "noun-suppe",
+        "noun-vase",
+        "noun-seite",
+        "noun-moehre",
+        "noun-wespe",
+        "noun-brise",
+        "noun-ente",
+        "noun-henne",
+        "noun-katze",
+        "noun-reise",
+        "noun-treppe",
+        "noun-stufe",
+        "noun-kette",
+        "noun-silbe",
+        "noun-woche",
+        "noun-stute",
+        "noun-schule",
+        "noun-strasse",
+        "noun-blume",
+        "noun-tasche"
+      ],
+      "exceptionNounIds": [
+        "noun-name",
+        "noun-kaese",
+        "noun-buchstabe",
+        "noun-junge",
+        "noun-loewe",
+        "noun-auge",
+        "noun-ende"
+      ],
+      "note": "About 90%. Watch out: der Junge, der Löwe (male beings win), der Name, der Käse, der Buchstabe."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-die-suffixes",
+      "topicIds": [
+        "gender_die"
+      ],
+      "english": "Nouns ending in -ie, -heit, -keit, -ung, -schaft, -ei are die",
+      "reliability": "always",
+      "gender": "feminine",
+      "suffixes": [
+        "ie",
+        "heit",
+        "keit",
+        "ung",
+        "schaft",
+        "ei"
+      ],
+      "exampleNounIds": [
+        "noun-uebung",
+        "noun-freiheit",
+        "noun-gesundheit",
+        "noun-dankbarkeit",
+        "noun-ewigkeit",
+        "noun-freundschaft",
+        "noun-wissenschaft",
+        "noun-buecherei",
+        "noun-baeckerei",
+        "noun-zeitung",
+        "noun-wohnung",
+        "noun-meinung",
+        "noun-schoenheit",
+        "noun-krankheit",
+        "noun-moeglichkeit",
+        "noun-mannschaft",
+        "noun-landschaft",
+        "noun-polizei",
+        "noun-energie",
+        "noun-biologie"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-young",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Young and baby beings are das",
+      "reliability": "almostAlways",
+      "gender": "neuter",
+      "exampleNounIds": [
+        "noun-kind",
+        "noun-baby",
+        "noun-fohlen",
+        "noun-kueken",
+        "noun-ferkel",
+        "noun-kalb",
+        "noun-lamm"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-metals",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Metals and chemical elements are das",
+      "reliability": "usually",
+      "gender": "neuter",
+      "exampleNounIds": [
+        "noun-eisen",
+        "noun-blei",
+        "noun-natrium",
+        "noun-gold",
+        "noun-silber",
+        "noun-kupfer",
+        "noun-aluminium"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-places",
+      "topicIds": [
+        "gender_das",
+        "countries"
+      ],
+      "english": "Continents, cities and most countries are das (usually used without the article)",
+      "reliability": "usually",
+      "gender": "neuter",
+      "exampleNounIds": [
+        "noun-deutschland",
+        "noun-oesterreich",
+        "noun-bulgarien",
+        "noun-afrika",
+        "noun-amerika",
+        "noun-australien",
+        "noun-europa",
+        "noun-berlin",
+        "noun-sofia",
+        "noun-frankreich",
+        "noun-italien",
+        "noun-asien",
+        "noun-wien",
+        "noun-paris"
+      ],
+      "exceptionNounIds": [
+        "noun-antarktis",
+        "noun-schweiz",
+        "noun-tuerkei",
+        "noun-usa",
+        "noun-niederlande",
+        "noun-iran",
+        "noun-irak",
+        "noun-slowakei",
+        "noun-ukraine"
+      ],
+      "note": "Watch out: die Antarktis; die Schweiz, die Türkei, die USA (pl.), die Niederlande (pl.); der Iran, der Irak."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-nominalised",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Verbs and adjectives used as nouns are das (with a capital letter)",
+      "reliability": "always",
+      "gender": "neuter",
+      "exampleNounIds": [
+        "noun-lesen",
+        "noun-spielen",
+        "noun-lernen",
+        "noun-essen",
+        "noun-gute",
+        "noun-schoene",
+        "noun-schwimmen",
+        "noun-tanzen",
+        "noun-kochen",
+        "noun-singen",
+        "noun-neue",
+        "noun-reisen"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-diminutive",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Diminutives in -chen, -lein are das (the vowel takes an umlaut if it can)",
+      "reliability": "always",
+      "gender": "neuter",
+      "suffixes": [
+        "chen",
+        "lein"
+      ],
+      "exampleNounIds": [
+        "noun-kaninchen",
+        "noun-kaetzchen",
+        "noun-buechlein",
+        "noun-maedchen",
+        "noun-broetchen",
+        "noun-haeuschen",
+        "noun-fraeulein"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-nis-sal-tum",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Nouns ending in -nis, -sal, -tum are das",
+      "reliability": "usually",
+      "gender": "neuter",
+      "suffixes": [
+        "nis",
+        "sal",
+        "tum"
+      ],
+      "exampleNounIds": [
+        "noun-ereignis",
+        "noun-schicksal",
+        "noun-eigentum",
+        "noun-ergebnis",
+        "noun-zeugnis",
+        "noun-wachstum"
+      ],
+      "exceptionNounIds": [
+        "noun-reichtum"
+      ],
+      "note": "Watch out: der Reichtum."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-foreign-suffix",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Foreign endings -ett, -ment, -um, -ma, -o and many foreign words are das",
+      "reliability": "usually",
+      "gender": "neuter",
+      "suffixes": [
+        "ett",
+        "ment",
+        "um",
+        "ma",
+        "o"
+      ],
+      "exampleNounIds": [
+        "noun-xylophon",
+        "noun-hobby",
+        "noun-kino",
+        "noun-alphabet",
+        "noun-theater",
+        "noun-duett",
+        "noun-parlament",
+        "noun-museum",
+        "noun-praktikum",
+        "noun-stipendium",
+        "noun-studium",
+        "noun-klima",
+        "noun-auto",
+        "noun-tempo",
+        "noun-konto",
+        "noun-instrument",
+        "noun-dokument",
+        "noun-zentrum",
+        "noun-datum",
+        "noun-thema",
+        "noun-drama",
+        "noun-radio",
+        "noun-buero",
+        "noun-ballett"
+      ],
+      "exceptionNounIds": []
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-das-letters",
+      "topicIds": [
+        "gender_das"
+      ],
+      "english": "Names of letters are das (das A, das B)",
+      "reliability": "always",
+      "gender": "neuter",
+      "exampleNounIds": [
+        "noun-a",
+        "noun-ue"
+      ],
+      "exceptionNounIds": [
+        "noun-buchstabe"
+      ],
+      "note": "But the word for \"letter\" itself is der Buchstabe."
+    },
+    {
+      "kind": "genderRule",
+      "id": "rule-capitalisation",
+      "topicIds": [
+        "nouns_basics"
+      ],
+      "english": "All nouns are capitalised",
+      "reliability": "always",
+      "exampleNounIds": [],
+      "exceptionNounIds": [],
+      "note": "Not a gender rule: every German noun starts with a capital letter, as does the first word of a sentence."
+    }
+  ]
+}

@@ -1,0 +1,1144 @@
+{
+  "items": [
+    {
+      "kind": "noun",
+      "id": "noun-zeitung",
+      "topicIds": [],
+      "lemma": "Zeitung",
+      "gender": "feminine",
+      "english": "newspaper",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wohnung",
+      "topicIds": [],
+      "lemma": "Wohnung",
+      "gender": "feminine",
+      "english": "flat, apartment",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-meinung",
+      "topicIds": [],
+      "lemma": "Meinung",
+      "gender": "feminine",
+      "english": "opinion",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schoenheit",
+      "topicIds": [],
+      "lemma": "Schönheit",
+      "gender": "feminine",
+      "english": "beauty",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-krankheit",
+      "topicIds": [],
+      "lemma": "Krankheit",
+      "gender": "feminine",
+      "english": "illness",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-moeglichkeit",
+      "topicIds": [],
+      "lemma": "Möglichkeit",
+      "gender": "feminine",
+      "english": "possibility",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-mannschaft",
+      "topicIds": [],
+      "lemma": "Mannschaft",
+      "gender": "feminine",
+      "english": "team",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-landschaft",
+      "topicIds": [],
+      "lemma": "Landschaft",
+      "gender": "feminine",
+      "english": "landscape",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-polizei",
+      "topicIds": [],
+      "lemma": "Polizei",
+      "gender": "feminine",
+      "english": "police",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-energie",
+      "topicIds": [],
+      "lemma": "Energie",
+      "gender": "feminine",
+      "english": "energy",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-biologie",
+      "topicIds": [],
+      "lemma": "Biologie",
+      "gender": "feminine",
+      "english": "biology",
+      "ruleIds": [
+        "rule-die-suffixes"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-studentin",
+      "topicIds": [],
+      "lemma": "Studentin",
+      "gender": "feminine",
+      "english": "(female) student",
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-pianistin",
+      "topicIds": [],
+      "lemma": "Pianistin",
+      "gender": "feminine",
+      "english": "(female) pianist",
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kandidatin",
+      "topicIds": [],
+      "lemma": "Kandidatin",
+      "gender": "feminine",
+      "english": "(female) candidate",
+      "ruleIds": [
+        "rule-die-female-in",
+        "rule-die-female-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schule",
+      "topicIds": [],
+      "lemma": "Schule",
+      "gender": "feminine",
+      "english": "school",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-strasse",
+      "topicIds": [],
+      "lemma": "Straße",
+      "gender": "feminine",
+      "english": "street",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-blume",
+      "topicIds": [],
+      "lemma": "Blume",
+      "gender": "feminine",
+      "english": "flower",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tasche",
+      "topicIds": [],
+      "lemma": "Tasche",
+      "gender": "feminine",
+      "english": "bag",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-auge",
+      "topicIds": [],
+      "lemma": "Auge",
+      "gender": "neuter",
+      "english": "eye",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ende",
+      "topicIds": [],
+      "lemma": "Ende",
+      "gender": "neuter",
+      "english": "end",
+      "ruleIds": [
+        "rule-die-e-ending"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-birke",
+      "topicIds": [],
+      "lemma": "Birke",
+      "gender": "feminine",
+      "english": "birch",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zitrone",
+      "topicIds": [],
+      "lemma": "Zitrone",
+      "gender": "feminine",
+      "english": "lemon",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-orange",
+      "topicIds": [],
+      "lemma": "Orange",
+      "gender": "feminine",
+      "english": "orange",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lilie",
+      "topicIds": [],
+      "lemma": "Lilie",
+      "gender": "feminine",
+      "english": "lily",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ahorn",
+      "topicIds": [],
+      "lemma": "Ahorn",
+      "gender": "masculine",
+      "english": "maple",
+      "ruleIds": [
+        "rule-die-plants-fruit"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-honig",
+      "topicIds": [],
+      "lemma": "Honig",
+      "gender": "masculine",
+      "english": "honey",
+      "ruleIds": [
+        "rule-der-ig-ich-ling"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-essig",
+      "topicIds": [],
+      "lemma": "Essig",
+      "gender": "masculine",
+      "english": "vinegar",
+      "ruleIds": [
+        "rule-der-ig-ich-ling"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-teppich",
+      "topicIds": [],
+      "lemma": "Teppich",
+      "gender": "masculine",
+      "english": "carpet",
+      "ruleIds": [
+        "rule-der-ig-ich-ling"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schmetterling",
+      "topicIds": [],
+      "lemma": "Schmetterling",
+      "gender": "masculine",
+      "english": "butterfly",
+      "ruleIds": [
+        "rule-der-ig-ich-ling"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lehrling",
+      "topicIds": [],
+      "lemma": "Lehrling",
+      "gender": "masculine",
+      "english": "apprentice",
+      "ruleIds": [
+        "rule-der-ig-ich-ling",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-praktikant",
+      "topicIds": [],
+      "lemma": "Praktikant",
+      "gender": "masculine",
+      "english": "intern",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-praesident",
+      "topicIds": [],
+      "lemma": "Präsident",
+      "gender": "masculine",
+      "english": "president",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-patient",
+      "topicIds": [],
+      "lemma": "Patient",
+      "gender": "masculine",
+      "english": "patient",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-soldat",
+      "topicIds": [],
+      "lemma": "Soldat",
+      "gender": "masculine",
+      "english": "soldier",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tourist",
+      "topicIds": [],
+      "lemma": "Tourist",
+      "gender": "masculine",
+      "english": "tourist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-journalist",
+      "topicIds": [],
+      "lemma": "Journalist",
+      "gender": "masculine",
+      "english": "journalist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-psychologe",
+      "topicIds": [],
+      "lemma": "Psychologe",
+      "gender": "masculine",
+      "english": "psychologist",
+      "ruleIds": [
+        "rule-der-foreign-suffix",
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-resultat",
+      "topicIds": [],
+      "lemma": "Resultat",
+      "gender": "neuter",
+      "english": "result",
+      "ruleIds": [
+        "rule-der-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-onkel",
+      "topicIds": [],
+      "lemma": "Onkel",
+      "gender": "masculine",
+      "english": "uncle",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sohn",
+      "topicIds": [],
+      "lemma": "Sohn",
+      "gender": "masculine",
+      "english": "son",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-opa",
+      "topicIds": [],
+      "lemma": "Opa",
+      "gender": "masculine",
+      "english": "grandpa",
+      "ruleIds": [
+        "rule-der-male-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sturm",
+      "topicIds": [],
+      "lemma": "Sturm",
+      "gender": "masculine",
+      "english": "storm",
+      "ruleIds": [
+        "rule-der-weather"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-taifun",
+      "topicIds": [],
+      "lemma": "Taifun",
+      "gender": "masculine",
+      "english": "typhoon",
+      "ruleIds": [
+        "rule-der-weather"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-monsun",
+      "topicIds": [],
+      "lemma": "Monsun",
+      "gender": "masculine",
+      "english": "monsoon",
+      "ruleIds": [
+        "rule-der-weather"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-nieselregen",
+      "topicIds": [],
+      "lemma": "Nieselregen",
+      "gender": "masculine",
+      "english": "drizzle",
+      "ruleIds": [
+        "rule-der-weather"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-rum",
+      "topicIds": [],
+      "lemma": "Rum",
+      "gender": "masculine",
+      "english": "rum",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-sekt",
+      "topicIds": [],
+      "lemma": "Sekt",
+      "gender": "masculine",
+      "english": "sparkling wine",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-likoer",
+      "topicIds": [],
+      "lemma": "Likör",
+      "gender": "masculine",
+      "english": "liqueur",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-quarz",
+      "topicIds": [],
+      "lemma": "Quarz",
+      "gender": "masculine",
+      "english": "quartz",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-rubin",
+      "topicIds": [],
+      "lemma": "Rubin",
+      "gender": "masculine",
+      "english": "ruby",
+      "ruleIds": [
+        "rule-der-alcohol-minerals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-audi",
+      "topicIds": [],
+      "lemma": "Audi",
+      "gender": "masculine",
+      "english": "Audi (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-porsche",
+      "topicIds": [],
+      "lemma": "Porsche",
+      "gender": "masculine",
+      "english": "Porsche (car)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-everest",
+      "topicIds": [],
+      "lemma": "Everest",
+      "gender": "masculine",
+      "english": "Everest (mountain)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-olymp",
+      "topicIds": [],
+      "lemma": "Olymp",
+      "gender": "masculine",
+      "english": "Olympus (mountain)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zugspitze",
+      "topicIds": [],
+      "lemma": "Zugspitze",
+      "gender": "feminine",
+      "english": "Zugspitze (Germany's highest mountain)",
+      "ruleIds": [
+        "rule-der-brands-mountains"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kalb",
+      "topicIds": [],
+      "lemma": "Kalb",
+      "gender": "neuter",
+      "english": "calf",
+      "ruleIds": [
+        "rule-das-young"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-lamm",
+      "topicIds": [],
+      "lemma": "Lamm",
+      "gender": "neuter",
+      "english": "lamb",
+      "ruleIds": [
+        "rule-das-young"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-gold",
+      "topicIds": [],
+      "lemma": "Gold",
+      "gender": "neuter",
+      "english": "gold",
+      "ruleIds": [
+        "rule-das-metals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-silber",
+      "topicIds": [],
+      "lemma": "Silber",
+      "gender": "neuter",
+      "english": "silver",
+      "ruleIds": [
+        "rule-das-metals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kupfer",
+      "topicIds": [],
+      "lemma": "Kupfer",
+      "gender": "neuter",
+      "english": "copper",
+      "ruleIds": [
+        "rule-das-metals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-aluminium",
+      "topicIds": [],
+      "lemma": "Aluminium",
+      "gender": "neuter",
+      "english": "aluminium",
+      "ruleIds": [
+        "rule-das-metals"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-frankreich",
+      "topicIds": [],
+      "lemma": "Frankreich",
+      "gender": "neuter",
+      "english": "France",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-italien",
+      "topicIds": [],
+      "lemma": "Italien",
+      "gender": "neuter",
+      "english": "Italy",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-asien",
+      "topicIds": [],
+      "lemma": "Asien",
+      "gender": "neuter",
+      "english": "Asia",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wien",
+      "topicIds": [],
+      "lemma": "Wien",
+      "gender": "neuter",
+      "english": "Vienna",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-paris",
+      "topicIds": [],
+      "lemma": "Paris",
+      "gender": "neuter",
+      "english": "Paris",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true,
+      "usuallyNoArticle": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-slowakei",
+      "topicIds": [],
+      "lemma": "Slowakei",
+      "gender": "feminine",
+      "english": "Slovakia",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ukraine",
+      "topicIds": [],
+      "lemma": "Ukraine",
+      "gender": "feminine",
+      "english": "Ukraine",
+      "ruleIds": [
+        "rule-das-places"
+      ],
+      "isTransferOnly": true,
+      "properNoun": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-schwimmen",
+      "topicIds": [],
+      "lemma": "Schwimmen",
+      "gender": "neuter",
+      "english": "swimming",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "nominalisedFrom": "schwimmen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-tanzen",
+      "topicIds": [],
+      "lemma": "Tanzen",
+      "gender": "neuter",
+      "english": "dancing",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "nominalisedFrom": "tanzen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-kochen",
+      "topicIds": [],
+      "lemma": "Kochen",
+      "gender": "neuter",
+      "english": "cooking",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "nominalisedFrom": "kochen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-singen",
+      "topicIds": [],
+      "lemma": "Singen",
+      "gender": "neuter",
+      "english": "singing",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "nominalisedFrom": "singen"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-neue",
+      "topicIds": [],
+      "lemma": "Neue",
+      "gender": "neuter",
+      "english": "the new (thing)",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "nominalisedFrom": "neu"
+    },
+    {
+      "kind": "noun",
+      "id": "noun-maedchen",
+      "topicIds": [],
+      "lemma": "Mädchen",
+      "gender": "neuter",
+      "english": "girl",
+      "ruleIds": [
+        "rule-das-diminutive",
+        "rule-die-female-beings"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-broetchen",
+      "topicIds": [],
+      "lemma": "Brötchen",
+      "gender": "neuter",
+      "english": "bread roll",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-haeuschen",
+      "topicIds": [],
+      "lemma": "Häuschen",
+      "gender": "neuter",
+      "english": "little house",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-fraeulein",
+      "topicIds": [],
+      "lemma": "Fräulein",
+      "gender": "neuter",
+      "english": "young lady (dated)",
+      "ruleIds": [
+        "rule-das-diminutive"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ergebnis",
+      "topicIds": [],
+      "lemma": "Ergebnis",
+      "gender": "neuter",
+      "english": "result",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zeugnis",
+      "topicIds": [],
+      "lemma": "Zeugnis",
+      "gender": "neuter",
+      "english": "school report",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-wachstum",
+      "topicIds": [],
+      "lemma": "Wachstum",
+      "gender": "neuter",
+      "english": "growth",
+      "ruleIds": [
+        "rule-das-nis-sal-tum"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-instrument",
+      "topicIds": [],
+      "lemma": "Instrument",
+      "gender": "neuter",
+      "english": "instrument",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-dokument",
+      "topicIds": [],
+      "lemma": "Dokument",
+      "gender": "neuter",
+      "english": "document",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-zentrum",
+      "topicIds": [],
+      "lemma": "Zentrum",
+      "gender": "neuter",
+      "english": "centre",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-datum",
+      "topicIds": [],
+      "lemma": "Datum",
+      "gender": "neuter",
+      "english": "date",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-thema",
+      "topicIds": [],
+      "lemma": "Thema",
+      "gender": "neuter",
+      "english": "topic",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-drama",
+      "topicIds": [],
+      "lemma": "Drama",
+      "gender": "neuter",
+      "english": "drama",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-radio",
+      "topicIds": [],
+      "lemma": "Radio",
+      "gender": "neuter",
+      "english": "radio",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-buero",
+      "topicIds": [],
+      "lemma": "Büro",
+      "gender": "neuter",
+      "english": "office",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ballett",
+      "topicIds": [],
+      "lemma": "Ballett",
+      "gender": "neuter",
+      "english": "ballet",
+      "ruleIds": [
+        "rule-das-foreign-suffix"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-a",
+      "topicIds": [],
+      "lemma": "A",
+      "gender": "neuter",
+      "english": "the letter A",
+      "ruleIds": [
+        "rule-das-letters"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-ue",
+      "topicIds": [],
+      "lemma": "Ü",
+      "gender": "neuter",
+      "english": "the letter Ü",
+      "ruleIds": [
+        "rule-das-letters"
+      ],
+      "isTransferOnly": true
+    },
+    {
+      "kind": "noun",
+      "id": "noun-reisen",
+      "topicIds": [],
+      "lemma": "Reisen",
+      "gender": "neuter",
+      "english": "travelling",
+      "ruleIds": [
+        "rule-das-nominalised"
+      ],
+      "isTransferOnly": true,
+      "added": true,
+      "nominalisedFrom": "reisen"
+    }
+  ]
+}

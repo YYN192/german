@@ -128,3 +128,74 @@ These corrections to the Bulgarian handouts are applied in the content files.
 | eben = "even" | eben = **just (now); flat, even** | |
 | der Herr, -en | der Herr, **-en** — gentleman; Mr (weak noun, noted for later) | |
 | der Ingenieur, -en (deck) | der Ingenieur, **-e** | the correct plural is Ingenieure |
+
+## Content (M1)
+
+- **Content file layout.** `course.json` lists the content files per lesson
+  (`lessons[].files`); topics may also list files. Every content file is a
+  JSON object that can hold any of `items`, `guides`, `sentences`, `errors`,
+  `pronounSwaps`, `situations`, `subjectContexts`, `animalFamilies`,
+  `spellingWords` and `timeBands`. Adding a lesson means adding files and
+  listing them; see `docs/CONTENT_GUIDE.md`.
+- **No separate DTO classes.** `data/models/content_parser.dart` maps JSON
+  straight to domain entities through a small `JsonReader` that produces
+  errors like `lesson01/nouns.json › noun-kind: missing "lemma"`. The JSON
+  shapes still never leave the data layer.
+- **Plural-only nouns have no gender** (`gender` omitted, `number:
+  pluralOnly`): die Eltern, die Ferien, die Leute, die USA, die Niederlande.
+  They show the neutral "die (pl.)" badge and their article answer is *die*.
+- **"(P)" nouns** (months, der Juli/der Mai, the number nouns die Eins …
+  die Zwölf, das Essen) have `number: both`, `practisePlural: false` and no
+  stored plural, so no plural facet and no E05b. The number nouns' plurals
+  (-en) and the months' plurals are not stored: the brief says not to
+  practise them, and storing rare forms risks teaching wrong German.
+- **das Essen** is `both` (not singular-only): as "meal" it has a plural, so
+  "Singular only" in E05b would be false.
+- **Transfer nouns** carry no number or plural; they are only used for
+  gender (E06, E16 meaning display).
+- **das Mädchen** is linked to `rule-die-female-beings` as an exception (a
+  girl is female, but -chen wins) and to `rule-das-diminutive` as an example.
+  §9.5.9 files the trap under `rule-der-male-beings`, but the natural-gender
+  rule it breaks is the female one. Transfer -in/-ant/-ent/-ist/-loge people
+  are also linked to the matching natural-gender rule.
+- **Buch / Bücher** breaks the "≤ 2 edits" check (u→ü plus -er = 3 edits).
+  The pair is kept as the brief lists it and carries `wideEdit: true`; the
+  integrity test allows > 2 edits only with that flag.
+- **Kebab-case ids everywhere:** `rule-capitalisation`,
+  `rule-das-nominalised`, `seq-how-are-you` (the brief also writes
+  `rule_capitalisation` and `how_are_you_scale`).
+- **Shared items:** the A–Z nouns get their gender topic too (§9.2). Other
+  nouns join `gender_*` topics only through their rules (plus der Tag and
+  der Montag, which §9.5.3 lists). Calendar nouns stay in `calendar`.
+- **Number words** (eins … zwölf) are `word` items in `gender_die` next to
+  the number nouns (§9.5.4); zwei/vier/sechs/sieben are also sound words.
+- **Example sentences** for nouns come from §9 only: the A–Z table, the
+  pronoun-swap bank, the sentence bank and the guide text (e.g. *Der Tee ist
+  heiß.*, *Das Obst ist sehr lecker.*). The two sentences the brief marks
+  "(added)" (*Das Öl ist sehr heiß.*, *Der König ist alt.*) carry
+  `added: true`.
+- **Greetings:** *Hallo, Max!* ↔ *Guten Tag, Herr Weber!* (the E19b example)
+  and *Hallo, Jörg!* ↔ *Guten Tag, Herr Sauer!* are the transform pairs;
+  *Guten Morgen, Herr …!* is accepted for the formal greeting. *Tschüss* is
+  accepted next to *Tschüs* (both are standard spellings).
+- **Principal parts** are stored only where the handout gives them. For the
+  "regular (-te, -t)" list the forms are the regular ones, except *backen*:
+  the handout calls it regular, but the participle is *gebacken* (Präteritum
+  *backte*). Principal parts are display-only in Unit 1.
+- **The *sprechen* handout sentences** (§9.7.3) are stored as extra
+  sentences with `clozeOnly: true`: they feed verb cloze (E07) but not the
+  52-sentence bank used for translation.
+
+### German added for Stufe (please verify)
+
+Everything below is marked `"added": true` in the JSON.
+
+| Where | German | Why |
+|---|---|---|
+| transfer_nouns.json | das Reisen (travelling) | E23 lists *reisen* as a transfer verb; this is its nominalisation |
+| pronouns.json, subjectContexts | Sie kommt aus Österreich. / Sie wohnen in Berlin. / Wie heißen Sie? / Sie tanzen sehr gut. / Sie spielt im Park. / Sie sind sehr nett. | E18 "which sie?" variant needs several sentences; built only from unit vocabulary and sentences |
+| nouns.json | Das Öl ist sehr heiß. / Der König ist alt. | marked "(added)" in §9.2 itself |
+
+English-only additions: three E19a situations taken from the E19
+description ("You meet your friend's grandmother", "A classmate", "Two
+police officers").

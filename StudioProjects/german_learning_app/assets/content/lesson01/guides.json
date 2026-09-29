@@ -1,0 +1,1911 @@
+{
+  "guides": [
+    {
+      "topicId": "alphabet",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "How do you think Germans say the letter W?",
+          "options": [
+            "double-u",
+            "vay",
+            "wee"
+          ],
+          "answer": 1,
+          "explanation": "It is \"vay\" (written We). German has the 26 letters of English plus three umlauts (Ä, Ö, Ü) and ß (Eszett).",
+          "revealAudio": "We"
+        },
+        {
+          "type": "reference",
+          "ref": "letters",
+          "title": "Letter names",
+          "body": "Tap any row to hear it. Letter names matter because Germans **spell things out** all the time: names, emails, addresses."
+        },
+        {
+          "type": "text",
+          "title": "Umlauts",
+          "body": "The two dots change the vowel: a → ä, o → ö, u → ü. On a keyboard without umlauts people write *ae, oe, ue* and *ss*. In this app, use the key row above the keyboard: **ä ö ü ß**.",
+          "examples": [
+            {
+              "de": "Käse",
+              "en": "cheese"
+            },
+            {
+              "de": "schön",
+              "en": "beautiful"
+            },
+            {
+              "de": "Tür",
+              "en": "door"
+            },
+            {
+              "de": "heiß",
+              "en": "hot"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Long and short vowels",
+          "body": "German spelling shows how long a vowel is. A **double consonant** after a vowel means the vowel is **short**: *Komma* (short o) vs *Koma* (long o). The consonant itself is not pronounced twice. It is the same idea as English *hopping* vs *hoping*.",
+          "examples": [
+            {
+              "de": "Komma",
+              "en": "comma"
+            },
+            {
+              "de": "Koma",
+              "en": "coma"
+            }
+          ]
+        },
+        {
+          "type": "tryFirst",
+          "prompt": "Listen. Which word did you hear?",
+          "options": [
+            "Koma",
+            "Komma"
+          ],
+          "answer": 1,
+          "explanation": "Komma: the double m makes the o short.",
+          "audio": "Komma"
+        },
+        {
+          "type": "text",
+          "title": "Spelling a word out loud",
+          "body": "To spell a word, say each letter name: *Haus* = Ha – A – U – Es. For a double letter, say each letter separately (Te – E – E) or say *Doppel-E*.",
+          "examples": [
+            {
+              "de": "Haus",
+              "en": "house"
+            },
+            {
+              "de": "Tee",
+              "en": "tea"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E09",
+            "E08",
+            "E12"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "alphabet_words",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "The German word for \"child\" is Kind. Which article do you think it takes?",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 2,
+          "explanation": "das Kind. Young beings are das. Every noun comes with its article, so always learn the two together.",
+          "revealAudio": "das Kind"
+        },
+        {
+          "type": "text",
+          "title": "A word for every letter",
+          "body": "Each letter of the alphabet has a word here, with its article, plural and an example sentence. Learn each noun as **article + noun + plural**: *das Kind, die Kinder*.",
+          "examples": [
+            {
+              "de": "Das kleine Kind spielt im Park.",
+              "en": "The little child is playing in the park."
+            },
+            {
+              "de": "Der Zoo in Sofia ist sehr schön.",
+              "en": "The zoo in Sofia is very nice."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Colours and badges",
+          "body": "Stufe marks the gender of every noun: **der** in a square badge (blue), **die** in a round badge (red), **das** in a triangle badge (green). Plural-only nouns get a neutral *die (pl.)* badge. The article is always written out, so you never need the colour alone.",
+          "examples": [
+            {
+              "de": "der Elefant",
+              "en": "the elephant"
+            },
+            {
+              "de": "die Hexe",
+              "en": "the witch"
+            },
+            {
+              "de": "das Pferd",
+              "en": "the horse"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "One verb: heißen",
+          "body": "*heißen* means \"to be called\". *Ich heiße Maria.* = \"My name is Maria.\"",
+          "examples": [
+            {
+              "de": "Ich heiße Maria und komme aus Sofia.",
+              "en": "My name is Maria and I'm from Sofia."
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E07",
+            "E08"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "sounds",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Listen. Which word means \"to count\"?",
+          "options": [
+            "zahlen",
+            "zählen"
+          ],
+          "answer": 1,
+          "explanation": "*zählen* (with ä) = to count; *zahlen* = to pay. German spelling is **consistent**: learn about 50 rules and you can pronounce almost any word you read, and spell almost any word you hear.",
+          "audio": "zählen"
+        },
+        {
+          "type": "text",
+          "title": "Final devoicing",
+          "body": "At the end of a word, b, d and g lose their voice: **-b → p, -d → t, -g → k**. *Verb* sounds like \"verp\", *Land* like \"lant\", *Tag* like \"tahk\".",
+          "examples": [
+            {
+              "de": "Verb",
+              "en": "verb"
+            },
+            {
+              "de": "Land",
+              "en": "country"
+            },
+            {
+              "de": "Tag",
+              "en": "day"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The two ch sounds",
+          "body": "After **a, o, u, au**: a throaty sound, like Scottish *loch* (*Buch, Nacht*). After other vowels and after consonants: a hissed sound with the tongue high (*ich, Bücher*). A final **-ig** sounds like \"-ich\": *billig, König*.",
+          "examples": [
+            {
+              "de": "Buch",
+              "en": "book"
+            },
+            {
+              "de": "Bücher",
+              "en": "books"
+            },
+            {
+              "de": "Nacht",
+              "en": "night"
+            },
+            {
+              "de": "Nächte",
+              "en": "nights"
+            },
+            {
+              "de": "billig",
+              "en": "cheap"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Vowel length",
+          "body": "**Long:** an h after the vowel (*Zahl*), a doubled vowel (*Tee, Boot*) or *ie* (*sieben*). **Short:** a double consonant (*Komma, bitte*). A single consonant between two vowels usually means long (*lesen*).",
+          "examples": [
+            {
+              "de": "Zahl",
+              "en": "number"
+            },
+            {
+              "de": "Tee",
+              "en": "tea"
+            },
+            {
+              "de": "sieben",
+              "en": "seven"
+            },
+            {
+              "de": "bitte",
+              "en": "please"
+            },
+            {
+              "de": "lesen",
+              "en": "to read"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Traps for English speakers",
+          "body": "**ei = \"eye\", ie = \"ee\"** (the reverse!). **w = v, v = f.** **z = ts.** **s + vowel = z.** **sp- / st-** at the start of a word = \"shp-\" / \"sht-\".",
+          "examples": [
+            {
+              "de": "zwei",
+              "en": "two"
+            },
+            {
+              "de": "sieben",
+              "en": "seven"
+            },
+            {
+              "de": "Wasser",
+              "en": "water"
+            },
+            {
+              "de": "Vater",
+              "en": "father"
+            },
+            {
+              "de": "Zoo",
+              "en": "zoo"
+            },
+            {
+              "de": "sehr",
+              "en": "very"
+            },
+            {
+              "de": "sprechen",
+              "en": "to speak"
+            },
+            {
+              "de": "stehen",
+              "en": "to stand"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Umlauts and \"oy\"",
+          "body": "**ä** sounds like the e in *bed*; **ö** is an \"ay\" with rounded lips; **ü** is an \"ee\" with rounded lips. **eu** and **äu** both sound like \"oy\" in *boy*.",
+          "examples": [
+            {
+              "de": "Käse",
+              "en": "cheese"
+            },
+            {
+              "de": "schön",
+              "en": "beautiful"
+            },
+            {
+              "de": "Tür",
+              "en": "door"
+            },
+            {
+              "de": "heute",
+              "en": "today"
+            },
+            {
+              "de": "Häuser",
+              "en": "houses"
+            }
+          ]
+        },
+        {
+          "type": "reference",
+          "ref": "soundRules",
+          "title": "All the sound rules",
+          "body": "Tap a rule to hear its example words."
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E10",
+            "E11",
+            "E08",
+            "E12"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "sound_words",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "How is the V in Vater pronounced?",
+          "options": [
+            "like English v",
+            "like English f",
+            "like English w"
+          ],
+          "answer": 1,
+          "explanation": "Like f. In native German words, v sounds like f: *Vater, vier, Vogel*.",
+          "audio": "Vater"
+        },
+        {
+          "type": "text",
+          "title": "Words that show the rules",
+          "body": "Each word here demonstrates a rule from *Letters & sounds*. Learn the meaning, and let the word remind you of its sound rule.",
+          "examples": [
+            {
+              "de": "Tag",
+              "en": "day"
+            },
+            {
+              "de": "Buch",
+              "en": "book"
+            },
+            {
+              "de": "sieben",
+              "en": "seven"
+            },
+            {
+              "de": "zwei",
+              "en": "two"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Verbs and small words",
+          "body": "Many of these are verbs (*lesen, fahren, sprechen*) and short everyday words (*ja, nein, danke, bitte*). You will conjugate the verbs in the verb topics.",
+          "examples": [
+            {
+              "de": "danke",
+              "en": "thank you"
+            },
+            {
+              "de": "bitte",
+              "en": "please"
+            },
+            {
+              "de": "ja",
+              "en": "yes"
+            },
+            {
+              "de": "nein",
+              "en": "no"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E07",
+            "E08"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "nouns_basics",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Which of these words are nouns?  haus · spielt · kind · schön · Tag",
+          "options": [
+            "haus, kind, Tag",
+            "spielt, schön",
+            "only Tag"
+          ],
+          "answer": 0,
+          "explanation": "*Haus, Kind* and *Tag* are nouns. German **capitalises every noun**, not just names: *das Haus, der Tag*."
+        },
+        {
+          "type": "text",
+          "title": "Three genders",
+          "body": "Every noun has a grammatical gender, shown by its article: **der** (masculine), **die** (feminine), **das** (neuter). Grammatical gender is often not \"real\" gender: a table is *der Tisch*. **Always learn the article with the noun.** The article is part of the word.",
+          "examples": [
+            {
+              "de": "der Mann",
+              "en": "the man"
+            },
+            {
+              "de": "die Frau",
+              "en": "the woman"
+            },
+            {
+              "de": "das Kind",
+              "en": "the child"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "In the plural, every noun takes die",
+          "columns": [
+            "Singular",
+            "Plural"
+          ],
+          "rows": [
+            [
+              "der Mann",
+              "die Männer"
+            ],
+            [
+              "die Frau",
+              "die Frauen"
+            ],
+            [
+              "das Kind",
+              "die Kinder"
+            ],
+            [
+              "der Baum",
+              "die Bäume"
+            ],
+            [
+              "der Lehrer",
+              "die Lehrer"
+            ]
+          ],
+          "audioColumns": [
+            0,
+            1
+          ],
+          "note": "The plural form varies (an ending, an umlaut, both or neither), so memorise it with the noun."
+        },
+        {
+          "type": "text",
+          "title": "Singular only, plural only",
+          "body": "Some nouns have **only a singular**: *das Obst* (fruit). English thinks of many fruits, German uses a singular noun with *ist*. Some have **only a plural**: *die Eltern* (parents), *die Ferien* (holidays), *die Leute* (people). Note *sind* in second position.",
+          "examples": [
+            {
+              "de": "Das Obst ist sehr lecker.",
+              "en": "(The) fruit is very tasty."
+            },
+            {
+              "de": "Die Ferien in Bulgarien sind kurz.",
+              "en": "The holidays in Bulgaria are short."
+            },
+            {
+              "de": "Meine Eltern sind sehr nett.",
+              "en": "My parents are very nice."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "When is der/die/das used?",
+          "body": "The definite article is used for things already known or mentioned, like English *the*.",
+          "examples": [
+            {
+              "de": "Der Elefant ist groß.",
+              "en": "The elephant is big."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Letters and numbers",
+          "body": "The word *Buchstabe* (letter) is masculine: **der** Buchstabe. But each letter is neuter: **das** A, **das** B. Digits and numbers used as nouns are feminine: **die** Eins, **die** Zwei.",
+          "examples": [
+            {
+              "de": "der Buchstabe",
+              "en": "the letter"
+            },
+            {
+              "de": "das A",
+              "en": "the letter A"
+            },
+            {
+              "de": "die Eins",
+              "en": "the (number) one"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E04",
+            "E05",
+            "E22",
+            "E06"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "gender_der",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Montag, Sommer, Abend: which article do they share?",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 0,
+          "explanation": "der. Days, months, seasons and times of day are der. Watch out: *die Nacht, die Woche*."
+        },
+        {
+          "type": "text",
+          "title": "Rules that point to der",
+          "body": "Male people and animals · days, months, seasons, times of day · compass directions · winds and precipitation · car brands and most mountains · alcoholic drinks, minerals and gemstones · the endings **-ig, -ich, -ling** · the foreign endings **-ant, -ent, -at, -ist, -eur, -loge**.",
+          "examples": [
+            {
+              "de": "der Vater",
+              "en": "the father"
+            },
+            {
+              "de": "der Montag",
+              "en": "Monday"
+            },
+            {
+              "de": "der Wind",
+              "en": "the wind"
+            },
+            {
+              "de": "der König",
+              "en": "the king"
+            },
+            {
+              "de": "der Student",
+              "en": "the student"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "How reliable is a rule?",
+          "body": "Some rules are always true, some almost always, some only usually. \"Many one-syllable nouns are der\" is only a **tendency**: *das Kind, die Frau, das Haus* are one syllable too. Each rule in Stufe says how reliable it is.",
+          "examples": [
+            {
+              "de": "der Tag",
+              "en": "the day"
+            },
+            {
+              "de": "der Kopf",
+              "en": "the head"
+            },
+            {
+              "de": "das Haus",
+              "en": "the house"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Exceptions to watch",
+          "body": "Time words are der, but *die Nacht, die Woche*. Winds are der, but *die Brise*. Alcohol is der, but *das Bier*. -at is der, but *das Quadrat*. And -e nouns are usually die, but male beings win: *der Junge, der Löwe*.",
+          "examples": [
+            {
+              "de": "die Nacht",
+              "en": "the night"
+            },
+            {
+              "de": "die Brise",
+              "en": "the breeze"
+            },
+            {
+              "de": "das Bier",
+              "en": "the beer"
+            },
+            {
+              "de": "der Junge",
+              "en": "the boy"
+            }
+          ]
+        },
+        {
+          "type": "reference",
+          "ref": "genderRules",
+          "title": "All der rules",
+          "gender": "masculine"
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E06",
+            "E04",
+            "E03",
+            "E24"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "gender_die",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Freiheit, Übung, Freundschaft: which article?",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 1,
+          "explanation": "die. The endings -ie, -heit, -keit, -ung, -schaft and -ei are always die."
+        },
+        {
+          "type": "text",
+          "title": "Rules that point to die",
+          "body": "Female people and animals · the ending **-in** (female forms) · most trees, flowers and fruits · numbers used as nouns · most two-syllable nouns in **-e** · the endings **-ie, -heit, -keit, -ung, -schaft, -ei**.",
+          "examples": [
+            {
+              "de": "die Mutter",
+              "en": "the mother"
+            },
+            {
+              "de": "die Lehrerin",
+              "en": "the (female) teacher"
+            },
+            {
+              "de": "die Rose",
+              "en": "the rose"
+            },
+            {
+              "de": "die Lampe",
+              "en": "the lamp"
+            },
+            {
+              "de": "die Freiheit",
+              "en": "freedom"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The -e rule",
+          "body": "About 90% of two-syllable nouns ending in **-e** are die: *die Lampe, die Katze*. Male beings win: *der Junge, der Löwe*. Other exceptions: *der Name, der Käse, der Buchstabe*.",
+          "examples": [
+            {
+              "de": "die Katze",
+              "en": "the cat"
+            },
+            {
+              "de": "der Löwe",
+              "en": "the lion"
+            },
+            {
+              "de": "der Name",
+              "en": "the name"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Fruit exceptions",
+          "body": "Most fruits are die (*die Kirsche, die Banane*), but *der Apfel* and *der Pfirsich* are der: the -ich rule wins.",
+          "examples": [
+            {
+              "de": "die Kirsche",
+              "en": "the cherry"
+            },
+            {
+              "de": "der Apfel",
+              "en": "the apple"
+            },
+            {
+              "de": "der Pfirsich",
+              "en": "the peach"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Numbers as nouns",
+          "body": "When a number is a noun (the digit, the bus line, the school grade), it is die: *die Eins, die Zwei, die Drei*.",
+          "examples": [
+            {
+              "de": "die Eins",
+              "en": "the (number) one"
+            },
+            {
+              "de": "die Zwölf",
+              "en": "the (number) twelve"
+            }
+          ]
+        },
+        {
+          "type": "reference",
+          "ref": "genderRules",
+          "title": "All die rules",
+          "gender": "feminine"
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E06",
+            "E04",
+            "E03"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "gender_das",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "das Kätzchen comes from die Katze. Why is it das?",
+          "options": [
+            "All animals are das",
+            "-chen makes every noun das",
+            "It is plural"
+          ],
+          "answer": 1,
+          "explanation": "Diminutives in -chen and -lein are always das, whatever the original gender. The vowel takes an umlaut where it can: *die Katze → das Kätzchen*."
+        },
+        {
+          "type": "text",
+          "title": "Rules that point to das",
+          "body": "Young beings · metals and elements · continents, cities, most countries · verbs and adjectives used as nouns · **-chen, -lein** · **-nis, -sal, -tum** · foreign **-ett, -ment, -um, -ma, -o** · names of letters.",
+          "examples": [
+            {
+              "de": "das Baby",
+              "en": "the baby"
+            },
+            {
+              "de": "das Eisen",
+              "en": "iron"
+            },
+            {
+              "de": "das Lesen",
+              "en": "reading"
+            },
+            {
+              "de": "das Ereignis",
+              "en": "the event"
+            },
+            {
+              "de": "das Museum",
+              "en": "the museum"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Nouns made from verbs and adjectives",
+          "body": "Put **das** in front and use a capital letter: *lesen → das Lesen*, *gut → das Gute*, *schön → das Schöne*. For reference only: *gut – besser – am besten*; *schön – schöner – am schönsten*.",
+          "examples": [
+            {
+              "de": "das Lesen",
+              "en": "reading"
+            },
+            {
+              "de": "das Gute",
+              "en": "the good (thing)"
+            },
+            {
+              "de": "das Schöne",
+              "en": "beauty"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Animal families",
+          "columns": [
+            "Umbrella",
+            "Male",
+            "Female",
+            "Young"
+          ],
+          "rows": [
+            [
+              "das Pferd",
+              "der Hengst",
+              "die Stute",
+              "das Fohlen"
+            ],
+            [
+              "das Huhn",
+              "der Hahn",
+              "die Henne",
+              "das Küken"
+            ],
+            [
+              "das Schwein",
+              "der Eber",
+              "die Sau",
+              "das Ferkel"
+            ]
+          ],
+          "audioColumns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "note": "The young are always das; the male and female forms follow natural gender."
+        },
+        {
+          "type": "text",
+          "title": "Diminutives",
+          "body": "Diminutives are **always das**, and the vowel takes an umlaut where it can.",
+          "examples": [
+            {
+              "de": "das Buch → das Büchlein",
+              "en": "book → little book"
+            },
+            {
+              "de": "die Katze → das Kätzchen",
+              "en": "cat → kitten"
+            }
+          ]
+        },
+        {
+          "type": "reference",
+          "ref": "genderRules",
+          "title": "All das rules",
+          "gender": "neuter"
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E06",
+            "E04",
+            "E23",
+            "E24"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "calendar",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "What comes after Mittwoch?",
+          "options": [
+            "Dienstag",
+            "Donnerstag",
+            "Freitag"
+          ],
+          "answer": 1,
+          "explanation": "Donnerstag (Thursday). All days, months and seasons are der.",
+          "revealAudio": "der Donnerstag"
+        },
+        {
+          "type": "table",
+          "title": "Days of the week",
+          "columns": [
+            "German",
+            "English"
+          ],
+          "rows": [
+            [
+              "der Montag",
+              "Monday"
+            ],
+            [
+              "der Dienstag",
+              "Tuesday"
+            ],
+            [
+              "der Mittwoch",
+              "Wednesday"
+            ],
+            [
+              "der Donnerstag",
+              "Thursday"
+            ],
+            [
+              "der Freitag",
+              "Friday"
+            ],
+            [
+              "der Samstag",
+              "Saturday"
+            ],
+            [
+              "der Sonntag",
+              "Sunday"
+            ]
+          ],
+          "audioColumns": [
+            0
+          ],
+          "note": "All der, plural -e. But: die Woche (week)."
+        },
+        {
+          "type": "table",
+          "title": "Months",
+          "columns": [
+            "German",
+            "English"
+          ],
+          "rows": [
+            [
+              "der Januar",
+              "January"
+            ],
+            [
+              "der Februar",
+              "February"
+            ],
+            [
+              "der März",
+              "March"
+            ],
+            [
+              "der April",
+              "April"
+            ],
+            [
+              "der Mai",
+              "May"
+            ],
+            [
+              "der Juni",
+              "June"
+            ],
+            [
+              "der Juli",
+              "July"
+            ],
+            [
+              "der August",
+              "August"
+            ],
+            [
+              "der September",
+              "September"
+            ],
+            [
+              "der Oktober",
+              "October"
+            ],
+            [
+              "der November",
+              "November"
+            ],
+            [
+              "der Dezember",
+              "December"
+            ]
+          ],
+          "audioColumns": [
+            0
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Seasons and times of day",
+          "columns": [
+            "German",
+            "English",
+            "Time"
+          ],
+          "rows": [
+            [
+              "der Frühling",
+              "spring",
+              ""
+            ],
+            [
+              "der Sommer",
+              "summer",
+              ""
+            ],
+            [
+              "der Herbst",
+              "autumn",
+              ""
+            ],
+            [
+              "der Winter",
+              "winter",
+              ""
+            ],
+            [
+              "der Morgen",
+              "morning",
+              "06–10"
+            ],
+            [
+              "der Vormittag",
+              "late morning",
+              "10–12"
+            ],
+            [
+              "der Mittag",
+              "midday",
+              "12–14"
+            ],
+            [
+              "der Nachmittag",
+              "afternoon",
+              "14–18"
+            ],
+            [
+              "der Abend",
+              "evening",
+              "18–22"
+            ],
+            [
+              "die Nacht",
+              "night",
+              "22–06"
+            ]
+          ],
+          "audioColumns": [
+            0
+          ],
+          "note": "die Nacht is the exception."
+        },
+        {
+          "type": "text",
+          "title": "Fixed chunks",
+          "body": "*Am Montag* = \"on Monday\", *im Januar* = \"in January\". Learn them as fixed chunks; why it is *am* and *im* comes in a later unit.",
+          "examples": [
+            {
+              "de": "Heute ist Montag.",
+              "en": "Today is Monday."
+            },
+            {
+              "de": "Im Winter ist es kalt.",
+              "en": "In winter it's cold."
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E20",
+            "E03",
+            "E04",
+            "E07"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "compass_weather",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Norden, Süden, Osten, Westen: which article?",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 0,
+          "explanation": "der. All compass directions are der."
+        },
+        {
+          "type": "text",
+          "title": "The compass",
+          "body": "All eight directions are **der**. The in-between points combine two: *Nord + Osten = Nordosten*.",
+          "examples": [
+            {
+              "de": "der Norden",
+              "en": "north"
+            },
+            {
+              "de": "der Osten",
+              "en": "east"
+            },
+            {
+              "de": "der Süden",
+              "en": "south"
+            },
+            {
+              "de": "der Westen",
+              "en": "west"
+            },
+            {
+              "de": "der Nordosten",
+              "en": "northeast"
+            },
+            {
+              "de": "der Südwesten",
+              "en": "southwest"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Weather",
+          "body": "Winds and precipitation are usually **der**: *der Wind, der Regen, der Schnee, der Hagel*. The exception: *die Brise* (breeze).",
+          "examples": [
+            {
+              "de": "der Wind",
+              "en": "wind"
+            },
+            {
+              "de": "der Regen",
+              "en": "rain"
+            },
+            {
+              "de": "der Schnee",
+              "en": "snow"
+            },
+            {
+              "de": "die Brise",
+              "en": "breeze"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E21",
+            "E04",
+            "E06",
+            "E03"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "countries",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Deutschland, Österreich, Bulgarien: which gender are they?",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 2,
+          "explanation": "das. But you rarely see it: countries, continents and cities are usually used without the article."
+        },
+        {
+          "type": "text",
+          "title": "Countries without an article",
+          "body": "Most countries, continents and cities are **das**, but you use them without the article.",
+          "examples": [
+            {
+              "de": "Ich komme aus Deutschland.",
+              "en": "I'm from Germany."
+            },
+            {
+              "de": "Ich komme aus Bulgarien.",
+              "en": "I'm from Bulgaria."
+            },
+            {
+              "de": "Ich komme aus Sofia.",
+              "en": "I'm from Sofia."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Countries with an article",
+          "body": "A few always take their article: *die Schweiz, die Türkei*, the plurals *die USA, die Niederlande*, and *der Iran, der Irak*. The continent *die Antarktis* is an exception too.",
+          "examples": [
+            {
+              "de": "die Schweiz",
+              "en": "Switzerland"
+            },
+            {
+              "de": "die Türkei",
+              "en": "Turkey"
+            },
+            {
+              "de": "die USA",
+              "en": "the USA"
+            },
+            {
+              "de": "der Iran",
+              "en": "Iran"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why \"aus der Schweiz\"?",
+          "body": "After *aus*, die → **der**, plural die → **den** (+n), der → **dem**. That is the dative case, coming in a later unit. For now, learn these as fixed phrases.",
+          "examples": [
+            {
+              "de": "Ich komme aus der Schweiz.",
+              "en": "I'm from Switzerland."
+            },
+            {
+              "de": "Ich komme aus den USA.",
+              "en": "I'm from the USA."
+            },
+            {
+              "de": "Ich komme aus dem Iran.",
+              "en": "I'm from Iran."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "DACH",
+          "body": "The **DACH** countries: **D**eutschland, **A**ustria (Österreich), **C**onfoederatio Helvetica (die Schweiz). Where are you from? *Woher kommst du? / Woher kommen Sie?*",
+          "examples": [
+            {
+              "de": "Woher kommst du?",
+              "en": "Where are you from? (informal)"
+            },
+            {
+              "de": "Woher kommen Sie?",
+              "en": "Where are you from? (formal)"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E25",
+            "E06",
+            "E04"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "pronouns",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Der Computer ist neu. → ___ ist neu.",
+          "options": [
+            "Er",
+            "Sie",
+            "Es"
+          ],
+          "answer": 0,
+          "explanation": "Er. German pronouns follow grammatical gender: der → er, die → sie, das → es, even for things. English says \"it\"; German says he/she/it by the article.",
+          "revealAudio": "Er ist neu."
+        },
+        {
+          "type": "table",
+          "title": "Personal pronouns",
+          "columns": [
+            "Person",
+            "Singular",
+            "Plural"
+          ],
+          "rows": [
+            [
+              "1st",
+              "ich (I)",
+              "wir (we)"
+            ],
+            [
+              "2nd",
+              "du (you, informal)",
+              "ihr (you all, informal)"
+            ],
+            [
+              "3rd",
+              "er (he/it) · sie (she/it) · es (it)",
+              "sie (they)"
+            ],
+            [
+              "Formal",
+              "Sie (you, formal; one or several people)",
+              ""
+            ]
+          ],
+          "note": "er for der-words, sie for die-words, es for das-words. Sie (formal) is always capitalised."
+        },
+        {
+          "type": "text",
+          "title": "The three sie",
+          "body": "*sie* + a singular verb = **she**: *sie kommt*. *sie* + a plural verb = **they**: *sie kommen*. *Sie* (capital) + a plural verb = **you (formal)**: *Sie kommen*. The verb ending and the capital letter tell you which one it is.",
+          "examples": [
+            {
+              "de": "sie kommt",
+              "en": "she comes"
+            },
+            {
+              "de": "sie kommen",
+              "en": "they come"
+            },
+            {
+              "de": "Sie kommen",
+              "en": "you (formal) come"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Formal Sie for several people",
+          "body": "Formal *Sie* works for one person or several.",
+          "examples": [
+            {
+              "de": "Frau Schumacher ist sehr schön.",
+              "en": "Mrs Schumacher is very beautiful."
+            },
+            {
+              "de": "Herr Schumacher ist sehr talentiert.",
+              "en": "Mr Schumacher is very talented."
+            },
+            {
+              "de": "Sie sind ein schönes Paar.",
+              "en": "They make a beautiful couple."
+            },
+            {
+              "de": "Können Sie bitte das Foto unterschreiben?",
+              "en": "Could you (formal, both) please sign the photo?"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E17",
+            "E18",
+            "E19"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "du_sie",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "You meet your new teacher. du or Sie?",
+          "options": [
+            "du",
+            "Sie"
+          ],
+          "answer": 1,
+          "explanation": "Sie. Teachers, officials, shop staff and adults you do not know get Sie. When unsure, use Sie."
+        },
+        {
+          "type": "text",
+          "title": "du or Sie?",
+          "body": "**du** for friends, family, children, classmates, and anyone who offers it (*Wir können uns duzen*). **Sie** for adults you do not know, teachers, officials, shop staff and professional settings. **ihr** = \"you all\", informal. When unsure, use **Sie**.",
+          "examples": [
+            {
+              "de": "Wie heißt du?",
+              "en": "What's your name? (informal)"
+            },
+            {
+              "de": "Wie heißen Sie?",
+              "en": "What's your name? (formal)"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Informal and formal",
+          "columns": [
+            "Informal (du)",
+            "Formal (Sie)",
+            "English"
+          ],
+          "rows": [
+            [
+              "Hallo, Max!",
+              "Guten Tag, Herr Weber!",
+              "Hi! / Good day!"
+            ],
+            [
+              "Tschüs!",
+              "Auf Wiedersehen!",
+              "Bye! / Goodbye!"
+            ],
+            [
+              "Wie heißt du?",
+              "Wie heißen Sie?",
+              "What's your name?"
+            ],
+            [
+              "Woher kommst du?",
+              "Woher kommen Sie?",
+              "Where are you from?"
+            ],
+            [
+              "Wie geht es dir?",
+              "Wie geht es Ihnen?",
+              "How are you?"
+            ]
+          ],
+          "audioColumns": [
+            0,
+            1
+          ],
+          "note": "Wie geht's? is the short, informal version of Wie geht es dir?"
+        },
+        {
+          "type": "table",
+          "title": "Answers to Wie geht's?, best to worst",
+          "columns": [
+            "German",
+            "English"
+          ],
+          "rows": [
+            [
+              "Sehr gut, danke!",
+              "Very well, thanks!"
+            ],
+            [
+              "Gut, danke!",
+              "Good, thanks!"
+            ],
+            [
+              "Auch gut!",
+              "Good too! (reply to \"…und dir?\")"
+            ],
+            [
+              "Es geht.",
+              "So-so."
+            ],
+            [
+              "Nicht so gut.",
+              "Not so good."
+            ]
+          ],
+          "audioColumns": [
+            0
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E19",
+            "E18"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "verbs_regular",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "ich lerne, du lernst, er lernt. What do you think wir gets?",
+          "options": [
+            "wir lernt",
+            "wir lernen",
+            "wir lernst"
+          ],
+          "answer": 1,
+          "explanation": "wir lernen: wir looks like the infinitive.",
+          "revealAudio": "wir lernen"
+        },
+        {
+          "type": "table",
+          "title": "Endings",
+          "columns": [
+            "Person",
+            "Ending",
+            "lernen (to learn)",
+            "wohnen (to live)"
+          ],
+          "rows": [
+            [
+              "ich",
+              "-e",
+              "lerne",
+              "wohne"
+            ],
+            [
+              "du",
+              "-st",
+              "lernst",
+              "wohnst"
+            ],
+            [
+              "er / sie / es",
+              "-t",
+              "lernt",
+              "wohnt"
+            ],
+            [
+              "wir",
+              "-en",
+              "lernen",
+              "wohnen"
+            ],
+            [
+              "ihr",
+              "-t",
+              "lernt",
+              "wohnt"
+            ],
+            [
+              "sie / Sie",
+              "-en",
+              "lernen",
+              "wohnen"
+            ]
+          ],
+          "audioColumns": [
+            2,
+            3
+          ],
+          "note": "Infinitive = stem + -en: lern|en, wohn|en. The endings go on the stem."
+        },
+        {
+          "type": "text",
+          "title": "Memory hook",
+          "body": "*wir*, *sie* and *Sie* always look like the infinitive. *er* and *ihr* both end in **-t**.",
+          "examples": [
+            {
+              "de": "wir lernen",
+              "en": "we learn"
+            },
+            {
+              "de": "ihr lernt",
+              "en": "you (all) learn"
+            },
+            {
+              "de": "er lernt",
+              "en": "he learns"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "One present tense",
+          "body": "German has **one** present tense. *Ich lerne* = \"I learn\" **and** \"I am learning\". There is no -ing form.",
+          "examples": [
+            {
+              "de": "Ich lerne Deutsch.",
+              "en": "I am learning German."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The verb comes second",
+          "body": "In a statement, the conjugated verb is **always element #2**. In a yes/no question it comes **first**. In a W-question it comes after the W-word.",
+          "examples": [
+            {
+              "de": "Ich lerne Deutsch.",
+              "en": "I am learning German."
+            },
+            {
+              "de": "Heute lerne ich Deutsch.",
+              "en": "Today I am learning German."
+            },
+            {
+              "de": "Die Ferien in Bulgarien sind kurz.",
+              "en": "The holidays in Bulgaria are short."
+            },
+            {
+              "de": "Sprichst du Deutsch?",
+              "en": "Do you speak German?"
+            },
+            {
+              "de": "Woher kommst du?",
+              "en": "Where are you from?"
+            }
+          ]
+        },
+        {
+          "type": "verbTable",
+          "title": "Six regular verbs",
+          "verbIds": [
+            "verb-kommen",
+            "verb-wohnen",
+            "verb-leben",
+            "verb-hoeren",
+            "verb-spielen",
+            "verb-singen"
+          ],
+          "note": "The present tense of regular verbs is fully predictable."
+        },
+        {
+          "type": "reference",
+          "ref": "verbList",
+          "title": "Regular verbs in this unit",
+          "ids": [
+            "verb-lernen",
+            "verb-wohnen",
+            "verb-kommen",
+            "verb-leben",
+            "verb-hoeren",
+            "verb-spielen",
+            "verb-singen",
+            "verb-machen",
+            "verb-kochen",
+            "verb-sagen",
+            "verb-zahlen",
+            "verb-zaehlen",
+            "verb-kennen",
+            "verb-erzaehlen",
+            "verb-stehen",
+            "verb-schwimmen"
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E13",
+            "E14",
+            "E26",
+            "E27",
+            "E07",
+            "E16"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "verbs_special_stems",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "heißen → du ___?",
+          "options": [
+            "heißst",
+            "heißt",
+            "heißest"
+          ],
+          "answer": 1,
+          "explanation": "du heißt. The stem already ends in ß, so du adds only -t.",
+          "revealAudio": "du heißt"
+        },
+        {
+          "type": "text",
+          "title": "Why these rules exist",
+          "body": "They make the verbs **easier to pronounce**, which makes them easier to remember. Learn them by doing lots of exercises, not by memorising. First decide which group a verb is in, then produce the form."
+        },
+        {
+          "type": "verbTable",
+          "title": "Stem ends in -s, -ß, -z, -tz",
+          "verbIds": [
+            "verb-heissen",
+            "verb-tanzen",
+            "verb-reisen"
+          ],
+          "body": "In the du form, add only **-t** (not -st), so **du = er form**."
+        },
+        {
+          "type": "verbTable",
+          "title": "Stem ends in -t, -d, or consonant + m/n",
+          "verbIds": [
+            "verb-bilden",
+            "verb-zeichnen"
+          ],
+          "body": "Add **-e-** before the ending in **du, er/sie/es and ihr**, because *du bildst* cannot be pronounced. *zeichn-* counts (ch is a consonant sound). But *lernen → du lernst* (rn) and *wohnen → du wohnst* (hn after a vowel) do not."
+        },
+        {
+          "type": "verbTable",
+          "title": "Infinitive ends in -eln",
+          "verbIds": [
+            "verb-bummeln",
+            "verb-sammeln",
+            "verb-klingeln",
+            "verb-laecheln"
+          ],
+          "body": "The ich form drops the -e- of the stem: **ich bummle**. Every other form is regular on the stem -el-, and wir/sie/Sie take just **-n**: *wir bummeln*."
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E15",
+            "E14",
+            "E13",
+            "E16",
+            "E27"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "verbs_vowel_change",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "fahren → du ___?",
+          "options": [
+            "fahrst",
+            "fährst",
+            "fährest"
+          ],
+          "answer": 1,
+          "explanation": "du fährst: a → ä in the du and er/sie/es forms.",
+          "revealAudio": "du fährst"
+        },
+        {
+          "type": "text",
+          "title": "The key point",
+          "body": "The stem vowel changes **only in du and er/sie/es**. *ich, wir, ihr, sie/Sie* keep the infinitive vowel. The typical mistakes are *ihr fährt* and *ich fähre*.",
+          "examples": [
+            {
+              "de": "du fährst",
+              "en": "you drive"
+            },
+            {
+              "de": "er fährt",
+              "en": "he drives"
+            },
+            {
+              "de": "ihr fahrt",
+              "en": "you (all) drive"
+            }
+          ]
+        },
+        {
+          "type": "verbTable",
+          "title": "a → ä (and au → äu)",
+          "verbIds": [
+            "verb-schlafen",
+            "verb-fahren",
+            "verb-waschen",
+            "verb-gefallen",
+            "verb-braten",
+            "verb-backen",
+            "verb-laufen"
+          ],
+          "note": "braten: du brätst, er brät (no ending), ihr bratet. backen: bäckst/backst both accepted. gefallen is used as \"Das gefällt mir.\" (I like that.)"
+        },
+        {
+          "type": "verbTable",
+          "title": "e → i",
+          "verbIds": [
+            "verb-sprechen",
+            "verb-helfen",
+            "verb-nehmen",
+            "verb-geben",
+            "verb-essen",
+            "verb-vergessen",
+            "verb-treffen"
+          ],
+          "note": "nehmen changes its consonants too: nimmst, nimmt. essen/vergessen: stem in -ss, so du isst. Careful: du isst (eat) sounds like er ist (is)."
+        },
+        {
+          "type": "verbTable",
+          "title": "e → ie",
+          "verbIds": [
+            "verb-lesen",
+            "verb-sehen"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "sprechen in use",
+          "body": "Sentences from the handout.",
+          "examples": [
+            {
+              "de": "Wir sprechen schon gut Deutsch.",
+              "en": "We already speak German well."
+            },
+            {
+              "de": "Wer spricht jetzt?",
+              "en": "Who is speaking now?"
+            },
+            {
+              "de": "Sprecht ihr eine Fremdsprache?",
+              "en": "Do you (all) speak a foreign language?"
+            },
+            {
+              "de": "Sprichst du Deutsch?",
+              "en": "Do you speak German?"
+            },
+            {
+              "de": "Ihre Tochter spricht schon gut.",
+              "en": "Your (formal) daughter already speaks well."
+            },
+            {
+              "de": "Sprechen Sie bitte lauter!",
+              "en": "Please speak louder!"
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E15",
+            "E14",
+            "E13",
+            "E16",
+            "E07",
+            "E27"
+          ]
+        }
+      ]
+    },
+    {
+      "topicId": "verbs_irregular",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "sein (to be): ich ___?",
+          "options": [
+            "sein",
+            "bin",
+            "ist"
+          ],
+          "answer": 1,
+          "explanation": "ich bin. sein, haben and wissen do not follow the patterns, so learn their tables by heart.",
+          "revealAudio": "ich bin"
+        },
+        {
+          "type": "verbTable",
+          "title": "sein, haben, wissen",
+          "verbIds": [
+            "verb-sein",
+            "verb-haben",
+            "verb-wissen"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "wissen or kennen?",
+          "body": "*wissen* = to know a **fact**. *kennen* = to know a **person or place**.",
+          "examples": [
+            {
+              "de": "Ich weiß es.",
+              "en": "I know it."
+            },
+            {
+              "de": "Ich kenne Berlin.",
+              "en": "I know Berlin."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Watch out",
+          "body": "*ich weiß* and *er weiß* have **no ending**. *seid* (you all are) and *seit* (since) sound the same but are spelled differently.",
+          "examples": [
+            {
+              "de": "ich weiß",
+              "en": "I know"
+            },
+            {
+              "de": "er weiß",
+              "en": "he knows"
+            },
+            {
+              "de": "ihr seid",
+              "en": "you (all) are"
+            }
+          ]
+        },
+        {
+          "type": "verbTable",
+          "title": "Preview: möchten, müssen",
+          "verbIds": [
+            "verb-moechten",
+            "verb-muessen"
+          ],
+          "body": "For now, learn only what they mean. Their conjugation comes in a later unit."
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E13",
+            "E14",
+            "E27",
+            "E18"
+          ]
+        }
+      ]
+    }
+  ]
+}
