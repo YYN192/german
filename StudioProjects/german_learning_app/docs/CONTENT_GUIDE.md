@@ -61,6 +61,7 @@ loader merges them all:
 | `animalFamilies` | E24 families |
 | `spellingWords` | Words for the spelling dictation (E08) |
 | `timeBands` | Part-of-day bands (E20) |
+| `compassPoints` | The eight direction noun ids, clockwise from north (E21) |
 
 ## 2. Items
 
@@ -227,7 +228,13 @@ Link each entry to a `verbId` + `person`, a `nounId` or a `phraseId`.
 "animalFamilies": [ { "id": "family-pferd", "umbrellaId": "noun-pferd", "maleId": "noun-hengst",
                       "femaleId": "noun-stute", "youngId": "noun-fohlen" } ]
 "timeBands": [ { "fromHour": 6, "toHour": 10, "itemId": "noun-morgen" } ]
+"compassPoints": [ "noun-norden", "noun-nordosten", "noun-osten", "noun-suedosten",
+                   "noun-sueden", "noun-suedwesten", "noun-westen", "noun-nordwesten" ]
 ```
+
+The learner's own cards (Library → ＋ My card) use the same item shape
+(`noun` or `freeCard`, `topicIds: ["my_cards"]`, `userMade: true`) but live
+in the database table `user_items`, not in these files.
 
 ## 4. Guides
 

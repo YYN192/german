@@ -1,63 +1,127 @@
 # Handoff
 
 A future session should be able to continue from this file alone. The full
-brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
+brief is in `docs/BRIEF.md`; deviations and judgement calls are in
+`docs/DECISIONS.md`; the research table is in `docs/RESEARCH.md`; how to
+add content (Lesson 2 and later) is in `docs/CONTENT_GUIDE.md`.
 
 ## Status
 
-- **Done:** M0 (skeleton), M1 content layer: every §9 list is in
-  `assets/content/lesson01/*.json`, parsed into domain entities
-  (`lib/features/content/`), with `predictPresent`, the plural-pattern
-  checker, the §8.4 integrity test and a §9 coverage test.
-- **Done:** M2 SRS core (`lib/features/srs/`): facets, `StudyCard`, the
-  FSRS adapter (the only `package:fsrs` import), `FacetUnlocker`, drift
-  `StudyRepository`, use cases, leeches; 30-day simulation test.
-- **Done:** M3 session engine: the §4.6 evaluator, ladder picker, generators,
-  session builder, `SessionBloc` (sequential answers, commit on Continue,
-  retry queue, override, leech sheet), session UI with feedback panel and
-  umlaut row, Today, Learn (course, topic, guide), Settings (without backup
-  and reminder yet). E01–E05, E05b, E07 done.
-- **Done:** M4 audio. TTS/STT services, speech cubit, E08, E08b, E09,
-  E10, E10b, E11, E12 generators + widgets, and the Sound lab (Library →
-  Sound lab: 20 minimal-pair trials, per-contrast results, alphabet
-  speller).
-- **Done:** M5 grammar exercises. E06, E13–E27 entities
-  (`exercises_grammar.dart`), generators (`grammar_generators.dart`),
-  grading (`grammar_evaluator.dart`), widgets (`grammar_exercises.dart`,
-  `sentence_exercises.dart`), topic extras (transfer nouns/verbs,
-  builder → translate pairs), article-sprint chains. Tests: every card ×
-  stage × ladder plan round-trips (right answer Correct, wrong answer not);
-  every M5 type has a UI widget test; every topic runs as a topic session
-  from a fresh install (`topic_sessions_test.dart`).
-- **Done:** M6. Library (search/filters, word detail with memory hook,
-  FSRS stats and pause switch, Tables, Sound lab), Progress (charts and
-  lists), Settings → Your data (export via share sheet or save dialog,
-  validated import with a summary, double-confirmed reset) and the daily
-  reminder. Backup round-trip tests prove identical due dates after import
-  (M6 acceptance). A `ProgressChanges` signal refreshes the tabs after a
-  session, import or reset.
-- **Next:** M7: user-made cards (＋ My card, `user_items`), leech flow
-  polish, accessibility pass, app icon, RESEARCH.md, integration test,
-  release instructions. The M1 "debug screen with counts per topic and
-  kind" is at Settings → Debug → Content counts (debug builds only).
-- **Content generator:** the JSON was generated once from the §9 tables by a
-  throwaway script; the JSON files are now the source of truth. Edit them
-  directly (see `docs/CONTENT_GUIDE.md`).
+All milestones M0–M7 are implemented. Everything that can be checked
+without an Android device is checked: `dart format` clean, `flutter
+analyze` 0 issues, `flutter test` all green (367 tests: unit, bloc,
+widget, app-level flows, accessibility, and the §11 smoke scenario run
+headless).
 
-## How to work on the project
+| Milestone | What | Proof in the repo |
+|---|---|---|
+| M0 | Skeleton, theme, routing, DI | `lib/app/` |
+| M1 | All §9 content as JSON, entities, parser | `test/content/` (integrity §8.4 + §9 coverage) |
+| M2 | FSRS core, facets, unlocker, drift | `test/features/srs/` (incl. 30-day simulation) |
+| M3 | Session engine, E01–E05, E05b, E07 | `test/features/practice/session_*`, `app_flow_test` |
+| M4 | TTS/STT, E08–E12, Sound lab | `speech_availability_cubit_test`, `library_test` |
+| M5 | E06, E13–E27, topic extras, article sprint | `grammar_exercises_test` (every card × stage × plan), `grammar_widgets_test`, `topic_sessions_test` (every topic) |
+| M6 | Library, Progress, Settings, Backup, reminder | `backup_test` (identical due dates after import), `settings_flow_test`, `library_flow_test`, `progress_test` |
+| M7 | My cards, leech flow, a11y, icon, docs, smoke test | `user_cards_test`, `leech_flow_test`, `accessibility_test`, `smoke_test`, `integration_test/app_smoke_test.dart` |
+
+### Not verifiable in the cloud container (do these on the Mac)
+
+The container has no Android SDK (`dl.google.com` is blocked) and no KVM,
+so no APK build and no emulator. Still to do on a real machine:
+
+1. `flutter build apk --release` and the permission check below.
+2. `flutter test integration_test/app_smoke_test.dart` on the emulator.
+3. Performance: a smooth (60 fps) session screen and startup under 1.5 s
+   on the emulator (`flutter run --profile`, DevTools timeline).
+4. Real TTS voices and speech recognition (the tests use fakes).
+
+## Build, run and release (on the Mac)
 
 ```bash
 cd StudioProjects/german_learning_app
 flutter pub get
-dart run build_runner build     # only after editing lib/db/app_database.dart
-dart format --set-exit-if-changed lib test
-flutter analyze                  # must report 0 issues
-flutter test
+flutter emulators --launch <avd_id>      # or start one in Android Studio
+flutter run                              # debug
+flutter test integration_test/app_smoke_test.dart
+
+flutter build apk --release
+# → build/app/outputs/flutter-apk/app-release.apk
+
+# Offline check (§13): the list must NOT contain android.permission.INTERNET
+~/Library/Android/sdk/build-tools/<version>/aapt2 dump permissions \
+  build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Known issues / gotchas
+`android/app/src/release/AndroidManifest.xml` removes INTERNET even if a
+plugin declares it; debug and profile builds keep it for hot reload. The
+release build is signed with the debug key (fine for sideloading; add a
+real signing config before any store upload).
 
-- The cloud build container has no Android SDK (`dl.google.com` is blocked by
-  its network policy). APK builds and emulator runs must happen on the Mac.
-- `lib/db/app_database.g.dart` is generated and committed; regenerate it after
-  any table change.
+**Sideloading on the Xiaomi:** either `adb install -r app-release.apk`
+with USB debugging and "Install via USB" enabled (Developer options), or
+copy the APK to the phone and open it in the file manager (allow "Install
+unknown apps" for that app when asked).
+
+## What to test by hand on the phone
+
+1. **German voice:** Settings → System → Languages → Text-to-speech →
+   Google Speech Services → install German (ideally several voices).
+   Without one, Today shows a banner and the app still works silently.
+2. **Microphone:** the first "Say it" asks for permission; for offline
+   recognition install German in the Google app's offline speech settings.
+   Refusing hides the speaking steps; nothing else changes.
+3. **One full session:** Today → Start session → intros → answers →
+   summary; then Progress, a word in the Library, and Settings → Export
+   backup → Import it again.
+4. **Reminder:** Settings → Daily reminder (asks for the notification
+   permission on Android 13+).
+
+## How to work on the project
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs  # after DB changes
+dart format --set-exit-if-changed lib test integration_test
+flutter analyze                 # must report 0 issues
+flutter test                    # all green
+python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
+```
+
+## Map of the code
+
+- `lib/app/`: DI (`di.dart`), bootstrap, router, shell, `StufeApp`.
+- `lib/core/`: Result, Rng, Clock, text normalisation/diff/tokens, theme
+  tokens, shared widgets (gender badge, umlaut row, markup), and the
+  `ProgressChanges` signal.
+- `lib/features/content/`: JSON parser, entities, `Curriculum`, the
+  conjugation rule engine, user cards (`user_card.dart`).
+- `lib/features/srs/`: facets, `StudyCard`, the FSRS adapter (the only
+  `package:fsrs` import), unlocker, drift repository.
+- `lib/features/practice/`: exercises (sealed, three files), generators,
+  evaluators (vocabulary/typed/grammar), ladder picker, session builder,
+  `SessionBloc`, exercise widgets, feedback panel.
+- `lib/features/{today,learn,library,progress,settings,backup,speech}/`:
+  the screens and their cubits.
+- Tests mirror `lib/`; shared helpers are in `test/helpers/` (`setUpApp`,
+  fakes, `pumpUntil`, the session driver and the smoke scenario).
+
+## Gotchas
+
+- `lib/db/app_database.g.dart` is generated and committed.
+- In widget tests, real file or DB I/O must run inside `tester.runAsync`
+  (or in `setUpAll`); otherwise it never completes under the fake clock.
+- `find.byType(Scrollable).first` is the Library list behind a pushed
+  page; use `.last` for the pushed page.
+- Answers are saved on **Continue**, not on Check; leech prompts and FSRS
+  updates happen then.
+- App sessions use an unseeded `Rng`; tests that need determinism build
+  generators with a seeded one.
+
+## Next steps (most valuable first)
+
+1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
+   changes are needed for nouns, verbs, phrases and guides).
+2. **The accusative** (den/einen): a new facet with cloze and translation
+   items; the error bank (E16) fits it naturally.
+3. **Perfekt** (haben/sein + Partizip II): principal parts are already in
+   the verb data (`principalParts`), so a new E14-style form facet is small.
