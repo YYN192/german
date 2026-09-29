@@ -353,3 +353,17 @@ police officers").
   (`TimeZone.getDefault()`) through the app's method channel; UTC is the
   fallback. The reminder is re-registered at every start while enabled.
   Wording: "Your German practice is ready whenever you are." No streaks.
+- **Library search** folds umlauts (ä = ae, ß = ss), ignores case and
+  punctuation, and matches German and English. German prefix matches come
+  first, then German substrings, then English. Transfer-only nouns and
+  verbs are not listed (they are for E06/E15 only); letters and sound rules
+  live in Tables instead of the Words list.
+- **Library filters** sit in a bottom sheet (lesson only when the course
+  has more than one), shown as removable chips. "Study state" can be not
+  started, learning, in review, mastered, paused or leeches.
+- **Pausing a card** in the word screen suspends it and keeps its schedule;
+  switching it back on resumes where it was (overdue cards come first).
+- **Sound lab** trials use every pair once in random order before any
+  repeats, logged as `soundlab` sessions with card-less attempts, so they
+  never reach FSRS. The alphabet speller ignores spaces and hyphens and
+  refuses characters without a German letter name.

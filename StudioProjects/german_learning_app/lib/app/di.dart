@@ -17,6 +17,9 @@ import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/repositories/content_repository.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
+import 'package:stufe/features/library/presentation/cubit/library_cubit.dart';
+import 'package:stufe/features/library/presentation/cubit/sound_lab_cubit.dart';
+import 'package:stufe/features/library/presentation/cubit/word_detail_cubit.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
 import 'package:stufe/features/practice/domain/services/exercise_picker.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
@@ -171,6 +174,34 @@ Future<void> configureDependencies({
       changes: sl<ProgressChanges>().stream,
     ),
   );
+
+  // Library
+  sl
+    ..registerFactory(
+      () => LibraryCubit(
+        repo: sl(),
+        curriculum: sl(),
+        changes: sl<ProgressChanges>().stream,
+      ),
+    )
+    ..registerFactoryParam<WordDetailCubit, String, void>(
+      (itemId, _) => WordDetailCubit(
+        itemId: itemId,
+        repo: sl(),
+        curriculum: sl(),
+        unlocker: sl(),
+        clock: sl(),
+        changes: sl(),
+      ),
+    )
+    ..registerFactory(
+      () => SoundLabCubit(
+        curriculum: sl(),
+        repo: sl(),
+        clock: sl(),
+        newId: () => sl<Uuid>().v4(),
+      ),
+    );
 
   // Progress
   sl.registerFactory(

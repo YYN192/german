@@ -1,0 +1,158 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:stufe/app/app.dart';
+import 'package:stufe/app/di.dart';
+import 'package:stufe/features/practice/presentation/exercises/common.dart';
+import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+
+import '../helpers/fakes.dart';
+import '../helpers/pump.dart';
+
+Future<TestApp> openLibrary(
+  WidgetTester tester, {
+  Size size = const Size(390, 844),
+  double textScale = 1,
+}) async {
+  tester.view.physicalSize = size * tester.view.devicePixelRatio;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  final app = (await tester.runAsync(setUpApp))!;
+  await tester.pumpWidget(const StufeApp());
+  await pumpUntil(tester, find.text('Start session').last);
+  await tester.tap(find.byIcon(Icons.menu_book_outlined).last);
+  await pumpUntil(tester, find.textContaining('entries'));
+  return app;
+}
+
+void main() {
+  testWidgets('Given the Library, when the learner searches, opens a word '
+      'and saves a memory hook, then it is stored', (tester) async {
+    await openLibrary(tester);
+    await tester.enterText(find.byType(TextField), 'Kind');
+    await tester.pump();
+    await tester.tap(find.text('Kind').last);
+    await pumpUntil(tester, find.text('Your memory hook'));
+    expect(find.text('das Kind'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.textContaining('Not studied yet'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Your memory hook'),
+      'A KIND child',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Save hook'));
+    await pumpUntil(tester, find.text('Saved.'));
+    final hooks = await tester.runAsync(
+      () => sl<StudyRepository>().mnemonics(),
+    );
+    expect(hooks!.requireValue['noun-kind'], 'A KIND child');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Given the filters sheet, when "der" is chosen, then only der '
+      'nouns are listed and the chip can remove it', (tester) async {
+    await openLibrary(tester);
+    await tester.tap(find.text('Filters'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'der'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'der'));
+    await tester.pump();
+    await tester.ensureVisible(find.textContaining('Show '));
+    await tester.tap(find.textContaining('Show '));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'der'), findsOneWidget);
+    expect(find.text('Kind'), findsNothing);
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(InputChip, 'der'),
+        matching: find.byIcon(Icons.clear),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'der'), findsNothing);
+  });
+
+  testWidgets('Given Tables and the Sound lab, when opened, then letters '
+      'play, and a minimal-pair trial can be answered', (tester) async {
+    final app = await openLibrary(tester);
+    await tester.tap(find.text('Tables'));
+    await pumpUntil(tester, find.text('Alphabet'));
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^A: ')).first);
+    await tester.pump();
+    expect(app.tts.spoken, isNotEmpty);
+    for (final tab in ['Sounds', 'Verbs', 'Pronouns']) {
+      await tester.tap(find.text(tab));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: tab);
+    }
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Sound lab'));
+    await pumpUntil(tester, find.text('Alphabet speller'));
+    await tester.enterText(find.byType(TextField), 'Haus');
+    await tester.tap(find.byTooltip('Spell it'));
+    await tester.pump();
+    expect(find.textContaining('Ha – A – U'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+
+    await tester.tap(find.text('Start'));
+    await pumpUntil(tester, find.text('Which word did you hear?'));
+    await tester.tap(find.byType(ChoiceButton).first);
+    await pumpUntil(tester, find.text('Next'));
+    await tester.tap(find.text('Next'));
+    await pumpUntil(tester, find.text('Which word did you hear?'));
+    await tester.pump(const Duration(seconds: 5));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Given a 360 dp phone at 1.6× text, then the Library, a verb '
+      'page, Tables and the Sound lab lay out without overflow', (
+    tester,
+  ) async {
+    await openLibrary(tester, size: const Size(360, 640), textScale: 1.6);
+    expect(tester.takeException(), isNull);
+    await tester.enterText(find.byType(TextField), 'lesen');
+    await tester.pump();
+    final tile = find.widgetWithText(ListTile, 'lesen');
+    await tester.scrollUntilVisible(
+      tile,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await pumpUntil(tester, find.text('Pattern'));
+    await tester.scrollUntilVisible(
+      find.text('Your cards'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    for (final page in ['Tables', 'Sound lab']) {
+      // The list is still scrolled down from the search.
+      await tester.ensureVisible(find.text(page));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(page));
+      await tester.pumpAndSettle();
+      expect(find.byType(BackButton), findsOneWidget, reason: page);
+      expect(tester.takeException(), isNull, reason: page);
+      if (page == 'Tables') {
+        for (final tab in ['Sounds', 'Verbs', 'Pronouns']) {
+          await tester.tap(find.text(tab));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: tab);
+        }
+      }
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+}

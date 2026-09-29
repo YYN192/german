@@ -12,6 +12,8 @@ import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
 import 'package:stufe/features/learn/presentation/pages/course_page.dart';
 import 'package:stufe/features/learn/presentation/pages/guide_page.dart';
 import 'package:stufe/features/learn/presentation/pages/topic_page.dart';
+import 'package:stufe/features/library/presentation/cubit/library_cubit.dart';
+import 'package:stufe/features/library/presentation/pages/library_page.dart';
 import 'package:stufe/features/library/presentation/pages/library_pages.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
@@ -82,7 +84,10 @@ GoRouter buildRouter() {
             routes: [
               GoRoute(
                 path: Routes.library,
-                builder: (context, state) => const LibraryPage(),
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<LibraryCubit>()..load(),
+                  child: const LibraryPage(),
+                ),
                 routes: libraryRoutes(_rootKey),
               ),
             ],
