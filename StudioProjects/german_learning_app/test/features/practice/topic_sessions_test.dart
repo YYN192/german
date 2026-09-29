@@ -78,8 +78,9 @@ void main() {
       types,
       containsAll([
         ExerciseType.genderRule,
+        // E23 is not listed: its rule card rotates randomly between E23
+        // and E06, and app sessions use an unseeded Rng.
         ExerciseType.capitalisation,
-        ExerciseType.nominalise,
         ExerciseType.verbGroupSort,
         ExerciseType.sentenceBuilder,
         ExerciseType.translate,
