@@ -4,6 +4,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/backup/domain/services/backup_files.dart';
+import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
@@ -138,6 +139,7 @@ Future<TestApp> setUpApp({
   FakeRecognizer? stt,
   DateTime? now,
   AppDatabase? database,
+  ContentDataSource? content,
 }) async {
   final db = database ?? AppDatabase(NativeDatabase.memory());
   final t = tts ?? FakeTts();
@@ -147,7 +149,7 @@ Future<TestApp> setUpApp({
   final clock = FakeClock(now ?? DateTime.utc(2026, 10, 1, 8));
   await configureDependencies(
     database: db,
-    content: FileContentDataSource(),
+    content: content ?? FileContentDataSource(),
     tts: t,
     recognizer: r,
     backupFiles: files,
