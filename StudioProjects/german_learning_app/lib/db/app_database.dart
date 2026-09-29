@@ -7,6 +7,7 @@ part 'app_database.g.dart';
 /// real columns so SQL can query due cards (§4.8, §6.4).
 @TableIndex(name: 'idx_cards_suspended_due', columns: {#suspended, #due})
 @TableIndex(name: 'idx_cards_item', columns: {#itemId})
+@DataClassName('StudyCardRow')
 class StudyCards extends Table {
   /// `"$itemId|${facet.key}"`.
   TextColumn get id => text()();
@@ -36,6 +37,7 @@ class StudyCards extends Table {
 /// Every attempt, graded or not.
 @TableIndex(name: 'idx_logs_card', columns: {#cardId})
 @TableIndex(name: 'idx_logs_reviewed_at', columns: {#reviewedAt})
+@DataClassName('ReviewLogRow')
 class ReviewLogs extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get cardId => text().nullable()();
@@ -59,6 +61,7 @@ class ReviewLogs extends Table {
   BoolColumn get firstAttempt => boolean().withDefault(const Constant(true))();
 }
 
+@DataClassName('ItemNoteRow')
 class ItemNotes extends Table {
   TextColumn get itemId => text()();
   TextColumn get mnemonic => text()();
@@ -68,6 +71,7 @@ class ItemNotes extends Table {
   Set<Column<Object>> get primaryKey => {itemId};
 }
 
+@DataClassName('SessionRow')
 class Sessions extends Table {
   TextColumn get id => text()();
   DateTimeColumn get startedAt => dateTime()();
@@ -83,6 +87,7 @@ class Sessions extends Table {
 }
 
 /// Speaking results: statistics only, never fed into FSRS.
+@DataClassName('SpeechAttemptRow')
 class SpeechAttempts extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get itemId => text()();
@@ -92,6 +97,7 @@ class SpeechAttempts extends Table {
 }
 
 /// Key-value settings; values are JSON-encoded.
+@DataClassName('SettingsRow')
 class SettingsEntries extends Table {
   @override
   String get tableName => 'settings';
@@ -103,6 +109,7 @@ class SettingsEntries extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+@DataClassName('TopicProgressRow')
 class TopicProgress extends Table {
   TextColumn get topicId => text()();
   DateTimeColumn get guideOpenedAt => dateTime().nullable()();
@@ -113,6 +120,7 @@ class TopicProgress extends Table {
 }
 
 /// When each item was first introduced; drives the daily new-item cap.
+@DataClassName('ItemIntroRow')
 class ItemIntros extends Table {
   TextColumn get itemId => text()();
   DateTimeColumn get introducedAt => dateTime()();
@@ -122,6 +130,7 @@ class ItemIntros extends Table {
 }
 
 /// Learner-made cards (§6.6), stored as the same JSON shape as content.
+@DataClassName('UserItemRow')
 class UserItems extends Table {
   TextColumn get id => text()();
   TextColumn get json => text()();

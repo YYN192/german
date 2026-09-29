@@ -199,3 +199,39 @@ Everything below is marked `"added": true` in the JSON.
 English-only additions: three E19a situations taken from the E19
 description ("You meet your friend's grandmother", "A classmate", "Two
 police officers").
+
+## Spaced repetition (M2)
+
+- **Facets are generic** (`meaning`, `production`, `gender`, `plural`,
+  `number`, `dictation`, `conjugation`, `form:<person>`, `name`, `rule`,
+  `discriminate`, `apply`, `produce`, `order`, `recall`) instead of one
+  class per item kind (NounMeaning, VerbMeaning, …). The card id
+  `"$itemId|$key"` already tells the kinds apart, and one `MeaningFacet`
+  shared by nouns, verbs and words keeps the exercise picker simpler.
+- **Introduction vs. automatic unlock.** Items enter study through an
+  introduction card (counted against the daily new-item cap). Minimal pairs
+  (unlock when their sound rule's card is in Review) and gender rules
+  (unlock when the topic guide is opened) appear on their own and never
+  count against the cap.
+- **Verb topics unlock conjugation at once.** §4.2 lets a gender-rule topic
+  unlock the gender facet immediately. The same is done for the verb topics:
+  in a blocked `verbs_*` practice session, the `conjugation` facet of that
+  topic's verbs unlocks straight away. Otherwise a verb topic session could
+  only practise meaning, and blocked conjugation practice (R8) would be
+  delayed by days.
+- **Form facets** unlock together once the verb's `conjugation` card is in
+  Review. Unpredictable cells: du + er/sie/es for vowel-change verbs, all six
+  for sein/haben/wissen, ihr for stems that insert -e- (by stem shape, so
+  *braten* gets du, er and ihr), plus any `overrides` cell.
+- **Lapses and reps** are tracked by the adapter (the `fsrs` package has no
+  such fields): every rating counts a rep; `again` on a card in Review
+  counts a lapse.
+- **Interval previews** use an unfuzzed scheduler, so the numbers under the
+  E01 buttons do not jitter; real reviews are fuzzed.
+- **"Simulate 30 days"** is a unit test (`srs_usecases_test.dart`) with a
+  fake clock, 10 new items a day and an 85%-correct learner: due reviews
+  grow from ~10 to ~120–130 a day by day 30, with ~650 of ~1,040 cards
+  mature (Review, stability ≥ 7 d).
+- **Reset progress** deletes cards, attempts, notes, sessions, speech
+  attempts, opened guides and introductions. It keeps settings and
+  learner-made cards.

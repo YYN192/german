@@ -1,0 +1,342 @@
+import 'package:drift/drift.dart';
+
+import 'package:stufe/core/result/result.dart';
+import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
+import 'package:stufe/features/srs/domain/entities/facet.dart';
+import 'package:stufe/features/srs/domain/entities/study_card.dart';
+import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+
+/// Row ⇄ entity mapping for study cards and attempts (drift types never
+/// leave the data layer).
+abstract final class StudyMappers {
+  static StudyCard card(StudyCardRow r) => StudyCard(
+    itemId: r.itemId,
+    facet: Facet.parse(r.facetKey),
+    state: CardState.values[r.state],
+    due: r.due.toUtc(),
+    createdAt: r.createdAt.toUtc(),
+    stability: r.stability,
+    difficulty: r.difficulty,
+    step: r.step,
+    lastReview: r.lastReview?.toUtc(),
+    lapses: r.lapses,
+    reps: r.reps,
+    suspended: r.suspended,
+    lastExerciseType: r.lastExerciseType,
+    leechPromptedAt: r.leechPromptedAt?.toUtc(),
+  );
+
+  static StudyCardsCompanion cardRow(StudyCard c) => StudyCardsCompanion(
+    id: Value(c.id),
+    itemId: Value(c.itemId),
+    facetKey: Value(c.facet.key),
+    state: Value(c.state.index),
+    due: Value(c.due.toUtc()),
+    stability: Value(c.stability),
+    difficulty: Value(c.difficulty),
+    step: Value(c.step),
+    lastReview: Value(c.lastReview?.toUtc()),
+    lapses: Value(c.lapses),
+    reps: Value(c.reps),
+    suspended: Value(c.suspended),
+    lastExerciseType: Value(c.lastExerciseType),
+    createdAt: Value(c.createdAt.toUtc()),
+    leechPromptedAt: Value(c.leechPromptedAt?.toUtc()),
+  );
+
+  static AttemptLog attempt(ReviewLogRow r) => AttemptLog(
+    id: r.id,
+    cardId: r.cardId,
+    itemId: r.itemId,
+    rating: r.rating == null ? null : Rating.values[r.rating!],
+    exerciseType: r.exerciseType,
+    verdict: Verdict.values.byName(r.evaluation),
+    responseMs: r.responseMs,
+    reviewedAt: r.reviewedAt.toUtc(),
+    sessionId: r.sessionId,
+    stateBefore: r.stateBefore == null
+        ? null
+        : CardState.values[r.stateBefore!],
+    firstAttempt: r.firstAttempt,
+  );
+
+  static ReviewLogsCompanion attemptRow(AttemptLog l) => ReviewLogsCompanion(
+    id: l.id == null ? const Value.absent() : Value(l.id!),
+    cardId: Value(l.cardId),
+    itemId: Value(l.itemId),
+    rating: Value(l.rating?.index),
+    exerciseType: Value(l.exerciseType),
+    evaluation: Value(l.verdict.name),
+    responseMs: Value(l.responseMs),
+    reviewedAt: Value(l.reviewedAt.toUtc()),
+    sessionId: Value(l.sessionId),
+    stateBefore: Value(l.stateBefore?.index),
+    firstAttempt: Value(l.firstAttempt),
+  );
+
+  static StudySession session(SessionRow r) => StudySession(
+    id: r.id,
+    kind: SessionKind.values.byName(r.kind),
+    startedAt: r.startedAt.toUtc(),
+    endedAt: r.endedAt?.toUtc(),
+    itemsDone: r.itemsDone,
+    correctFirstTry: r.correctFirstTry,
+  );
+}
+
+final class StudyRepositoryImpl implements StudyRepository {
+  StudyRepositoryImpl(this._db);
+
+  final AppDatabase _db;
+
+  Future<Result<T>> _guard<T>(Future<T> Function() body) async {
+    try {
+      return Ok(await body());
+    } on Exception catch (e) {
+      return Err(StorageFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<List<StudyCard>>> allCards() => _guard(() async {
+    final rows = await _db.select(_db.studyCards).get();
+    return rows.map(StudyMappers.card).toList();
+  });
+
+  @override
+  Future<Result<List<StudyCard>>> cardsForItem(String itemId) =>
+      _guard(() async {
+        final rows = await (_db.select(
+          _db.studyCards,
+        )..where((t) => t.itemId.equals(itemId))).get();
+        return rows.map(StudyMappers.card).toList();
+      });
+
+  @override
+  Future<Result<List<StudyCard>>> dueCards(DateTime nowUtc, {int? limit}) =>
+      _guard(() async {
+        final query = _db.select(_db.studyCards)
+          ..where(
+            (t) =>
+                t.suspended.equals(false) &
+                t.due.isSmallerOrEqualValue(nowUtc.toUtc()),
+          )
+          ..orderBy([(t) => OrderingTerm.asc(t.due)]);
+        if (limit != null) {
+          query.limit(limit);
+        }
+        final rows = await query.get();
+        return rows.map(StudyMappers.card).toList();
+      });
+
+  @override
+  Future<Result<void>> saveCards(List<StudyCard> cards) => _guard(() async {
+    await _db.batch((b) {
+      b.insertAllOnConflictUpdate(
+        _db.studyCards,
+        cards.map(StudyMappers.cardRow).toList(),
+      );
+    });
+  });
+
+  @override
+  Future<Result<void>> saveReview(StudyCard card, AttemptLog log) =>
+      _guard(() async {
+        await _db.transaction(() async {
+          await _db
+              .into(_db.studyCards)
+              .insertOnConflictUpdate(StudyMappers.cardRow(card));
+          await _db.into(_db.reviewLogs).insert(StudyMappers.attemptRow(log));
+        });
+      });
+
+  @override
+  Future<Result<void>> logAttempt(AttemptLog log) => _guard(() async {
+    await _db.into(_db.reviewLogs).insert(StudyMappers.attemptRow(log));
+  });
+
+  @override
+  Future<Result<List<AttemptLog>>> attemptsSince(DateTime utc) =>
+      _guard(() async {
+        final rows =
+            await (_db.select(_db.reviewLogs)
+                  ..where((t) => t.reviewedAt.isBiggerOrEqualValue(utc.toUtc()))
+                  ..orderBy([(t) => OrderingTerm.asc(t.reviewedAt)]))
+                .get();
+        return rows.map(StudyMappers.attempt).toList();
+      });
+
+  @override
+  Future<Result<List<AttemptLog>>> attemptsForItem(String itemId) =>
+      _guard(() async {
+        final rows =
+            await (_db.select(_db.reviewLogs)
+                  ..where((t) => t.itemId.equals(itemId))
+                  ..orderBy([(t) => OrderingTerm.asc(t.reviewedAt)]))
+                .get();
+        return rows.map(StudyMappers.attempt).toList();
+      });
+
+  @override
+  Future<Result<Set<String>>> introducedItemIds() => _guard(() async {
+    final rows = await _db.select(_db.itemIntros).get();
+    return rows.map((r) => r.itemId).toSet();
+  });
+
+  @override
+  Future<Result<int>> introducedSince(DateTime utc) => _guard(() async {
+    final count = _db.itemIntros.itemId.count();
+    final query = _db.selectOnly(_db.itemIntros)
+      ..addColumns([count])
+      ..where(_db.itemIntros.introducedAt.isBiggerOrEqualValue(utc.toUtc()));
+    final row = await query.getSingle();
+    return row.read(count) ?? 0;
+  });
+
+  @override
+  Future<Result<void>> markIntroduced(String itemId, DateTime atUtc) =>
+      _guard(() async {
+        await _db
+            .into(_db.itemIntros)
+            .insert(
+              ItemIntrosCompanion.insert(
+                itemId: itemId,
+                introducedAt: atUtc.toUtc(),
+              ),
+              mode: InsertMode.insertOrIgnore,
+            );
+      });
+
+  @override
+  Future<Result<Set<String>>> openedGuideTopicIds() => _guard(() async {
+    final rows = await (_db.select(
+      _db.topicProgress,
+    )..where((t) => t.guideOpenedAt.isNotNull())).get();
+    return rows.map((r) => r.topicId).toSet();
+  });
+
+  @override
+  Future<Result<void>> markGuideOpened(String topicId, DateTime atUtc) =>
+      _guard(() async {
+        final existing = await (_db.select(
+          _db.topicProgress,
+        )..where((t) => t.topicId.equals(topicId))).getSingleOrNull();
+        if (existing?.guideOpenedAt != null) {
+          return;
+        }
+        await _db
+            .into(_db.topicProgress)
+            .insertOnConflictUpdate(
+              TopicProgressCompanion(
+                topicId: Value(topicId),
+                guideOpenedAt: Value(atUtc.toUtc()),
+                introCompletedAt: Value(existing?.introCompletedAt),
+              ),
+            );
+      });
+
+  @override
+  Future<Result<Map<String, String>>> mnemonics() => _guard(() async {
+    final rows = await _db.select(_db.itemNotes).get();
+    return {for (final r in rows) r.itemId: r.mnemonic};
+  });
+
+  @override
+  Future<Result<void>> setMnemonic(
+    String itemId,
+    String text,
+    DateTime atUtc,
+  ) => _guard(() async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) {
+      await (_db.delete(
+        _db.itemNotes,
+      )..where((t) => t.itemId.equals(itemId))).go();
+      return;
+    }
+    await _db
+        .into(_db.itemNotes)
+        .insertOnConflictUpdate(
+          ItemNotesCompanion.insert(
+            itemId: itemId,
+            mnemonic: trimmed,
+            updatedAt: atUtc.toUtc(),
+          ),
+        );
+  });
+
+  @override
+  Future<Result<void>> setSuspended(String cardId, {required bool suspended}) =>
+      _guard(() async {
+        await (_db.update(_db.studyCards)..where((t) => t.id.equals(cardId)))
+            .write(StudyCardsCompanion(suspended: Value(suspended)));
+      });
+
+  @override
+  Future<Result<List<String>>> suspendOrphans(Set<String> validItemIds) =>
+      _guard(() async {
+        final rows = await (_db.select(
+          _db.studyCards,
+        )..where((t) => t.suspended.equals(false))).get();
+        final orphans = [
+          for (final r in rows)
+            if (!validItemIds.contains(r.itemId)) r.id,
+        ];
+        if (orphans.isNotEmpty) {
+          await (_db.update(_db.studyCards)..where((t) => t.id.isIn(orphans)))
+              .write(const StudyCardsCompanion(suspended: Value(true)));
+        }
+        return orphans;
+      });
+
+  @override
+  Future<Result<void>> startSession(StudySession session) => _guard(() async {
+    await _db
+        .into(_db.sessions)
+        .insertOnConflictUpdate(
+          SessionsCompanion.insert(
+            id: session.id,
+            startedAt: session.startedAt.toUtc(),
+            kind: session.kind.name,
+          ),
+        );
+  });
+
+  @override
+  Future<Result<void>> finishSession(
+    String id, {
+    required DateTime endedAt,
+    required int itemsDone,
+    required int correctFirstTry,
+  }) => _guard(() async {
+    await (_db.update(_db.sessions)..where((t) => t.id.equals(id))).write(
+      SessionsCompanion(
+        endedAt: Value(endedAt.toUtc()),
+        itemsDone: Value(itemsDone),
+        correctFirstTry: Value(correctFirstTry),
+      ),
+    );
+  });
+
+  @override
+  Future<Result<List<StudySession>>> sessions() => _guard(() async {
+    final rows = await (_db.select(
+      _db.sessions,
+    )..orderBy([(t) => OrderingTerm.asc(t.startedAt)])).get();
+    return rows.map(StudyMappers.session).toList();
+  });
+
+  @override
+  Future<Result<void>> resetAll() => _guard(() async {
+    await _db.transaction(() async {
+      await _db.delete(_db.studyCards).go();
+      await _db.delete(_db.reviewLogs).go();
+      await _db.delete(_db.itemNotes).go();
+      await _db.delete(_db.sessions).go();
+      await _db.delete(_db.speechAttempts).go();
+      await _db.delete(_db.topicProgress).go();
+      await _db.delete(_db.itemIntros).go();
+    });
+  });
+}

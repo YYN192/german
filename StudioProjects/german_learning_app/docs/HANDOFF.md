@@ -9,7 +9,10 @@ brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
   `assets/content/lesson01/*.json`, parsed into domain entities
   (`lib/features/content/`), with `predictPresent`, the plural-pattern
   checker, the §8.4 integrity test and a §9 coverage test.
-- **Next:** M2 (SRS core). The M1 "debug screen with counts per topic and
+- **Done:** M2 SRS core (`lib/features/srs/`): facets, `StudyCard`, the
+  FSRS adapter (the only `package:fsrs` import), `FacetUnlocker`, drift
+  `StudyRepository`, use cases, leeches; 30-day simulation test.
+- **Next:** M3 (session engine + E01–E05, E07). The M1 "debug screen with counts per topic and
   kind" is built together with the Settings screen (it reads the same
   `Curriculum`).
 - **Content generator:** the JSON was generated once from the §9 tables by a
