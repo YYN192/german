@@ -1,0 +1,95 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import 'package:stufe/core/theme/stufe_tokens.dart';
+
+/// Bars per day with a few date labels. TalkBack reads [semanticLabel]
+/// instead of the bars.
+class DayBarChart extends StatelessWidget {
+  const DayBarChart({
+    required this.days,
+    required this.semanticLabel,
+    this.labelEvery = 7,
+    this.highlightFirst = false,
+    super.key,
+  });
+
+  final List<({DateTime day, int count})> days;
+  final String semanticLabel;
+  final int labelEvery;
+
+  /// Tints the first bar (overdue + today in the forecast).
+  final bool highlightFirst;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final max = days.fold(0, (m, d) => d.count > m ? d.count : m);
+    final fmt = DateFormat.Md();
+    return Semantics(
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: SizedBox(
+        height: 150,
+        child: BarChart(
+          BarChartData(
+            maxY: max == 0 ? 1 : max * 1.15,
+            gridData: const FlGridData(show: false),
+            borderData: FlBorderData(show: false),
+            barTouchData: const BarTouchData(enabled: false),
+            titlesData: FlTitlesData(
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
+              leftTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 32,
+                  interval: max <= 4 ? 1 : (max / 4).ceilToDouble(),
+                  getTitlesWidget: (v, meta) => SideTitleWidget(
+                    meta: meta,
+                    child: Text('${v.toInt()}', style: tt.labelSmall),
+                  ),
+                ),
+              ),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 22,
+                  getTitlesWidget: (v, meta) {
+                    final i = v.toInt();
+                    final show =
+                        i == days.length - 1 ||
+                        (days.length - 1 - i) % labelEvery == 0;
+                    return SideTitleWidget(
+                      meta: meta,
+                      child: Text(
+                        show ? fmt.format(days[i].day) : '',
+                        style: tt.labelSmall,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            barGroups: [
+              for (final (i, d) in days.indexed)
+                BarChartGroupData(
+                  x: i,
+                  barRods: [
+                    BarChartRodData(
+                      toY: d.count.toDouble(),
+                      width: days.length > 20 ? 5 : 12,
+                      color: highlightFirst && i == 0 ? t.almost : t.ending,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

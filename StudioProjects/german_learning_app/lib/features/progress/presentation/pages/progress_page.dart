@@ -1,11 +1,218 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/features/progress/presentation/cubit/progress_cubit.dart';
+import 'package:stufe/features/progress/presentation/widgets/day_bar_chart.dart';
+import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
+/// Progress (§3.5): simple charts and lists, nothing gamified.
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(appBar: AppBar(title: const Text(S.progress)));
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.progress)),
+      body: BlocBuilder<ProgressCubit, ProgressState>(
+        builder: (context, state) => switch (state) {
+          ProgressLoading() => const Center(child: CircularProgressIndicator()),
+          ProgressFailed(:final message) => Center(child: Text(message)),
+          final ProgressReady s => RefreshIndicator(
+            onRefresh: () => context.read<ProgressCubit>().load(),
+            child: _ProgressList(s),
+          ),
+        },
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.children, this.note});
+  final String title;
+  final String? note;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: StufeTokens.md),
+      child: Padding(
+        padding: const EdgeInsets.all(StufeTokens.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, style: tt.titleMedium),
+            if (note != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  note!,
+                  style: tt.bodySmall?.copyWith(color: context.tokens.inkMuted),
+                ),
+              ),
+            const SizedBox(height: StufeTokens.md),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProgressList extends StatelessWidget {
+  const _ProgressList(this.s);
+  final ProgressReady s;
+
+  Widget _itemTile(BuildContext context, ItemStat i) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    title: GermanText(i.display),
+    subtitle: Text(i.detail),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () => context.push(Routes.word(i.itemId)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    final retention = s.retention;
+    final dueToday = s.forecast.first.count;
+    final dueWeek = s.forecast.take(7).fold(0, (a, d) => a + d.count);
+    return ListView(
+      padding: const EdgeInsets.all(StufeTokens.lg),
+      children: [
+        _Section(
+          title: 'Reviews per day',
+          note: 'Last 30 days: ${s.reviewsLast30} answers',
+          children: [
+            DayBarChart(
+              days: s.reviewsPerDay,
+              semanticLabel:
+                  '${s.reviewsLast30} answers in the last 30 days, '
+                  '${s.reviewsPerDay.last.count} today.',
+            ),
+          ],
+        ),
+        _Section(
+          title: 'True retention',
+          note:
+              'Share of review answers you got right the first time '
+              '(last 90 days). Target: '
+              '${(s.desiredRetention * 100).round()}%.',
+          children: [
+            Text(
+              retention.total == 0 ? '–' : '${(retention.rate * 100).round()}%',
+              style: tt.displaySmall,
+            ),
+            Text(
+              retention.total == 0
+                  ? 'Shows up once cards reach review.'
+                  : '${retention.correct} of ${retention.total} answers',
+              style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+            ),
+          ],
+        ),
+        _Section(
+          title: 'Due in the next 14 days',
+          note: '$dueToday today (incl. overdue) · $dueWeek this week',
+          children: [
+            DayBarChart(
+              days: s.forecast,
+              labelEvery: 3,
+              highlightFirst: true,
+              semanticLabel:
+                  '$dueToday cards due today, $dueWeek in the next 7 days.',
+            ),
+          ],
+        ),
+        _Section(
+          title: 'Mastery by topic',
+          note:
+              '${s.matureCards} of ${s.cards} cards are mastered '
+              '(stable for a week or more).',
+          children: [
+            for (final m in s.mastery)
+              Semantics(
+                label: '${m.title}: ${(m.share * 100).round()}% mastered',
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: () => context.push(Routes.topic(m.topicId)),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: StufeTokens.xs,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 5,
+                          child: Text(m.title, style: tt.bodyMedium),
+                        ),
+                        Expanded(
+                          flex: 4,
+                          child: LinearProgressIndicator(
+                            value: m.share,
+                            minHeight: 8,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 44,
+                          child: Text(
+                            '${(m.share * 100).round()}%',
+                            textAlign: TextAlign.end,
+                            style: tt.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        _Section(
+          title: 'Slowest items',
+          note:
+              'Median answer time. Only for your information: time never '
+              'lowers a grade.',
+          children: [
+            if (s.slowest.isEmpty)
+              const Text('Not enough answers yet.')
+            else
+              for (final i in s.slowest) _itemTile(context, i),
+          ],
+        ),
+        _Section(
+          title: 'Leeches',
+          note:
+              'Cards forgotten $leechThreshold times or more. A memory hook '
+              'helps.',
+          children: [
+            if (s.leeches.isEmpty)
+              const Text('None. Nothing keeps slipping away.')
+            else
+              for (final i in s.leeches) _itemTile(context, i),
+          ],
+        ),
+        if (s.speaking.attempts > 0)
+          _Section(
+            title: 'Speaking practice',
+            note: 'Understood by the recogniser; not a pronunciation grade.',
+            children: [
+              Text(
+                '${s.speaking.matched} of ${s.speaking.attempts} understood',
+                style: tt.bodyLarge,
+              ),
+            ],
+          ),
+      ],
+    );
+  }
 }

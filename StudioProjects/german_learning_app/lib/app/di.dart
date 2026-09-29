@@ -21,6 +21,7 @@ import 'package:stufe/features/practice/domain/generators/exercise_factory.dart'
 import 'package:stufe/features/practice/domain/services/exercise_picker.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
+import 'package:stufe/features/progress/presentation/cubit/progress_cubit.dart';
 import 'package:stufe/features/settings/data/settings_repository_impl.dart';
 import 'package:stufe/features/settings/domain/repositories/settings_repository.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
@@ -167,6 +168,18 @@ Future<void> configureDependencies({
       curriculum: sl(),
       unlocker: sl(),
       clock: sl(),
+      changes: sl<ProgressChanges>().stream,
+    ),
+  );
+
+  // Progress
+  sl.registerFactory(
+    () => ProgressCubit(
+      repo: sl(),
+      curriculum: sl(),
+      unlocker: sl(),
+      clock: sl(),
+      desiredRetention: () => sl<SettingsCubit>().state.desiredRetention,
       changes: sl<ProgressChanges>().stream,
     ),
   );

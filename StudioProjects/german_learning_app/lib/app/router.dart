@@ -15,6 +15,7 @@ import 'package:stufe/features/learn/presentation/pages/topic_page.dart';
 import 'package:stufe/features/library/presentation/pages/library_pages.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
+import 'package:stufe/features/progress/presentation/cubit/progress_cubit.dart';
 import 'package:stufe/features/progress/presentation/pages/progress_page.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/settings/presentation/pages/settings_pages.dart';
@@ -90,7 +91,10 @@ GoRouter buildRouter() {
             routes: [
               GoRoute(
                 path: Routes.progress,
-                builder: (context, state) => const ProgressPage(),
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<ProgressCubit>()..load(),
+                  child: const ProgressPage(),
+                ),
               ),
             ],
           ),
