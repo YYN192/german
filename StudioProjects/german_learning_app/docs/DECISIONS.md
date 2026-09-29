@@ -367,3 +367,22 @@ police officers").
   repeats, logged as `soundlab` sessions with card-less attempts, so they
   never reach FSRS. The alphabet speller ignores spaces and hyphens and
   refuses characters without a German letter name.
+
+## My cards and polish (M7)
+
+- **User cards are content JSON** in `user_items`, read by the same parser
+  as the bundled content, with `topicIds: ["my_cards"]` and
+  `userMade: true` (nouns). Ids are `user-<uuid>`; editing keeps the id,
+  so the schedule survives.
+- **User cards are introduced first**: the learner added them to learn
+  them now, so new-item selection starts with `my_cards` and then follows
+  the course order. The daily new-item cap still applies.
+- **Validation in the form:** an article (or "plural only"), a capitalised
+  noun (a typed article is stripped), a capitalised plural if given, the
+  English, and an example in both languages or neither. A noun that
+  already exists with the same gender (course or own) is refused. The
+  plural pattern chip is derived from singular and plural.
+- **Deleting a user card** removes it from the curriculum; its study
+  cards are paused as orphans, so the answers stay in the statistics.
+- **Reset progress keeps user cards**; importing a backup replaces them
+  with the backup's cards.

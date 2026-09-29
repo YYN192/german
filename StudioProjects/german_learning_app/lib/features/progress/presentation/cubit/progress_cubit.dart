@@ -186,7 +186,7 @@ class ProgressCubit extends Cubit<ProgressState>
         ],
         leeches: [
           for (final card in [
-            ...cards.where((x) => x.isLeech),
+            ...cards.where((x) => x.isLeech && c.contains(x.itemId)),
           ]..sort((a, b) => b.lapses.compareTo(a.lapses)))
             ItemStat(
               itemId: card.itemId,

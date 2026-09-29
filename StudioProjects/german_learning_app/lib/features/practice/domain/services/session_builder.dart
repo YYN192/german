@@ -15,8 +15,9 @@ List<ContentItem> selectNewItems(
   if (count <= 0) {
     return const [];
   }
+  // The learner's own cards come first: they were added to be learned now.
   final topics = topicId == null
-      ? curriculum.topics.map((t) => t.id)
+      ? [myCardsTopicId, ...curriculum.topics.map((t) => t.id)]
       : [topicId];
   final picked = <ContentItem>[];
   final ids = <String>{};

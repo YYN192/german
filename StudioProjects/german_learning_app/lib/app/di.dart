@@ -12,12 +12,16 @@ import 'package:stufe/features/backup/domain/usecases/backup_usecases.dart';
 import 'package:stufe/features/backup/presentation/cubit/backup_cubit.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
 import 'package:stufe/features/content/data/repositories/content_repository_impl.dart';
+import 'package:stufe/features/content/data/repositories/user_items_repository_impl.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/repositories/content_repository.dart';
+import 'package:stufe/features/content/domain/repositories/user_items_repository.dart';
+import 'package:stufe/features/content/domain/usecases/user_card_usecases.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
 import 'package:stufe/features/library/presentation/cubit/library_cubit.dart';
+import 'package:stufe/features/library/presentation/cubit/my_card_cubit.dart';
 import 'package:stufe/features/library/presentation/cubit/sound_lab_cubit.dart';
 import 'package:stufe/features/library/presentation/cubit/word_detail_cubit.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
@@ -93,7 +97,15 @@ Future<void> configureDependencies({
     )
     ..registerLazySingleton<CurriculumStore>(
       () => CurriculumStore(sl<ContentRepository>()),
-    );
+    )
+    ..registerLazySingleton<UserItemsRepository>(
+      () => UserItemsRepositoryImpl(sl<AppDatabase>()),
+    )
+    ..registerFactory(() => LoadUserItems(sl(), sl()))
+    ..registerFactory(
+      () => SaveUserCard(sl(), sl(), sl(), sl(), () => sl<Uuid>().v4()),
+    )
+    ..registerFactory(() => DeleteUserCard(sl(), sl()));
 
   // Settings
   sl
@@ -187,12 +199,16 @@ Future<void> configureDependencies({
     ..registerFactoryParam<WordDetailCubit, String, void>(
       (itemId, _) => WordDetailCubit(
         itemId: itemId,
+        deleteUserCard: sl(),
         repo: sl(),
         curriculum: sl(),
         unlocker: sl(),
         clock: sl(),
         changes: sl(),
       ),
+    )
+    ..registerFactoryParam<MyCardCubit, String?, void>(
+      (editingId, _) => MyCardCubit(save: sl(), editingId: editingId),
     )
     ..registerFactory(
       () => SoundLabCubit(

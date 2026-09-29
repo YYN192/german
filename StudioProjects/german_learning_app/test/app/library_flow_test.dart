@@ -155,4 +155,51 @@ void main() {
       await tester.pumpAndSettle();
     }
   });
+
+  testWidgets('Given "My card", when a noun is added, then it shows under My '
+      'cards and can be deleted again', (tester) async {
+    await openLibrary(tester);
+    await tester.tap(find.text('My card'));
+    await pumpUntil(tester, find.text('New card'));
+
+    // Saving an empty form names what is missing.
+    await tester.tap(find.text('Add card'));
+    await pumpUntil(tester, find.text('Choose der, die or das.'));
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'der'));
+    await tester.enterText(find.widgetWithText(TextField, 'Noun'), 'Zug');
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Plural (optional)'),
+      'Züge',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Meaning in English'),
+      'train',
+    );
+    await tester.tap(find.text('Add card'));
+    await pumpUntil(tester, find.text('My cards · 1'));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Show'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Zug'));
+    await pumpUntil(tester, find.byTooltip('Delete my card'));
+    await tester.tap(find.byTooltip('Delete my card'));
+    await pumpUntil(tester, find.text('Delete der Zug?'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await pumpUntil(tester, find.text('Nothing matches.'));
+    expect(find.text('My cards · 1'), findsNothing);
+  });
+
+  testWidgets('Given a 360 dp phone at 1.6× text, then the card form lays '
+      'out without overflow in both modes', (tester) async {
+    await openLibrary(tester, size: const Size(360, 640), textScale: 1.6);
+    await tester.tap(find.text('My card'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Flashcard'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Front (German)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -6,6 +6,7 @@ import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/usecases/user_card_usecases.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/srs/domain/services/facet_unlocker.dart';
@@ -51,6 +52,7 @@ final class WordDetailReady extends WordDetailState {
 class WordDetailCubit extends Cubit<WordDetailState> {
   WordDetailCubit({
     required this._itemId,
+    required this._deleteUserCard,
     required this._repo,
     required this._curriculum,
     required this._unlocker,
@@ -59,6 +61,7 @@ class WordDetailCubit extends Cubit<WordDetailState> {
   }) : super(const WordDetailLoading());
 
   final String _itemId;
+  final DeleteUserCard _deleteUserCard;
   final StudyRepository _repo;
   final CurriculumStore _curriculum;
   final FacetUnlocker _unlocker;
@@ -104,5 +107,16 @@ class WordDetailCubit extends Cubit<WordDetailState> {
     await _repo.setSuspended(card.id, suspended: paused);
     await load();
     _changes.notify();
+  }
+
+  /// Deletes one of the learner's own cards. Its study cards are paused as
+  /// orphans, so the review history stays.
+  Future<bool> deleteUserCard() async {
+    final r = await _deleteUserCard(_itemId);
+    await _repo.suspendOrphans(
+      _curriculum.current.items.map((i) => i.id).toSet(),
+    );
+    _changes.notify();
+    return r is Ok;
   }
 }

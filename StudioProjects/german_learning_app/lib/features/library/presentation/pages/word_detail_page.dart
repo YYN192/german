@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -28,6 +30,24 @@ class WordDetailPage extends StatelessWidget {
             WordDetailReady(:final item) => item.display,
             _ => '',
           }),
+          actions: [
+            if (state case WordDetailReady(:final item) when _isOwn(item)) ...[
+              IconButton(
+                tooltip: 'Edit my card',
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: () async {
+                  final cubit = context.read<WordDetailCubit>();
+                  await context.push(Routes.editCard(item.id));
+                  await cubit.load();
+                },
+              ),
+              IconButton(
+                tooltip: 'Delete my card',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _confirmDelete(context, item),
+              ),
+            ],
+          ],
         ),
         body: switch (state) {
           WordDetailLoading() => const Center(
@@ -51,6 +71,39 @@ class WordDetailPage extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+bool _isOwn(ContentItem item) => switch (item) {
+  Noun(:final userMade) => userMade,
+  FreeCard() => true,
+  _ => false,
+};
+
+Future<void> _confirmDelete(BuildContext context, ContentItem item) async {
+  final cubit = context.read<WordDetailCubit>();
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text('Delete ${item.display}?'),
+      content: const Text(
+        'The card leaves your sessions. Your past answers stay in the '
+        'statistics.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  );
+  if ((ok ?? false) && await cubit.deleteUserCard() && context.mounted) {
+    context.pop();
   }
 }
 

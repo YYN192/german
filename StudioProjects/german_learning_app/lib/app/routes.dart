@@ -27,4 +27,6 @@ abstract final class Routes {
   static String guide(String id) => '/learn/topic/$id/guide';
 
   static String word(String id) => '/library/word/$id';
+
+  static String editCard(String id) => '/library/card/$id/edit';
 }

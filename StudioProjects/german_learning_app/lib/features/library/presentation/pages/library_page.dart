@@ -9,6 +9,7 @@ import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/library/domain/library_search.dart';
 import 'package:stufe/features/library/presentation/cubit/library_cubit.dart';
 
@@ -20,6 +21,12 @@ class LibraryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text(S.library)),
+      floatingActionButton: FloatingActionButton.extended(
+        icon: const Icon(Icons.add),
+        label: const Text('My card'),
+        tooltip: 'Add your own card',
+        onPressed: () => context.push(Routes.myCard),
+      ),
       body: BlocBuilder<LibraryCubit, LibraryState>(
         builder: (context, state) => CustomScrollView(
           slivers: [
@@ -33,6 +40,13 @@ class LibraryPage extends StatelessWidget {
               sliver: SliverList.list(
                 children: [
                   const _Shortcuts(),
+                  _MyCardsRow(
+                    count: context
+                        .read<CurriculumStore>()
+                        .current
+                        .itemsInTopic(myCardsTopicId)
+                        .length,
+                  ),
                   const SizedBox(height: StufeTokens.lg),
                   _SearchField(initial: state.filter.query),
                   const SizedBox(height: StufeTokens.sm),
@@ -69,7 +83,8 @@ class LibraryPage extends StatelessWidget {
               itemCount: state.entries.length,
               itemBuilder: (context, i) => _EntryTile(state.entries[i]),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: StufeTokens.xl)),
+            // Room for the "My card" button.
+            const SliverToBoxAdapter(child: SizedBox(height: 88)),
           ],
         ),
       ),
@@ -126,6 +141,60 @@ class _Shortcuts extends StatelessWidget {
             Routes.soundLab,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "My cards · 3" with Practise and Show, once the learner has any.
+class _MyCardsRow extends StatelessWidget {
+  const _MyCardsRow({required this.count});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    if (count == 0) {
+      return const SizedBox.shrink();
+    }
+    final cubit = context.read<LibraryCubit>();
+    return Padding(
+      padding: const EdgeInsets.only(top: StufeTokens.md),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            StufeTokens.lg,
+            StufeTokens.xs,
+            StufeTokens.sm,
+            StufeTokens.xs,
+          ),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              Text(
+                'My cards · $count',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              Wrap(
+                children: [
+                  TextButton(
+                    onPressed: () => cubit.setFilter(
+                      const LibraryFilter(topicId: myCardsTopicId),
+                    ),
+                    child: const Text('Show'),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push(
+                      Routes.session(kind: 'topic', topic: myCardsTopicId),
+                    ),
+                    child: const Text('Practise'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -195,7 +264,11 @@ class _FilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
     final c = context.read<CurriculumStore>().current;
-    final topic = filter.topicId == null ? null : c.topic(filter.topicId!);
+    final topicTitle = switch (filter.topicId) {
+      null => null,
+      myCardsTopicId => 'My cards',
+      final id => c.topic(id)?.title,
+    };
     final lesson = filter.lessonId == null
         ? null
         : c.course.lessons.where((l) => l.id == filter.lessonId).firstOrNull;
@@ -221,9 +294,9 @@ class _FilterBar extends StatelessWidget {
             onDeleted: () =>
                 cubit.setFilter(filter.copyWith(lessonId: () => null)),
           ),
-        if (topic != null)
+        if (topicTitle != null)
           InputChip(
-            label: Text(topic.title),
+            label: Text(topicTitle),
             onDeleted: () =>
                 cubit.setFilter(filter.copyWith(topicId: () => null)),
           ),
@@ -310,9 +383,14 @@ class _FilterSheet extends StatelessWidget {
                   ),
                 group(
                   'Topic',
-                  c.topics.map((t) => t.id).toList(),
+                  [
+                    if (c.itemsInTopic(myCardsTopicId).isNotEmpty)
+                      myCardsTopicId,
+                    ...c.topics.map((t) => t.id),
+                  ],
                   f.topicId,
-                  (id) => c.topic(id)!.title,
+                  (id) =>
+                      id == myCardsTopicId ? 'My cards' : c.topic(id)!.title,
                   (v) => f.copyWith(topicId: () => v),
                 ),
                 group(

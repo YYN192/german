@@ -7,6 +7,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/content/domain/usecases/user_card_usecases.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
@@ -34,6 +35,7 @@ Future<String?> bootstrap() async {
   if (loaded case Err(:final failure)) {
     return failure.message;
   }
+  await sl<LoadUserItems>()();
   await _suspendOrphans();
   final settings = sl<SettingsCubit>().state;
   if (settings.reminderEnabled) {
@@ -75,6 +77,8 @@ Future<void> _applyReminder() async {
 Future<void> reloadAfterDataChange() async {
   final settings = sl<SettingsCubit>();
   await settings.load();
+  // An imported backup brings its own cards.
+  await sl<LoadUserItems>()();
   await _suspendOrphans();
   await sl<SpeechAvailabilityCubit>().updateSettings(settings.state);
   await _applyReminder();
