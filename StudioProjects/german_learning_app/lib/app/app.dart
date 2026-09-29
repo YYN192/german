@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:stufe/app/di.dart';
 import 'package:stufe/app/router.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
+import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/settings/domain/entities/settings.dart';
+import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 
 class StufeApp extends StatefulWidget {
   const StufeApp({super.key});
@@ -16,12 +23,75 @@ class _StufeAppState extends State<StufeApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Stufe',
+    return MultiRepositoryProvider(
+      providers: [RepositoryProvider.value(value: sl<CurriculumStore>())],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: sl<SettingsCubit>()),
+          BlocProvider.value(value: sl<SpeechAvailabilityCubit>()),
+        ],
+        child: BlocListener<SettingsCubit, Settings>(
+          listener: (context, settings) =>
+              context.read<SpeechAvailabilityCubit>().updateSettings(settings),
+          child: BlocBuilder<SettingsCubit, Settings>(
+            buildWhen: (a, b) =>
+                a.genderColours != b.genderColours ||
+                a.themeMode != b.themeMode,
+            builder: (context, settings) => MaterialApp.router(
+              title: S.appName,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(genderColors: settings.genderColours),
+              darkTheme: AppTheme.dark(genderColors: settings.genderColours),
+              themeMode: switch (settings.themeMode) {
+                AppThemeMode.system => ThemeMode.system,
+                AppThemeMode.light => ThemeMode.light,
+                AppThemeMode.dark => ThemeMode.dark,
+              },
+              routerConfig: _router,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown when the bundled content cannot be loaded (§8.1): red in debug
+/// builds, with the file and item named.
+class ContentErrorApp extends StatelessWidget {
+  const ContentErrorApp({required this.message, super.key});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      routerConfig: _router,
+      home: Scaffold(
+        backgroundColor: const Color(0xFFB3261E),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  S.contentError,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  message,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

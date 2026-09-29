@@ -75,6 +75,15 @@ final class SpotErrorAnswer extends Answer {
   List<Object?> get props => [tokenIndex, correction];
 }
 
+/// E12: what the recogniser heard.
+final class SpeechAnswer extends Answer {
+  const SpeechAnswer(this.transcript);
+  final String transcript;
+
+  @override
+  List<Object?> get props => [transcript];
+}
+
 /// E15: the chosen group plus the typed form of the cell the rule changes.
 final class GroupSortAnswer extends Answer {
   const GroupSortAnswer({required this.groupIndex, required this.form});

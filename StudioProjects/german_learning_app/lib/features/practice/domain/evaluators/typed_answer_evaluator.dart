@@ -355,6 +355,76 @@ Evaluation evaluateVerbForm(
   );
 }
 
+/// Sentence dictation (E08): every word is marked right, almost or wrong.
+Evaluation evaluateWordByWord(
+  String given,
+  String expected, {
+  required TypingStrictness strictness,
+}) {
+  final e = _tokens(expected);
+  final g = _tokens(given);
+  final parts = <PartResult>[];
+  final diff = diffWords(e.join(' '), g.join(' '));
+  if (e.length == g.length) {
+    for (var i = 0; i < e.length; i++) {
+      final r = _evaluateOne(
+        g[i],
+        e[i],
+        strictness: strictness,
+        caseMode: i == 0 ? CaseMode.insensitive : CaseMode.nounCapital,
+        protect: null,
+        caseReason: null,
+      );
+      parts.add(
+        PartResult(
+          label: '',
+          given: g[i],
+          expected: e[i],
+          verdict: switch (r) {
+            Correct() => PartVerdict.correct,
+            Almost() => PartVerdict.almost,
+            Wrong() => PartVerdict.wrong,
+          },
+          reason: r is Correct ? null : r.reason,
+        ),
+      );
+    }
+  } else {
+    // Different word counts: mark expected words found in order.
+    var j = 0;
+    for (final word in e) {
+      final k = g.indexWhere((x) => x.toLowerCase() == word.toLowerCase(), j);
+      final found = k >= 0;
+      if (found) {
+        j = k + 1;
+      }
+      parts.add(
+        PartResult(
+          label: '',
+          given: found ? g[k] : '',
+          expected: word,
+          verdict: found ? PartVerdict.correct : PartVerdict.wrong,
+        ),
+      );
+    }
+  }
+  if (parts.every((p) => p.verdict == PartVerdict.correct) &&
+      e.length == g.length) {
+    // Case differences in the first word are fine.
+    return Correct(expected: expected, parts: parts);
+  }
+  if (parts.every((p) => p.verdict != PartVerdict.wrong) &&
+      e.length == g.length) {
+    return Almost(
+      expected: expected,
+      reason: parts.firstWhere((p) => p.reason != null).reason,
+      diff: diff,
+      parts: parts,
+    );
+  }
+  return Wrong(expected: expected, reason: null, diff: diff, parts: parts);
+}
+
 /// What a typed sentence is compared against.
 final class SentenceTarget {
   const SentenceTarget({

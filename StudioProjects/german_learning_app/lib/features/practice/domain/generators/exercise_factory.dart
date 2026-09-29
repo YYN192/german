@@ -1,6 +1,8 @@
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
+import 'package:stufe/features/practice/domain/generators/audio_generators.dart'
+    as audio;
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
 import 'package:stufe/features/practice/domain/generators/vocabulary_generators.dart'
     as vocab;
@@ -41,6 +43,27 @@ final class ExerciseFactory {
       ExerciseType.plural => vocab.plural(card, item, ctx, choice: plan.choice),
       ExerciseType.numberCheck => vocab.numberCheck(card, item, ctx),
       ExerciseType.cloze => vocab.cloze(card, item, ctx),
+      ExerciseType.dictation => audio.dictation(
+        card,
+        item,
+        ctx,
+        sentence: plan.sentence,
+      ),
+      ExerciseType.spellingDictation => audio.spellingDictation(
+        card,
+        item,
+        ctx,
+      ),
+      ExerciseType.letterName => audio.letterName(
+        card,
+        item,
+        ctx,
+        choice: plan.choice,
+      ),
+      ExerciseType.soundRule => audio.soundRule(card, item, ctx),
+      ExerciseType.vowelLength => audio.vowelLength(card, item, ctx),
+      ExerciseType.minimalPair => audio.minimalPair(card, item, ctx),
+      ExerciseType.sayIt => audio.sayIt(item, ctx),
       _ => null,
     };
   }

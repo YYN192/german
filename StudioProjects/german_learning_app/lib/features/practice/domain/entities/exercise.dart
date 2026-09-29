@@ -5,6 +5,8 @@ import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
+part 'exercises_audio.dart';
+
 /// What the feedback panel shows besides the verdict (§3.3).
 final class FeedbackInfo extends Equatable {
   const FeedbackInfo({

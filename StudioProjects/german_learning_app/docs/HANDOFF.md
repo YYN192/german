@@ -12,7 +12,16 @@ brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
 - **Done:** M2 SRS core (`lib/features/srs/`): facets, `StudyCard`, the
   FSRS adapter (the only `package:fsrs` import), `FacetUnlocker`, drift
   `StudyRepository`, use cases, leeches; 30-day simulation test.
-- **Next:** M3 (session engine + E01–E05, E07). The M1 "debug screen with counts per topic and
+- **Done:** M3 session engine: the §4.6 evaluator, ladder picker, generators,
+  session builder, `SessionBloc` (sequential answers, commit on Continue,
+  retry queue, override, leech sheet), session UI with feedback panel and
+  umlaut row, Today, Learn (course, topic, guide), Settings (without backup
+  and reminder yet). E01–E05, E05b, E07 done.
+- **In progress:** M4 audio. TTS/STT services, speech cubit, E08, E08b, E09,
+  E10, E10b, E11, E12 generators + widgets are done and tested; the Sound
+  lab (Library) comes with M6's Library.
+- **Next:** M5 grammar exercises (E06, E13–E27), then M6 Library/Progress/
+  Backup/Reminder, then M7 polish. The M1 "debug screen with counts per topic and
   kind" is built together with the Settings screen (it reads the same
   `Curriculum`).
 - **Content generator:** the JSON was generated once from the §9 tables by a

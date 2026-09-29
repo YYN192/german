@@ -56,6 +56,17 @@ abstract interface class StudyRepository {
 
   Future<Result<List<StudySession>>> sessions();
 
+  /// A "Say it" result: statistics only, never fed into FSRS (§5 E12).
+  Future<Result<void>> logSpeechAttempt({
+    required String itemId,
+    required String transcript,
+    required bool matched,
+    required DateTime atUtc,
+  });
+
+  /// (attempts, matched) counts of speaking practice.
+  Future<Result<({int attempts, int matched})>> speechStats();
+
   /// Deletes all progress (Settings → Reset progress).
   Future<Result<void>> resetAll();
 }

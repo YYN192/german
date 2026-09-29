@@ -40,9 +40,13 @@ final class ExercisePlan extends Equatable {
     this.choice = false,
     this.audioOnly = false,
     this.sprint = false,
+    this.sentence = false,
   });
 
   final ExerciseType type;
+
+  /// Sentence dictation instead of a single word (mature E08).
+  final bool sentence;
 
   /// EN → DE multiple choice (E02 reverse).
   final bool reverse;
@@ -57,7 +61,14 @@ final class ExercisePlan extends Equatable {
   final bool sprint;
 
   @override
-  List<Object?> get props => [type, reverse, choice, audioOnly, sprint];
+  List<Object?> get props => [
+    type,
+    reverse,
+    choice,
+    audioOnly,
+    sprint,
+    sentence,
+  ];
 }
 
 const _meaningFirst = [ExercisePlan(ExerciseType.meaningChoice)];
@@ -208,7 +219,12 @@ final class ExercisePicker {
       case NumberCheckFacet():
         return const [ExercisePlan(ExerciseType.numberCheck)];
       case DictationFacet():
-        return const [ExercisePlan(ExerciseType.dictation)];
+        return stage == CardStage.mature
+            ? const [
+                ExercisePlan(ExerciseType.dictation, sentence: true),
+                ExercisePlan(ExerciseType.dictation),
+              ]
+            : const [ExercisePlan(ExerciseType.dictation)];
       default:
         return const [ExercisePlan(ExerciseType.flashcard)];
     }

@@ -1,0 +1,374 @@
+import 'package:flutter/material.dart';
+
+import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/umlaut_key_row.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/practice/domain/entities/answer.dart';
+import 'package:stufe/features/speech/presentation/widgets/speaker_button.dart';
+
+/// Called by an exercise widget when the learner commits an answer.
+typedef SubmitAnswerCallback = void Function(Answer answer);
+
+/// Props shared by every exercise widget.
+abstract class ExerciseWidget extends StatefulWidget {
+  const ExerciseWidget({
+    required this.onSubmit,
+    required this.revealed,
+    super.key,
+  });
+
+  final SubmitAnswerCallback onSubmit;
+
+  /// True once the answer was checked (feedback phase): inputs lock and
+  /// the right option is shown.
+  final bool revealed;
+}
+
+/// A small caption above the prompt ("What does it mean?").
+class Instruction extends StatelessWidget {
+  const Instruction(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: StufeTokens.md),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(color: context.tokens.inkMuted),
+    ),
+  );
+}
+
+/// The big German prompt word, with its article badge and ▶.
+class PromptWord extends StatelessWidget {
+  const PromptWord(
+    this.text, {
+    this.gender,
+    this.pluralOnly = false,
+    this.showBadge = false,
+    this.speak,
+    this.subtitle,
+    super.key,
+  });
+
+  final String text;
+  final Gender? gender;
+  final bool pluralOnly;
+  final bool showBadge;
+  final String? speak;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: StufeTokens.md,
+          runSpacing: StufeTokens.sm,
+          children: [
+            if (showBadge)
+              GenderBadge(
+                gender: gender,
+                plural: pluralOnly,
+                size: GenderBadgeSize.large,
+              ),
+            GermanText(
+              text,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.displaySmall,
+            ),
+            if (speak != null) SpeakerButton(speak!),
+          ],
+        ),
+        if (subtitle != null)
+          Padding(
+            padding: const EdgeInsets.only(top: StufeTokens.sm),
+            child: Text(
+              subtitle!,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: context.tokens.inkMuted,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Layout: a scrollable prompt area and an optional answer bar that stays
+/// above the keyboard (§10).
+class ExerciseLayout extends StatelessWidget {
+  const ExerciseLayout({required this.prompt, this.bottom, super.key});
+
+  final Widget prompt;
+  final Widget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              StufeTokens.lg,
+              StufeTokens.xl,
+              StufeTokens.lg,
+              StufeTokens.lg,
+            ),
+            child: prompt,
+          ),
+        ),
+        if (bottom != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              StufeTokens.lg,
+              0,
+              StufeTokens.lg,
+              StufeTokens.md,
+            ),
+            child: bottom,
+          ),
+      ],
+    );
+  }
+}
+
+/// Text field + German key row + Check (+ optional Hint).
+class TypedAnswerBar extends StatefulWidget {
+  const TypedAnswerBar({
+    required this.onCheck,
+    this.hintMask,
+    this.onHint,
+    this.label = S.typeHere,
+    this.autofocus = true,
+    super.key,
+  });
+
+  /// Called with the typed text and how many hints were used.
+  final void Function(String text, int hintsUsed) onCheck;
+
+  /// Revealed by the Hint button (e.g. `d__ K___`).
+  final String? hintMask;
+  final VoidCallback? onHint;
+  final String label;
+  final bool autofocus;
+
+  @override
+  State<TypedAnswerBar> createState() => _TypedAnswerBarState();
+}
+
+class _TypedAnswerBarState extends State<TypedAnswerBar> {
+  final _controller = TextEditingController();
+  final _focus = FocusNode();
+  int _hints = 0;
+  bool _showMask = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  void _check() {
+    if (_controller.text.trim().isEmpty) {
+      _focus.requestFocus();
+      return;
+    }
+    widget.onCheck(_controller.text, _hints);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_showMask && widget.hintMask != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: StufeTokens.sm),
+            child: Semantics(
+              label: 'Hint: ${widget.hintMask}',
+              child: GermanText(
+                widget.hintMask!,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  letterSpacing: 3,
+                  color: context.tokens.inkMuted,
+                ),
+              ),
+            ),
+          ),
+        TextField(
+          controller: _controller,
+          focusNode: _focus,
+          autofocus: widget.autofocus,
+          autocorrect: false,
+          enableSuggestions: false,
+          textCapitalization: TextCapitalization.none,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _check(),
+          style: const TextStyle(fontSize: 20),
+          decoration: InputDecoration(
+            labelText: widget.label,
+            suffixIcon: widget.hintMask == null
+                ? null
+                : IconButton(
+                    tooltip: S.hint,
+                    icon: const Icon(Icons.lightbulb_outline),
+                    onPressed: _showMask
+                        ? null
+                        : () {
+                            setState(() {
+                              _hints++;
+                              _showMask = true;
+                            });
+                            widget.onHint?.call();
+                          },
+                  ),
+          ),
+        ),
+        const SizedBox(height: StufeTokens.sm),
+        UmlautKeyRow(controller: _controller, focusNode: _focus),
+        const SizedBox(height: StufeTokens.sm),
+        FilledButton(onPressed: _check, child: const Text(S.check)),
+      ],
+    );
+  }
+}
+
+enum ChoiceState { idle, pickedCorrect, pickedWrong, revealCorrect, dimmed }
+
+/// One multiple-choice option (≥ 48 dp, state shown by colour + icon).
+class ChoiceButton extends StatelessWidget {
+  const ChoiceButton({
+    required this.child,
+    required this.onTap,
+    this.state = ChoiceState.idle,
+    this.semanticLabel,
+    super.key,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final ChoiceState state;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final (
+      Color border,
+      Color? fill,
+      IconData? icon,
+      Color? iconColor,
+    ) = switch (state) {
+      ChoiceState.idle => (t.rule, null, null, null),
+      ChoiceState.pickedCorrect || ChoiceState.revealCorrect => (
+        t.correct,
+        t.correctContainer,
+        Icons.check_circle,
+        t.correct,
+      ),
+      ChoiceState.pickedWrong => (
+        t.wrong,
+        t.wrongContainer,
+        Icons.cancel,
+        t.wrong,
+      ),
+      ChoiceState.dimmed => (t.rule, null, null, null),
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: StufeTokens.sm),
+      child: Semantics(
+        button: true,
+        label: semanticLabel,
+        child: Material(
+          color: fill ?? t.paperRaised,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
+            side: BorderSide(color: border, width: 1.5),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: StufeTokens.tapTarget + 8,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: StufeTokens.lg,
+                  vertical: StufeTokens.md,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Opacity(
+                        opacity: state == ChoiceState.dimmed ? 0.55 : 1,
+                        child: child,
+                      ),
+                    ),
+                    if (icon != null) Icon(icon, color: iconColor),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Maps a picked/revealed state for option [i].
+ChoiceState choiceStateFor(
+  int i, {
+  int? picked,
+  required int correct,
+  required bool revealed,
+}) {
+  if (!revealed) {
+    return ChoiceState.idle;
+  }
+  if (i == picked) {
+    return i == correct ? ChoiceState.pickedCorrect : ChoiceState.pickedWrong;
+  }
+  if (i == correct) {
+    return ChoiceState.revealCorrect;
+  }
+  return ChoiceState.dimmed;
+}
+
+/// The learner's memory hook, shown wherever the item appears (§4.7).
+class MnemonicLine extends StatelessWidget {
+  const MnemonicLine(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      label: 'Your memory hook: $text',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.lightbulb_outline, size: 18, color: t.almost),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+          ),
+        ],
+      ),
+    );
+  }
+}

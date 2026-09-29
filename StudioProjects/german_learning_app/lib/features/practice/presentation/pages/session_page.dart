@@ -1,0 +1,355 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/learn/presentation/widgets/guide_sheet.dart';
+import 'package:stufe/features/practice/domain/entities/answer.dart';
+import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
+import 'package:stufe/features/practice/presentation/exercises/exercise_view.dart';
+import 'package:stufe/features/practice/presentation/widgets/feedback_panel.dart';
+import 'package:stufe/features/practice/presentation/widgets/intro_card_view.dart';
+import 'package:stufe/features/practice/presentation/widgets/say_it_button.dart';
+import 'package:stufe/features/practice/presentation/widgets/session_widgets.dart';
+import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
+
+/// One exercise per screen: a thin progress bar, the exercise, the answer
+/// area, and the feedback panel sliding up after Check (§3.3).
+class SessionView extends StatefulWidget {
+  const SessionView({required this.onExit, super.key});
+
+  /// Leaves the session screen.
+  final VoidCallback onExit;
+
+  @override
+  State<SessionView> createState() => _SessionViewState();
+}
+
+class _SessionViewState extends State<SessionView> {
+  int _shownKey = -1;
+  DateTime _shownAt = DateTime.now();
+  DateTime? _audioEnd;
+  bool _audioPlaying = false;
+  bool _leechOpen = false;
+
+  SpeechAvailabilityCubit get _speech =>
+      context.read<SpeechAvailabilityCubit>();
+
+  bool get _autoPlay => context.read<SettingsCubit>().state.autoPlay;
+
+  /// Starts the response timer for a newly shown exercise; prompt audio
+  /// played before the first interaction is excluded (§4.9).
+  void _onShown(SessionRunning s) {
+    if (s.entryKey == _shownKey) {
+      return;
+    }
+    _shownKey = s.entryKey;
+    _shownAt = DateTime.now();
+    _audioEnd = null;
+    final audio = s.exercise?.promptAudio ?? s.intro?.spoken;
+    if (audio != null && _autoPlay) {
+      _audioPlaying = true;
+      unawaited(
+        _speech.speak(audio).whenComplete(() {
+          _audioPlaying = false;
+          _audioEnd = DateTime.now();
+        }),
+      );
+    }
+  }
+
+  int _responseMs() {
+    final now = DateTime.now();
+    final start = _audioPlaying ? now : (_audioEnd ?? _shownAt);
+    final ms = now.difference(start).inMilliseconds;
+    return ms < 0 ? 0 : ms;
+  }
+
+  void _submit(Answer answer) {
+    context.read<SessionBloc>().add(
+      AnswerSubmitted(answer, responseMs: _responseMs()),
+    );
+  }
+
+  Future<void> _confirmFinish() async {
+    final bloc = context.read<SessionBloc>();
+    if (bloc.state is! SessionRunning) {
+      widget.onExit();
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(S.endSessionTitle),
+        content: const Text(S.endSessionBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text(S.keepGoing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(S.finish),
+          ),
+        ],
+      ),
+    );
+    if (ok ?? false) {
+      bloc.add(const SessionFinishRequested());
+    }
+  }
+
+  Future<void> _showLeech(LeechPrompt prompt) async {
+    if (_leechOpen) {
+      return;
+    }
+    _leechOpen = true;
+    final bloc = context.read<SessionBloc>();
+    var resolved = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
+      builder: (sheetContext) => LeechSheet(
+        prompt: prompt,
+        onDone: ({mnemonic, suspend = false}) {
+          resolved = true;
+          Navigator.pop(sheetContext);
+          bloc.add(LeechResolved(mnemonic: mnemonic, suspend: suspend));
+        },
+      ),
+    );
+    if (!resolved) {
+      bloc.add(const LeechResolved());
+    }
+    _leechOpen = false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<SessionBloc, SessionState>(
+      listener: (context, state) {
+        if (state is! SessionRunning) {
+          return;
+        }
+        if (state.leech != null) {
+          unawaited(_showLeech(state.leech!));
+        }
+        if (state.notice != null) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.notice!)));
+        }
+        if (state.phase == SessionPhase.answering) {
+          _onShown(state);
+        }
+      },
+      listenWhen: (a, b) =>
+          b is SessionRunning &&
+          (a is! SessionRunning ||
+              a.entryKey != b.entryKey ||
+              a.leech != b.leech ||
+              (a.phase != b.phase && b.phase == SessionPhase.feedback)),
+      builder: (context, state) {
+        if (state is SessionRunning &&
+            state.phase == SessionPhase.feedback &&
+            _autoPlay) {
+          // Auto-play on reveal (§3.6), once per exercise.
+          _autoPlayFeedback(state);
+        }
+        return PopScope(
+          canPop: state is! SessionRunning,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) {
+              unawaited(_confirmFinish());
+            }
+          },
+          child: Scaffold(
+            resizeToAvoidBottomInset: true,
+            body: SafeArea(child: _body(context, state)),
+          ),
+        );
+      },
+    );
+  }
+
+  int _feedbackPlayedFor = -1;
+
+  void _autoPlayFeedback(SessionRunning s) {
+    if (_feedbackPlayedFor == s.entryKey) {
+      return;
+    }
+    _feedbackPlayedFor = s.entryKey;
+    final speak = s.pending?.exercise.feedback.speak;
+    if (speak != null) {
+      unawaited(_speech.speak(speak));
+    }
+  }
+
+  Widget _body(BuildContext context, SessionState state) {
+    final curriculum = context.read<CurriculumStore>().current;
+    switch (state) {
+      case SessionLoading():
+        return const Center(child: CircularProgressIndicator());
+      case SessionFailed(:final message):
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(StufeTokens.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(S.sessionFailed),
+                Text(message),
+                const SizedBox(height: StufeTokens.lg),
+                FilledButton(
+                  onPressed: widget.onExit,
+                  child: const Text(S.backToToday),
+                ),
+              ],
+            ),
+          ),
+        );
+      case SessionDone(:final summary, :final emptyReason):
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: StufeTokens.sessionMaxWidth,
+            ),
+            child: SessionSummaryView(
+              summary: summary,
+              emptyReason: emptyReason,
+              onDone: widget.onExit,
+            ),
+          ),
+        );
+      case final SessionRunning s:
+        final bloc = context.read<SessionBloc>();
+        final revealed = s.phase == SessionPhase.feedback;
+        final exercise = s.exercise;
+        Widget content;
+        if (s.intro != null) {
+          content = IntroCardView(
+            key: ValueKey('intro-${s.entryKey}'),
+            item: s.intro!,
+            curriculum: curriculum,
+            mnemonic: s.introMnemonic,
+            onContinue: (m) => bloc.add(IntroContinued(mnemonic: m)),
+          );
+        } else if (exercise != null) {
+          content = ExerciseView(
+            key: ValueKey('exercise-${s.entryKey}'),
+            exercise: exercise,
+            revealed: revealed,
+            previews: s.previews,
+            onSubmit: _submit,
+          );
+        } else {
+          content = const SizedBox.shrink();
+        }
+        final reduceMotion = MediaQuery.of(context).disableAnimations;
+        return Column(
+          children: [
+            _TopBar(
+              progress: s.progress,
+              isRetry: s.isRetry,
+              onClose: _confirmFinish,
+            ),
+            Expanded(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: StufeTokens.sessionMaxWidth,
+                  ),
+                  child: content,
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: reduceMotion ? Duration.zero : StufeTokens.normal,
+              curve: StufeTokens.easeOut,
+              alignment: Alignment.topCenter,
+              child: revealed && s.pending != null
+                  ? Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: StufeTokens.sessionMaxWidth,
+                        ),
+                        child: FeedbackPanel(
+                          pending: s.pending!,
+                          canOverride: s.canOverride,
+                          onContinue: () => bloc.add(const FeedbackContinued()),
+                          onOverride: () => bloc.add(const AnswerOverridden()),
+                          onRule:
+                              s.pending!.exercise.feedback.ruleTopicId == null
+                              ? null
+                              : () => showGuideSheet(
+                                  context,
+                                  topicId:
+                                      s.pending!.exercise.feedback.ruleTopicId!,
+                                  curriculum: curriculum,
+                                ),
+                          extra: SayItButton.forPending(context, s.pending!),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
+        );
+    }
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.progress,
+    required this.isRetry,
+    required this.onClose,
+  });
+
+  final double progress;
+  final bool isRetry;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, StufeTokens.lg, 0),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: S.finish,
+            icon: const Icon(Icons.close),
+            onPressed: onClose,
+          ),
+          Expanded(
+            child: Semantics(
+              label: 'Progress ${(progress * 100).round()} percent',
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 6,
+                  backgroundColor: t.rule,
+                ),
+              ),
+            ),
+          ),
+          if (isRetry) ...[
+            const SizedBox(width: StufeTokens.sm),
+            Text(
+              S.retry,
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: t.almost),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,507 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:stufe/app/routes.dart';
+import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/app_theme.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/settings/domain/entities/settings.dart';
+import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
+import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
+
+List<RouteBase> settingsRoutes(GlobalKey<NavigatorState> root) => [
+  GoRoute(
+    path: 'about',
+    parentNavigatorKey: root,
+    builder: (context, state) => const AboutPage(),
+  ),
+  GoRoute(
+    path: 'debug/content',
+    parentNavigatorKey: root,
+    builder: (context, state) => const ContentStatsPage(),
+  ),
+  GoRoute(
+    path: 'debug/glyphs',
+    parentNavigatorKey: root,
+    builder: (context, state) => const GlyphTestPage(),
+  ),
+];
+
+class _Header extends StatelessWidget {
+  const _Header(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      StufeTokens.lg,
+      StufeTokens.xl,
+      StufeTokens.lg,
+      StufeTokens.sm,
+    ),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(color: context.tokens.ending),
+    ),
+  );
+}
+
+/// All settings (§3.6).
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsCubit>().state;
+    final speech = context.watch<SpeechAvailabilityCubit>().state;
+    final cubit = context.read<SettingsCubit>();
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    void set(Settings Function(Settings) f) => cubit.update(f);
+
+    final recognizerHint = switch (speech.recognizer.status) {
+      RecognizerStatus.denied =>
+        'Microphone permission was denied. Allow it in Android settings to '
+            'use speaking steps.',
+      RecognizerStatus.noGerman =>
+        'Install German offline speech recognition: Google app → Settings → '
+            'Voice → Offline speech recognition → German.',
+      RecognizerStatus.unavailable =>
+        'No speech recogniser was found on this device.',
+      _ =>
+        'Optional "Say it" steps. They check what a recogniser understands, '
+            'never your schedule.',
+    };
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.settings)),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: StufeTokens.xxl),
+        children: [
+          const _Header('Study'),
+          _SliderTile(
+            title: 'New items per day',
+            value: settings.newItemsPerDay.toDouble(),
+            min: 0,
+            max: 30,
+            divisions: 30,
+            label: '${settings.newItemsPerDay}',
+            onChanged: (v) => set((s) => s.copyWith(newItemsPerDay: v.round())),
+          ),
+          _SliderTile(
+            title: 'Maximum reviews per session',
+            value: settings.maxReviewsPerSession.toDouble(),
+            min: 20,
+            max: 500,
+            divisions: 48,
+            label: '${settings.maxReviewsPerSession}',
+            onChanged: (v) =>
+                set((s) => s.copyWith(maxReviewsPerSession: v.round())),
+          ),
+          _SliderTile(
+            title: 'Desired retention',
+            subtitle:
+                'Higher means more reviews and fewer forgotten words. '
+                '0.90 is a good default.',
+            value: settings.desiredRetention,
+            min: 0.80,
+            max: 0.95,
+            divisions: 15,
+            label: settings.desiredRetention.toStringAsFixed(2),
+            onChanged: (v) => set(
+              (s) => s.copyWith(
+                desiredRetention: double.parse(v.toStringAsFixed(2)),
+              ),
+            ),
+          ),
+          ListTile(
+            title: const Text('Typing strictness'),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: StufeTokens.sm),
+              child: SegmentedButton<TypingStrictness>(
+                segments: const [
+                  ButtonSegment(
+                    value: TypingStrictness.strict,
+                    label: Text('Strict'),
+                  ),
+                  ButtonSegment(
+                    value: TypingStrictness.normal,
+                    label: Text('Normal'),
+                  ),
+                  ButtonSegment(
+                    value: TypingStrictness.lenient,
+                    label: Text('Lenient'),
+                  ),
+                ],
+                selected: {settings.typingStrictness},
+                onSelectionChanged: (v) =>
+                    set((s) => s.copyWith(typingStrictness: v.first)),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: StufeTokens.lg),
+            child: Text(switch (settings.typingStrictness) {
+              TypingStrictness.strict =>
+                'ae/oe/ue/ss and typos count as wrong.',
+              TypingStrictness.normal =>
+                'A one-letter typo in a longer word, or ae for ä, counts '
+                    'as "almost". Articles and endings are always strict.',
+              TypingStrictness.lenient =>
+                'Also allows two typos in words of 8+ letters. Articles '
+                    'and endings are always strict.',
+            }, style: tt.bodySmall?.copyWith(color: t.inkMuted)),
+          ),
+          const _Header('Speech'),
+          if (!speech.germanTts)
+            const ListTile(
+              leading: Icon(Icons.volume_off_outlined),
+              title: Text(S.ttsMissingTitle),
+              subtitle: Text(S.ttsMissingBody),
+            ),
+          if (speech.tts.voices.isNotEmpty)
+            ListTile(
+              title: const Text('German voice'),
+              subtitle: Text(settings.voiceName ?? 'System default'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _pickVoice(context),
+            ),
+          _SliderTile(
+            title: 'Normal speed',
+            value: settings.normalRate,
+            min: 0.2,
+            max: 0.8,
+            divisions: 12,
+            label: settings.normalRate.toStringAsFixed(2),
+            onChanged: (v) => set(
+              (s) => s.copyWith(normalRate: double.parse(v.toStringAsFixed(2))),
+            ),
+            onChangeEnd: (_) =>
+                context.read<SpeechAvailabilityCubit>().speak('Guten Tag!'),
+          ),
+          _SliderTile(
+            title: 'Slow speed',
+            value: settings.slowRate,
+            min: 0.1,
+            max: 0.6,
+            divisions: 10,
+            label: settings.slowRate.toStringAsFixed(2),
+            onChanged: (v) => set(
+              (s) => s.copyWith(slowRate: double.parse(v.toStringAsFixed(2))),
+            ),
+          ),
+          SwitchListTile(
+            title: const Text('Auto-play audio on reveal'),
+            value: settings.autoPlay,
+            onChanged: (v) => set((s) => s.copyWith(autoPlay: v)),
+          ),
+          SwitchListTile(
+            title: const Text('Vary voices in listening drills'),
+            subtitle: Text(
+              speech.tts.voices.length > 1
+                  ? '${speech.tts.voices.length} German voices installed'
+                  : 'Install more German voices for better training',
+            ),
+            value: settings.varyVoices,
+            onChanged: (v) => set((s) => s.copyWith(varyVoices: v)),
+          ),
+          SwitchListTile(
+            title: const Text('Speaking exercises'),
+            subtitle: Text(recognizerHint),
+            value: settings.speakingEnabled && speech.speakingPossible,
+            onChanged: speech.speakingPossible
+                ? (v) => set((s) => s.copyWith(speakingEnabled: v))
+                : null,
+          ),
+          const _Header('Display'),
+          SwitchListTile(
+            title: const Text('Gender colours'),
+            subtitle: const Text('The der/die/das badges always stay.'),
+            secondary: const GenderBadge(gender: Gender.feminine),
+            value: settings.genderColours,
+            onChanged: (v) => set((s) => s.copyWith(genderColours: v)),
+          ),
+          ListTile(
+            title: const Text('Theme'),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: StufeTokens.sm),
+              child: SegmentedButton<AppThemeMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: AppThemeMode.system,
+                    label: Text('System'),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeMode.light,
+                    label: Text('Light'),
+                  ),
+                  ButtonSegment(value: AppThemeMode.dark, label: Text('Dark')),
+                ],
+                selected: {settings.themeMode},
+                onSelectionChanged: (v) =>
+                    set((s) => s.copyWith(themeMode: v.first)),
+              ),
+            ),
+          ),
+          const _Header('About'),
+          ListTile(
+            title: const Text('About Stufe & privacy'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.about),
+          ),
+          ListTile(
+            title: const Text('Licences'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () =>
+                showLicensePage(context: context, applicationName: S.appName),
+          ),
+          if (kDebugMode) ...[
+            const _Header('Debug'),
+            ListTile(
+              title: const Text('Content counts'),
+              onTap: () => context.push(Routes.debugContent),
+            ),
+            ListTile(
+              title: const Text('Glyph test'),
+              onTap: () => context.push(Routes.debugGlyphs),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pickVoice(BuildContext context) async {
+    final speech = context.read<SpeechAvailabilityCubit>();
+    final cubit = context.read<SettingsCubit>();
+    final voices = speech.state.tts.voices;
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: const Text('System default'),
+            onTap: () => Navigator.pop(context, ''),
+          ),
+          for (final v in voices)
+            ListTile(
+              title: Text(v.name),
+              subtitle: Text(v.locale),
+              selected: v.name == cubit.state.voiceName,
+              onTap: () => Navigator.pop(context, v.name),
+            ),
+        ],
+      ),
+    );
+    if (chosen == null) {
+      return;
+    }
+    final voice = voices.where((v) => v.name == chosen).firstOrNull;
+    await cubit.update(
+      (s) => s.copyWith(
+        voiceName: () => voice?.name,
+        voiceLocale: () => voice?.locale,
+      ),
+    );
+    await speech.speak('Guten Tag!');
+  }
+}
+
+class _SliderTile extends StatelessWidget {
+  const _SliderTile({
+    required this.title,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.divisions,
+    required this.label,
+    required this.onChanged,
+    this.subtitle,
+    this.onChangeEnd,
+  });
+
+  final String title;
+  final String? subtitle;
+  final double value;
+  final double min;
+  final double max;
+  final int divisions;
+  final String label;
+  final ValueChanged<double> onChanged;
+  final ValueChanged<double>? onChangeEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        StufeTokens.lg,
+        StufeTokens.sm,
+        StufeTokens.lg,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(title, style: tt.titleMedium)),
+              Text(label, style: tt.titleMedium),
+            ],
+          ),
+          if (subtitle != null)
+            Text(
+              subtitle!,
+              style: tt.bodySmall?.copyWith(color: context.tokens.inkMuted),
+            ),
+          Slider(
+            value: value.clamp(min, max),
+            min: min,
+            max: max,
+            divisions: divisions,
+            label: label,
+            semanticFormatterCallback: (_) => '$title $label',
+            onChanged: onChanged,
+            onChangeEnd: onChangeEnd,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// About and privacy (§7.2: be honest about the system recogniser).
+class AboutPage extends StatelessWidget {
+  const AboutPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('About Stufe')),
+      body: ListView(
+        padding: const EdgeInsets.all(StufeTokens.lg),
+        children: [
+          Text('Stufe', style: tt.headlineMedium),
+          const SizedBox(height: StufeTokens.sm),
+          const Text(
+            'die Stufe = step, level. An offline German course with spaced '
+            'repetition (FSRS) and short, targeted exercises.',
+          ),
+          const SizedBox(height: StufeTokens.xl),
+          Text('Privacy', style: tt.titleLarge),
+          const SizedBox(height: StufeTokens.sm),
+          const Text(
+            '• No accounts, no ads, no analytics. Stufe has no internet '
+            'permission in its release build.\n'
+            '• Your progress stays on this device. Backups are files you '
+            'save or share yourself.\n'
+            '• Audio uses your phone\'s own text-to-speech engine.\n'
+            '• Speaking steps use your phone\'s speech recogniser. Stufe asks '
+            'for on-device recognition and sends nothing anywhere itself. If '
+            'no offline German model is installed, the system recogniser may '
+            'use an online service. You can turn speaking off in Settings.',
+          ),
+          const SizedBox(height: StufeTokens.xl),
+          Text('Fonts', style: tt.titleLarge),
+          const Text(
+            'Noto Sans and Fraunces, both under the SIL Open Font License.',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Debug: item counts per topic and kind (M1 acceptance).
+class ContentStatsPage extends StatelessWidget {
+  const ContentStatsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.read<CurriculumStore>().current;
+    final tt = Theme.of(context).textTheme;
+    String kindOf(ContentItem i) =>
+        '${i.runtimeType}${i.isTransferOnly ? ' (transfer)' : ''}';
+    final byKind = <String, int>{};
+    for (final i in c.items) {
+      byKind[kindOf(i)] = (byKind[kindOf(i)] ?? 0) + 1;
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Content counts')),
+      body: ListView(
+        padding: const EdgeInsets.all(StufeTokens.lg),
+        children: [
+          Text('Version ${c.contentVersion}', style: tt.titleMedium),
+          const SizedBox(height: StufeTokens.md),
+          Text('By kind', style: tt.titleLarge),
+          for (final e in byKind.entries) Text('${e.key}: ${e.value}'),
+          Text(
+            'Sentences: ${c.sentences.where((s) => !s.clozeOnly).length}'
+            ' (+${c.sentences.where((s) => s.clozeOnly).length} cloze-only)',
+          ),
+          Text('Error bank: ${c.errors.length}'),
+          Text('Pronoun swaps: ${c.pronounSwaps.length}'),
+          Text('Situations: ${c.situations.length}'),
+          Text('Guides: ${c.guides.length}'),
+          const SizedBox(height: StufeTokens.lg),
+          Text('By topic', style: tt.titleLarge),
+          for (final t in c.topics)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                '${t.id}: ${c.itemsInTopic(t.id).length} items — '
+                '${{for (final i in c.itemsInTopic(t.id)) kindOf(i)}.map((k) => '$k ${c.itemsInTopic(t.id).where((i) => kindOf(i) == k).length}').join(', ')}',
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Debug: every German letter and IPA symbol must render (§10).
+class GlyphTestPage extends StatelessWidget {
+  const GlyphTestPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.read<CurriculumStore>().current;
+    final ipa = {
+      for (final r in c.itemsOfType<SoundRule>()) r.ipa,
+      for (final l in c.itemsOfType<Letter>()) l.ipa,
+    }.join('  ');
+    const letters = 'ä ö ü ß Ä Ö Ü ẞ';
+    final tt = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Glyph test')),
+      body: ListView(
+        padding: const EdgeInsets.all(StufeTokens.lg),
+        children: [
+          Text('Noto Sans', style: tt.titleMedium),
+          const Text(letters, style: TextStyle(fontSize: 28)),
+          Text(ipa, style: const TextStyle(fontSize: 22)),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Fraunces (display)', style: tt.titleMedium),
+          const Text(
+            letters,
+            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+          ),
+          const Text(
+            'Übung Schöne Größe',
+            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+          ),
+        ],
+      ),
+    );
+  }
+}

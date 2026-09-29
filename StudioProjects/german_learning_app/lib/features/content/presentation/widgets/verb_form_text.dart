@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/content/domain/services/conjugation.dart';
+
+/// A verb form with the stem neutral, the ending underlined + tinted, and a
+/// changed stem vowel in a second accent (§10). Same colours everywhere.
+class VerbFormText extends StatelessWidget {
+  const VerbFormText({
+    required this.verb,
+    required this.person,
+    this.form,
+    this.style,
+    super.key,
+  });
+
+  final Verb verb;
+  final Person person;
+  final String? form;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final base = style ?? DefaultTextStyle.of(context).style;
+    final a = analyseForm(verb, person, form);
+    final spans = <InlineSpan>[];
+    final stem = a.stemPart;
+    final vs = a.vowelStart;
+    final ve = a.vowelEnd;
+    if (vs != null && ve != null && ve <= stem.length) {
+      spans
+        ..add(TextSpan(text: stem.substring(0, vs), style: base))
+        ..add(
+          TextSpan(
+            text: stem.substring(vs, ve),
+            style: base.copyWith(
+              color: t.vowelChange,
+              backgroundColor: t.vowelChangeTint,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        )
+        ..add(TextSpan(text: stem.substring(ve), style: base));
+    } else {
+      spans.add(TextSpan(text: stem, style: base));
+    }
+    if (a.ending.isNotEmpty) {
+      spans.add(
+        TextSpan(
+          text: a.ending,
+          style: base.copyWith(
+            color: t.ending,
+            backgroundColor: t.endingTint,
+            fontWeight: FontWeight.w700,
+            decoration: TextDecoration.underline,
+            decorationColor: t.ending,
+          ),
+        ),
+      );
+    }
+    return Text.rich(
+      TextSpan(children: spans),
+      locale: const Locale('de'),
+      semanticsLabel: a.form,
+    );
+  }
+}
+
+/// The six-row present-tense table of one verb.
+class ConjugationTable extends StatelessWidget {
+  const ConjugationTable({required this.verb, this.onSpeak, super.key});
+
+  final Verb verb;
+  final void Function(String text)? onSpeak;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              verb.infinitive,
+              locale: const Locale('de'),
+              style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                verb.english,
+                style: tt.bodySmall?.copyWith(color: t.inkMuted),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        for (final p in Person.values)
+          InkWell(
+            onTap: onSpeak == null
+                ? null
+                : () => onSpeak!('${p.shortPronoun} ${verb.form(p)}'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 92,
+                    child: Text(
+                      p.label,
+                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                    ),
+                  ),
+                  Expanded(
+                    child: Wrap(
+                      spacing: 6,
+                      children: [
+                        for (final (i, f) in verb.accepted(p).indexed) ...[
+                          if (i > 0) Text(' / ', style: tt.bodyLarge),
+                          VerbFormText(
+                            verb: verb,
+                            person: p,
+                            form: f,
+                            style: tt.bodyLarge,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}

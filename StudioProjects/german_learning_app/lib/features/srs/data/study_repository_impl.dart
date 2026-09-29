@@ -328,6 +328,35 @@ final class StudyRepositoryImpl implements StudyRepository {
   });
 
   @override
+  Future<Result<void>> logSpeechAttempt({
+    required String itemId,
+    required String transcript,
+    required bool matched,
+    required DateTime atUtc,
+  }) => _guard(() async {
+    await _db
+        .into(_db.speechAttempts)
+        .insert(
+          SpeechAttemptsCompanion.insert(
+            itemId: itemId,
+            transcript: transcript,
+            matched: matched,
+            at: atUtc.toUtc(),
+          ),
+        );
+  });
+
+  @override
+  Future<Result<({int attempts, int matched})>> speechStats() =>
+      _guard(() async {
+        final rows = await _db.select(_db.speechAttempts).get();
+        return (
+          attempts: rows.length,
+          matched: rows.where((r) => r.matched).length,
+        );
+      });
+
+  @override
   Future<Result<void>> resetAll() => _guard(() async {
     await _db.transaction(() async {
       await _db.delete(_db.studyCards).go();

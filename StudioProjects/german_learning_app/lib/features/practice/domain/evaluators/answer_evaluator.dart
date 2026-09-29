@@ -5,6 +5,7 @@ import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/evaluators/typed_answer_evaluator.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
+import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
 /// Thrown when an answer does not fit the exercise (a programming error).
@@ -123,6 +124,82 @@ final class AnswerEvaluator {
           ),
         };
         return hintsUsed >= 2 ? capAtHard(r) : r;
+
+      case (
+        final DictationExercise e,
+        TextAnswer(:final text, :final hintsUsed),
+      ):
+        final r = e.sentence
+            ? evaluateWordByWord(text, e.text, strictness: strictness)
+            : evaluateWord(
+                text,
+                [e.text],
+                strictness: strictness,
+                caseMode: e.noun != null
+                    ? CaseMode.nounCapital
+                    : CaseMode.insensitive,
+              );
+        return hintsUsed >= 2 ? capAtHard(r) : r;
+
+      case (
+        final SpellingDictationExercise e,
+        TextAnswer(:final text, :final hintsUsed),
+      ):
+        final r = evaluateWord(text, [e.word], strictness: strictness);
+        return hintsUsed >= 2 ? capAtHard(r) : r;
+
+      case (
+            final LetterNameExercise e,
+            TextAnswer(:final text, :final hintsUsed),
+          )
+          when e.mode == LetterNameMode.hearAndType:
+        final r = evaluateWord(
+          text,
+          [e.letter.glyph],
+          strictness: strictness,
+          wrongReason: '${e.letter.spokenName} is ${e.letter.glyph}.',
+        );
+        return hintsUsed >= 2 ? capAtHard(r) : r;
+
+      case (final LetterNameExercise e, ChoiceAnswer(:final index))
+          when e.mode == LetterNameMode.seeAndPick:
+        return _choice(
+          index,
+          e.correctIndex,
+          '${e.letter.glyph} = ${e.letter.spokenName}',
+          reason: 'Say it like ${e.letter.hint}.',
+        );
+
+      case (final SoundRuleExercise e, ChoiceAnswer(:final index)):
+        final o = e.options[e.correctIndex];
+        return _choice(
+          index,
+          e.correctIndex,
+          '${e.word.text}: ${e.word.highlight} = [${o.ipa}]',
+          reason: e.feedback.ruleText,
+        );
+
+      case (final VowelLengthExercise e, ChoiceAnswer(:final index)):
+        return _choice(
+          index,
+          e.correctIndex,
+          '${e.word.text}: ${VowelLengthExercise.options[e.correctIndex].toLowerCase()}',
+          reason: e.cue,
+        );
+
+      case (final MinimalPairExercise e, ChoiceAnswer(:final index)):
+        return _choice(index, e.targetIndex, e.target);
+
+      case (final SayItExercise e, SpeechAnswer(:final transcript)):
+        return transcriptMatches(transcript, e.accepted)
+            ? Correct(expected: e.accepted.first)
+            : Wrong(
+                expected: e.accepted.first,
+                reason: transcript.isEmpty
+                    ? 'Nothing heard.'
+                    : 'Heard: $transcript',
+                diff: const [],
+              );
 
       default:
         throw AnswerMismatch(exercise, answer);

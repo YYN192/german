@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+
+import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
+
+/// The one-off "Make it stick" sheet for a new leech (§4.7).
+class LeechSheet extends StatefulWidget {
+  const LeechSheet({required this.prompt, required this.onDone, super.key});
+
+  final LeechPrompt prompt;
+  final void Function({String? mnemonic, bool suspend}) onDone;
+
+  @override
+  State<LeechSheet> createState() => _LeechSheetState();
+}
+
+class _LeechSheetState extends State<LeechSheet> {
+  late final _note = TextEditingController(text: widget.prompt.mnemonic ?? '');
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.prompt;
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    return Padding(
+      padding: EdgeInsets.only(
+        left: StufeTokens.lg,
+        right: StufeTokens.lg,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + StufeTokens.lg,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(S.makeItStick, style: tt.headlineSmall),
+          const SizedBox(height: StufeTokens.sm),
+          GermanText(p.display, style: tt.titleLarge),
+          const SizedBox(height: StufeTokens.sm),
+          Text(S.leechBody, style: tt.bodyMedium),
+          if (p.ruleText != null) ...[
+            const SizedBox(height: StufeTokens.sm),
+            MarkupText(
+              p.ruleText!,
+              style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+            ),
+          ],
+          if (p.relatedPair != null) ...[
+            const SizedBox(height: StufeTokens.sm),
+            GermanText('Listen for: ${p.relatedPair}', style: tt.bodyMedium),
+          ],
+          const SizedBox(height: StufeTokens.md),
+          TextField(
+            controller: _note,
+            autofocus: true,
+            maxLines: 2,
+            decoration: const InputDecoration(labelText: S.mnemonic),
+          ),
+          const SizedBox(height: StufeTokens.md),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: StufeTokens.sm,
+            children: [
+              TextButton(
+                onPressed: () =>
+                    widget.onDone(mnemonic: _note.text, suspend: true),
+                child: const Text(S.suspendForNow),
+              ),
+              TextButton(
+                onPressed: () => widget.onDone(),
+                child: const Text(S.skip),
+              ),
+              FilledButton(
+                onPressed: () => widget.onDone(mnemonic: _note.text),
+                child: const Text(S.saveHook),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String formatDuration(Duration d) {
+  final m = d.inMinutes;
+  final s = d.inSeconds % 60;
+  return m == 0 ? '${s}s' : '${m}m ${s.toString().padLeft(2, '0')}s';
+}
+
+/// End-of-session summary (§3.3). No confetti.
+class SessionSummaryView extends StatelessWidget {
+  const SessionSummaryView({
+    required this.summary,
+    required this.onDone,
+    this.emptyReason,
+    super.key,
+  });
+
+  final SessionSummary summary;
+  final String? emptyReason;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    Widget stat(String label, String value) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: StufeTokens.sm),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: tt.bodyLarge)),
+          Text(value, style: tt.titleLarge),
+        ],
+      ),
+    );
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(StufeTokens.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(S.summaryTitle, style: tt.headlineMedium),
+          const SizedBox(height: StufeTokens.lg),
+          if (emptyReason != null) ...[
+            Text(emptyReason!, style: tt.bodyLarge),
+            const SizedBox(height: StufeTokens.lg),
+          ] else ...[
+            stat(S.itemsDone, '${summary.itemsDone}'),
+            stat(
+              S.accuracy,
+              summary.firstAttempts == 0
+                  ? '–'
+                  : '${(summary.accuracy * 100).round()}%',
+            ),
+            stat(S.time, formatDuration(summary.elapsed)),
+            Divider(color: t.rule),
+            if (summary.newLearned.isNotEmpty) ...[
+              Text(S.newWords, style: tt.titleMedium),
+              const SizedBox(height: 4),
+              GermanText(summary.newLearned.join(' · '), style: tt.bodyLarge),
+              const SizedBox(height: StufeTokens.md),
+            ],
+            if (summary.toWatch.isNotEmpty) ...[
+              Text(S.toWatch, style: tt.titleMedium),
+              const SizedBox(height: 4),
+              GermanText(
+                summary.toWatch.join(' · '),
+                style: tt.bodyLarge?.copyWith(color: t.almost),
+              ),
+              const SizedBox(height: StufeTokens.md),
+            ],
+          ],
+          const SizedBox(height: StufeTokens.lg),
+          FilledButton(onPressed: onDone, child: const Text(S.backToToday)),
+        ],
+      ),
+    );
+  }
+}

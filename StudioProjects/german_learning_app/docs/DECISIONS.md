@@ -235,3 +235,43 @@ police officers").
 - **Reset progress** deletes cards, attempts, notes, sessions, speech
   attempts, opened guides and introductions. It keeps settings and
   learner-made cards.
+
+## Sessions and exercises (M3–M4)
+
+- **Practice-only exercises have no card.** `Exercise.card` is nullable:
+  transfer items, the sentence builder, extra topic practice, Sound lab
+  trials and "Say it" are logged but never rate FSRS.
+- **Saving happens on Continue.** An answer is graded at Check but written
+  (FSRS review + log line) when the learner taps Continue. That lets
+  "I knew it" turn a wrong answer into a Good rating without undoing a
+  review. Tapping Finish during feedback still saves the pending answer.
+- **Multiple choice submits on tap.** For choice exercises (E02, E04, E05
+  choice, E05b, E09b, E10, E10b, E11) tapping an option is the answer;
+  typed exercises have a Check button. One tap fewer on the stepping stones.
+- **Self-graded flashcards** skip the feedback panel: the rating buttons
+  (with interval previews) are the feedback, as §3.3 describes.
+- **Topic practice is topped up.** A blocked topic session with fewer than
+  12 exercises adds the topic's not-yet-due cards as *ungraded* practice
+  (weakest first), so a topic can always be practised on demand without
+  disturbing the schedule.
+- **New items in a topic session** still respect the daily new-item cap
+  (the anti-pattern list forbids drowning in new cards). The Today card and
+  the session say when the cap is reached.
+- **Quick 5** caps the session at five minutes' worth of due reviews at the
+  learner's median pace (at least 5 items; 37 at the default 8 s).
+- **First-try accuracy** in the summary counts correct, almost and
+  overridden first attempts as right, wrong ones as not.
+- **Response time** runs from the exercise appearing to Check. If the
+  prompt audio auto-plays, the clock starts when playback ends (§4.9).
+- **"Say it" (E12)** is offered in the feedback panel after a correct typed
+  production answer when speaking is on. It is logged in `speech_attempts`
+  and never touches FSRS. `SayItExercise` also exists as a standalone
+  exercise (Sound lab / read-aloud).
+- **Dictation hints:** replaying at the slow speed counts as a hint; two
+  hints cap the rating at Hard (§4.6). The spelling dictation counts more
+  than two replays the same way.
+- **Sound-rule options never share an IPA symbol** (e.g. [s] for s, ss and
+  ß): confusable rules with the same symbol are dropped, so every option is
+  distinguishable.
+- **SpeakerButton lives in the speech feature**, not `core/widgets`, because
+  it needs the speech cubit (core must not depend on features).
