@@ -11,6 +11,7 @@ import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
+import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 import 'package:stufe/features/speech/presentation/widgets/speaker_button.dart';
@@ -496,13 +497,28 @@ class _MinimalPairViewState extends State<MinimalPairView> {
   }
 
   void _play() {
-    if (mounted) {
-      unawaited(
-        context.read<SpeechAvailabilityCubit>().speakVaried(
-          widget.exercise.target,
+    if (!mounted) {
+      return;
+    }
+    final speech = context.read<SpeechAvailabilityCubit>();
+    final settings = context.read<SettingsCubit>();
+    // Say once that more voices would make the training better (§5 E11).
+    if (speech.state.germanTts &&
+        speech.state.tts.voices.length <= 1 &&
+        !settings.state.onlyOneVoiceNoticeShown) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Only one German voice is installed: install more voices for '
+            'better training. For now the speed varies.',
+          ),
         ),
       );
+      unawaited(
+        settings.update((s) => s.copyWith(onlyOneVoiceNoticeShown: true)),
+      );
     }
+    unawaited(speech.speakVaried(widget.exercise.target));
   }
 
   @override
