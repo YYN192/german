@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Keep full precision and the UTC marker on FSRS timestamps.
+          store_date_time_values_as_text: true
