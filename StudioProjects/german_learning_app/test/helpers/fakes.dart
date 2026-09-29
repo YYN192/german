@@ -3,6 +3,8 @@ import 'package:stufe/app/bootstrap.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/backup/domain/services/backup_files.dart';
+import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
 
@@ -71,19 +73,85 @@ final class FakeRecognizer implements SpeechRecognizer {
   Future<void> stop() async {}
 }
 
+/// Records backups instead of opening the share sheet or dialogs.
+final class FakeBackupFiles implements BackupFiles {
+  final shared = <(String, String)>[];
+  final saved = <(String, String)>[];
+
+  /// What `pick` returns next (null = cancelled).
+  String? toPick;
+  bool saveAccepted = true;
+
+  @override
+  Future<void> share(String fileName, String contents) async =>
+      shared.add((fileName, contents));
+
+  @override
+  Future<bool> saveToDevice(String fileName, String contents) async {
+    if (saveAccepted) {
+      saved.add((fileName, contents));
+    }
+    return saveAccepted;
+  }
+
+  @override
+  Future<String?> pick() async => toPick;
+}
+
+/// Records the scheduled reminder.
+final class FakeReminders implements ReminderScheduler {
+  bool granted = true;
+
+  /// Minutes of the day, or null when cancelled / never scheduled.
+  int? scheduledAt;
+  int calls = 0;
+
+  @override
+  Future<bool> requestPermission() async => granted;
+
+  @override
+  Future<void> scheduleDaily({required int minutesOfDay}) async {
+    calls++;
+    scheduledAt = minutesOfDay;
+  }
+
+  @override
+  Future<void> cancel() async {
+    calls++;
+    scheduledAt = null;
+  }
+}
+
+typedef TestApp = ({
+  FakeTts tts,
+  FakeRecognizer stt,
+  AppDatabase db,
+  FakeClock clock,
+  FakeBackupFiles files,
+  FakeReminders reminders,
+});
+
 /// Configures the real app with an in-memory database, content from disk
-/// and fake speech. Returns the fakes for assertions.
-Future<({FakeTts tts, FakeRecognizer stt, AppDatabase db, FakeClock clock})>
-setUpApp({FakeTts? tts, FakeRecognizer? stt, DateTime? now}) async {
-  final db = AppDatabase(NativeDatabase.memory());
+/// and fake platform services. Returns the fakes for assertions.
+Future<TestApp> setUpApp({
+  FakeTts? tts,
+  FakeRecognizer? stt,
+  DateTime? now,
+  AppDatabase? database,
+}) async {
+  final db = database ?? AppDatabase(NativeDatabase.memory());
   final t = tts ?? FakeTts();
   final r = stt ?? FakeRecognizer();
+  final files = FakeBackupFiles();
+  final reminders = FakeReminders();
   final clock = FakeClock(now ?? DateTime.utc(2026, 10, 1, 8));
   await configureDependencies(
     database: db,
     content: FileContentDataSource(),
     tts: t,
     recognizer: r,
+    backupFiles: files,
+    reminders: reminders,
     clock: clock,
     enableFuzzing: false,
   );
@@ -91,5 +159,12 @@ setUpApp({FakeTts? tts, FakeRecognizer? stt, DateTime? now}) async {
   if (error != null) {
     throw StateError(error);
   }
-  return (tts: t, stt: r, db: db, clock: clock);
+  return (
+    tts: t,
+    stt: r,
+    db: db,
+    clock: clock,
+    files: files,
+    reminders: reminders,
+  );
 }

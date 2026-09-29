@@ -1,8 +1,15 @@
 import 'package:get_it/get_it.dart';
 
+import 'package:stufe/app/bootstrap.dart';
+import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/random/rng.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/backup/data/backup_repository_impl.dart';
+import 'package:stufe/features/backup/domain/repositories/backup_repository.dart';
+import 'package:stufe/features/backup/domain/services/backup_files.dart';
+import 'package:stufe/features/backup/domain/usecases/backup_usecases.dart';
+import 'package:stufe/features/backup/presentation/cubit/backup_cubit.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
 import 'package:stufe/features/content/data/repositories/content_repository_impl.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
@@ -16,6 +23,7 @@ import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/settings/data/settings_repository_impl.dart';
 import 'package:stufe/features/settings/domain/repositories/settings_repository.dart';
+import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
@@ -57,6 +65,8 @@ Future<void> configureDependencies({
   required ContentDataSource content,
   required TextToSpeech tts,
   required SpeechRecognizer recognizer,
+  required BackupFiles backupFiles,
+  required ReminderScheduler reminders,
   Clock clock = const SystemClock(),
   bool enableFuzzing = true,
 }) async {
@@ -66,7 +76,11 @@ Future<void> configureDependencies({
   sl
     ..registerSingleton<AppDatabase>(database)
     ..registerSingleton<Clock>(clock)
-    ..registerSingleton<Uuid>(const Uuid());
+    ..registerSingleton<Uuid>(const Uuid())
+    ..registerSingleton<ProgressChanges>(
+      ProgressChanges(),
+      dispose: (c) => c.dispose(),
+    );
 
   // Content
   sl
@@ -84,6 +98,28 @@ Future<void> configureDependencies({
     )
     ..registerLazySingleton<SettingsCubit>(
       () => SettingsCubit(sl<SettingsRepository>()),
+    )
+    ..registerSingleton<ReminderScheduler>(reminders);
+
+  // Backup
+  sl
+    ..registerSingleton<BackupFiles>(backupFiles)
+    ..registerLazySingleton<BackupRepository>(
+      () => BackupRepositoryImpl(sl<AppDatabase>()),
+    )
+    ..registerFactory(() => ExportBackup(sl(), sl()))
+    ..registerFactory(ReadBackup.new)
+    ..registerFactory(() => RestoreBackup(sl()))
+    ..registerFactory(
+      () => BackupCubit(
+        export: sl(),
+        read: sl(),
+        restore: sl(),
+        files: sl(),
+        contentVersion: () => sl<CurriculumStore>().current.contentVersion,
+        resetProgress: () => sl<StudyRepository>().resetAll(),
+        afterChange: reloadAfterDataChange,
+      ),
     );
 
   // Speech
@@ -126,8 +162,13 @@ Future<void> configureDependencies({
 
   // Learn
   sl.registerFactory(
-    () =>
-        CourseCubit(repo: sl(), curriculum: sl(), unlocker: sl(), clock: sl()),
+    () => CourseCubit(
+      repo: sl(),
+      curriculum: sl(),
+      unlocker: sl(),
+      clock: sl(),
+      changes: sl<ProgressChanges>().stream,
+    ),
   );
 
   // Practice
@@ -163,6 +204,7 @@ Future<void> configureDependencies({
         clock: sl(),
         newId: () => sl<Uuid>().v4(),
         rng: Rng(),
+        changes: sl(),
       ),
     );
 }

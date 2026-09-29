@@ -327,3 +327,29 @@ police officers").
   practised verb's changed stem vowel is protected like its ending, so
   *Er lest* for *Er liest* is Wrong, with "Verb form: the stem changes
   here".
+
+## Library, Progress, Settings, Backup (M6)
+
+- **Backup includes more than §6.5 lists.** Besides cards, review logs,
+  notes, sessions, settings and topic progress, the file carries
+  `introductions` (the daily new-item cap depends on them),
+  `speechAttempts` and `userItems` (M7), so a restore is complete. The
+  extra keys are optional on import.
+- **Timestamps in backups are ISO-8601 UTC strings with microseconds**, not
+  drift's default milliseconds, so restored due dates are identical.
+- **Import is all-or-nothing.** Every row is parsed before anything is
+  deleted; the replacement runs in one transaction. A backup from a newer
+  app version is refused with a message to update.
+- **After an import or reset** settings are reloaded, orphaned cards are
+  suspended again (the backup may be from another content version), speech
+  and reminder settings are re-applied, and a `ProgressChanges` signal
+  makes Today, Learn, Library and Progress reload.
+- **Reset progress keeps settings and the learner's own cards.** It deletes
+  cards, logs, notes, sessions, introductions and guide progress. Two
+  dialogs confirm it.
+- **Reminder:** inexact daily scheduling (`inexactAllowWhileIdle`), so no
+  exact-alarm permission is needed. The notification permission is asked
+  only when the switch is turned on. The time zone comes from Android
+  (`TimeZone.getDefault()`) through the app's method channel; UTC is the
+  fallback. The reminder is re-registered at every start while enabled.
+  Wording: "Your German practice is ready whenever you are." No streaks.

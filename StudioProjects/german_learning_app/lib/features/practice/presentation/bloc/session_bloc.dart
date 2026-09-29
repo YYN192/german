@@ -2,6 +2,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/random/rng.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
@@ -42,6 +43,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     required this._clock,
     required this._newId,
     Rng? rng,
+    this._changes,
   }) : _build = buildSession,
        _rng = rng ?? Rng(),
        super(const SessionLoading()) {
@@ -68,6 +70,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   final Clock _clock;
   final String Function() _newId;
   final Rng _rng;
+  final ProgressChanges? _changes;
 
   // Session-local state that widgets never need.
   final List<SessionEntry> _queue = [];
@@ -485,6 +488,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
         itemsDone: _done,
         correctFirstTry: _correctFirstTry,
       );
+      _changes?.notify();
     }
     emit(
       SessionDone(

@@ -8,6 +8,7 @@ import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
+import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 
@@ -24,15 +25,30 @@ class _StufeAppState extends State<StufeApp> {
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
-      providers: [RepositoryProvider.value(value: sl<CurriculumStore>())],
+      providers: [
+        RepositoryProvider.value(value: sl<CurriculumStore>()),
+        RepositoryProvider.value(value: sl<ReminderScheduler>()),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: sl<SettingsCubit>()),
           BlocProvider.value(value: sl<SpeechAvailabilityCubit>()),
         ],
-        child: BlocListener<SettingsCubit, Settings>(
-          listener: (context, settings) =>
-              context.read<SpeechAvailabilityCubit>().updateSettings(settings),
+        child: MultiBlocListener(
+          listeners: [
+            BlocListener<SettingsCubit, Settings>(
+              listener: (context, settings) => context
+                  .read<SpeechAvailabilityCubit>()
+                  .updateSettings(settings),
+            ),
+            BlocListener<SettingsCubit, Settings>(
+              listenWhen: (a, b) =>
+                  a.reminderEnabled != b.reminderEnabled ||
+                  a.reminderMinutes != b.reminderMinutes,
+              listener: (context, settings) =>
+                  applyReminder(context.read<ReminderScheduler>(), settings),
+            ),
+          ],
           child: BlocBuilder<SettingsCubit, Settings>(
             buildWhen: (a, b) =>
                 a.genderColours != b.genderColours ||

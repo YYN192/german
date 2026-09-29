@@ -26,6 +26,8 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(opened)
                 }
+                // Daily reminder: schedule in the device's own time zone.
+                "timeZoneId" -> result.success(java.util.TimeZone.getDefault().id)
                 else -> result.notImplemented()
             }
         }

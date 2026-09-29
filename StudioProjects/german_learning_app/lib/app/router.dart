@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/app/shell_page.dart';
+import 'package:stufe/core/events/progress_changes.dart';
+import 'package:stufe/features/backup/presentation/cubit/backup_cubit.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
 import 'package:stufe/features/learn/presentation/pages/course_page.dart';
@@ -40,6 +42,7 @@ GoRouter buildRouter() {
                     curriculum: sl(),
                     settings: () => sl<SettingsCubit>().state,
                     clock: sl(),
+                    changes: sl<ProgressChanges>().stream,
                   )..load(),
                   child: const TodayPage(),
                 ),
@@ -121,7 +124,10 @@ GoRouter buildRouter() {
       GoRoute(
         path: Routes.settings,
         parentNavigatorKey: _rootKey,
-        builder: (context, state) => const SettingsPage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<BackupCubit>(),
+          child: const SettingsPage(),
+        ),
         routes: settingsRoutes(_rootKey),
       ),
     ],

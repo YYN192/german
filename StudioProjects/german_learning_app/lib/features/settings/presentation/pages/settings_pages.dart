@@ -8,10 +8,12 @@ import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/features/backup/presentation/widgets/backup_section.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
+import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
@@ -251,6 +253,10 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
           ),
+          const _Header('Reminder'),
+          const ReminderTiles(),
+          const _Header('Your data'),
+          const BackupSection(),
           const _Header('About'),
           ListTile(
             title: const Text('About Stufe & privacy'),
@@ -502,6 +508,76 @@ class GlyphTestPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Daily reminder: off by default; asks for the notification permission
+/// only when switched on (§3.6).
+class ReminderTiles extends StatelessWidget {
+  const ReminderTiles({super.key});
+
+  static String formatMinutes(BuildContext context, int minutes) =>
+      TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
+
+  Future<void> _toggle(BuildContext context, bool on) async {
+    final cubit = context.read<SettingsCubit>();
+    if (!on) {
+      await cubit.update((s) => s.copyWith(reminderEnabled: false));
+      return;
+    }
+    final granted = await context.read<ReminderScheduler>().requestPermission();
+    if (!granted) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Notifications are turned off for Stufe. You can allow them '
+              'in Android settings.',
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    await cubit.update((s) => s.copyWith(reminderEnabled: true));
+  }
+
+  Future<void> _pickTime(BuildContext context) async {
+    final cubit = context.read<SettingsCubit>();
+    final m = cubit.state.reminderMinutes;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+    );
+    if (picked != null) {
+      await cubit.update(
+        (s) => s.copyWith(reminderMinutes: picked.hour * 60 + picked.minute),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsCubit>().state;
+    return Column(
+      children: [
+        SwitchListTile(
+          title: const Text('Daily reminder'),
+          subtitle: const Text('One quiet notification a day. No streaks.'),
+          value: settings.reminderEnabled,
+          onChanged: (v) => _toggle(context, v),
+        ),
+        ListTile(
+          title: const Text('Reminder time'),
+          enabled: settings.reminderEnabled,
+          trailing: Text(
+            formatMinutes(context, settings.reminderMinutes),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          onTap: () => _pickTime(context),
+        ),
+      ],
     );
   }
 }

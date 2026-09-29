@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
@@ -81,13 +82,20 @@ final class TodayReady extends TodayState {
   ];
 }
 
-class TodayCubit extends Cubit<TodayState> {
+class TodayCubit extends Cubit<TodayState>
+    with ReloadsOnProgressChange<TodayState> {
   TodayCubit({
     required this._repo,
     required this._curriculum,
     required this._settings,
     required this._clock,
-  }) : super(const TodayLoading());
+    Stream<void>? changes,
+  }) : super(const TodayLoading()) {
+    reloadOn(changes);
+  }
+
+  @override
+  Future<void> reload() => load();
 
   final StudyRepository _repo;
   final CurriculumStore _curriculum;

@@ -9,20 +9,7 @@ import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
 import '../helpers/fakes.dart';
-
-/// Pumps until [finder] shows up (real async DB work runs in between).
-Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
-  for (var i = 0; i < 100; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 10)),
-    );
-    await tester.pump(const Duration(milliseconds: 50));
-    if (finder.evaluate().isNotEmpty) {
-      return;
-    }
-  }
-  fail('Timed out waiting for $finder');
-}
+import '../helpers/pump.dart';
 
 void main() {
   testWidgets('Given a fresh install, when the learner starts a session and '

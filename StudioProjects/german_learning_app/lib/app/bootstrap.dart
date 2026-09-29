@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:stufe/app/di.dart';
+import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
@@ -32,12 +34,12 @@ Future<String?> bootstrap() async {
   if (loaded case Err(:final failure)) {
     return failure.message;
   }
-  // Cards whose item disappeared are suspended, not deleted (§6.4).
-  final orphans = await sl<StudyRepository>().suspendOrphans(
-    store.current.items.map((i) => i.id).toSet(),
-  );
-  if (orphans case Ok(:final value) when value.isNotEmpty) {
-    debugPrint('Suspended ${value.length} orphaned cards: $value');
+  await _suspendOrphans();
+  final settings = sl<SettingsCubit>().state;
+  if (settings.reminderEnabled) {
+    // Re-register: keeps the reminder right after a time-zone change or an
+    // app update.
+    unawaited(_applyReminder());
   }
   final speech = sl<SpeechAvailabilityCubit>();
   unawaited(
@@ -46,4 +48,35 @@ Future<String?> bootstrap() async {
         .then((_) => speech.check()),
   );
   return null;
+}
+
+/// Cards whose item disappeared are suspended, not deleted (§6.4).
+Future<void> _suspendOrphans() async {
+  final store = sl<CurriculumStore>();
+  final orphans = await sl<StudyRepository>().suspendOrphans(
+    store.current.items.map((i) => i.id).toSet(),
+  );
+  if (orphans case Ok(:final value) when value.isNotEmpty) {
+    debugPrint('Suspended ${value.length} orphaned cards: $value');
+  }
+}
+
+Future<void> _applyReminder() async {
+  try {
+    await applyReminder(sl<ReminderScheduler>(), sl<SettingsCubit>().state);
+  } on Exception catch (e) {
+    // A reminder must never keep the app from working.
+    debugPrint('Reminder not scheduled: $e');
+  }
+}
+
+/// After an import or a reset: reload settings, re-check orphans,
+/// re-apply speech and reminder settings, and refresh every screen.
+Future<void> reloadAfterDataChange() async {
+  final settings = sl<SettingsCubit>();
+  await settings.load();
+  await _suspendOrphans();
+  await sl<SpeechAvailabilityCubit>().updateSettings(settings.state);
+  await _applyReminder();
+  sl<ProgressChanges>().notify();
 }
