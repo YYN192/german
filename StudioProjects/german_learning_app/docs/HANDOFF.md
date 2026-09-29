@@ -11,7 +11,7 @@ brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
 ## How to work on the project
 
 ```bash
-cd StudioProjects/stufe
+cd StudioProjects/german_learning_app
 flutter pub get
 dart run build_runner build     # only after editing lib/db/app_database.dart
 dart format --set-exit-if-changed lib test

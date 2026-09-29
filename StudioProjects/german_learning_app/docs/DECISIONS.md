@@ -12,12 +12,16 @@ bottom of each section.
 | Dart | 3.13.4 |
 | Build host | Linux cloud container (Ubuntu 24.04), not the Mac described in §12 |
 
-- **Where the project lives.** The learner asked for the `StudioProjects`
-  folder. The build happened in a cloud container whose only persistent
-  storage is the `german` git repository, so the project is at
-  `german/StudioProjects/stufe` (with `~/StudioProjects` symlinked to it during
-  the build). There is **no separate `git init`**: the repository itself is
-  the project's git history.
+- **Where the project lives.** The learner asked for the
+  `StudioProjects/german_learning_app` folder (the one set up with Flutter and
+  the Android SDK on their machine), not `~/StudioProjects/stufe` as in §12.
+  The build happened in a cloud container whose only persistent storage is
+  the `german` git repository, so the project is at
+  `german/StudioProjects/german_learning_app` (with `~/StudioProjects`
+  symlinked to it during the build). The folder name differs from the Dart
+  package name (`stufe`) and the applicationId (`dev.yyn192.stufe`), which
+  follow the brief; Flutter does not need them to match. There is **no
+  separate `git init`**: the repository itself is the project's git history.
 - **No Android SDK in the build container.** The container's network policy
   blocks `dl.google.com`, so the Android SDK, emulator and `aapt2` could not
   be installed. Everything that runs on the host was verified here
