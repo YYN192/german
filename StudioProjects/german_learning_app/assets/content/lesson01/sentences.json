@@ -544,6 +544,14 @@
       "verbId": "verb-sprechen",
       "person": "erSieEs",
       "clozeOnly": true
+    },
+    {
+      "id": "sent-lesen-1",
+      "de": "Du liest ein Buch.",
+      "en": "You are reading a book.",
+      "verbId": "verb-lesen",
+      "person": "du",
+      "clozeOnly": true
     }
   ]
 }

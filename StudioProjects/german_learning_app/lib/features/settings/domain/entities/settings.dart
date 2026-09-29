@@ -1,0 +1,194 @@
+import 'package:equatable/equatable.dart';
+
+/// How forgiving typed-answer grading is (§4.6).
+enum TypingStrictness {
+  /// Transliterations (ae/oe/ue/ss) and typos count as wrong.
+  strict,
+
+  /// One-letter typos on longer words and transliterations are "almost".
+  normal,
+
+  /// Also allows two-letter typos on words of 8+ characters.
+  lenient,
+}
+
+enum AppThemeMode { system, light, dark }
+
+/// Every learner setting (§3.6), with the brief's defaults.
+final class Settings extends Equatable {
+  const Settings({
+    this.newItemsPerDay = 10,
+    this.maxReviewsPerSession = 150,
+    this.desiredRetention = 0.90,
+    this.voiceName,
+    this.voiceLocale,
+    this.normalRate = 0.5,
+    this.slowRate = 0.35,
+    this.autoPlay = true,
+    this.varyVoices = true,
+    this.speakingEnabled = true,
+    this.typingStrictness = TypingStrictness.normal,
+    this.genderColours = true,
+    this.reminderEnabled = false,
+    this.reminderMinutes = 19 * 60,
+    this.themeMode = AppThemeMode.system,
+    this.ttsBannerDismissed = false,
+    this.onlyOneVoiceNoticeShown = false,
+  });
+
+  static const newItemsRange = (min: 0, max: 30);
+  static const retentionRange = (min: 0.80, max: 0.95);
+
+  final int newItemsPerDay;
+  final int maxReviewsPerSession;
+  final double desiredRetention;
+
+  /// Chosen German TTS voice (null = engine default).
+  final String? voiceName;
+  final String? voiceLocale;
+  final double normalRate;
+  final double slowRate;
+
+  /// Play audio when an answer is revealed.
+  final bool autoPlay;
+
+  /// Rotate German voices in listening drills (§7).
+  final bool varyVoices;
+
+  /// Optional "Say it" steps (E12).
+  final bool speakingEnabled;
+  final TypingStrictness typingStrictness;
+  final bool genderColours;
+  final bool reminderEnabled;
+
+  /// Local time of the daily reminder, minutes after midnight.
+  final int reminderMinutes;
+  final AppThemeMode themeMode;
+  final bool ttsBannerDismissed;
+  final bool onlyOneVoiceNoticeShown;
+
+  Settings copyWith({
+    int? newItemsPerDay,
+    int? maxReviewsPerSession,
+    double? desiredRetention,
+    String? Function()? voiceName,
+    String? Function()? voiceLocale,
+    double? normalRate,
+    double? slowRate,
+    bool? autoPlay,
+    bool? varyVoices,
+    bool? speakingEnabled,
+    TypingStrictness? typingStrictness,
+    bool? genderColours,
+    bool? reminderEnabled,
+    int? reminderMinutes,
+    AppThemeMode? themeMode,
+    bool? ttsBannerDismissed,
+    bool? onlyOneVoiceNoticeShown,
+  }) {
+    return Settings(
+      newItemsPerDay: newItemsPerDay ?? this.newItemsPerDay,
+      maxReviewsPerSession: maxReviewsPerSession ?? this.maxReviewsPerSession,
+      desiredRetention: desiredRetention ?? this.desiredRetention,
+      voiceName: voiceName != null ? voiceName() : this.voiceName,
+      voiceLocale: voiceLocale != null ? voiceLocale() : this.voiceLocale,
+      normalRate: normalRate ?? this.normalRate,
+      slowRate: slowRate ?? this.slowRate,
+      autoPlay: autoPlay ?? this.autoPlay,
+      varyVoices: varyVoices ?? this.varyVoices,
+      speakingEnabled: speakingEnabled ?? this.speakingEnabled,
+      typingStrictness: typingStrictness ?? this.typingStrictness,
+      genderColours: genderColours ?? this.genderColours,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+      reminderMinutes: reminderMinutes ?? this.reminderMinutes,
+      themeMode: themeMode ?? this.themeMode,
+      ttsBannerDismissed: ttsBannerDismissed ?? this.ttsBannerDismissed,
+      onlyOneVoiceNoticeShown:
+          onlyOneVoiceNoticeShown ?? this.onlyOneVoiceNoticeShown,
+    );
+  }
+
+  /// Key → JSON-encodable value, for the settings table and backups.
+  Map<String, Object?> toMap() => {
+    'newItemsPerDay': newItemsPerDay,
+    'maxReviewsPerSession': maxReviewsPerSession,
+    'desiredRetention': desiredRetention,
+    'voiceName': voiceName,
+    'voiceLocale': voiceLocale,
+    'normalRate': normalRate,
+    'slowRate': slowRate,
+    'autoPlay': autoPlay,
+    'varyVoices': varyVoices,
+    'speakingEnabled': speakingEnabled,
+    'typingStrictness': typingStrictness.name,
+    'genderColours': genderColours,
+    'reminderEnabled': reminderEnabled,
+    'reminderMinutes': reminderMinutes,
+    'themeMode': themeMode.name,
+    'ttsBannerDismissed': ttsBannerDismissed,
+    'onlyOneVoiceNoticeShown': onlyOneVoiceNoticeShown,
+  };
+
+  /// Unknown keys are ignored; missing or malformed ones keep defaults.
+  factory Settings.fromMap(Map<String, Object?> m) {
+    const d = Settings();
+    T pick<T>(String key, T fallback) {
+      final v = m[key];
+      return v is T ? v : fallback;
+    }
+
+    double pickDouble(String key, double fallback) {
+      final v = m[key];
+      return v is num ? v.toDouble() : fallback;
+    }
+
+    E pickEnum<E extends Enum>(String key, List<E> values, E fallback) {
+      final v = m[key];
+      return values.where((e) => e.name == v).firstOrNull ?? fallback;
+    }
+
+    return Settings(
+      newItemsPerDay: pick(
+        'newItemsPerDay',
+        d.newItemsPerDay,
+      ).clamp(newItemsRange.min, newItemsRange.max),
+      maxReviewsPerSession: pick(
+        'maxReviewsPerSession',
+        d.maxReviewsPerSession,
+      ).clamp(1, 1000),
+      desiredRetention: pickDouble(
+        'desiredRetention',
+        d.desiredRetention,
+      ).clamp(retentionRange.min, retentionRange.max),
+      voiceName: m['voiceName'] is String ? m['voiceName']! as String : null,
+      voiceLocale: m['voiceLocale'] is String
+          ? m['voiceLocale']! as String
+          : null,
+      normalRate: pickDouble('normalRate', d.normalRate).clamp(0.1, 1.0),
+      slowRate: pickDouble('slowRate', d.slowRate).clamp(0.1, 1.0),
+      autoPlay: pick('autoPlay', d.autoPlay),
+      varyVoices: pick('varyVoices', d.varyVoices),
+      speakingEnabled: pick('speakingEnabled', d.speakingEnabled),
+      typingStrictness: pickEnum(
+        'typingStrictness',
+        TypingStrictness.values,
+        d.typingStrictness,
+      ),
+      genderColours: pick('genderColours', d.genderColours),
+      reminderEnabled: pick('reminderEnabled', d.reminderEnabled),
+      reminderMinutes: pick(
+        'reminderMinutes',
+        d.reminderMinutes,
+      ).clamp(0, 24 * 60 - 1),
+      themeMode: pickEnum('themeMode', AppThemeMode.values, d.themeMode),
+      ttsBannerDismissed: pick('ttsBannerDismissed', d.ttsBannerDismissed),
+      onlyOneVoiceNoticeShown: pick(
+        'onlyOneVoiceNoticeShown',
+        d.onlyOneVoiceNoticeShown,
+      ),
+    );
+  }
+
+  @override
+  List<Object?> get props => [toMap()];
+}
