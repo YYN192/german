@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart' hide Evaluation;
+import 'package:stufe/core/text/diff.dart';
+import 'package:stufe/core/theme/app_theme.dart';
+import 'package:stufe/core/widgets/diff_text.dart';
+import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/core/widgets/umlaut_key_row.dart';
+import 'package:stufe/features/content/domain/entities/curriculum.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/practice/domain/entities/evaluation.dart';
+import 'package:stufe/features/practice/domain/entities/exercise.dart';
+import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
+import 'package:stufe/features/practice/presentation/widgets/feedback_panel.dart';
+
+import '../helpers/content_fixture.dart';
+import '../helpers/widget_harness.dart';
+
+Widget _app(Widget child, {bool genderColors = true}) => MaterialApp(
+  theme: AppTheme.light(genderColors: genderColors),
+  home: Scaffold(body: Center(child: child)),
+);
+
+void main() {
+  group('GenderBadge', () {
+    testWidgets('Given each gender, then TalkBack hears the gender and the '
+        'article, not a colour', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final (g, plural, label) in [
+        (Gender.masculine, false, 'masculine, der'),
+        (Gender.feminine, false, 'feminine, die'),
+        (Gender.neuter, false, 'neuter, das'),
+        (null, true, 'plural, die'),
+      ]) {
+        await tester.pumpWidget(_app(GenderBadge(gender: g, plural: plural)));
+        expect(find.bySemanticsLabel(label), findsOneWidget);
+      }
+      handle.dispose();
+    });
+
+    testWidgets('Given gender colours off, then the article text still '
+        'shows', (tester) async {
+      await tester.pumpWidget(
+        _app(const GenderBadge(gender: Gender.neuter), genderColors: false),
+      );
+      expect(find.text('das'), findsOneWidget);
+    });
+  });
+
+  group('UmlautKeyRow', () {
+    test('Given a cursor in the middle, then the letter goes there and the '
+        'cursor moves after it', () {
+      final c = TextEditingController(text: 'Mdchen')
+        ..selection = const TextSelection.collapsed(offset: 1);
+      insertAtCursor(c, 'ä');
+      expect(c.text, 'Mädchen');
+      expect(c.selection.baseOffset, 2);
+    });
+
+    test('Given a selection, then it is replaced; with no cursor, the '
+        'letter is appended', () {
+      final c = TextEditingController(text: 'Muller')
+        ..selection = const TextSelection(baseOffset: 1, extentOffset: 2);
+      insertAtCursor(c, 'ü');
+      expect(c.text, 'Müller');
+      final d = TextEditingController(text: 'gro');
+      insertAtCursor(d, 'ß');
+      expect(d.text, 'groß');
+    });
+
+    testWidgets('Given the key row, when ö is tapped, then it is typed into '
+        'the field', (tester) async {
+      final c = TextEditingController(text: 'sch')
+        ..selection = const TextSelection.collapsed(offset: 3);
+      await tester.pumpWidget(
+        _app(SizedBox(width: 360, child: UmlautKeyRow(controller: c))),
+      );
+      await tester.tap(find.text('ö'));
+      await tester.pump();
+      expect(c.text, 'schö');
+    });
+  });
+
+  group('FeedbackPanel', () {
+    late Curriculum c;
+    setUpAll(() async => c = await loadRealCurriculum());
+
+    testWidgets('Given a wrong answer, then "Not quite", the diff of the '
+        'answer, the reason and the override are shown', (tester) async {
+      final wrong = Wrong(
+        expected: 'Mädchen',
+        reason: 'Umlaut: ä',
+        diff: diffChars('Mädchen', 'Madchen'),
+      );
+      var overridden = false;
+      var continued = false;
+      await pumpWithProviders(
+        tester,
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: FeedbackPanel(
+            pending: PendingAttempt(
+              exercise: const FlashcardExercise(
+                itemId: 'noun-kind',
+                card: null,
+                front: 'x',
+                back: 'y',
+              ),
+              evaluation: wrong,
+              responseMs: 1000,
+              firstAttempt: true,
+              graded: true,
+            ),
+            canOverride: true,
+            onContinue: () => continued = true,
+            onOverride: () => overridden = true,
+            onRule: () {},
+          ),
+        ),
+        curriculum: c,
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Not quite'), findsOneWidget);
+      expect(find.byType(DiffText), findsOneWidget);
+      expect(find.textContaining('Umlaut'), findsOneWidget);
+      await tester.tap(find.text('I knew it'));
+      expect(overridden, isTrue);
+      await tester.tap(find.text('Continue'));
+      expect(continued, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Given a diff, then the typed answer is read out as '
+        '"Your answer" and extra letters are struck through', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_app(DiffText(diff: diffChars('Kind', 'Kinnd'))));
+      expect(find.bySemanticsLabel('Your answer: Kinnd'), findsOneWidget);
+      final rich = tester.widgetList<RichText>(find.byType(RichText)).first;
+      final spans = <TextSpan>[];
+      rich.text.visitChildren((s) {
+        if (s is TextSpan && s.text != null) {
+          spans.add(s);
+        }
+        return true;
+      });
+      expect(
+        spans.any((s) => s.style?.decoration == TextDecoration.lineThrough),
+        isTrue,
+      );
+      handle.dispose();
+    });
+  });
+}

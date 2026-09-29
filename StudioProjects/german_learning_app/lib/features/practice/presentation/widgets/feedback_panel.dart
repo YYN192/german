@@ -183,18 +183,29 @@ class FeedbackPanel extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    if (onRule != null)
-                      TextButton.icon(
-                        onPressed: onRule,
-                        icon: const Icon(Icons.menu_book_outlined, size: 18),
-                        label: const Text(S.rule),
+                    // Secondary actions wrap; Continue keeps its place.
+                    Expanded(
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (onRule != null)
+                            TextButton.icon(
+                              onPressed: onRule,
+                              icon: const Icon(
+                                Icons.menu_book_outlined,
+                                size: 18,
+                              ),
+                              label: const Text(S.rule),
+                            ),
+                          if (canOverride && !pending.overridden)
+                            TextButton(
+                              onPressed: onOverride,
+                              child: const Text(S.iKnewIt),
+                            ),
+                        ],
                       ),
-                    if (canOverride && !pending.overridden)
-                      TextButton(
-                        onPressed: onOverride,
-                        child: const Text(S.iKnewIt),
-                      ),
-                    const Spacer(),
+                    ),
+                    const SizedBox(width: StufeTokens.sm),
                     FilledButton(
                       autofocus: true,
                       onPressed: onContinue,

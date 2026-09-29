@@ -386,3 +386,10 @@ police officers").
   cards are paused as orphans, so the answers stay in the statistics.
 - **Reset progress keeps user cards**; importing a backup replaces them
   with the backup's cards.
+- **Accessibility is tested, not assumed.** `test/app/accessibility_test.dart`
+  walks every screen (tabs, settings, topic, guide, word, tables, Sound lab,
+  card form, a live exercise and its feedback) in light and dark themes and
+  at 1.6× text, and checks Flutter's Android guidelines: 48 dp tap
+  targets, labelled tap targets and text contrast. It found the feedback
+  panel's button row overflowing when "Rule" and "I knew it" both show; the
+  secondary buttons now wrap while Continue keeps its place.
