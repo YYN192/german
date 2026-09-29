@@ -160,6 +160,7 @@ final class SessionSummary extends Equatable {
     required this.elapsed,
     required this.newLearned,
     required this.toWatch,
+    this.sprintMedianMs,
   });
 
   final int itemsDone;
@@ -170,6 +171,9 @@ final class SessionSummary extends Equatable {
 
   /// Items whose first attempt failed.
   final List<String> toWatch;
+
+  /// Median response time of article-sprint answers, if any (§5 E04).
+  final int? sprintMedianMs;
 
   double get accuracy =>
       firstAttempts == 0 ? 0 : correctFirstTry / firstAttempts;
@@ -182,6 +186,7 @@ final class SessionSummary extends Equatable {
     elapsed,
     newLearned,
     toWatch,
+    sprintMedianMs,
   ];
 }
 

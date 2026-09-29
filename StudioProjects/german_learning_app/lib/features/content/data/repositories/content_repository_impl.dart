@@ -34,6 +34,7 @@ final class ContentRepositoryImpl implements ContentRepository {
       final families = <AnimalFamily>[];
       final spelling = <String>[];
       final bands = <TimeBand>[];
+      final compass = <String>[];
       for (final path in manifest.files) {
         final data = ContentParser.parseFile(path, await _decode(path));
         items.addAll(data.items);
@@ -46,6 +47,7 @@ final class ContentRepositoryImpl implements ContentRepository {
         families.addAll(data.animalFamilies);
         spelling.addAll(data.spellingWords);
         bands.addAll(data.timeBands);
+        compass.addAll(data.compassPoints);
       }
       final ids = <String>{};
       for (final item in items) {
@@ -65,6 +67,7 @@ final class ContentRepositoryImpl implements ContentRepository {
         animalFamilies: families,
         spellingWords: spelling,
         timeBands: bands,
+        compassPointIds: compass,
       );
       _cache = curriculum;
       return Ok(curriculum);

@@ -17,13 +17,21 @@ brief is in `docs/BRIEF.md`; deviations are in `docs/DECISIONS.md`.
   retry queue, override, leech sheet), session UI with feedback panel and
   umlaut row, Today, Learn (course, topic, guide), Settings (without backup
   and reminder yet). E01–E05, E05b, E07 done.
-- **In progress:** M4 audio. TTS/STT services, speech cubit, E08, E08b, E09,
-  E10, E10b, E11, E12 generators + widgets are done and tested; the Sound
-  lab (Library) comes with M6's Library.
-- **Next:** M5 grammar exercises (E06, E13–E27), then M6 Library/Progress/
-  Backup/Reminder, then M7 polish. The M1 "debug screen with counts per topic and
-  kind" is built together with the Settings screen (it reads the same
-  `Curriculum`).
+- **Done (except the Sound lab):** M4 audio. TTS/STT services, speech
+  cubit, E08, E08b, E09, E10, E10b, E11, E12 generators + widgets are done
+  and tested; the Sound lab (Library) comes with M6's Library.
+- **Done:** M5 grammar exercises. E06, E13–E27 entities
+  (`exercises_grammar.dart`), generators (`grammar_generators.dart`),
+  grading (`grammar_evaluator.dart`), widgets (`grammar_exercises.dart`,
+  `sentence_exercises.dart`), topic extras (transfer nouns/verbs,
+  builder → translate pairs), article-sprint chains. Tests: every card ×
+  stage × ladder plan round-trips (right answer Correct, wrong answer not);
+  every M5 type has a UI widget test; every topic runs as a topic session
+  from a fresh install (`topic_sessions_test.dart`).
+- **Next:** M6 Library (search, word detail, tables, Sound lab, alphabet
+  speller), Progress charts, Backup export/import, reminder, Settings
+  sections; then M7 polish. The M1 "debug screen with counts per topic and
+  kind" is at Settings → Debug → Content counts (debug builds only).
 - **Content generator:** the JSON was generated once from the §9 tables by a
   throwaway script; the JSON files are now the source of truth. Edit them
   directly (see `docs/CONTENT_GUIDE.md`).

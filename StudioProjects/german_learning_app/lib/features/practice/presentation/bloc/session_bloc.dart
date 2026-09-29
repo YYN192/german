@@ -83,6 +83,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   String? _topicId;
   int _done = 0;
   int _firstAttempts = 0;
+  final _sprintMs = <int>[];
   int _correctFirstTry = 0;
   int _entryKey = 0;
   bool _graded = true;
@@ -376,6 +377,9 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       return;
     }
     _firstAttempts++;
+    if (p.exercise case ArticleExercise(sprint: true)) {
+      _sprintMs.add(p.responseMs);
+    }
     if (p.overridden || p.evaluation is! Wrong) {
       _correctFirstTry++;
     } else {
@@ -491,9 +495,19 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           elapsed: _clock.nowUtc().difference(_startedAt),
           newLearned: List.unmodifiable(_newLearned),
           toWatch: _toWatch.toList(),
+          sprintMedianMs: _median(_sprintMs),
         ),
         emptyReason: emptyReason,
       ),
     );
+  }
+
+  static int? _median(List<int> values) {
+    if (values.isEmpty) {
+      return null;
+    }
+    final v = [...values]..sort();
+    final mid = v.length ~/ 2;
+    return v.length.isOdd ? v[mid] : ((v[mid - 1] + v[mid]) / 2).round();
   }
 }

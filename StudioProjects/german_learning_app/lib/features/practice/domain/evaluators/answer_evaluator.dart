@@ -3,6 +3,7 @@ import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
+import 'package:stufe/features/practice/domain/evaluators/grammar_evaluator.dart';
 import 'package:stufe/features/practice/domain/evaluators/typed_answer_evaluator.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
@@ -202,7 +203,8 @@ final class AnswerEvaluator {
               );
 
       default:
-        throw AnswerMismatch(exercise, answer);
+        return evaluateGrammar(exercise, answer, strictness) ??
+            (throw AnswerMismatch(exercise, answer));
     }
   }
 

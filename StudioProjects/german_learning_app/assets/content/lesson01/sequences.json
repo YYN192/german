@@ -138,5 +138,15 @@
       "toHour": 6,
       "itemId": "noun-nacht"
     }
+  ],
+  "compassPoints": [
+    "noun-norden",
+    "noun-nordosten",
+    "noun-osten",
+    "noun-suedosten",
+    "noun-sueden",
+    "noun-suedwesten",
+    "noun-westen",
+    "noun-nordwesten"
   ]
 }

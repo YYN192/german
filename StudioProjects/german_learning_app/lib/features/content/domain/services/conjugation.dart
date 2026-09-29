@@ -244,3 +244,61 @@ FormAnatomy analyseForm(Verb verb, Person person, [String? form]) {
     vowelEnd: ve,
   );
 }
+
+const _regularEndings = {
+  Person.ich: '-e',
+  Person.du: '-st',
+  Person.erSieEs: '-t',
+  Person.wir: '-en',
+  Person.ihr: '-t',
+  Person.sieSie: '-en',
+};
+
+/// One sentence on why [person]'s form of [verb] looks the way it does
+/// (E13–E15 and E27 feedback).
+String explainForm(Verb verb, Person person) {
+  final form = verb.form(person);
+  final label = person.label;
+  if (verb.group == VerbGroup.irregular) {
+    return '${verb.infinitive} is irregular: $label $form.';
+  }
+  if (verb.overrides.containsKey(person)) {
+    return '${verb.infinitive} is special here: $label $form.';
+  }
+  final stem = presentStem(verb.infinitive);
+  final eln = verb.infinitive.endsWith('eln');
+  final ern = verb.infinitive.endsWith('ern');
+  final vowelCell =
+      verb.group.changesVowel &&
+      (person == Person.du || person == Person.erSieEs);
+  if (vowelCell) {
+    final changed = changedStem(stem, verb.group)!;
+    final extra = person == Person.du && isSibilantStem(changed)
+        ? ' Stem in -s/-ß/-z: du adds only -t.'
+        : person == Person.erSieEs && changed.endsWith('t')
+        ? ' Stem in -t: er/sie/es adds nothing.'
+        : '';
+    return '${verb.group.rule}$extra';
+  }
+  if (verb.group.changesVowel) {
+    return 'No vowel change for $label: $label $form.';
+  }
+  if (!eln &&
+      !ern &&
+      isDentalStem(stem) &&
+      (person == Person.du ||
+          person == Person.erSieEs ||
+          person == Person.ihr)) {
+    return 'Stem ends in -${stem[stem.length - 1]}: add -e- ($form).';
+  }
+  if (person == Person.du && isSibilantStem(stem)) {
+    return 'Stem ends in -${stem[stem.length - 1]}: du adds only -t ($form).';
+  }
+  if (eln && person == Person.ich) {
+    return '-eln verb: ich …le ($form).';
+  }
+  if ((eln || ern) && (person == Person.wir || person == Person.sieSie)) {
+    return '-${eln ? 'eln' : 'ern'} verb: wir/sie/Sie add just -n ($form).';
+  }
+  return 'Ending for $label: ${_regularEndings[person]} ($form).';
+}

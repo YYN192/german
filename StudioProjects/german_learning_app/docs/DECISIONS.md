@@ -275,3 +275,55 @@ police officers").
   distinguishable.
 - **SpeakerButton lives in the speech feature**, not `core/widgets`, because
   it needs the speech cubit (core must not depend on features).
+
+## Grammar exercises (M5)
+
+- **Compass order is content.** `sequences.json` carries `compassPoints`
+  (eight noun ids clockwise from north) so E21 never hard-codes German.
+- **E06 traps ≈ 25%.** A rule card draws an exception with probability 0.25
+  (always, if the rule has only exceptions); otherwise a transfer noun half
+  the time, else a lesson noun. On a noun's own gender card, E06 uses the
+  rule the noun follows, or the one it breaks (a trap).
+- **E13 brings cells forward.** The grid is rated by its worst cell (§5).
+  Each wrong cell that has its own `form:<person>` card makes that card due
+  now, so the table's weak spot comes back in isolation.
+- **E15 asks for the form even after a wrong group.** The group buttons show
+  right/wrong immediately, then the learner types the cell the rule
+  changes. A wrong group is Wrong whatever the form; the right group with a
+  wrong form says "Right group" plus the cell rule.
+- **E16 grades the fix strictly.** The fix *is* the exercise (*fahrt* →
+  *fährt*), so it is compared with strict typing: a transliteration or a
+  typo in the fix is Wrong. Formal *Ihnen/Sie* in the fix is case-exact.
+- **E17: a lowercase pronoun is Almost.** The brief says the sentence-initial
+  capital is checked; *er* for *Er* is right in substance, so it is Almost
+  (Hard) with the "start the sentence with a capital" note, not Wrong. The
+  whole sentence (*Er ist neu.*) is accepted too.
+- **E18 partial = some right.** Picking at least one correct subject but not
+  the exact set is Almost (Hard); none right is Wrong.
+- **E19c uses the sequence UI.** "Order the answers to *Wie geht's?*" is the
+  `seq-how-are-you` set in topic `du_sie`; it is rendered by the ordering
+  widget but logged as E19.
+- **E20 order uses drag or ↑/↓ buttons.** Dragging alone is hard with
+  TalkBack; the arrow buttons make the order exercise fully accessible.
+- **E21 shows no letters except N.** Abbreviations such as *SW* would give
+  the German away. TalkBack reads the English direction names.
+- **E22 is strict** (exact set), as the brief says. Words appear lowercase
+  and turn capitalised when tapped.
+- **E24 rates the card's own slot.** The exercise shows and marks all three
+  slots, but the verdict (and so the FSRS rating) of a member noun's
+  production card comes from that noun's slot. Other slots are shown as
+  feedback only; their cards are rated when they come up themselves.
+- **E26/E27 order in topic practice:** B1 B2 T1 B3 T2 … Tn. Each builder is
+  followed by the translation of the same sentence one exercise later, so
+  the sentence is not simply copied from the screen. The first word of the
+  builder tiles is lowercased unless it is a noun or *Sie* (§9.7.6).
+- **Topic extras:** gender-rule topics add 3 unseen transfer nouns (E06);
+  `verbs_special_stems` / `verbs_vowel_change` add 3 transfer verbs (E15);
+  `verbs_regular` adds the builder/translate pairs. All are practice-only.
+- **Article sprint chains:** mature gender cards planned as sprint are taken
+  out of the interleaving and put back as runs of up to 10, spread evenly
+  through the session. The summary shows their median response time.
+- **Stem-vowel errors in sentences are not typos.** In typed sentences the
+  practised verb's changed stem vowel is protected like its ending, so
+  *Er lest* for *Er liest* is Wrong, with "Verb form: the stem changes
+  here".

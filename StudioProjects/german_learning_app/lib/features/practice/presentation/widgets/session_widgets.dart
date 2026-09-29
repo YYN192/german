@@ -140,6 +140,11 @@ class SessionSummaryView extends StatelessWidget {
                   : '${(summary.accuracy * 100).round()}%',
             ),
             stat(S.time, formatDuration(summary.elapsed)),
+            if (summary.sprintMedianMs case final ms?)
+              stat(
+                'Article sprint: median time',
+                '${(ms / 1000).toStringAsFixed(1)} s',
+              ),
             Divider(color: t.rule),
             if (summary.newLearned.isNotEmpty) ...[
               Text(S.newWords, style: tt.titleMedium),

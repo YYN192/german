@@ -51,6 +51,8 @@ abstract final class GradingText {
       'Word order: in a statement the conjugated verb comes second.';
   static String articleToken(String expected) => 'Article: $expected.';
   static String verbEnding(String form) => 'Verb ending: it is $form here.';
+  static String verbStem(String form) =>
+      'Verb form: the stem changes here, it is $form.';
 }
 
 const _articles = {'der', 'die', 'das'};
@@ -497,6 +499,7 @@ Evaluation evaluateSentence(
         _tokens(given),
         strictness: strictness,
         verbForms: verbForms,
+        verb: target.verb,
         shownExpected: canonical,
       ),
     );
@@ -529,9 +532,28 @@ Evaluation _compareTokens(
   List<String> g, {
   required TypingStrictness strictness,
   required Set<String> verbForms,
+  required Verb? verb,
   required String shownExpected,
 }) {
   final diff = diffWords(a.join(' '), g.join(' '));
+  List<Range> lastThree(String s) => [
+    (start: s.length >= 3 ? s.length - 3 : 0, end: s.length),
+  ];
+  List<Range> Function(String)? protectionFor(String token, bool isVerb) {
+    if (isVerb && verb != null) {
+      final lower = token.toLowerCase();
+      for (final p in Person.values) {
+        if (verb.accepted(p).any((f) => f.toLowerCase() == lower)) {
+          // Ending and a changed stem vowel (e → ie in liest).
+          return (s) => verbProtection(verb, p, s);
+        }
+      }
+    }
+    return isVerb || _allArticles.contains(token.toLowerCase())
+        ? lastThree
+        : null;
+  }
+
   if (a.length != g.length) {
     return Wrong(expected: shownExpected, reason: null, diff: diff);
   }
@@ -566,9 +588,7 @@ Evaluation _compareTokens(
       at,
       strictness: strictness,
       caseMode: i == 0 ? CaseMode.insensitive : CaseMode.nounCapital,
-      protect: isVerb || _allArticles.contains(at.toLowerCase())
-          ? (s) => [(start: s.length >= 3 ? s.length - 3 : 0, end: s.length)]
-          : null,
+      protect: protectionFor(at, isVerb),
       caseReason: null,
     );
     switch (w) {
@@ -618,6 +638,14 @@ String? _wrongCategory(List<String> a, List<String> g, Set<String> verbForms) {
         la[i].length >= 2 &&
         la[i].substring(0, 2) == lg[i].substring(0, 2)) {
       return GradingText.verbEnding(a[i]);
+    }
+    if (verbForms.contains(la[i]) &&
+        !_allPronouns.contains(lg[i]) &&
+        lg[i].isNotEmpty &&
+        la[i][0] == lg[i][0] &&
+        damerauLevenshtein(la[i], lg[i]) <= 2) {
+      // lest for liest, fahrt for fährt: the stem vowel is wrong.
+      return GradingText.verbStem(a[i]);
     }
     return null;
   }

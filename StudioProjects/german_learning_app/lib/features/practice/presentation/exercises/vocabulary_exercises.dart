@@ -376,7 +376,7 @@ class _ArticleViewState extends State<ArticleView> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: _ArticleButton(
+                child: ArticleButton(
                   gender: g,
                   state: choiceStateFor(
                     i,
@@ -399,11 +399,13 @@ class _ArticleViewState extends State<ArticleView> {
   }
 }
 
-class _ArticleButton extends StatelessWidget {
-  const _ArticleButton({
+/// One of the three der/die/das buttons (E04, E06).
+class ArticleButton extends StatelessWidget {
+  const ArticleButton({
     required this.gender,
     required this.state,
     required this.onTap,
+    super.key,
   });
 
   final Gender gender;

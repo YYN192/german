@@ -21,6 +21,7 @@ final class Curriculum {
     this.animalFamilies = const [],
     this.spellingWords = const [],
     this.timeBands = const [],
+    this.compassPointIds = const [],
   }) : _items = List.unmodifiable(items) {
     for (final item in _items) {
       _byId[item.id] = item;
@@ -47,6 +48,9 @@ final class Curriculum {
   final List<AnimalFamily> animalFamilies;
   final List<String> spellingWords;
   final List<TimeBand> timeBands;
+
+  /// Compass-point noun ids, clockwise from north.
+  final List<String> compassPointIds;
 
   final Map<String, ContentItem> _byId = {};
   final Map<String, List<ContentItem>> _byTopic = {};
@@ -139,6 +143,7 @@ final class Curriculum {
       animalFamilies: animalFamilies,
       spellingWords: spellingWords,
       timeBands: timeBands,
+      compassPointIds: compassPointIds,
     );
   }
 

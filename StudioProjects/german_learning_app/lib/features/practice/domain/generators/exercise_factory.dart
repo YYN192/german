@@ -4,6 +4,8 @@ import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/practice/domain/generators/audio_generators.dart'
     as audio;
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
+import 'package:stufe/features/practice/domain/generators/grammar_generators.dart'
+    as grammar;
 import 'package:stufe/features/practice/domain/generators/vocabulary_generators.dart'
     as vocab;
 import 'package:stufe/features/practice/domain/services/exercise_picker.dart';
@@ -64,7 +66,29 @@ final class ExerciseFactory {
       ExerciseType.vowelLength => audio.vowelLength(card, item, ctx),
       ExerciseType.minimalPair => audio.minimalPair(card, item, ctx),
       ExerciseType.sayIt => audio.sayIt(item, ctx),
-      _ => null,
+      ExerciseType.genderRule => grammar.genderRule(card, item, ctx),
+      ExerciseType.conjugationGrid => grammar.conjugationGrid(card, item, ctx),
+      ExerciseType.quickConjugate => grammar.quickConjugate(card, item, ctx),
+      ExerciseType.verbGroupSort => grammar.verbGroupSort(card, item, ctx),
+      ExerciseType.spotError => grammar.spotError(card, item, ctx),
+      ExerciseType.pronounSwap => grammar.pronounSwap(card, item, ctx),
+      ExerciseType.whoCouldItBe => grammar.whoCouldItBe(card, item, ctx),
+      ExerciseType.register =>
+        item is SequenceSet
+            ? grammar.sequenceOrder(card, item, ctx)
+            : grammar.register(card, item, ctx),
+      ExerciseType.sequence =>
+        item is SequenceSet
+            ? grammar.sequenceOrder(card, item, ctx)
+            : grammar.calendar(card, item, ctx),
+      ExerciseType.compass => grammar.compass(card, item, ctx),
+      ExerciseType.capitalisation => grammar.capitalisation(card, item, ctx),
+      ExerciseType.nominalise => grammar.nominalise(card, item, ctx),
+      ExerciseType.animalFamily => grammar.animalFamily(card, item, ctx),
+      ExerciseType.countryChunk => grammar.countryChunk(card, item, ctx),
+      ExerciseType.translate => grammar.translate(card, item, ctx),
+      // Practice-only scaffold: built from a sentence by the extras builder.
+      ExerciseType.sentenceBuilder => null,
     };
   }
 

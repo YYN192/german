@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/presentation/exercises/audio_exercises.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
+import 'package:stufe/features/practice/presentation/exercises/grammar_exercises.dart';
+import 'package:stufe/features/practice/presentation/exercises/sentence_exercises.dart';
 import 'package:stufe/features/practice/presentation/exercises/vocabulary_exercises.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
@@ -90,6 +92,96 @@ class ExerciseView extends StatelessWidget {
         revealed: r,
       ),
       final SayItExercise e => SayItView(exercise: e, onSubmit: s, revealed: r),
+      final GenderRuleExercise e => GenderRuleView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final ConjugationGridExercise e => ConjugationGridView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final QuickConjugateExercise e => QuickConjugateView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final VerbGroupSortExercise e => VerbGroupSortView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final SpotErrorExercise e => SpotErrorView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final PronounSwapExercise e => PronounSwapView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final WhoCouldItBeExercise e => WhoCouldItBeView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final RegisterExercise e => RegisterView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final SequenceOrderExercise e => SequenceOrderView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final NextInSequenceExercise e => NextInSequenceView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final TimeOfDayExercise e => TimeOfDayView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final CompassExercise e => CompassView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final CapitalisationExercise e => CapitalisationView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final NominaliseExercise e => NominaliseView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final AnimalFamilyExercise e => AnimalFamilyView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final CountryChunkExercise e => CountryChunkView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final SentenceBuilderExercise e => SentenceBuilderView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final TranslateSentenceExercise e => TranslateSentenceView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
     };
   }
 }

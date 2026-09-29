@@ -139,6 +139,8 @@ final class ExercisePicker {
             : const [
                 ExercisePlan(ExerciseType.pronounSwap),
                 ExercisePlan(ExerciseType.whoCouldItBe),
+                // Situations (E19a) exist only for du, ihr and Sie.
+                ExercisePlan(ExerciseType.register),
                 ExercisePlan(ExerciseType.typedProduction),
               ],
       Phrase() => switch (stage) {

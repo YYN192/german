@@ -42,6 +42,7 @@ final class SessionBuilder {
     this.maxSameType = 3,
     this.siblingGap = 5,
     this.setSize = 5,
+    this.sprintLength = 10,
   });
 
   /// At most this many consecutive exercises from one topic.
@@ -56,6 +57,10 @@ final class SessionBuilder {
   /// New items come in sets of this size (§4.3).
   final int setSize;
 
+  /// Mature gender cards in sprint mode run back to back in chains of up to
+  /// this many (§5 E04); the chain is exempt from the type limit.
+  final int sprintLength;
+
   /// [due] is sorted by due date. Topic sessions are [blocked]: no
   /// interleaving (R8), but siblings are still buried.
   List<SessionEntry> build({
@@ -67,9 +72,22 @@ final class SessionBuilder {
     List<SessionEntry> extras = const [],
   }) {
     final reviews = due.take(maxReviews).toList();
-    final ordered = blocked
-        ? arrange(reviews, rng, interleave: false)
-        : arrange(rng.shuffled(reviews), rng, interleave: true);
+    final sprint = [
+      for (final e in reviews)
+        if (e.plan?.sprint ?? false) e,
+    ];
+    final rest = sprint.length < 2
+        ? reviews
+        : [
+            for (final e in reviews)
+              if (!(e.plan?.sprint ?? false)) e,
+          ];
+    var ordered = blocked
+        ? arrange(rest, rng, interleave: false)
+        : arrange(rng.shuffled(rest), rng, interleave: true);
+    if (sprint.length >= 2) {
+      ordered = insertSprints(ordered, sprint);
+    }
     final sets = <List<SessionEntry>>[
       for (var i = 0; i < newItemIds.length; i += setSize)
         introSet(
@@ -81,6 +99,27 @@ final class SessionBuilder {
     ];
     final queue = spaceRetrievals(_distribute(ordered, sets));
     return [...queue, ...extras];
+  }
+
+  /// Splits [sprint] into chains of at most [sprintLength] and spreads the
+  /// chains evenly through [ordered].
+  List<SessionEntry> insertSprints(
+    List<SessionEntry> ordered,
+    List<CardEntry> sprint,
+  ) {
+    final chains = <List<CardEntry>>[
+      for (var i = 0; i < sprint.length; i += sprintLength)
+        sprint.sublist(
+          i,
+          i + sprintLength > sprint.length ? sprint.length : i + sprintLength,
+        ),
+    ];
+    final out = [...ordered];
+    for (var k = chains.length - 1; k >= 0; k--) {
+      final at = (ordered.length * (k + 1) / (chains.length + 1)).round();
+      out.insertAll(at, chains[k]);
+    }
+    return out;
   }
 
   /// A set of new items: each intro is followed by its first retrieval

@@ -18,6 +18,9 @@ final class ContentFileData {
   final animalFamilies = <AnimalFamily>[];
   final spellingWords = <String>[];
   final timeBands = <TimeBand>[];
+
+  /// The eight compass-point nouns, clockwise from north (E21).
+  final compassPoints = <String>[];
 }
 
 /// Parsed `course.json`: the course plus the content files to load.
@@ -127,6 +130,7 @@ abstract final class ContentParser {
       );
     }
     data.spellingWords.addAll(r.strList('spellingWords'));
+    data.compassPoints.addAll(r.strList('compassPoints'));
     for (final b in r.objects('timeBands')) {
       data.timeBands.add(
         TimeBand(

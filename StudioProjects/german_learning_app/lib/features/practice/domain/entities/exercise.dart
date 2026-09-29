@@ -1,11 +1,13 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:stufe/features/content/domain/entities/banks.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
 part 'exercises_audio.dart';
+part 'exercises_grammar.dart';
 
 /// What the feedback panel shows besides the verdict (§3.3).
 final class FeedbackInfo extends Equatable {
