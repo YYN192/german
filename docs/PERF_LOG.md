@@ -16,13 +16,12 @@ everything after it still runs on the UI isolate.
 # 1-year data path (host or Mac, no device):
 flutter test --tags benchmark --run-skipped test/benchmark
 
-# Frames on a device, profile mode, 1-year data (Mac):
-flutter drive --profile -d DEVICE_ID \
-  --driver=test_driver/perf_driver.dart \
-  --target=integration_test/perf_session_test.dart
-cat build/session_timeline.timeline_summary.json
+# Frames on a device, profile mode, 1-year data: 3 runs, medians
+python3 tool/perf_frames.py DEVICE_ID
 
-# Startup (Mac): see docs/HANDOFF.md → "Measuring startup"
+# Cold start (TTID) on a device: release build, AOT-compiled, 5 runs
+flutter build apk --release --target-platform android-arm64
+python3 tool/perf_startup.py DEVICE_ID
 ```
 
 The 1-year dataset (`test/helpers/one_year_seed.dart`): a card for every
@@ -59,11 +58,32 @@ item introduced, every guide opened.
 | 2026-09-30 | 7adb8dd | host | – | bundled fonts (7 TTF) | 2,765 KB | NotoSans ×4 ≈ 2,534 KB, Fraunces ×3 ≈ 231 KB, not subset |
 | 2026-09-30 | 7adb8dd | host | – | bundled content JSON | 330 KB | |
 
-### Startup and frames
+### Frames (Mac, emulator)
+
+**Emulator** = `Pixel_9_API_36` (arm64, Android 16) on an Apple M5 Pro.
+Build (UI thread) numbers are meaningful for relative comparison; raster
+runs through the emulator's GLES translation and is not a device number.
+
+The first runs of the frame benchmark measured almost nothing, and the
+harness was fixed before any number was logged: `traceAction` recorded
+every VM stream, the API stream's `Dart_StringToUTF8` events overflowed
+the ring buffer and only the **last 1.0 s** of the 17 s scenario survived
+(63 frames); the default frame policy only drew test-pumped frames; and
+the in-memory database ran SQL on the UI isolate, unlike the app. Now:
+streams `Dart, Embedder, GC`, `--endless-trace-buffer`, `benchmarkLive`
+frame policy, a temp-file database opened with `createInBackground`.
+The whole scenario is captured (14 s, ~850 frames).
 
 | Date | Commit | Device | Mode | Metric | Value | Note |
 |---|---|---|---|---|---|---|
-| – | – | – | profile | TTID cold, TTFD, frame percentiles | needs Mac | no device in the container; commands in WORKPLAN |
+| 2026-09-30 | e961397 | emulator | profile | frames captured | 851 | median of 3 (`tool/perf_frames.py`) |
+| 2026-09-30 | e961397 | emulator | profile | build 90th / 99th / worst | 1.96 / 3.89 / 6.57 ms | median of 3; 0 missed build budget |
+| 2026-09-30 | e961397 | emulator | profile | raster 90th / 99th / worst | 16.8 / 19.3 / 28.5 ms | median of 3; **bimodal**: one run 2.2 / 6.6 ms with 3 misses, two runs ≈ 16.8 ms (one vsync) with 247–365 misses. Emulator GPU, judge on the phone |
+
+### Startup
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
 
 ## Phase 2: startup (host, after commit 3252ded)
 

@@ -18,7 +18,7 @@ Future<void> runPerfScenario(
   int answers = 20,
 }) async {
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session').last);
+  await pumpUntil(tester, find.text('Start session'));
 
   await trace(() async {
     await tester.tap(find.widgetWithText(FilledButton, 'Start session'));
@@ -64,7 +64,7 @@ Future<void> runPerfScenario(
     await pumpUntil(tester, find.text('Session summary'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Back to Today'));
-    await pumpUntil(tester, find.text('Start session').last);
+    await pumpUntil(tester, find.text('Start session'));
 
     for (final icon in [
       Icons.stairs_outlined,
