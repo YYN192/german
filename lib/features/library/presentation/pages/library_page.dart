@@ -474,7 +474,10 @@ class _EntryTile extends StatelessWidget {
       _ => item.display,
     };
     return ListTile(
-      leading: SizedBox(width: 40, child: Center(child: leading)),
+      leading: SizedBox(
+        width: GenderBadge.slotWidth(context),
+        child: FittedBox(fit: BoxFit.scaleDown, child: leading),
+      ),
       title: GermanText(title),
       subtitle: Text(
         item.english,
