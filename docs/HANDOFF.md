@@ -48,7 +48,7 @@ so no APK build and no emulator. Still to do on a real machine:
 ## Build, run and release (on the Mac)
 
 ```bash
-cd StudioProjects/german_learning_app
+cd ~/StudioProjects/german_learning_app
 flutter pub get
 flutter emulators --launch <avd_id>      # or start one in Android Studio
 flutter run                              # debug
