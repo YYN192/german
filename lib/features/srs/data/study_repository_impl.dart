@@ -362,11 +362,13 @@ final class StudyRepositoryImpl implements StudyRepository {
   @override
   Future<Result<({int attempts, int matched})>> speechStats() =>
       _guard(() async {
-        final rows = await _db.select(_db.speechAttempts).get();
-        return (
-          attempts: rows.length,
-          matched: rows.where((r) => r.matched).length,
-        );
+        final t = _db.speechAttempts;
+        final attempts = t.id.count();
+        final matched = t.id.count(filter: t.matched.equals(true));
+        final row = await (_db.selectOnly(
+          t,
+        )..addColumns([attempts, matched])).getSingle();
+        return (attempts: row.read(attempts)!, matched: row.read(matched)!);
       });
 
   @override

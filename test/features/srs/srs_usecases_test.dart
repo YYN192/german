@@ -203,6 +203,20 @@ void main() {
     expect((await repo.mnemonics()).requireValue, isEmpty);
   });
 
+  test('Given no speaking yet, then speech stats are zero; given three '
+      'attempts with two matches, then they count (3, 2)', () async {
+    expect((await repo.speechStats()).requireValue, (attempts: 0, matched: 0));
+    for (final matched in [true, false, true]) {
+      await repo.logSpeechAttempt(
+        itemId: 'noun-kind',
+        transcript: 'das Kind',
+        matched: matched,
+        atUtc: clock.nowUtc(),
+      );
+    }
+    expect((await repo.speechStats()).requireValue, (attempts: 3, matched: 2));
+  });
+
   test('Given the gender_die guide is opened, then its rules unlock', () async {
     await repo.markGuideOpened('gender_die', clock.nowUtc());
     final created = (await unlock(c)).requireValue.map((c) => c.id).toSet();
