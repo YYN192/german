@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FAF6EE</color>
+    <!-- The app's paper colour (StufeTokens.paper), so the launch window and
+         the first Flutter frame match: no white flash. -->
+    <color name="app_background">#FAF6EE</color>
 </resources>

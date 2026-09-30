@@ -82,8 +82,19 @@ The whole scenario is captured (14 s, ~850 frames).
 
 ### Startup
 
+TTID = `am start -S -W` TotalTime, empty database. Measured with
+**release** builds: profile APKs are debuggable, so ART never compiles
+their Java/Kotlin side (`status=verify` even after `cmd package compile`)
+and their cold starts swing between ~0.7 and ~2.5 s with host load.
+"before" = `7adb8dd` (no Phase 2 changes).
+
 | Date | Commit | Device | Mode | Metric | Value | Note |
 |---|---|---|---|---|---|---|
+| 2026-09-30 | 7adb8dd | emulator | release, `speed` | TTID cold | 1293 / 1258 ms | two rounds, median of 5 each |
+| 2026-09-30 | 1a368c5+ | emulator | release, `speed` | TTID cold | 1311 / 1302 ms | parallel reads, no `Isolate.run`, cheap orphan scan: no change on an empty database |
+| 2026-09-30 | 1a368c5+ | emulator | profile | engine → first frame | ≈ 520 ms | `--trace-startup`, warm runs: framework init ≈ 100–150 ms, `main()` to first frame ≈ 400 ms |
+| 2026-09-30 | 1a368c5+ | Xiaomi 25113PN0EG / Android 17 | release, uncompiled | TTID cold | 352 ms | one launch right after install, real data (27 cards) |
+| 2026-09-30 | 1a368c5+ | – | – | content parse in `Isolate.run` | **reverted** | startup awaits the parse before the first frame, so a background isolate cannot make it earlier; no gain on host (stall 4.4 → 4.6 ms) or emulator TTID |
 
 ## Phase 2: startup (host, after commit 3252ded)
 

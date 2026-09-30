@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:isolate';
 
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
@@ -24,10 +23,9 @@ final class ContentRepositoryImpl implements ContentRepository {
       return Ok(cached);
     }
     try {
-      // Reading assets needs the platform channel, so it stays on the UI
-      // isolate (and runs in parallel). Decoding and parsing ~330 KB of
-      // JSON is pure CPU and moves to a background isolate, so the first
-      // frame is not held up by it.
+      // The files are read in parallel. The parse stays on this isolate:
+      // startup awaits it before the first frame either way, and a
+      // background isolate measured no faster (docs/PERF_LOG.md, Phase 2).
       final courseRaw = await _read('course.json');
       final manifest = ContentParser.parseCourse(
         _decode('course.json', courseRaw),
@@ -38,7 +36,7 @@ final class ContentRepositoryImpl implements ContentRepository {
       final files = [
         for (var i = 0; i < raws.length; i++) (manifest.files[i], raws[i]),
       ];
-      final result = await _parseInBackground(manifest, files);
+      final result = _build(manifest, files);
       if (result case Ok(:final value)) {
         _cache = value;
       }
@@ -57,13 +55,6 @@ final class ContentRepositoryImpl implements ContentRepository {
       throw ContentFormatException('$path: cannot be read ($e)');
     }
   }
-
-  /// Static so the closure sent to the isolate captures only its
-  /// arguments, never `this` (the asset bundle is not sendable).
-  static Future<Result<Curriculum>> _parseInBackground(
-    CourseManifest manifest,
-    List<(String, String)> files,
-  ) => Isolate.run(() => _build(manifest, files));
 
   static Result<Curriculum> _build(
     CourseManifest manifest,
