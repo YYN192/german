@@ -123,6 +123,8 @@ final class FakeReminders implements ReminderScheduler {
   }
 }
 
+AppDatabase? _lastDb;
+
 typedef TestApp = ({
   FakeTts tts,
   FakeRecognizer stt,
@@ -141,7 +143,12 @@ Future<TestApp> setUpApp({
   AppDatabase? database,
   ContentDataSource? content,
 }) async {
+  // One app per test: close the previous test's database first, so drift
+  // never sees two open instances (and timing tests aren't skewed by
+  // leaked executors).
+  await _lastDb?.close();
   final db = database ?? AppDatabase(NativeDatabase.memory());
+  _lastDb = db;
   final t = tts ?? FakeTts();
   final r = stt ?? FakeRecognizer();
   final files = FakeBackupFiles();

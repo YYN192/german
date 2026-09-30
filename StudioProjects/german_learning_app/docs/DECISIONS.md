@@ -393,3 +393,24 @@ police officers").
   targets, labelled tap targets and text contrast. It found the feedback
   panel's button row overflowing when "Rule" and "I knew it" both show; the
   secondary buttons now wrap while Continue keeps its place.
+
+## Optimisation pass (docs/WORKPLAN.md)
+
+- **SessionBloc handles every event in one sequential queue (W1, bug
+  fix).** Each `on<E>` had its own `sequential()` transformer, which only
+  orders events of the same type. "Continue" still saving the answer when
+  "Finish" arrived let both handlers write, so the answer was logged
+  twice and counted twice in the summary. One `on<SessionEvent>` handler
+  with a `switch` and one `sequential()` transformer queues all events.
+  Test first: `test/features/practice/session_concurrency_test.dart`
+  (gated repository holds a save open, sends the second event).
+- **Durations use `Stopwatch`, timestamps use the injected `Clock`
+  (W5).** Response time in the session page was the difference of two
+  `DateTime.now()` calls, which jumps with a wall-clock change; it is now a
+  `Stopwatch`. The word page's "due in" read `DateTime.now()` directly; it
+  now takes `now` from the cubit's `Clock`, so tests control it. No
+  `DateTime.now()` remains in `lib/` outside `core/time`.
+- **Tests close their database.** `setUpApp` closes the previous test's
+  in-memory database before opening the next; drift's "created
+  AppDatabase multiple times" warnings went from 40 to 0 (backup tests
+  open two on purpose and say so).

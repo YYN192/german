@@ -31,8 +31,11 @@ class SessionView extends StatefulWidget {
 
 class _SessionViewState extends State<SessionView> {
   int _shownKey = -1;
-  DateTime _shownAt = DateTime.now();
-  DateTime? _audioEnd;
+
+  /// Monotonic: response times must not jump with the wall clock (NTP,
+  /// DST, a manual time change). Reset each time an exercise is shown.
+  final _sinceShown = Stopwatch()..start();
+  Duration? _audioEnd;
   bool _audioPlaying = false;
   bool _leechOpen = false;
 
@@ -48,7 +51,7 @@ class _SessionViewState extends State<SessionView> {
       return;
     }
     _shownKey = s.entryKey;
-    _shownAt = DateTime.now();
+    _sinceShown.reset();
     _audioEnd = null;
     final audio = s.exercise?.promptAudio ?? s.intro?.spoken;
     if (audio != null && _autoPlay) {
@@ -56,16 +59,16 @@ class _SessionViewState extends State<SessionView> {
       unawaited(
         _speech.speak(audio).whenComplete(() {
           _audioPlaying = false;
-          _audioEnd = DateTime.now();
+          _audioEnd = _sinceShown.elapsed;
         }),
       );
     }
   }
 
   int _responseMs() {
-    final now = DateTime.now();
-    final start = _audioPlaying ? now : (_audioEnd ?? _shownAt);
-    final ms = now.difference(start).inMilliseconds;
+    final now = _sinceShown.elapsed;
+    final start = _audioPlaying ? now : (_audioEnd ?? Duration.zero);
+    final ms = (now - start).inMilliseconds;
     return ms < 0 ? 0 : ms;
   }
 

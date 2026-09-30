@@ -47,14 +47,23 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   }) : _build = buildSession,
        _rng = rng ?? Rng(),
        super(const SessionLoading()) {
-    on<SessionStarted>(_onStarted);
-    on<IntroContinued>(_onIntroContinued, transformer: sequential());
-    on<AnswerSubmitted>(_onAnswer, transformer: sequential());
-    on<AnswerOverridden>(_onOverride, transformer: sequential());
-    on<FeedbackContinued>(_onContinue, transformer: sequential());
-    on<LeechResolved>(_onLeechResolved, transformer: sequential());
-    on<SpeechAttemptLogged>(_onSpeech);
-    on<SessionFinishRequested>(_onFinish, transformer: sequential());
+    // One queue for every event type: transformers are per handler, and all
+    // handlers share the queue, the pending answer and the counters. With a
+    // handler per type, Finish could run while Continue was still saving
+    // the same answer and save it twice (W1, docs/DECISIONS.md).
+    on<SessionEvent>(
+      (event, emit) => switch (event) {
+        SessionStarted() => _onStarted(event, emit),
+        IntroContinued() => _onIntroContinued(event, emit),
+        AnswerSubmitted() => _onAnswer(event, emit),
+        AnswerOverridden() => _onOverride(event, emit),
+        FeedbackContinued() => _onContinue(event, emit),
+        LeechResolved() => _onLeechResolved(event, emit),
+        SpeechAttemptLogged() => _onSpeech(event, emit),
+        SessionFinishRequested() => _onFinish(event, emit),
+      },
+      transformer: sequential(),
+    );
   }
 
   final CurriculumStore _curriculum;

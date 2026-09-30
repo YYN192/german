@@ -65,7 +65,7 @@ class WordDetailPage extends StatelessWidget {
               const SizedBox(height: StufeTokens.lg),
               _MnemonicEditor(initial: s.mnemonic, saved: s.saved),
               const SizedBox(height: StufeTokens.xl),
-              _CardStats(cards: s.cards),
+              _CardStats(cards: s.cards, now: s.now),
             ],
           ),
         },
@@ -323,8 +323,9 @@ class _MnemonicEditorState extends State<_MnemonicEditor> {
 }
 
 class _CardStats extends StatelessWidget {
-  const _CardStats({required this.cards});
+  const _CardStats({required this.cards, required this.now});
   final List<StudyCard> cards;
+  final DateTime now;
 
   static String stateLabel(StudyCard c) => switch (c.state) {
     CardState.learning => c.reps == 0 ? 'New' : 'Learning',
@@ -346,7 +347,6 @@ class _CardStats extends StatelessWidget {
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
-    final now = DateTime.now().toUtc();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/result/result.dart';
@@ -98,6 +99,9 @@ Future<void> seed(AppDatabase db) async {
 }
 
 void main() {
+  // Export from one database, import into another: two instances with
+  // separate executors are the point of this file, not a leak.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late AppDatabase source;
   late AppDatabase target;
 

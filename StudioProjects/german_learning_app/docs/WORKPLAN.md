@@ -27,9 +27,9 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 
 | Task | Status |
 |---|---|
-| W1 cross-event race in SessionBloc (test first) | todo |
-| W5 Stopwatch for response time; Clock in word detail | todo |
-| Test DB leak in `test/helpers/fakes.dart` | todo |
+| W1 cross-event race in SessionBloc (test first) | done – real bug: Continue + Finish saved the answer twice; one sequential handler |
+| W5 Stopwatch for response time; Clock in word detail | done – no `DateTime.now()` left in `lib/` outside `core/time` |
+| Test DB leak in `test/helpers/fakes.dart` | done – drift warnings 40 → 0 |
 | Smoke integration test on the emulator | needs Mac |
 
 ## Phase 2: Startup (W4)

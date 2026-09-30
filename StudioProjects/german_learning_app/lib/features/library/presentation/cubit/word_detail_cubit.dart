@@ -31,6 +31,7 @@ final class WordDetailReady extends WordDetailState {
     required this.item,
     required this.cards,
     required this.mnemonic,
+    required this.now,
     this.saved = false,
   });
 
@@ -40,11 +41,14 @@ final class WordDetailReady extends WordDetailState {
   final List<StudyCard> cards;
   final String mnemonic;
 
+  /// When the state was loaded, from the injected clock (due-date labels).
+  final DateTime now;
+
   /// The mnemonic was just saved (shows a confirmation).
   final bool saved;
 
   @override
-  List<Object?> get props => [item.id, cards, mnemonic, saved];
+  List<Object?> get props => [item.id, cards, mnemonic, now, saved];
 }
 
 /// One word: content, memory hook, and per-facet FSRS stats with a pause
@@ -90,6 +94,7 @@ class WordDetailCubit extends Cubit<WordDetailState> {
         item: item,
         cards: [...cards]..sort((a, b) => rank(a).compareTo(rank(b))),
         mnemonic: notes[_itemId] ?? '',
+        now: _clock.nowUtc(),
         saved: saved,
       ),
     );
