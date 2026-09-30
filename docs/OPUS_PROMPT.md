@@ -310,8 +310,8 @@ wrong, say why in DECISIONS and then fix it. New behaviour gets a test
 first when that's practical (W1 in particular).
 
 **Commit often, with real messages.** One coherent unit of work per commit,
-and the message explains *why*. Work on the current branch
-(`claude/exciting-lovelace-6izm3h`). **Do not push, force-push, rebase
+and the message explains *why*. Work on `main` (the
+repository's only branch since 2026-09-30). **Do not push, force-push, rebase
 published history or open PRs** unless Yavor asks in chat. End each commit
 message with the attribution line your harness gives you.
 

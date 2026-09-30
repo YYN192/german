@@ -1,21 +1,428 @@
 # Stufe
 
-*die Stufe* — step, level. An offline German course for Android: spaced
-repetition (FSRS) plus 27 short, targeted exercise types for Unit 1
-(alphabet, sounds, der/die/das, personal pronouns, du/Sie, present tense).
-Flutter, BLoC, Clean Architecture. No account, no ads, no analytics, and no
-internet permission in the release build.
+*die Stufe*: step, level.
 
-- Build, run, release and what to test on the phone: `docs/HANDOFF.md`
-- Deviations and judgement calls: `docs/DECISIONS.md`
-- Why it works this way (sources): `docs/RESEARCH.md`
-- Adding lessons: `docs/CONTENT_GUIDE.md`
-- The original build brief: `docs/BRIEF.md`
-- Optimise-and-finish prompt for the next agent session: `docs/OPUS_PROMPT.md`
+Stufe is an offline German course for Android. It combines spaced
+repetition (FSRS) with 27 short, targeted exercise types. They take you
+from recognising a word to typing it, conjugating it and using it in a
+sentence. It covers **Unit 1**: the alphabet, letter sounds, der/die/das
+with plurals, personal pronouns, du/Sie and the present tense.
+
+There is no account, no ads, no analytics and no gamification. The
+release build does not even request the `INTERNET` permission.
+
+<p align="center">
+  <img src="docs/screenshots/today.png" width="19%" alt="Today: start a session, reviews due, the last 14 days">
+  <img src="docs/screenshots/learn.png" width="19%" alt="Learn: the Unit 1 topics with progress">
+  <img src="docs/screenshots/session.png" width="19%" alt="A session: multiple choice for der Name">
+  <img src="docs/screenshots/library.png" width="19%" alt="Library: every word with its article badge">
+  <img src="docs/screenshots/progress.png" width="19%" alt="Progress: reviews per day, true retention, due forecast">
+</p>
+
+---
+
+## Contents
+
+- [What it does](#what-it-does)
+- [How learning works](#how-learning-works)
+- [The 27 exercise types](#the-27-exercise-types)
+- [Course content](#course-content)
+- [Getting started](#getting-started)
+- [Installing on a phone](#installing-on-a-phone)
+- [Project structure](#project-structure)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [Performance](#performance)
+- [Release builds](#release-builds)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Adding content](#adding-content)
+- [Tech stack](#tech-stack)
+- [Documentation](#documentation)
+- [Roadmap](#roadmap)
+- [Licences](#licences)
+
+---
+
+## What it does
+
+| Screen | What you get |
+|---|---|
+| **Today** | One button to start: due reviews plus up to 10 new items, with an honest time estimate. **Quick 5** caps the session at about five minutes. Weak spots (leeches) and a quiet 14-day calendar sit underneath. |
+| **Learn** | The Unit 1 topics in course order, with mastery rings. Each topic has a short guide: 1–2 "try first" questions, then the rule, then practice for that topic alone. |
+| **Session** | Exercises chosen per card and per stage. Feedback shows the correct form, a letter-by-letter diff, the reason (the rule), audio and your memory hook. "I knew it" can override a harsh verdict. |
+| **Library** | All 392 entries, searchable in German or English (umlaut-folding: *ae* finds *ä*). Filters by topic, word type, gender and study state. Tables (alphabet, sounds, verbs, pronouns) and the **Sound lab** for minimal pairs and spelling. |
+| **Word page** | Article badge, plural, example, rule, audio, your memory hook, and every card's schedule. A card can be paused. |
+| **Progress** | Reviews per day, **true retention** (first-try answers on cards in review against your target), a 14-day due forecast, mastery per topic, slowest items and leeches. |
+| **My cards** | Your own nouns, with the same validation, badges and exercises as the course. |
+| **Settings** | Daily new items, retention target (0.80–0.95), theme, gender colours on/off, speech, a daily reminder, and **backup/restore** as a JSON file. |
+
+Everything works without a German text-to-speech voice. Listening
+exercises simply step aside, and a banner explains how to install one.
+
+## How learning works
+
+The design follows the research in [`docs/RESEARCH.md`](docs/RESEARCH.md).
+The short version:
+
+- **Retrieval, not re-reading.** Every exercise asks for an answer before
+  it shows anything, and every answer gets corrective feedback.
+- **Spaced repetition with FSRS.** Each item is split into **facets**
+  (meaning, production, gender, plural, conjugation, individual verb
+  forms, and so on). Each facet is its own card with its own FSRS
+  schedule. The retention target is 0.90 by default.
+- **A ladder per card.** The first exposure is an intro card. Then
+  multiple choice as a stepping stone, then typed production. Multiple
+  choice is never the end point.
+- **Gender with colour, shape and text.** A der/die/das badge always uses
+  all three, so colour is never the only cue:
+
+  | der | die | das | plural only |
+  |---|---|---|---|
+  | blue rounded square | red circle | green pointed chip | neutral pill, "die (pl.)" |
+
+- **Rules plus transfer.** Gender rules are practised on unseen nouns,
+  with about 25% exception traps. Verb rules are practised on unseen
+  verbs.
+- **Interleaving after blocking.** A topic session is blocked, for
+  learning the rule. Scheduled sessions interleave topics and exercise
+  types.
+- **Speaking never touches the schedule.** Speech recognisers are too
+  noisy to grade with, so "Say it" is logged for statistics only.
+- **Leeches get help, not punishment.** A card forgotten 4 times offers
+  to add a memory hook (shown every time the item comes up) or to pause
+  the card.
+- **No gamification.** No XP, streaks, hearts, leagues or answer timers.
+  Response time is recorded only to estimate session length and to list
+  the slowest items.
+
+Answers are saved when you tap **Continue**, not on Check. That is what
+lets "I knew it" turn a wrong answer into a correct one without undoing a
+review.
+
+## The 27 exercise types
+
+| Code | Exercise | Code | Exercise |
+|---|---|---|---|
+| E01 | Flashcard (self-graded, with interval previews) | E14 | Quick conjugate |
+| E02 | Multiple choice | E15 | Verb group sort |
+| E03 | Typed production | E16 | Spot the error |
+| E04 | Article sprint | E17 | Pronoun swap |
+| E05 | Plural forge | E18 | Who could it be? |
+| E05b | Number check (singular/plural only) | E19 | du or Sie? |
+| E06 | Gender-rule detective | E20 | Sequences & time |
+| E07 | Cloze in context | E21 | Compass |
+| E08 | Dictation | E22 | Capitalisation fix |
+| E08b | Spelling dictation | E23 | Nominalise |
+| E09 | Letter names | E24 | Animal families |
+| E10 | Sound-rule quiz | E25 | Country chunks |
+| E10b | Long or short? | E26 | Sentence builder |
+| E11 | Minimal pairs | E27 | Translate the sentence |
+| E12 | Say it (speech, practice only) | | |
+| E13 | Conjugation grid | | |
+
+The catalogue lives in
+[`exercise_type.dart`](lib/features/practice/domain/entities/exercise_type.dart);
+the brief's §5 describes each type.
+
+## Course content
+
+**Unit 1: First Steps.** 638 content items in 14 JSON files under
+[`assets/content/lesson01/`](assets/content/lesson01/):
+
+- The German alphabet · A–Z words · Letters & sounds · Sound-rule words
+- Nouns: capitals, gender, plural · Which nouns are der / die / das
+- Days, months, seasons, times of day · Directions & weather
+- Countries & "Ich komme aus…" · Personal pronouns
+- du or Sie? Greetings & small talk
+- Regular present tense · Stems in -s/-ß/-z, -t/-d, -eln ·
+  Vowel-changing verbs · sein, haben, wissen
+
+The content was built from Bulgarian course handouts, with the errors in
+them corrected. Every correction is listed in
+[`docs/DECISIONS.md`](docs/DECISIONS.md#source-corrections-90).
+
+## Getting started
+
+**Requirements**
+- Flutter **3.47.5** (stable), with Dart 3.13
+- The Android SDK (Android Studio or the command-line tools) with an
+  emulator or a phone. The minimum is Android 7.0 (API 24); the app
+  targets API 36.
 
 ```bash
+git clone https://github.com/YYN192/german.git
+cd german
 flutter pub get
-flutter test                  # unit, widget, app-level and a11y tests
-flutter run                   # on an emulator or phone
-flutter build apk --release   # build/app/outputs/flutter-apk/app-release.apk
+flutter run                 # on an emulator or a connected phone
 ```
+
+**Everyday commands**
+
+```bash
+dart format lib test integration_test test_driver   # format
+flutter analyze                                     # must report 0 issues
+flutter test                                        # the whole suite (~10 s)
+dart run build_runner build --delete-conflicting-outputs   # after changing lib/db/
+```
+
+`lib/db/app_database.g.dart` is generated but committed, so a fresh clone
+builds without running `build_runner`.
+
+## Installing on a phone
+
+Build a release APK for a 64-bit ARM phone (any phone from the last
+several years):
+
+```bash
+flutter build apk --release --target-platform android-arm64
+# → build/app/outputs/flutter-apk/app-release.apk  (~24.6 MB)
+```
+
+**Over USB:** enable Developer options → USB debugging, then:
+
+```bash
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+**Over Wi-Fi (Android 11+):** Developer options → Wireless debugging.
+Pair once with "Pair device with pairing code":
+
+```bash
+adb pair PHONE_IP:PAIRING_PORT      # asks for the 6-digit code
+adb connect PHONE_IP:PORT           # the port on the Wireless debugging screen
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+If the IP shown on the phone doesn't answer, `adb mdns services` lists
+the address the phone actually announces.
+
+> **Keep your progress.** `adb install -r` updates in place and keeps the
+> app's data, but only if the new APK is signed with the **same key** as
+> the installed one. Builds from different machines use different debug
+> keys, so a mismatch is refused (your data is safe, but the update
+> doesn't install). Never uninstall to "fix" that: uninstalling deletes
+> your progress. Export a backup first (Settings → Export backup).
+
+## Project structure
+
+```text
+.
+├── lib/
+│   ├── main.dart               # DI → bootstrap → runApp
+│   ├── app/                    # GetIt setup, bootstrap, go_router, shell, StufeApp
+│   ├── core/                   # shared by every feature, depends on none
+│   │   ├── events/             # ProgressChanges: "stored progress changed" signal
+│   │   ├── l10n/strings.dart   # every English UI string
+│   │   ├── random/ result/ time/   # Rng, Result/Failure, Clock
+│   │   ├── text/               # normalisation, diff, tokens
+│   │   ├── theme/              # tokens (colours, spacing), light/dark themes
+│   │   └── widgets/            # gender badge, umlaut key row, diff text, …
+│   ├── db/                     # drift schema (9 tables) + generated code
+│   └── features/
+│       ├── content/            # JSON parser, entities, Curriculum, conjugation engine
+│       ├── srs/                # facets, StudyCard, FSRS adapter, unlocker, repository
+│       ├── practice/           # exercises, generators, evaluators, session builder, SessionBloc
+│       ├── today/ learn/ library/ progress/ settings/   # the screens
+│       ├── backup/             # JSON export/import
+│       └── speech/             # TTS and speech recognition
+├── assets/
+│   ├── content/                # all German: course.json + lesson01/*.json
+│   ├── fonts/                  # Noto Sans, Fraunces (SIL OFL)
+│   └── icon/
+├── test/                       # mirrors lib/; helpers in test/helpers/
+├── integration_test/           # on-device smoke test and frame benchmark
+├── test_driver/                # driver for the frame benchmark
+├── tool/                       # icon generator, benchmark runners
+├── docs/                       # brief, decisions, research, handoff, perf log
+├── android/                    # the shipping platform
+└── ios/ macos/                 # Flutter scaffolding only, not supported
+```
+
+Each feature has up to three layers:
+
+```text
+features/<name>/
+├── domain/         # entities, repository interfaces, use cases, services (pure Dart)
+├── data/           # repository implementations, drift and platform code
+└── presentation/   # cubits/blocs, pages, widgets
+```
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI["Pages & widgets"] -->|events / calls| SM["Cubits · SessionBloc"]
+    SM -->|use cases| D["Domain: entities, use cases, services"]
+    D -->|interfaces| R["Repository interfaces"]
+    Impl["Data: repository implementations"] -.implements.-> R
+    Impl --> DB[("drift / SQLite<br/>background isolate")]
+    Impl --> Assets[["JSON content<br/>assets/content"]]
+    Impl --> Platform["TTS · STT · notifications · files"]
+    PC(["ProgressChanges"]) -.reload.-> SM
+```
+
+- **Clean layers.** `domain/` is pure Dart and imports neither Flutter
+  nor drift. Drift row types never leave `data/`. `core/` never imports
+  a feature.
+- **Errors are values.** Repositories never throw. They return a sealed
+  `Result<T>` (`Ok` / `Err` with a typed `Failure`).
+- **State.** One cubit per screen, with sealed, immutable `Equatable`
+  states (Loading / Ready / Failed). The session is a `Bloc`, because
+  order matters (submit → feedback → continue). All of its events go
+  through **one sequential queue**, so a double tap or a Finish during a
+  save can't record an answer twice.
+- **Dependency injection.** [GetIt](lib/app/di.dart) is grouped by
+  feature. Screen cubits are factories provided by `BlocProvider`, so
+  they close with their route. Platform services (TTS, STT, reminders,
+  backup files) are injected, which lets tests swap in fakes.
+- **Routing.** go_router with a `StatefulShellRoute.indexedStack` for
+  the four tabs. Sessions, guides, word pages and settings open above
+  the shell.
+- **Time and randomness are injected** (`Clock`, `Rng`), so a test can
+  simulate 30 days of study in milliseconds.
+- **Startup.** `main()` registers dependencies, then `bootstrap()` loads
+  settings and content in parallel, loads your own cards and suspends
+  cards whose item disappeared. Only then does `runApp` draw the first
+  frame. The launch screen uses the app's own colours in light and dark
+  mode.
+- **Content is data.** Apart from the articles and the pronoun labels,
+  there is no German in the Dart code. A new lesson is JSON only.
+
+Deviations from the original brief and every judgement call are recorded
+in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Testing
+
+**About 380 tests** in these layers:
+
+| Kind | Where | Examples |
+|---|---|---|
+| Content integrity | `test/content/` | ids, references, plurals, verb tables, cloze gaps; every §9 item of the brief is present |
+| Domain | `test/features/*/` | FSRS adapter, facet unlocker, a 30-day study simulation, every generator × stage, evaluators |
+| Bloc | `test/features/practice/` | session flow, the leech flow, cross-event concurrency (a gated repository holds a save open) |
+| Widget / app flows | `test/app/` | Today → session → summary, Library, Settings, backup round trip with identical due dates |
+| Accessibility | `test/app/accessibility_test.dart` | every screen in light and dark at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
+| Layout with real fonts | `test/core/gender_badge_layout_test.dart` | article badges at 1.0–2.0× text with the real Noto Sans |
+| On device | `integration_test/` | fresh install → session → summary → Progress → backup |
+
+```bash
+flutter test                                                   # everything except benchmarks
+flutter test test/content                                      # after editing content JSON
+flutter test integration_test/app_smoke_test.dart -d DEVICE    # on an emulator or phone
+```
+
+Tests are named Given / When / Then and use `bloc_test` and `mocktail`.
+Helpers such as `setUpApp`, the fakes, `pumpUntil` and the session
+driver are in [`test/helpers/`](test/helpers/).
+
+## Performance
+
+Performance work is measured before and after every change. Changes that
+don't beat noise are reverted, and every number is in
+[`docs/PERF_LOG.md`](docs/PERF_LOG.md).
+
+```bash
+# Data paths at 1-year scale (1,674 cards, ~36k review logs), no device needed
+flutter test --tags benchmark --run-skipped test/benchmark
+
+# Frames on a device, profile mode, with a year of data: 3 runs, medians
+python3 tool/perf_frames.py DEVICE_ID
+
+# Cold start (time to first frame) on a device: release build, 5 runs
+flutter build apk --release --target-platform android-arm64
+python3 tool/perf_startup.py DEVICE_ID
+```
+
+Current state:
+- **Frames** (emulator): 99% of frames build in under 4 ms, and none
+  missed the build budget.
+- **Cold start**: about 1.3 s on the Pixel 9 emulator and about 0.35–0.5 s
+  on a Xiaomi (Android 17), against a 1.5 s budget.
+- **Slowest data paths**: the Progress screen after a year of use, and
+  all tabs reloading together after a session. Both are next on the
+  list (see [`docs/WORKPLAN.md`](docs/WORKPLAN.md)).
+
+## Release builds
+
+```bash
+flutter build apk --release --target-platform android-arm64
+BT=~/Library/Android/sdk/build-tools/<version>
+$BT/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk   # no INTERNET
+$BT/zipalign -c -P 16 -v 4 build/app/outputs/flutter-apk/app-release.apk   # 16 KB aligned
+$BT/apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
+```
+
+`android/app/src/release/AndroidManifest.xml` removes `INTERNET`, even
+if a plugin declares it. Debug and profile builds keep it for hot reload.
+The release build is currently signed with the debug key, which is fine
+for sideloading. A proper release key is still to do (see
+[`docs/WORKPLAN.md`](docs/WORKPLAN.md), W7).
+
+## Privacy and permissions
+
+Nothing leaves the phone: there is no backend, account, analytics or
+crash reporting. What the release APK asks for, and why:
+
+| Permission | Why |
+|---|---|
+| `RECORD_AUDIO` | "Say it" and speaking steps. Asked on first use; refusing hides the speaking steps and changes nothing else. |
+| `POST_NOTIFICATIONS` | The optional daily reminder (Android 13+). Asked only when you turn it on. |
+| `RECEIVE_BOOT_COMPLETED` | Keeps the reminder after a restart. |
+| `VIBRATE` | Reminder notification. |
+
+Backups are plain JSON files that you export and import yourself through
+the share sheet and the file picker.
+
+## Adding content
+
+New lessons are JSON only: no Dart changes are needed for nouns, verbs,
+phrases or guides. See [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md),
+then run `flutter test test/content`. The integrity test names the file
+and item when something is wrong.
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| UI | Flutter 3.47, Material 3, Noto Sans + Fraunces |
+| State | `flutter_bloc` 9, `bloc_concurrency`, `equatable` |
+| DI and routing | `get_it`, `go_router` |
+| Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |
+| Scheduling | `fsrs` 2.x behind a `SpacedRepetitionScheduler` interface |
+| Speech | `flutter_tts` (on-device voices), `speech_to_text` |
+| Other | `flutter_local_notifications` + `timezone`, `share_plus`, `file_picker`, `fl_chart` |
+| Tests | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
+| CI | GitHub Actions: format, analyze, test on every push to `main` and every pull request |
+
+## Documentation
+
+| File | What's in it |
+|---|---|
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, gotchas, a map of the code: start here |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call |
+| [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
+| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson |
+| [`docs/PERF_LOG.md`](docs/PERF_LOG.md) | Every performance measurement |
+| [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | The current optimisation pass, task by task |
+| [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief |
+| [`docs/OPUS_PROMPT.md`](docs/OPUS_PROMPT.md) | The prompt for the optimise-and-finish pass |
+
+## Roadmap
+
+1. **Performance at scale:** make the Progress screen and the
+   after-session reload cheap after a year of data (SQL aggregates, an
+   index on `review_logs.item_id`, reloading only the visible tab).
+2. **Release engineering:** a real signing key, obfuscation, and smaller
+   fonts (subsetting).
+3. **Lesson 2** as JSON, once the next handouts are available.
+4. **The accusative** (den/einen) as a new facet; the error bank (E16)
+   fits it.
+5. **Perfekt** (haben/sein + Partizip II); principal parts are already in
+   the verb data.
+
+## Licences
+
+The code is private and all rights are reserved. The bundled fonts, Noto
+Sans and Fraunces, are under the SIL Open Font License 1.1
+([`assets/fonts/`](assets/fonts/)) and appear in the app under About →
+Licences.
