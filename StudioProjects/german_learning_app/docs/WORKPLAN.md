@@ -36,9 +36,9 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 
 | Task | Status |
 |---|---|
-| Parallel independent startup reads | todo |
-| Content parse in `Isolate.run` | todo |
-| Orphan scan as one SQL statement | todo |
+| Parallel independent startup reads | done – settings and content load together (`bootstrap.dart`) |
+| Content parse in `Isolate.run` | done – files read in parallel on the UI isolate, decode+parse in `Isolate.run`. Host stall unchanged (4.4 → 4.6 ms: the old loop already yielded between files); the win should show on a slow phone. Measure TTID on the Mac and revert if no gain |
+| Orphan scan as one SQL statement | done – distinct item ids only, second query only when something is orphaned: 30.2 → 4.4 ms; new test in `srs_usecases_test.dart` |
 | Launch/splash colours, light + dark, pre-12 + 12+ | todo |
 | TTID before/after on device, no white flash | needs Mac |
 
@@ -83,3 +83,50 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 | `code-review-graph update` | skipped – not installed in the container |
 | Memory file `~/.claude/projects/-Users-yavor/memory/stufe-german-app.md` | needs Mac – the file lives on the Mac |
 | Next-feature recommendation (accusative) in HANDOFF | todo |
+
+## Next session (on the Mac): start here
+
+The cloud session ran out of budget partway through Phase 2. State at the
+last commit: gates green (format, analyze, full `flutter test`), Phase 0
+and Phase 1 done, three of the four Phase 2 code items done.
+
+1. `git pull`, then `flutter pub get`, `dart format --set-exit-if-changed lib test integration_test test_driver`,
+   `flutter analyze`, `flutter test` (expect 0 issues, all tests passing).
+2. Re-run the host benchmark and compare against `docs/PERF_LOG.md`:
+   `flutter test --tags benchmark --run-skipped test/benchmark`.
+3. **Device baselines** (Phase 0 rows marked *needs Mac*): startup TTID
+   (`flutter run --profile --trace-startup`, then 5× `adb shell am start -S -W -n dev.yyn192.stufe/.MainActivity`),
+   frames (`flutter drive --profile -d DEVICE_ID --driver=test_driver/perf_driver.dart --target=integration_test/perf_session_test.dart`,
+   read `build/session_timeline.timeline_summary.json`). Log both in PERF_LOG.
+   Note: these baselines are now *after* Phase 1–2; for a true "before",
+   check out commit `7adb8dd` first.
+4. Continue in order with the `todo` rows above:
+   - Phase 2: launch/splash colours (`android/app/src/main/res/drawable*/launch_background.xml`,
+     `values*/styles.xml`, plus `values-v31` / `values-night-v31` with
+     `android:windowSplashScreenBackground`) — light `#FAF6EE`, dark to match the app's dark
+     surface in `lib/core/theme/app_theme.dart`. Check no white flash on device.
+   - Phase 3 (biggest remaining wins, see PERF_LOG): ProgressCubit.load 228 ms and the
+     four-tab reload 379 ms (W3). Plan: stats as SQL aggregates (COUNT/GROUP BY by day
+     instead of mapping 9k rows), `speechStats` as COUNT, independent reads with `.wait`,
+     `idx_logs_item` index = schema v2 → drift migration + migration test + test that a
+     v1 backup still imports. W3: reload only the visible tab on `ProgressChanges`, mark
+     the others stale and reload when shown (coalesce).
+   - Phase 5: W7 `key.properties` signing with debug fallback in
+     `android/app/build.gradle.kts` (confirm `android/.gitignore` ignores `key.properties`,
+     `*.jks`, `*.keystore`; do **not** generate a keystore — put the `keytool` command
+     in HANDOFF for Yavor); release command
+     `flutter build apk --release --obfuscate --split-debug-info=build/symbols`.
+     W6: fonts are 2.7 MB — check which NotoSans/Fraunces weights and styles
+     `app_theme.dart` really uses, drop the rest, subset with `pyftsubset`
+     (Latin + German + IPA/punctuation used in content) and add a coverage test that every
+     character in `assets/content/*.json` is in the subset fonts; timezone package: use
+     `latest_10y.dart` instead of `latest.dart` in `local_notification_reminder.dart`.
+     Then build the release APK and check: `aapt2 dump permissions` (no INTERNET),
+     `aapt2 dump badging`, `apksigner verify`, 16 KB page alignment, size vs 24.6 MB.
+   - Phase 6: "My card" form — does Back with unsaved input discard silently? If so add a
+     `PopScope` confirm, with a widget test first. Then the on-device checklist.
+   - Phase 7: §13 Definition of Done walk; W8 stale docs (DECISIONS toolchain section,
+     reminder UTC-offset claim, HANDOFF cloud-host statements); W9 (app.dart `listenWhen`
+     for SpeechAvailability `updateSettings`, Library search timing, Opacity widgets);
+     update HANDOFF/README; accusative as the next-feature recommendation; memory file.
+5. Commit each coherent unit with a "why" message; push only when Yavor says so.

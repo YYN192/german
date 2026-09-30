@@ -152,6 +152,25 @@ void main() {
     expect(all.firstWhere((c) => c.itemId == 'noun-gone').suspended, isTrue);
   });
 
+  test('Given an orphaned item with several cards, then every card is '
+      'suspended once and a second scan finds nothing', () async {
+    final now = clock.nowUtc();
+    await repo.saveCards([
+      scheduler.newCard('noun-kind', const MeaningFacet(), now),
+      scheduler.newCard('noun-gone', const MeaningFacet(), now),
+      scheduler.newCard('noun-gone', const GenderFacet(), now),
+      scheduler
+          .newCard('noun-old', const MeaningFacet(), now)
+          .copyWith(suspended: true),
+    ]);
+    final orphans = (await repo.suspendOrphans({'noun-kind'})).requireValue;
+    expect(orphans, unorderedEquals(['noun-gone|meaning', 'noun-gone|gender']));
+    expect((await repo.suspendOrphans({'noun-kind'})).requireValue, isEmpty);
+    final all = (await repo.allCards()).requireValue;
+    expect(all.where((c) => c.suspended).length, 3);
+    expect(all.firstWhere((c) => c.itemId == 'noun-kind').suspended, isFalse);
+  });
+
   test(
     'Given an article error, then the gender card becomes due now',
     () async {

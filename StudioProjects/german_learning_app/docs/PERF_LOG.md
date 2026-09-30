@@ -64,3 +64,13 @@ item introduced, every guide opened.
 | Date | Commit | Device | Mode | Metric | Value | Note |
 |---|---|---|---|---|---|---|
 | – | – | – | profile | TTID cold, TTFD, frame percentiles | needs Mac | no device in the container; commands in WORKPLAN |
+
+## Phase 2: startup (host, after commit 3252ded)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-09-30 | phase 2 | host | test (JIT) | startup orphan scan | 30.2 → **4.4 ms** | distinct item ids instead of every card row |
+| 2026-09-30 | phase 2 | host | test (JIT) | content load + parse (wall) | 39.8 → 35.3 ms | parallel reads + `Isolate.run` |
+| 2026-09-30 | phase 2 | host | test (JIT) | content load: longest UI-isolate stall | 4.4 → 4.6 ms | no host gain: the old loop already yielded between files; judge by device TTID |
+| 2026-09-30 | phase 2 | host | test (JIT) | ProgressCubit.load | 227.9 ms | unchanged, Phase 3 target |
+| 2026-09-30 | phase 2 | host | test (JIT) | all four tabs reload together | 378.9 ms | unchanged, Phase 3 (W3) target |

@@ -414,3 +414,10 @@ police officers").
   in-memory database before opening the next; drift's "created
   AppDatabase multiple times" warnings went from 40 to 0 (backup tests
   open two on purpose and say so).
+- **Startup (W4).** Settings and content load in parallel; content files
+  are read in parallel on the UI isolate (the asset bundle needs it) and
+  decoded + parsed in `Isolate.run` (a static function, so the closure
+  never captures the asset bundle). The orphan scan reads distinct item
+  ids instead of every card and only queries cards when something is
+  orphaned. It stays before the first frame: an orphaned card must not
+  reach Today or a session.

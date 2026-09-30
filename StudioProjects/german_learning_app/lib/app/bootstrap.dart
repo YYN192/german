@@ -29,9 +29,12 @@ void registerFontLicenses() {
 /// After DI: load settings and content, detect orphans, check audio.
 /// Returns an error message if the app cannot start.
 Future<String?> bootstrap() async {
-  await sl<SettingsCubit>().load();
-  final store = sl<CurriculumStore>();
-  final loaded = await store.load();
+  // Settings (database) and content (assets + background parse) do not
+  // depend on each other.
+  final (_, loaded) = await (
+    sl<SettingsCubit>().load(),
+    sl<CurriculumStore>().load(),
+  ).wait;
   if (loaded case Err(:final failure)) {
     return failure.message;
   }

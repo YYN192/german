@@ -1,6 +1,9 @@
 @Tags(['benchmark'])
 library;
 
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/random/rng.dart';
@@ -34,6 +37,34 @@ Future<double> median(Future<void> Function() body, {int runs = _runs}) async {
   return times[times.length ~/ 2] / 1000;
 }
 
+/// Median over [runs] of the longest gap between 1 ms timer ticks while
+/// [body] runs: how long the calling isolate was blocked at a stretch.
+/// Work moved to another isolate does not count.
+Future<double> medianStall(
+  Future<void> Function() body, {
+  int runs = _runs,
+}) async {
+  Future<int> once() async {
+    final sw = Stopwatch()..start();
+    var last = 0;
+    var worst = 0;
+    final timer = Timer.periodic(const Duration(milliseconds: 1), (_) {
+      final t = sw.elapsedMicroseconds;
+      worst = max(worst, t - last);
+      last = t;
+    });
+    await body();
+    final t = sw.elapsedMicroseconds;
+    worst = max(worst, t - last);
+    timer.cancel();
+    return worst;
+  }
+
+  await once();
+  final stalls = [for (var i = 0; i < runs; i++) await once()]..sort();
+  return stalls[stalls.length ~/ 2] / 1000;
+}
+
 void main() {
   test(
     'Given one year of daily use, then every screen load path is '
@@ -47,6 +78,9 @@ void main() {
       final results = <String, double>{};
 
       results['content load + parse (bootstrap)'] = await median(
+        () => ContentRepositoryImpl(FileContentDataSource()).load(),
+      );
+      results['content load: longest UI-isolate stall'] = await medianStall(
         () => ContentRepositoryImpl(FileContentDataSource()).load(),
       );
       results['repo.allCards'] = await median(repo.allCards);

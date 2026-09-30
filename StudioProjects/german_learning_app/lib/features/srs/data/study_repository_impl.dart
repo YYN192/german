@@ -276,18 +276,31 @@ final class StudyRepositoryImpl implements StudyRepository {
   @override
   Future<Result<List<String>>> suspendOrphans(Set<String> validItemIds) =>
       _guard(() async {
-        final rows = await (_db.select(
-          _db.studyCards,
-        )..where((t) => t.suspended.equals(false))).get();
-        final orphans = [
-          for (final r in rows)
-            if (!validItemIds.contains(r.itemId)) r.id,
+        // Runs at every start: read the distinct item ids (hundreds), not
+        // every card row (thousands after a year); usually nothing is
+        // orphaned and there is no second query.
+        final itemId = _db.studyCards.itemId;
+        final query = _db.selectOnly(_db.studyCards, distinct: true)
+          ..addColumns([itemId])
+          ..where(_db.studyCards.suspended.equals(false));
+        final missing = [
+          for (final row in await query.get())
+            if (!validItemIds.contains(row.read(itemId))) row.read(itemId)!,
         ];
-        if (orphans.isNotEmpty) {
+        if (missing.isEmpty) {
+          return const <String>[];
+        }
+        return _db.transaction(() async {
+          final orphans =
+              await (_db.select(_db.studyCards)..where(
+                    (t) => t.suspended.equals(false) & t.itemId.isIn(missing),
+                  ))
+                  .map((r) => r.id)
+                  .get();
           await (_db.update(_db.studyCards)..where((t) => t.id.isIn(orphans)))
               .write(const StudyCardsCompanion(suspended: Value(true)));
-        }
-        return orphans;
+          return orphans;
+        });
       });
 
   @override

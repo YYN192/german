@@ -5,6 +5,16 @@ brief is in `docs/BRIEF.md`; deviations and judgement calls are in
 `docs/DECISIONS.md`; the research table is in `docs/RESEARCH.md`; how to
 add content (Lesson 2 and later) is in `docs/CONTENT_GUIDE.md`.
 
+## Optimisation pass in progress (read first)
+
+An optimisation pass per `docs/OPUS_PROMPT.md` is under way. Progress,
+what is done and the exact next steps are in `docs/WORKPLAN.md`
+(section "Next session (on the Mac): start here"); measurements are in
+`docs/PERF_LOG.md`. Done so far: 1-year benchmark and frame benchmark
+harness (Phase 0), a real double-save bug on Finish fixed plus
+Stopwatch/Clock timing (Phase 1), parallel startup, background content
+parse and a 7× faster orphan scan (Phase 2, splash colours still to do).
+
 ## Status
 
 All milestones M0–M7 are implemented. Everything that can be checked

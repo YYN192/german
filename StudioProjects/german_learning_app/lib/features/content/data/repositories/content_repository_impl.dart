@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
@@ -23,7 +24,52 @@ final class ContentRepositoryImpl implements ContentRepository {
       return Ok(cached);
     }
     try {
-      final manifest = ContentParser.parseCourse(await _decode('course.json'));
+      // Reading assets needs the platform channel, so it stays on the UI
+      // isolate (and runs in parallel). Decoding and parsing ~330 KB of
+      // JSON is pure CPU and moves to a background isolate, so the first
+      // frame is not held up by it.
+      final courseRaw = await _read('course.json');
+      final manifest = ContentParser.parseCourse(
+        _decode('course.json', courseRaw),
+      );
+      final raws = await Future.wait([
+        for (final path in manifest.files) _read(path),
+      ], eagerError: true);
+      final files = [
+        for (var i = 0; i < raws.length; i++) (manifest.files[i], raws[i]),
+      ];
+      final result = await _parseInBackground(manifest, files);
+      if (result case Ok(:final value)) {
+        _cache = value;
+      }
+      return result;
+    } on ContentFormatException catch (e) {
+      return Err(ContentFailure(e.message));
+    } on Exception catch (e) {
+      return Err(ContentFailure('Could not load content: $e'));
+    }
+  }
+
+  Future<String> _read(String path) async {
+    try {
+      return await _source.read(path);
+    } on Exception catch (e) {
+      throw ContentFormatException('$path: cannot be read ($e)');
+    }
+  }
+
+  /// Static so the closure sent to the isolate captures only its
+  /// arguments, never `this` (the asset bundle is not sendable).
+  static Future<Result<Curriculum>> _parseInBackground(
+    CourseManifest manifest,
+    List<(String, String)> files,
+  ) => Isolate.run(() => _build(manifest, files));
+
+  static Result<Curriculum> _build(
+    CourseManifest manifest,
+    List<(String, String)> files,
+  ) {
+    try {
       final items = <ContentItem>[];
       final guides = <Guide>[];
       final sentences = <SentenceEntry>[];
@@ -35,8 +81,8 @@ final class ContentRepositoryImpl implements ContentRepository {
       final spelling = <String>[];
       final bands = <TimeBand>[];
       final compass = <String>[];
-      for (final path in manifest.files) {
-        final data = ContentParser.parseFile(path, await _decode(path));
+      for (final (path, raw) in files) {
+        final data = ContentParser.parseFile(path, _decode(path, raw));
         items.addAll(data.items);
         guides.addAll(data.guides);
         sentences.addAll(data.sentences);
@@ -55,36 +101,28 @@ final class ContentRepositoryImpl implements ContentRepository {
           return Err(ContentFailure('Duplicate item id "${item.id}"'));
         }
       }
-      final curriculum = Curriculum(
-        course: manifest.course,
-        items: items,
-        guides: guides,
-        sentences: sentences,
-        errors: errors,
-        pronounSwaps: swaps,
-        situations: situations,
-        subjectContexts: contexts,
-        animalFamilies: families,
-        spellingWords: spelling,
-        timeBands: bands,
-        compassPointIds: compass,
+      return Ok(
+        Curriculum(
+          course: manifest.course,
+          items: items,
+          guides: guides,
+          sentences: sentences,
+          errors: errors,
+          pronounSwaps: swaps,
+          situations: situations,
+          subjectContexts: contexts,
+          animalFamilies: families,
+          spellingWords: spelling,
+          timeBands: bands,
+          compassPointIds: compass,
+        ),
       );
-      _cache = curriculum;
-      return Ok(curriculum);
     } on ContentFormatException catch (e) {
       return Err(ContentFailure(e.message));
-    } on Exception catch (e) {
-      return Err(ContentFailure('Could not load content: $e'));
     }
   }
 
-  Future<Object?> _decode(String path) async {
-    final String raw;
-    try {
-      raw = await _source.read(path);
-    } on Exception catch (e) {
-      throw ContentFormatException('$path: cannot be read ($e)');
-    }
+  static Object? _decode(String path, String raw) {
     try {
       return jsonDecode(raw);
     } on FormatException catch (e) {
