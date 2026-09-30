@@ -16,16 +16,37 @@ final class ProgressChanges {
 }
 
 /// For cubits that show stored progress: reload on [ProgressChanges].
+///
+/// A screen that is not shown (another tab, or under a pushed page) is
+/// only marked stale and reloads once when it is shown again, so a
+/// finished session reloads the visible screen, not all four tabs at once
+/// (W3). Screens report visibility through `ReloadWhenShown`; one that
+/// never reports counts as shown and reloads at once.
 mixin ReloadsOnProgressChange<S> on BlocBase<S> {
   StreamSubscription<void>? _changes;
+  bool _shown = true;
+  bool _stale = false;
 
   /// Call once from the constructor.
   void reloadOn(Stream<void>? changes) {
     _changes = changes?.listen((_) {
-      if (!isClosed) {
+      if (isClosed) {
+        return;
+      }
+      if (_shown) {
         unawaited(reload());
+      } else {
+        _stale = true;
       }
     });
+  }
+
+  void setShown({required bool shown}) {
+    _shown = shown;
+    if (shown && _stale && !isClosed) {
+      _stale = false;
+      unawaited(reload());
+    }
   }
 
   Future<void> reload();

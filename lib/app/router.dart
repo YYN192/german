@@ -6,6 +6,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/app/shell_page.dart';
 import 'package:stufe/core/events/progress_changes.dart';
+import 'package:stufe/core/widgets/reload_when_shown.dart';
 import 'package:stufe/features/backup/presentation/cubit/backup_cubit.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
@@ -47,7 +48,7 @@ GoRouter buildRouter() {
                     clock: sl(),
                     changes: sl<ProgressChanges>().stream,
                   )..load(),
-                  child: const TodayPage(),
+                  child: const ReloadWhenShown<TodayCubit>(child: TodayPage()),
                 ),
               ),
             ],
@@ -58,14 +59,18 @@ GoRouter buildRouter() {
                 path: Routes.learn,
                 builder: (context, state) => BlocProvider(
                   create: (_) => sl<CourseCubit>()..load(),
-                  child: const CoursePage(),
+                  child: const ReloadWhenShown<CourseCubit>(
+                    child: CoursePage(),
+                  ),
                 ),
                 routes: [
                   GoRoute(
                     path: 'topic/:id',
                     builder: (context, state) => BlocProvider(
                       create: (_) => sl<CourseCubit>()..load(),
-                      child: TopicPage(topicId: state.pathParameters['id']!),
+                      child: ReloadWhenShown<CourseCubit>(
+                        child: TopicPage(topicId: state.pathParameters['id']!),
+                      ),
                     ),
                     routes: [
                       GoRoute(
@@ -86,7 +91,9 @@ GoRouter buildRouter() {
                 path: Routes.library,
                 builder: (context, state) => BlocProvider(
                   create: (_) => sl<LibraryCubit>()..load(),
-                  child: const LibraryPage(),
+                  child: const ReloadWhenShown<LibraryCubit>(
+                    child: LibraryPage(),
+                  ),
                 ),
                 routes: libraryRoutes(_rootKey),
               ),
@@ -98,7 +105,9 @@ GoRouter buildRouter() {
                 path: Routes.progress,
                 builder: (context, state) => BlocProvider(
                   create: (_) => sl<ProgressCubit>()..load(),
-                  child: const ProgressPage(),
+                  child: const ReloadWhenShown<ProgressCubit>(
+                    child: ProgressPage(),
+                  ),
                 ),
               ),
             ],

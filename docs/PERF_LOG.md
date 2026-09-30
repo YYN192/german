@@ -126,3 +126,4 @@ Budget: < 16 ms.
 | 2026-09-30 | phase 3.1 | Mac | test (JIT) | TodayCubit.load wall / stall | 23.4 → **13** / 7.9 → **6.2 ms** | same |
 | 2026-09-30 | phase 3.1 | Mac | test (JIT) | all four tabs reload wall / stall | 82.8 → **44** / 18.8 → **~15 ms** | still near budget: W3 next |
 | 2026-09-30 | phase 3.1 | emulator | debug | SQL `date(…, 'localtime')` vs Dart `toLocal()` | identical days | Sofia, Kolkata (+5:30), Kathmandu (+5:45), Los Angeles, 40 days across the DST changes |
+| 2026-09-30 | phase 3.2 | Mac | test (JIT) | after a session (W3): tabs that reload | 4 → **1** (the visible one) | hidden tabs are marked stale and reload once when opened; UI stall of the burst ≈ 15 ms → one tab's ≈ 6 ms (Today) |

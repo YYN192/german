@@ -7,11 +7,13 @@ import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
 /// Delegates to a real repository, but can hold attempt writes
 /// (`saveReview`, `logAttempt`) on a gate, so a test can deliver a second
-/// event while the first handler is suspended mid-write.
+/// event while the first handler is suspended mid-write. It also counts
+/// [retentionReads], which only the Progress screen makes.
 final class GatedStudyRepository implements StudyRepository {
   GatedStudyRepository(this._inner);
 
   final StudyRepository _inner;
+  int retentionReads = 0;
   Completer<void>? _gate;
   Completer<void> _reached = Completer<void>();
 
@@ -67,8 +69,11 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<Map<DateTime, int>>> attemptsPerLocalDaySince(DateTime utc) =>
       _inner.attemptsPerLocalDaySince(utc);
   @override
-  Future<Result<({int total, int correct})>> retentionSince(DateTime utc) =>
-      _inner.retentionSince(utc);
+  Future<Result<({int total, int correct})>> retentionSince(DateTime utc) {
+    retentionReads++;
+    return _inner.retentionSince(utc);
+  }
+
   @override
   Future<Result<int?>> medianResponseMsSince(DateTime utc) =>
       _inner.medianResponseMsSince(utc);

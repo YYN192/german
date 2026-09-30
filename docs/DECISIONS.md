@@ -434,3 +434,13 @@ police officers").
   columns was tried first and measured slower: drift's cost is per row.
   SQLite's `localtime` and Dart's `toLocal()` were checked to agree on
   the emulator in four time zones, including +5:30 and +5:45.
+- **Hidden screens reload when shown, not on every change (W3).** The
+  tab shell keeps all four tabs alive, and every one reloaded the moment
+  a session finished: about 15 ms of UI-isolate work in one burst on the
+  Mac, more on a phone, right when the summary animates in. A screen
+  now reports whether it is shown (`ReloadWhenShown`, from `TickerMode`,
+  which the tab shell turns off for inactive tabs and the navigator for
+  covered pages); while hidden, a change only marks it stale, and it
+  reloads once when shown. A screen that never reports reloads at once,
+  as before. Test: `test/app/tab_reload_test.dart` (fails without the
+  change: the hidden Progress tab reloaded on every notification).
