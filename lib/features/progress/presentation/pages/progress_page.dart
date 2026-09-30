@@ -114,7 +114,8 @@ class _ProgressList extends StatelessWidget {
             Text(
               retention.total == 0
                   ? 'Shows up once cards reach review.'
-                  : '${retention.correct} of ${retention.total} answers',
+                  : '${retention.correct} of ${retention.total} '
+                        '${S.plural(retention.total, 'answer')}',
               style: tt.bodyMedium?.copyWith(color: t.inkMuted),
             ),
           ],
@@ -128,14 +129,16 @@ class _ProgressList extends StatelessWidget {
               labelEvery: 3,
               highlightFirst: true,
               semanticLabel:
-                  '$dueToday cards due today, $dueWeek in the next 7 days.',
+                  '$dueToday ${S.plural(dueToday, 'card')} due today, '
+                  '$dueWeek in the next 7 days.',
             ),
           ],
         ),
         _Section(
           title: 'Mastery by topic',
           note:
-              '${s.matureCards} of ${s.cards} cards are mastered '
+              '${s.matureCards} of ${s.cards} '
+              '${S.plural(s.cards, 'card is', 'cards are')} mastered '
               '(stable for a week or more).',
           children: [
             for (final m in s.mastery)

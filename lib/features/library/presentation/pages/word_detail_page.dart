@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -368,7 +369,7 @@ class _CardStats extends StatelessWidget {
                   if (!c.suspended) dueText(c, now),
                   if (c.stability != null)
                     'stability ${c.stabilityDays.toStringAsFixed(1)} d',
-                  '${c.lapses} lapses',
+                  '${c.lapses} ${S.plural(c.lapses, 'lapse')}',
                 ].join(' · '),
               ),
               secondary: c.isLeech

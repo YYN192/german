@@ -54,6 +54,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Given a search with exactly one match, then the count reads '
+      '"1 entry", not "1 entries"', (tester) async {
+    await openLibrary(tester);
+    await tester.enterText(find.byType(TextField), 'Eltern');
+    await tester.pump();
+    expect(find.text('1 entry'), findsOneWidget);
+    expect(find.text('1 entries'), findsNothing);
+  });
+
   testWidgets('Given the filters sheet, when "der" is chosen, then only der '
       'nouns are listed and the chip can remove it', (tester) async {
     await openLibrary(tester);

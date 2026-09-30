@@ -3,6 +3,11 @@
 abstract final class S {
   static const appName = 'Stufe';
 
+  /// [one] for exactly 1, otherwise [many] (default: [one] + s), so a
+  /// count never reads "1 entries".
+  static String plural(int n, String one, [String? many]) =>
+      n == 1 ? one : many ?? '${one}s';
+
   // Tabs
   static const today = 'Today';
   static const learn = 'Learn';
@@ -17,7 +22,8 @@ abstract final class S {
   static const weakSpots = 'Weak spots';
   static const studyCalendar = 'Last 14 days';
   static String todaySummary(int due, int fresh, int minutes) =>
-      '$due reviews due · $fresh new available · ~$minutes min';
+      '$due ${plural(due, 'review')} due · $fresh new available · '
+      '~$minutes min';
   static const nothingDue = 'Nothing is due. You can learn new items or rest.';
   static const allDone = 'All caught up for today.';
   static const ttsMissingTitle = 'German voice not installed';
@@ -90,6 +96,9 @@ abstract final class S {
   static const sayItNote =
       'This checks whether a speech recogniser understands you, not whether '
       'you sound native.';
+
+  // Library
+  static String libraryCount(int n) => '$n ${plural(n, 'entry', 'entries')}';
 
   // Content error
   static const contentError = 'Content error';

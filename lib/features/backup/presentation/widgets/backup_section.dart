@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/features/backup/domain/entities/backup_document.dart';
 import 'package:stufe/features/backup/presentation/cubit/backup_cubit.dart';
 
@@ -13,9 +14,13 @@ class BackupSection extends StatelessWidget {
     final n = NumberFormat.decimalPattern('en_US');
     final when = DateFormat.yMMMd().add_Hm().format(s.exportedAt.toLocal());
     final parts = [
-      '${n.format(s.cards)} cards, ${n.format(s.reviews)} reviews',
-      if (s.notes > 0) '${n.format(s.notes)} memory hooks',
-      if (s.userItems > 0) '${n.format(s.userItems)} of your own cards',
+      '${n.format(s.cards)} ${S.plural(s.cards, 'card')}, '
+          '${n.format(s.reviews)} ${S.plural(s.reviews, 'review')}',
+      if (s.notes > 0)
+        '${n.format(s.notes)} ${S.plural(s.notes, 'memory hook')}',
+      if (s.userItems > 0)
+        '${n.format(s.userItems)} of your own '
+            '${S.plural(s.userItems, 'card')}',
     ];
     final other =
         s.contentVersion.isNotEmpty && s.contentVersion != contentVersion

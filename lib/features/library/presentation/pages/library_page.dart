@@ -56,7 +56,7 @@ class LibraryPage extends StatelessWidget {
                       vertical: StufeTokens.sm,
                     ),
                     child: Text(
-                      state.loading ? '' : '${state.entries.length} entries',
+                      state.loading ? '' : S.libraryCount(state.entries.length),
                       style: Theme.of(context).textTheme.labelMedium
                           ?.copyWith(color: context.tokens.inkMuted),
                     ),
