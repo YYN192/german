@@ -11,6 +11,7 @@ internet permission in the release build.
 - Why it works this way (sources): `docs/RESEARCH.md`
 - Adding lessons: `docs/CONTENT_GUIDE.md`
 - The original build brief: `docs/BRIEF.md`
+- Optimise-and-finish prompt for the next agent session: `docs/OPUS_PROMPT.md`
 
 ```bash
 flutter pub get
