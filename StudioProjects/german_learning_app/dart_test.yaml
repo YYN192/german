@@ -1,0 +1,5 @@
+tags:
+  # 1-year data-path benchmark: excluded from the normal run.
+  # Run with: flutter test --tags benchmark --run-skipped test/benchmark
+  benchmark:
+    skip: "Benchmark; run with --tags benchmark --run-skipped"
