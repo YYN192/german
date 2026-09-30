@@ -47,6 +47,9 @@ class DayBarChart extends StatelessWidget {
                   showTitles: true,
                   reservedSize: 32,
                   interval: max <= 4 ? 1 : (max / 4).ceilToDouble(),
+                  // The axis top is max × 1.15 (headroom), not a step:
+                  // labelled, 3.45 would print as a second "3".
+                  maxIncluded: false,
                   getTitlesWidget: (v, meta) => SideTitleWidget(
                     meta: meta,
                     child: Text('${v.toInt()}', style: tt.labelSmall),
