@@ -168,6 +168,98 @@ final class StudyRepositoryImpl implements StudyRepository {
       });
 
   @override
+  Future<Result<Map<DateTime, int>>> attemptsPerLocalDaySince(DateTime utc) =>
+      _guard(() async {
+        // Timestamps are ISO-8601 UTC text; 'localtime' converts with the
+        // same system time zone Dart's toLocal() uses.
+        final rows = await _db
+            .customSelect(
+              "SELECT date(reviewed_at, 'localtime') AS day, COUNT(*) AS n "
+              'FROM review_logs WHERE reviewed_at >= ?1 GROUP BY day',
+              variables: [Variable<DateTime>(utc.toUtc())],
+              readsFrom: {_db.reviewLogs},
+            )
+            .get();
+        return {
+          for (final r in rows)
+            _localMidnight(r.read<String>('day')): r.read<int>('n'),
+        };
+      });
+
+  static DateTime _localMidnight(String isoDay) {
+    final d = DateTime.parse(isoDay);
+    return DateTime(d.year, d.month, d.day);
+  }
+
+  @override
+  Future<Result<({int total, int correct})>> retentionSince(DateTime utc) =>
+      _guard(() async {
+        final t = _db.reviewLogs;
+        final total = t.id.count();
+        final correct = t.id.count(
+          filter: t.rating.equals(Rating.again.index).not(),
+        );
+        final query = _db.selectOnly(t)
+          ..addColumns([total, correct])
+          ..where(
+            t.reviewedAt.isBiggerOrEqualValue(utc.toUtc()) &
+                t.firstAttempt.equals(true) &
+                t.rating.isNotNull() &
+                t.stateBefore.equals(CardState.review.index),
+          );
+        final row = await query.getSingle();
+        return (total: row.read(total)!, correct: row.read(correct)!);
+      });
+
+  /// First attempts since ?1 with a plausible response time.
+  static const _pace =
+      'SELECT item_id, response_ms AS ms FROM review_logs '
+      'WHERE reviewed_at >= ?1 AND first_attempt = 1 '
+      'AND response_ms > 0 AND response_ms < 120000';
+
+  @override
+  Future<Result<int?>> medianResponseMsSince(DateTime utc) => _guard(() async {
+    // The middle value (odd count) or the mean of the middle two.
+    final row = await _db
+        .customSelect(
+          'WITH pace AS ($_pace), n AS (SELECT COUNT(*) AS c FROM pace) '
+          'SELECT AVG(ms) AS median FROM (SELECT ms FROM pace ORDER BY ms '
+          'LIMIT 2 - (SELECT c FROM n) % 2 '
+          'OFFSET ((SELECT c FROM n) - 1) / 2)',
+          variables: [Variable<DateTime>(utc.toUtc())],
+          readsFrom: {_db.reviewLogs},
+        )
+        .getSingle();
+    return row.read<double?>('median')?.round();
+  });
+
+  @override
+  Future<Result<List<ItemPace>>> itemPaceSince(DateTime utc) =>
+      _guard(() async {
+        // Per item: rank the times; the median is the mean of ranks
+        // (n + 1) / 2 and (n + 2) / 2 (the same rank when n is odd).
+        final rows = await _db
+            .customSelect(
+              'SELECT item_id, AVG(ms) AS median, MAX(n) AS attempts FROM ('
+              'SELECT item_id, ms, '
+              'ROW_NUMBER() OVER (PARTITION BY item_id ORDER BY ms) AS rank, '
+              'COUNT(*) OVER (PARTITION BY item_id) AS n FROM ($_pace)) '
+              'WHERE rank IN ((n + 1) / 2, (n + 2) / 2) GROUP BY item_id',
+              variables: [Variable<DateTime>(utc.toUtc())],
+              readsFrom: {_db.reviewLogs},
+            )
+            .get();
+        return [
+          for (final r in rows)
+            (
+              itemId: r.read<String>('item_id'),
+              medianMs: r.read<double>('median').round(),
+              attempts: r.read<int>('attempts'),
+            ),
+        ];
+      });
+
+  @override
   Future<Result<List<AttemptLog>>> attemptsForItem(String itemId) =>
       _guard(() async {
         final rows =

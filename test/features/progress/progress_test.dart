@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/events/progress_changes.dart';
+import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/progress/domain/services/study_stats.dart';
 import 'package:stufe/features/progress/presentation/cubit/progress_cubit.dart';
@@ -48,31 +49,100 @@ StudyCard card(String item, {DateTime? due, int lapses = 0, double? s}) =>
 
 void main() {
   group('study stats', () {
+    /// Stores [logs] through the real repository (the filters are SQL).
+    Future<StudyRepository> stored(List<AttemptLog> logs) async {
+      await setUpApp(now: _now);
+      final repo = sl<StudyRepository>();
+      for (final l in logs) {
+        await repo.logAttempt(l);
+      }
+      return repo;
+    }
+
     test('Given first attempts, then the median ignores retries and '
-        'answers over two minutes', () {
+        'answers over two minutes', () async {
+      final repo = await stored([
+        log('a', 1, ms: 1000),
+        log('a', 1, ms: 3000),
+        log('a', 1, ms: 2000),
+        log('a', 1, ms: 9000, first: false),
+        log('a', 1, ms: 500000),
+      ]);
+      final since = _now.subtract(const Duration(days: 1));
+      expect((await repo.medianResponseMsSince(since)).requireValue, 2000);
+      // An even count: the mean of the middle two, rounded.
+      // (2000 + 2001) / 2 = 2000.5 → 2001.
+      await repo.logAttempt(log('a', 1, ms: 2001));
+      expect((await repo.medianResponseMsSince(since)).requireValue, 2001);
+    });
+
+    test('Given no attempts, then there is no median (Today falls back to '
+        '$defaultSecondsPerItem s per item)', () async {
+      final repo = await stored([]);
       expect(
-        medianResponseMs([
-          log('a', 1, ms: 1000),
-          log('a', 1, ms: 3000),
-          log('a', 1, ms: 2000),
-          log('a', 1, ms: 9000, first: false),
-          log('a', 1, ms: 500000),
-        ]),
-        2000,
+        (await repo.medianResponseMsSince(DateTime.utc(2000))).requireValue,
+        isNull,
       );
-      expect(medianResponseMs(const []), defaultSecondsPerItem * 1000);
+    });
+
+    test('Given several items, then each gets its own median over plausible '
+        'first attempts only', () async {
+      final repo = await stored([
+        log('a', 1, ms: 2000),
+        log('a', 1, ms: 4000),
+        log('a', 1, ms: 9000, first: false),
+        log('b', 1, ms: 9000),
+        log('b', 1, ms: 7000),
+        log('b', 1, ms: 1000),
+        log('c', 1, ms: 500000),
+      ]);
+      final pace = (await repo.itemPaceSince(
+        _now.subtract(const Duration(days: 1)),
+      )).requireValue;
+      expect(
+        {for (final p in pace) p.itemId: (p.medianMs, p.attempts)},
+        {'a': (3000, 2), 'b': (7000, 3)},
+      );
+    });
+
+    test('Given attempts around local midnight, then SQL groups them into '
+        'the same local days as Dart does', () async {
+      // Every 37 minutes for two days: crosses both midnights at uneven
+      // offsets, so a day boundary off by any whole or half hour shows.
+      final times = [
+        for (var m = 0; m < 60 * 48; m += 37)
+          _now.subtract(Duration(minutes: m)),
+      ];
+      final repo = await stored([
+        for (final t in times) log('a', _now.difference(t).inMinutes),
+      ]);
+      final perDay = (await repo.attemptsPerLocalDaySince(
+        _now.subtract(const Duration(days: 3)),
+      )).requireValue;
+      final expected = <DateTime, int>{};
+      for (final t in times) {
+        final d = localDay(t);
+        expected[d] = (expected[d] ?? 0) + 1;
+      }
+      expect(perDay, expected);
     });
 
     test('Given review answers, then true retention counts only first '
-        'attempts on cards that were in Review', () {
-      final r = trueRetention([
+        'attempts on cards that were in Review', () async {
+      final repo = await stored([
         log('a', 1),
         log('b', 1, rating: Rating.hard),
         log('c', 1, rating: Rating.again),
         log('d', 1, before: CardState.learning),
         log('e', 1, first: false),
         log('f', 1, rating: null),
+        // Outside the window: not counted.
+        log('g', 60 * 24 * 100),
       ]);
+      final r = trueRetention(
+        (await repo.retentionSince(_now.subtract(const Duration(days: 90))))
+            .requireValue,
+      );
       expect(r.total, 3);
       expect(r.correct, 2);
       expect(r.rate, closeTo(2 / 3, 1e-9));
@@ -98,8 +168,9 @@ void main() {
 
     test('Given logs over several days, then daily counts has one entry '
         'per day, oldest first', () {
+      final today = localDay(_now);
       final d = dailyCounts(
-        [log('a', 10), log('b', 20), log('c', 60 * 24 * 2)],
+        {today: 2, DateTime(today.year, today.month, today.day - 2): 1},
         nowUtc: _now,
         days: 30,
       );
@@ -111,11 +182,9 @@ void main() {
     test('Given two items, then the slowest comes first and single answers '
         'are left out', () {
       final s = slowestItems([
-        log('a', 1, ms: 2000),
-        log('a', 1, ms: 4000),
-        log('b', 1, ms: 9000),
-        log('b', 1, ms: 7000),
-        log('c', 1, ms: 20000),
+        (itemId: 'a', medianMs: 3000, attempts: 2),
+        (itemId: 'b', medianMs: 8000, attempts: 2),
+        (itemId: 'c', medianMs: 20000, attempts: 1),
       ]);
       expect(s.map((x) => x.itemId), ['b', 'a']);
       expect(s.first.medianMs, 8000);

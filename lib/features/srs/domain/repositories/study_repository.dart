@@ -22,6 +22,24 @@ abstract interface class StudyRepository {
 
   Future<Result<List<AttemptLog>>> attemptsSince(DateTime utc);
 
+  // Statistics are aggregated in SQL: after a year there are tens of
+  // thousands of attempts, and turning each into a Dart object costs
+  // frames. "Pace" below means first attempts with a plausible response
+  // time (more than 0, less than two minutes).
+
+  /// Attempts per local calendar day (midnight keys) since [utc].
+  Future<Result<Map<DateTime, int>>> attemptsPerLocalDaySince(DateTime utc);
+
+  /// True retention since [utc]: first attempts on cards that were in
+  /// Review, and how many of them were not rated Again (§3.5).
+  Future<Result<({int total, int correct})>> retentionSince(DateTime utc);
+
+  /// Median pace since [utc] in milliseconds, or `null` without attempts.
+  Future<Result<int?>> medianResponseMsSince(DateTime utc);
+
+  /// Median pace per item since [utc].
+  Future<Result<List<ItemPace>>> itemPaceSince(DateTime utc);
+
   Future<Result<List<AttemptLog>>> attemptsForItem(String itemId);
 
   Future<Result<Set<String>>> introducedItemIds();

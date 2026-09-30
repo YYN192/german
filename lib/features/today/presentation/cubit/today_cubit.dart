@@ -106,14 +106,16 @@ class TodayCubit extends Cubit<TodayState>
     final c = _curriculum.current;
     final now = _clock.nowUtc();
     final settings = _settings();
-    final dueR = await _repo.dueCards(now);
-    final introR = await _repo.introducedItemIds();
-    final todayR = await _repo.introducedSince(startOfLocalDayUtc(now));
-    final logsR = await _repo.attemptsSince(
-      now.subtract(const Duration(days: 30)),
-    );
-    final cardsR = await _repo.allCards();
-    for (final r in [dueR, introR, todayR, logsR, cardsR]) {
+    // Independent reads, in parallel. The calendar shows 14 days.
+    final (dueR, introR, todayR, paceR, timesR, cardsR) = await (
+      _repo.dueCards(now),
+      _repo.introducedItemIds(),
+      _repo.introducedSince(startOfLocalDayUtc(now)),
+      _repo.medianResponseMsSince(now.subtract(const Duration(days: 30))),
+      _repo.attemptsPerLocalDaySince(now.subtract(const Duration(days: 14))),
+      _repo.allCards(),
+    ).wait;
+    for (final r in [dueR, introR, todayR, paceR, timesR, cardsR]) {
       if (r case Err(:final failure)) {
         emit(TodayFailed(failure.message));
         return;
@@ -131,8 +133,7 @@ class TodayCubit extends Cubit<TodayState>
       introduced: introR.requireValue,
       count: 1,
     ).isNotEmpty;
-    final logs = logsR.requireValue;
-    final median = medianResponseMs(logs);
+    final median = paceR.requireValue ?? defaultSecondsPerItem * 1000;
     final reviews = due > settings.maxReviewsPerSession
         ? settings.maxReviewsPerSession
         : due;
@@ -166,7 +167,7 @@ class TodayCubit extends Cubit<TodayState>
         estimatedMinutes: minutes,
         quickLimit: quick < 5 ? 5 : quick,
         weakSpots: weak,
-        calendar: dailyCounts(logs, nowUtc: now, days: 14),
+        calendar: dailyCounts(timesR.requireValue, nowUtc: now, days: 14),
         newCapReached: cap <= 0 && anyNew,
       ),
     );

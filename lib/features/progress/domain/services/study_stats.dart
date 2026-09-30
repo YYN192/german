@@ -10,32 +10,14 @@ import 'package:stufe/features/srs/domain/entities/study_card.dart';
 /// Default seconds per item before there is any history (§3.1).
 const defaultSecondsPerItem = 8;
 
-/// Median response time of first attempts, in milliseconds.
-int medianResponseMs(Iterable<AttemptLog> logs) {
-  final ms = [
-    for (final l in logs)
-      if (l.firstAttempt && l.responseMs > 0 && l.responseMs < 120000)
-        l.responseMs,
-  ]..sort();
-  if (ms.isEmpty) {
-    return defaultSecondsPerItem * 1000;
-  }
-  final mid = ms.length ~/ 2;
-  return ms.length.isOdd ? ms[mid] : ((ms[mid - 1] + ms[mid]) / 2).round();
-}
-
-/// Attempts per local day for the last [days] days, oldest first.
+/// Attempts per local day for the last [days] days, oldest first, from
+/// counts keyed by local midnight (days without attempts are 0).
 List<({DateTime day, int count})> dailyCounts(
-  Iterable<AttemptLog> logs, {
+  Map<DateTime, int> counts, {
   required DateTime nowUtc,
   required int days,
 }) {
   final today = localDay(nowUtc);
-  final counts = <DateTime, int>{};
-  for (final l in logs) {
-    final d = localDay(l.reviewedAt);
-    counts[d] = (counts[d] ?? 0) + 1;
-  }
   return [
     for (var i = days - 1; i >= 0; i--)
       () {
@@ -45,24 +27,12 @@ List<({DateTime day, int count})> dailyCounts(
   ];
 }
 
-/// True retention: the share of first attempts on cards that were in
-/// Review that were answered correctly (§3.5).
+/// True retention (§3.5) with its rate, from the counts
+/// `StudyRepository.retentionSince` returns.
 ({int total, int correct, double rate}) trueRetention(
-  Iterable<AttemptLog> logs,
+  ({int total, int correct}) counts,
 ) {
-  var total = 0;
-  var correct = 0;
-  for (final l in logs) {
-    if (!l.firstAttempt ||
-        l.rating == null ||
-        l.stateBefore != CardState.review) {
-      continue;
-    }
-    total++;
-    if (l.rating != Rating.again) {
-      correct++;
-    }
-  }
+  final (:total, :correct) = counts;
   return (
     total: total,
     correct: correct,
@@ -119,34 +89,14 @@ double topicMastery(
 }
 
 /// Median response time per item, slowest first.
-List<({String itemId, int medianMs, int attempts})> slowestItems(
-  Iterable<AttemptLog> logs, {
+List<ItemPace> slowestItems(
+  Iterable<ItemPace> pace, {
   int limit = 10,
   int minAttempts = 2,
 }) {
-  final byItem = <String, List<int>>{};
-  for (final l in logs) {
-    if (l.firstAttempt && l.responseMs > 0 && l.responseMs < 120000) {
-      (byItem[l.itemId] ??= []).add(l.responseMs);
-    }
-  }
   final rows = [
-    for (final e in byItem.entries)
-      if (e.value.length >= minAttempts)
-        (
-          itemId: e.key,
-          medianMs: medianResponseMs([
-            for (final ms in e.value)
-              AttemptLog(
-                itemId: e.key,
-                exerciseType: '',
-                verdict: Verdict.correct,
-                responseMs: ms,
-                reviewedAt: DateTime.utc(2000),
-              ),
-          ]),
-          attempts: e.value.length,
-        ),
+    for (final p in pace)
+      if (p.attempts >= minAttempts) p,
   ]..sort((a, b) => b.medianMs.compareTo(a.medianMs));
   return rows.take(limit).toList();
 }

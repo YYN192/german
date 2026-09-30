@@ -64,6 +64,18 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<List<AttemptLog>>> attemptsSince(DateTime utc) =>
       _inner.attemptsSince(utc);
   @override
+  Future<Result<Map<DateTime, int>>> attemptsPerLocalDaySince(DateTime utc) =>
+      _inner.attemptsPerLocalDaySince(utc);
+  @override
+  Future<Result<({int total, int correct})>> retentionSince(DateTime utc) =>
+      _inner.retentionSince(utc);
+  @override
+  Future<Result<int?>> medianResponseMsSince(DateTime utc) =>
+      _inner.medianResponseMsSince(utc);
+  @override
+  Future<Result<List<ItemPace>>> itemPaceSince(DateTime utc) =>
+      _inner.itemPaceSince(utc);
+  @override
   Future<Result<List<AttemptLog>>> attemptsForItem(String itemId) =>
       _inner.attemptsForItem(itemId);
   @override

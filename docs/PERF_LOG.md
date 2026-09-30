@@ -105,3 +105,24 @@ and their cold starts swing between ~0.7 and ~2.5 s with host load.
 | 2026-09-30 | phase 2 | host | test (JIT) | content load: longest UI-isolate stall | 4.4 → 4.6 ms | no host gain: the old loop already yielded between files; judge by device TTID |
 | 2026-09-30 | phase 2 | host | test (JIT) | ProgressCubit.load | 227.9 ms | unchanged, Phase 3 target |
 | 2026-09-30 | phase 2 | host | test (JIT) | all four tabs reload together | 378.9 ms | unchanged, Phase 3 (W3) target |
+
+## Phase 3: data path at scale (Mac)
+
+**Mac** = Apple M5 Pro, `flutter test` (JIT), about 5× faster than the
+cloud host above; compare Mac rows only with Mac rows. The benchmark's
+second test opens the database with `createInBackground`, like the app,
+so SQL runs off the UI isolate. "Stall" is the longest stretch the UI
+isolate is blocked (timer-gap method): the part that can drop frames.
+Budget: < 16 ms.
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-09-30 | 8c9b5f0 | Mac | test (JIT) | ProgressCubit.load wall / stall | 51.3 / **17.7 ms** | baseline, background SQL; over budget |
+| 2026-09-30 | 8c9b5f0 | Mac | test (JIT) | TodayCubit.load wall / stall | 23.4 / 7.9 ms | baseline |
+| 2026-09-30 | 8c9b5f0 | Mac | test (JIT) | all four tabs reload wall / stall | 82.8 / **18.8 ms** | baseline; over budget |
+| 2026-09-30 | – | Mac | test (JIT) | slim rows + parallel reads (tried) | Progress stall 17.7 → 21, four tabs 18.8 → 42 ms | **reverted**: fewer columns barely help (drift's per-row cost dominates), and parallel reads deliver all rows at once, so the mapping runs back to back |
+| 2026-09-30 | – | Mac | test (JIT) | per query (stall) | 9k pace rows 20.7 ms, 3k timestamps 8.1 ms, COUNT aggregate 2.2 ms | located the cost: rows, not columns |
+| 2026-09-30 | phase 3.1 | Mac | test (JIT) | ProgressCubit.load wall / stall | 51.3 → **21** / 17.7 → **6.5 ms** | SQL aggregates: per-day counts, retention, median and per-item median pace; parallel reads |
+| 2026-09-30 | phase 3.1 | Mac | test (JIT) | TodayCubit.load wall / stall | 23.4 → **13** / 7.9 → **6.2 ms** | same |
+| 2026-09-30 | phase 3.1 | Mac | test (JIT) | all four tabs reload wall / stall | 82.8 → **44** / 18.8 → **~15 ms** | still near budget: W3 next |
+| 2026-09-30 | phase 3.1 | emulator | debug | SQL `date(…, 'localtime')` vs Dart `toLocal()` | identical days | Sofia, Kolkata (+5:30), Kathmandu (+5:45), Los Angeles, 40 days across the DST changes |

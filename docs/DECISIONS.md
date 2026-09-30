@@ -421,3 +421,16 @@ police officers").
   ids instead of every card and only queries cards when something is
   orphaned. It stays before the first frame: an orphaned card must not
   reach Today or a session.
+- **Statistics are aggregated in SQL (W2).** Progress and Today used to
+  read every attempt of the last 30–90 days (about 9k rows after a year)
+  and count in Dart; the row mapping blocked the UI isolate for 18 ms.
+  The repository now answers the questions directly: attempts per local
+  day (`GROUP BY date(reviewed_at, 'localtime')`), true retention (a
+  `COUNT` with filters), the median pace and a median pace per item
+  (window functions). The domain keeps the policy (at least two answers,
+  top ten, slowest first). The filters (first attempts, 0 < ms < 120 s,
+  cards in Review) moved into SQL, so their tests moved to the
+  repository level with the same data and expectations. Selecting fewer
+  columns was tried first and measured slower: drift's cost is per row.
+  SQLite's `localtime` and Dart's `toLocal()` were checked to agree on
+  the emulator in four time zones, including +5:30 and +5:45.

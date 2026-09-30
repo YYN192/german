@@ -2,6 +2,9 @@ import 'package:equatable/equatable.dart';
 
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
+/// An item's median first-attempt response time over [attempts] answers.
+typedef ItemPace = ({String itemId, int medianMs, int attempts});
+
 /// How an attempt was judged (§6.4 `review_logs.evaluation`).
 enum Verdict { correct, almost, wrong, override }
 

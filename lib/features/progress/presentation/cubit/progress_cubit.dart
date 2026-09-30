@@ -124,40 +124,36 @@ class ProgressCubit extends Cubit<ProgressState>
   Future<void> load() async {
     final now = _clock.nowUtc();
     final c = _curriculum.current;
-    final logsR = await _repo.attemptsSince(
-      now.subtract(const Duration(days: 90)),
-    );
-    final cardsR = await _repo.allCards();
-    final speechR = await _repo.speechStats();
-    switch ((logsR, cardsR, speechR)) {
-      case (Err(:final failure), _, _) ||
-          (_, Err(:final failure), _) ||
-          (_, _, Err(:final failure)):
+    final last30 = now.subtract(const Duration(days: 30));
+    final last90 = now.subtract(const Duration(days: 90));
+    // Independent reads, in parallel; statistics read only what they count.
+    final (timesR, retentionR, paceR, cardsR, speechR) = await (
+      _repo.attemptsPerLocalDaySince(last30),
+      _repo.retentionSince(last90),
+      _repo.itemPaceSince(last90),
+      _repo.allCards(),
+      _repo.speechStats(),
+    ).wait;
+    for (final r in [timesR, retentionR, paceR, cardsR, speechR]) {
+      if (r case Err(:final failure)) {
         emit(ProgressFailed(failure.message));
         return;
-      default:
-        break;
+      }
     }
-    final logs = logsR.requireValue;
     final cards = cardsR.requireValue;
     final byItem = <String, List<StudyCard>>{};
     for (final card in cards) {
       (byItem[card.itemId] ??= []).add(card);
     }
     String display(String itemId) => c.item(itemId)?.display ?? itemId;
-    final last30 = now.subtract(const Duration(days: 30));
 
     if (isClosed) {
       return;
     }
     emit(
       ProgressReady(
-        reviewsPerDay: dailyCounts(
-          logs.where((l) => l.reviewedAt.isAfter(last30)),
-          nowUtc: now,
-          days: 30,
-        ),
-        retention: trueRetention(logs),
+        reviewsPerDay: dailyCounts(timesR.requireValue, nowUtc: now, days: 30),
+        retention: trueRetention(retentionR.requireValue),
         desiredRetention: _desiredRetention(),
         forecast: dueForecast(cards, nowUtc: now, days: 14),
         mastery: [
@@ -174,7 +170,7 @@ class ProgressCubit extends Cubit<ProgressState>
             ),
         ],
         slowest: [
-          for (final s in slowestItems(logs))
+          for (final s in slowestItems(paceR.requireValue))
             if (c.contains(s.itemId))
               ItemStat(
                 itemId: s.itemId,

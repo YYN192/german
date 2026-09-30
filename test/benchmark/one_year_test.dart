@@ -2,11 +2,15 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
+
+import 'package:drift/native.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/random/rng.dart';
+import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/content/data/repositories/content_repository_impl.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
@@ -166,4 +170,62 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 5)),
   );
+
+  test('Given one year of daily use and SQL on a background isolate (as in '
+      'the app), then each screen load is timed: wall time and the longest '
+      'UI-isolate stall (the part that can drop frames)', () async {
+    final dir = Directory.systemTemp.createTempSync('stufe_bench');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final app = await setUpApp(
+      now: oneYearNow,
+      database: AppDatabase(
+        NativeDatabase.createInBackground(File('${dir.path}/bench.db')),
+      ),
+    );
+    addTearDown(app.db.close);
+    await seedOneYear(app.db);
+    final repo = sl<StudyRepository>();
+    final store = sl<CurriculumStore>();
+    final loads = <String, Future<void> Function()>{};
+
+    final today = TodayCubit(
+      repo: repo,
+      curriculum: store,
+      settings: () => sl<SettingsCubit>().state,
+      clock: sl(),
+    );
+    final progress = sl<ProgressCubit>();
+    final course = sl<CourseCubit>();
+    final library = sl<LibraryCubit>();
+    loads['TodayCubit.load'] = today.load;
+    loads['ProgressCubit.load'] = progress.load;
+    loads['CourseCubit.load'] = course.load;
+    loads['LibraryCubit.load'] = library.load;
+    loads['all four tabs reload together'] = () => Future.wait([
+      today.load(),
+      progress.load(),
+      course.load(),
+      library.load(),
+    ]);
+
+    final rows = <String>[];
+    for (final e in loads.entries) {
+      final wall = await median(e.value);
+      final stall = await medianStall(e.value);
+      rows.add(
+        '| ${e.key} | ${wall.toStringAsFixed(1)} ms '
+        '| ${stall.toStringAsFixed(1)} ms |',
+      );
+    }
+    expect(progress.state, isA<ProgressReady>());
+    for (final c in [today, progress, course, library]) {
+      await c.close();
+    }
+    // ignore: avoid_print
+    print('\n| load (background SQL) | wall | longest UI stall |');
+    for (final r in rows) {
+      // ignore: avoid_print
+      print(r);
+    }
+  }, timeout: const Timeout(Duration(minutes: 5)));
 }
