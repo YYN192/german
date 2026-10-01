@@ -128,3 +128,11 @@ Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
 3. **The final performance report** (Yavor wants graphs and per-screen
    before → after data): from `docs/PERF_LOG.md` plus step 2.
 4. Then features: Lesson 2 (needs his PDFs) or the accusative (HANDOFF).
+
+**Pronunciation audio (2026-10-01):** Yavor finds every German voice on
+his phone unacceptable. Two prompts are ready: `docs/TTS_RESEARCH_PROMPT.md`
+(research only: produces `docs/TTS_RESEARCH.md`, `docs/TTS_DECISION.md`
+and a blind listening page) and `docs/TTS_IMPLEMENTATION_PROMPT.md` (run
+after he approves the decision). The reminder check passed on the phone
+(permission, delivery at 20:28, next day scheduled); the voice, microphone
+and TalkBack checks continue after the audio decision.
