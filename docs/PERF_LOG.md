@@ -130,3 +130,28 @@ Budget: < 16 ms.
 | 2026-09-30 | 840115b | Mac | test (JIT) | `attemptsForItem` (W2 index candidate) | 3.1 / 9.8 / 15 ms wall at 1 / 2 / 3 years, UI stall ≈ 2.2 ms | **false alarm for the app**: no production caller (tests only); `SCAN review_logs` confirmed, but the scan runs on the background isolate. No index, no schema v2 |
 | 2026-09-30 | 840115b | Mac | test (JIT) | reads that grow with time, on any screen | **none left** | statistics are aggregates; `attemptsSince` and `sessions()` have no production callers; `allCards` is bounded by course size (1,674 cards for Unit 1), not by time |
 | 2026-09-30 | 840115b | Mac | test (JIT) | backup export at 1 year | 243 ms wall, **81 ms UI stall**, 11.4 MB | a rare, explicit action: ~5 dropped frames once. Not fixed: needs the snapshot and the JSON encode off the UI isolate together (copying the document to `Isolate.run` would stall too). Import decode: 55 ms stall |
+
+## Phase 4: frames on the phone
+
+**Xiaomi** = Xiaomi 25113PN0EG, Android 17 / HyperOS, display at 120 Hz
+during the runs (60/90/120 available), Impeller on Vulkan. Profile
+build, the 1-year scenario (`tool/perf_frames.py`). At 120 Hz a frame
+has 8.3 ms; the summary's "missed budget" counts use 16.7 ms.
+
+`flutter drive` uninstalls the app when a run ends, and if a normal
+install fails it uninstalls and reinstalls: either would delete the
+phone's real progress. `tool/perf_frames.py` now builds the APK itself,
+installs it with plain `adb install -r`, launches it with an endless
+trace buffer and attaches with `--use-existing-app` (no install, stop or
+uninstall). Proven on the emulator first: an existing `stufe.sqlite`
+survived the run. Before the phone run its database was copied to
+`~/StudioProjects/stufe-phone-backups/2026-10-01-before-benchmark/`
+(49 cards, 53 answers, 13 sessions, integrity ok).
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-01 | 7ef1da9 | Xiaomi | profile | frames captured | 1,274 | median of 3 (870 / 1,748 / 1,274: the refresh rate changes) |
+| 2026-10-01 | 7ef1da9 | Xiaomi | profile | build 90th / 99th / worst | 5.0 / 9.1 / 16.3 ms | median of 3; 1 frame over 16.7 ms in the median run |
+| 2026-10-01 | 7ef1da9 | Xiaomi | profile | raster 90th / 99th / worst | 1.5 / 3.1 / 16.4 ms | median of 3: the emulator's 16.8 ms raster was its GPU, not the app |
+| 2026-10-01 | 7ef1da9 | Xiaomi | profile | frames over 8.3 ms (120 Hz budget) | 20 of 1,274 (1.6%) | run 3; none over 16.7 ms. Clustered once mid-session; worst = layout 6.7 + build 6.0 + glyph atlas 2.2 (first use) + semantics 3.2 (on in the test harness only). Within budget: not worth code |
+| 2026-10-01 | 7ef1da9 | emulator | profile | worst build (first run after install) | 89.9 ms | cold shader/glyph warm-up on the emulator; 16.1 ms on the next run, 16.3 on the phone |

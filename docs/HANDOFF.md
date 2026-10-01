@@ -72,6 +72,16 @@ with USB debugging and "Install via USB" enabled (Developer options), or
 copy the APK to the phone and open it in the file manager (allow "Install
 unknown apps" for that app when asked).
 
+## Never run `flutter drive` or integration tests on the phone
+
+`flutter drive` and `flutter test integration_test/... -d <phone>`
+**uninstall the app** when they finish, and if a normal install fails
+they uninstall and reinstall. Both delete the progress on the phone.
+Run integration tests on the emulator. For frames on the phone use
+`python3 tool/perf_frames.py <phone>`, which installs with plain
+`adb install -r` and attaches without installing or uninstalling; then
+reinstall the normal app with `adb install -r`.
+
 ## What to test by hand on the phone
 
 1. **German voice:** Settings → System → Languages → Text-to-speech →

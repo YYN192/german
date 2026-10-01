@@ -308,8 +308,12 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 ```bash
 flutter test                                                   # everything except benchmarks
 flutter test test/content                                      # after editing content JSON
-flutter test integration_test/app_smoke_test.dart -d DEVICE    # on an emulator or phone
+flutter test integration_test/app_smoke_test.dart -d EMULATOR  # on an emulator only
 ```
+
+> **Never run integration tests or `flutter drive` against a phone with
+> real progress:** Flutter's tooling uninstalls the app when the run
+> ends. `tool/perf_frames.py` is the safe way to benchmark on a phone.
 
 Tests are named Given / When / Then and use `bloc_test` and `mocktail`.
 Helpers such as `setUpApp`, the fakes, `pumpUntil` and the session
@@ -334,8 +338,9 @@ python3 tool/perf_startup.py DEVICE_ID
 ```
 
 Current state:
-- **Frames** (emulator): 99% of frames build in under 4 ms, and none
-  missed the build budget.
+- **Frames** on a Xiaomi at 120 Hz with a year of data: 98.4% of frames
+  within the 8.3 ms budget, none over 16.7 ms; drawing (raster) 3 ms at
+  the 99th percentile.
 - **Cold start**: about 1.3 s on the Pixel 9 emulator and about 0.35–0.5 s
   on a Xiaomi (Android 17), against a 1.5 s budget.
 - **Slowest data paths**: the Progress screen after a year of use, and
