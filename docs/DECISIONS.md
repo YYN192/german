@@ -492,3 +492,10 @@ police officers").
   SafeArea), the card form and both bottom sheets were already right.
   Test: `test/app/edge_to_edge_test.dart` (48 dp bar; fails without the
   fix for Settings, the word page and the alphabet).
+- **Chart labels get the space they need (Phase 6, large text).** The
+  Progress bar charts reserved a fixed 22 px under the bars and 32 px
+  beside them. Date labels need 16 px at 1.0× (so they lost 2 px on every
+  phone) and 32 px at 2.0× (cut in half on the emulator). The reserved
+  space is now measured from the widest label at the user's text size,
+  plus fl_chart's 8 px gap; the side keeps at least its old 32 px. Test:
+  the label's needed height vs. its box, with the real font, at 1× and 2×.

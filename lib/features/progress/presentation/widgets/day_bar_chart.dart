@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -22,12 +24,30 @@ class DayBarChart extends StatelessWidget {
   /// Tints the first bar (overdue + today in the forecast).
   final bool highlightFirst;
 
+  /// The gap `SideTitleWidget` leaves between a label and the bars.
+  static const _titleGap = 8.0;
+
+  static Size _labelSize(BuildContext context, String text) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: Theme.of(context).textTheme.labelSmall),
+      textScaler: MediaQuery.textScalerOf(context),
+      textDirection: Directionality.of(context),
+    )..layout();
+    final size = painter.size;
+    painter.dispose();
+    return size;
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
     final max = days.fold(0, (m, d) => d.count > m ? d.count : m);
     final fmt = DateFormat.Md();
+    // Title space follows the labels at the user's text size; a fixed
+    // size clipped the dates (by 2 px at 1x, by half at 2x).
+    final dateLabel = _labelSize(context, fmt.format(days.last.day));
+    final valueLabel = _labelSize(context, '$max');
     return Semantics(
       label: semanticLabel,
       excludeSemantics: true,
@@ -45,7 +65,7 @@ class DayBarChart extends StatelessWidget {
               leftTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 32,
+                  reservedSize: math.max(32, valueLabel.width + _titleGap),
                   interval: max <= 4 ? 1 : (max / 4).ceilToDouble(),
                   // The axis top is max × 1.15 (headroom), not a step:
                   // labelled, 3.45 would print as a second "3".
@@ -59,7 +79,7 @@ class DayBarChart extends StatelessWidget {
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 22,
+                  reservedSize: dateLabel.height + _titleGap,
                   getTitlesWidget: (v, meta) {
                     final i = v.toInt();
                     final show =

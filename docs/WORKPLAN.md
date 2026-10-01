@@ -74,7 +74,8 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 | "My card" back with unsaved input (code + test) | done – real bug: Back discarded typed input silently; now "Discard this card?" unless nothing changed |
 | Edge-to-edge (3-button and gesture navigation) | done – real bug: last rows of pushed pages under the nav bar; fixed with `withBottomInset`, test + emulator screenshots |
 | Backup via share sheet and file picker on the phone | done – Yavor's export → uninstall → import on 2026-10-01: same due count (40) and answers (53) after |
-| Predictive back, font scale 2.0 (emulator) | todo |
+| Predictive back (gesture navigation, Android 16) | done – the back swipe asks "Finish this session?" and "Discard this card?" (after closing the keyboard); no change needed |
+| Font scale 2.0 (emulator) | done – real bug: chart date labels clipped (2 px at 1×, half at 2×); now measured. Other screens wrap and grow without overflow |
 | TTS voice, STT permission flow, reminder on HyperOS, TalkBack | todo – needs Yavor's hands |
 
 ## Phase 7: Finish and hand off
