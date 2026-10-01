@@ -99,6 +99,10 @@ abstract final class S {
 
   // Library
   static String libraryCount(int n) => '$n ${plural(n, 'entry', 'entries')}';
+  static const discardCardTitle = 'Discard this card?';
+  static const discardCardBody = 'What you typed will be lost.';
+  static const keepEditing = 'Keep editing';
+  static const discard = 'Discard';
 
   // Content error
   static const contentError = 'Content error';

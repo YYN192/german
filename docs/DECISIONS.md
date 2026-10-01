@@ -474,3 +474,9 @@ police officers").
   stored enum names are safe: `Enum.name` is language-defined, and the
   Flutter docs confirm enums are not obfuscated. The only `runtimeType`
   text on screen is the debug-only content statistics page.
+- **The card form asks before discarding (Phase 6, bug fix).** Back (the
+  gesture, the button or the app bar arrow) closed "My card" and threw
+  away whatever was typed. The page now compares the form with how it
+  opened; when something changed, Back asks "Discard this card?" (Keep
+  editing / Discard). Typing and deleting again counts as unchanged.
+  Test first: `library_flow_test.dart`.

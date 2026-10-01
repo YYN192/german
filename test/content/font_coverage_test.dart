@@ -22,14 +22,15 @@ final _typedByLearner = {
 
 /// Every character in the course content and the Dart source.
 Set<int> _usedCodePoints() {
-  final files = [
-    ...Directory('assets/content').listSync(recursive: true),
-    ...Directory('lib').listSync(recursive: true),
-  ].whereType<File>().where(
-    (f) =>
-        f.path.endsWith('.json') ||
-        (f.path.endsWith('.dart') && !f.path.endsWith('.g.dart')),
-  );
+  final files =
+      [
+        ...Directory('assets/content').listSync(recursive: true),
+        ...Directory('lib').listSync(recursive: true),
+      ].whereType<File>().where(
+        (f) =>
+            f.path.endsWith('.json') ||
+            (f.path.endsWith('.dart') && !f.path.endsWith('.g.dart')),
+      );
   return {
     for (final f in files)
       for (final c in f.readAsStringSync().runes)

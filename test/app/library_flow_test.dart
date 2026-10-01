@@ -200,6 +200,54 @@ void main() {
     expect(find.text('My cards · 1'), findsNothing);
   });
 
+  testWidgets('Given typed input on the card form, when Back is pressed, '
+      'then it asks before discarding; with nothing to lose it just closes', (
+    tester,
+  ) async {
+    await openLibrary(tester);
+    Future<void> openForm() async {
+      await tester.tap(find.text('My card'));
+      await pumpUntil(tester, find.text('New card'));
+    }
+
+    final noun = find.widgetWithText(TextField, 'Noun');
+
+    // Typed and deleted again: nothing to lose, so Back just closes.
+    // (System back, gesture or button, goes through the route's PopScope.)
+    await openForm();
+    await tester.enterText(noun, 'Zug');
+    await tester.pump();
+    await tester.enterText(noun, '');
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Discard this card?'), findsNothing);
+    expect(find.text('New card'), findsNothing);
+
+    // Typed: Back asks; "Keep editing" keeps the text, "Discard" closes.
+    await openForm();
+    await tester.enterText(noun, 'Zug');
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await pumpUntil(tester, find.text('Discard this card?'));
+    await tester.tap(find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Zug'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await pumpUntil(tester, find.text('Discard this card?'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Discard'));
+    await tester.pumpAndSettle();
+    expect(find.text('New card'), findsNothing);
+
+    // Untouched: no question either.
+    await openForm();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Discard this card?'), findsNothing);
+    expect(find.text('New card'), findsNothing);
+  });
+
   testWidgets('Given a 360 dp phone at 1.6× text, then the card form lays '
       'out without overflow in both modes', (tester) async {
     await openLibrary(tester, size: const Size(360, 640), textScale: 1.6);

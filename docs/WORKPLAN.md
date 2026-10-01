@@ -71,7 +71,7 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 
 | Task | Status |
 |---|---|
-| "My card" back with unsaved input (code + test) | todo |
+| "My card" back with unsaved input (code + test) | done – real bug: Back discarded typed input silently; now "Discard this card?" unless nothing changed |
 | Edge-to-edge, predictive back, TTS, STT, reminder, backup via share sheet, TalkBack, font scale on device | todo – phone paired; several need Yavor's hands |
 
 ## Phase 7: Finish and hand off

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
@@ -45,6 +48,55 @@ class _MyCardPageState extends State<MyCardPage> {
   };
   FocusNode? _focused;
 
+  /// The form as it opened; Back asks before throwing changes away.
+  late final Object _opened;
+  bool _changed = false;
+
+  // A record of values compares by content (a List inside would not).
+  Object get _snapshot =>
+      (_kind, _gender, _pluralOnly, _texts.map((c) => c.text).join('\u0000'));
+
+  List<TextEditingController> get _texts => [
+    _singular,
+    _plural,
+    _english,
+    _exampleDe,
+    _exampleEn,
+    _front,
+    _back,
+  ];
+
+  /// Call after any change; rebuilds only when "changed" flips.
+  void _checkChanged() {
+    final changed = _snapshot != _opened;
+    if (changed != _changed) {
+      setState(() => _changed = changed);
+    }
+  }
+
+  Future<void> _confirmDiscard() async {
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(S.discardCardTitle),
+        content: const Text(S.discardCardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text(S.keepEditing),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(S.discard),
+          ),
+        ],
+      ),
+    );
+    if ((discard ?? false) && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   FocusNode _nodeOf(TextEditingController c) =>
       _german.entries.firstWhere((e) => e.value == c).key;
 
@@ -74,19 +126,15 @@ class _MyCardPageState extends State<MyCardPage> {
       default:
         break;
     }
+    _opened = _snapshot;
+    for (final c in _texts) {
+      c.addListener(_checkChanged);
+    }
   }
 
   @override
   void dispose() {
-    for (final c in [
-      _singular,
-      _plural,
-      _english,
-      _exampleDe,
-      _exampleEn,
-      _front,
-      _back,
-    ]) {
+    for (final c in _texts) {
       c.dispose();
     }
     for (final n in _german.keys) {
@@ -157,148 +205,168 @@ class _MyCardPageState extends State<MyCardPage> {
         final e = state.errors;
         final tt = Theme.of(context).textTheme;
         final focused = _focused;
-        return Scaffold(
-          appBar: AppBar(title: Text(editing ? 'Edit my card' : 'New card')),
-          body: ListView(
-            padding: const EdgeInsets.all(StufeTokens.lg),
-            children: [
-              if (!editing) ...[
-                SegmentedButton<_Kind>(
-                  segments: const [
-                    ButtonSegment(
-                      value: _Kind.noun,
-                      label: Text('Noun'),
-                      icon: Icon(Icons.label_outline),
-                    ),
-                    ButtonSegment(
-                      value: _Kind.flashcard,
-                      label: Text('Flashcard'),
-                      icon: Icon(Icons.style_outlined),
-                    ),
-                  ],
-                  selected: {_kind},
-                  onSelectionChanged: (v) => setState(() => _kind = v.first),
-                ),
-                const SizedBox(height: StufeTokens.lg),
-              ],
-              if (_kind == _Kind.noun) ...[
-                Text('Article', style: tt.titleSmall),
-                const SizedBox(height: StufeTokens.xs),
-                Wrap(
-                  spacing: StufeTokens.sm,
-                  runSpacing: StufeTokens.xs,
-                  children: [
-                    for (final g in Gender.values)
-                      ChoiceChip(
-                        label: GenderBadge(
-                          gender: g,
-                          size: GenderBadgeSize.small,
-                        ),
-                        showCheckmark: false,
-                        selected: !_pluralOnly && _gender == g,
-                        onSelected: (_) => setState(() {
-                          _gender = g;
-                          _pluralOnly = false;
-                        }),
+        // Saving pops with Navigator.pop, which a PopScope does not stop.
+        return PopScope(
+          canPop: !_changed,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) {
+              unawaited(_confirmDiscard());
+            }
+          },
+          child: Scaffold(
+            appBar: AppBar(title: Text(editing ? 'Edit my card' : 'New card')),
+            body: ListView(
+              padding: const EdgeInsets.all(StufeTokens.lg),
+              children: [
+                if (!editing) ...[
+                  SegmentedButton<_Kind>(
+                    segments: const [
+                      ButtonSegment(
+                        value: _Kind.noun,
+                        label: Text('Noun'),
+                        icon: Icon(Icons.label_outline),
                       ),
-                    ChoiceChip(
-                      label: const Text('plural only'),
-                      showCheckmark: false,
-                      selected: _pluralOnly,
-                      onSelected: (_) => setState(() {
-                        _pluralOnly = true;
-                        _gender = null;
-                      }),
-                    ),
-                  ],
-                ),
-                if (e['gender'] case final err?)
-                  Padding(
-                    padding: const EdgeInsets.only(top: StufeTokens.xs),
-                    child: Text(
-                      err,
-                      style: tt.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.error,
+                      ButtonSegment(
+                        value: _Kind.flashcard,
+                        label: Text('Flashcard'),
+                        icon: Icon(Icons.style_outlined),
                       ),
-                    ),
+                    ],
+                    selected: {_kind},
+                    onSelectionChanged: (v) {
+                      setState(() => _kind = v.first);
+                      _checkChanged();
+                    },
                   ),
-                const SizedBox(height: StufeTokens.lg),
-                _field(
-                  _singular,
-                  _pluralOnly ? 'Noun (it only exists in the plural)' : 'Noun',
-                  error: e['singular'],
-                  helper: 'Without the article, with a capital: Zug',
-                  german: true,
-                ),
-                if (!_pluralOnly)
+                  const SizedBox(height: StufeTokens.lg),
+                ],
+                if (_kind == _Kind.noun) ...[
+                  Text('Article', style: tt.titleSmall),
+                  const SizedBox(height: StufeTokens.xs),
+                  Wrap(
+                    spacing: StufeTokens.sm,
+                    runSpacing: StufeTokens.xs,
+                    children: [
+                      for (final g in Gender.values)
+                        ChoiceChip(
+                          label: GenderBadge(
+                            gender: g,
+                            size: GenderBadgeSize.small,
+                          ),
+                          showCheckmark: false,
+                          selected: !_pluralOnly && _gender == g,
+                          onSelected: (_) {
+                            setState(() {
+                              _gender = g;
+                              _pluralOnly = false;
+                            });
+                            _checkChanged();
+                          },
+                        ),
+                      ChoiceChip(
+                        label: const Text('plural only'),
+                        showCheckmark: false,
+                        selected: _pluralOnly,
+                        onSelected: (_) {
+                          setState(() {
+                            _pluralOnly = true;
+                            _gender = null;
+                          });
+                          _checkChanged();
+                        },
+                      ),
+                    ],
+                  ),
+                  if (e['gender'] case final err?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: StufeTokens.xs),
+                      child: Text(
+                        err,
+                        style: tt.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: StufeTokens.lg),
                   _field(
-                    _plural,
-                    'Plural (optional)',
-                    error: e['plural'],
-                    helper: 'Leave empty if it has no plural: Züge',
+                    _singular,
+                    _pluralOnly
+                        ? 'Noun (it only exists in the plural)'
+                        : 'Noun',
+                    error: e['singular'],
+                    helper: 'Without the article, with a capital: Zug',
                     german: true,
                   ),
-                _field(_english, 'Meaning in English', error: e['english']),
-                Text('Example (optional)', style: tt.titleSmall),
-                const SizedBox(height: StufeTokens.sm),
-                _field(
-                  _exampleDe,
-                  'German sentence',
-                  error: e['exampleDe'],
-                  german: true,
-                  maxLines: 3,
-                ),
-                _field(
-                  _exampleEn,
-                  'English sentence',
-                  error: e['exampleEn'],
-                  maxLines: 3,
-                ),
-              ] else ...[
-                _field(
-                  _front,
-                  'Front (German)',
-                  error: e['front'],
-                  german: true,
-                  maxLines: 3,
-                ),
-                _field(_back, 'Back', error: e['back'], maxLines: 3),
-                Text(
-                  'Flashcards are practised by recalling the back and '
-                  'grading yourself.',
-                  style: tt.bodySmall,
-                ),
-              ],
-              const SizedBox(height: StufeTokens.xl),
-            ],
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                StufeTokens.lg,
-                0,
-                StufeTokens.lg,
-                StufeTokens.md,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (focused != null && focused.hasFocus)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: StufeTokens.sm),
-                      child: UmlautKeyRow(
-                        controller: _german[focused]!,
-                        focusNode: focused,
-                      ),
+                  if (!_pluralOnly)
+                    _field(
+                      _plural,
+                      'Plural (optional)',
+                      error: e['plural'],
+                      helper: 'Leave empty if it has no plural: Züge',
+                      german: true,
                     ),
-                  FilledButton(
-                    onPressed: state.saving
-                        ? null
-                        : () => context.read<MyCardCubit>().save(_draft),
-                    child: Text(editing ? 'Save' : 'Add card'),
+                  _field(_english, 'Meaning in English', error: e['english']),
+                  Text('Example (optional)', style: tt.titleSmall),
+                  const SizedBox(height: StufeTokens.sm),
+                  _field(
+                    _exampleDe,
+                    'German sentence',
+                    error: e['exampleDe'],
+                    german: true,
+                    maxLines: 3,
+                  ),
+                  _field(
+                    _exampleEn,
+                    'English sentence',
+                    error: e['exampleEn'],
+                    maxLines: 3,
+                  ),
+                ] else ...[
+                  _field(
+                    _front,
+                    'Front (German)',
+                    error: e['front'],
+                    german: true,
+                    maxLines: 3,
+                  ),
+                  _field(_back, 'Back', error: e['back'], maxLines: 3),
+                  Text(
+                    'Flashcards are practised by recalling the back and '
+                    'grading yourself.',
+                    style: tt.bodySmall,
                   ),
                 ],
+                const SizedBox(height: StufeTokens.xl),
+              ],
+            ),
+            bottomNavigationBar: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  StufeTokens.lg,
+                  0,
+                  StufeTokens.lg,
+                  StufeTokens.md,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (focused != null && focused.hasFocus)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: StufeTokens.sm),
+                        child: UmlautKeyRow(
+                          controller: _german[focused]!,
+                          focusNode: focused,
+                        ),
+                      ),
+                    FilledButton(
+                      onPressed: state.saving
+                          ? null
+                          : () => context.read<MyCardCubit>().save(_draft),
+                      child: Text(editing ? 'Save' : 'Add card'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
