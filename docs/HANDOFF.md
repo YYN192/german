@@ -78,8 +78,11 @@ Enum names survive `--obfuscate` (the database and backups store them;
 ### Signing
 
 Without `android/key.properties` the release build is signed with this
-Mac's **debug key** (`197cb1b9…6f61`), which is what the Xiaomi has
-installed. With it, the release build is signed with the release key.
+Mac's **debug key** (`197cb1b9…6f61`). With it, the release build is
+signed with Yavor's **release key**, created 2026-10-01: keystore
+`~/stufe-release.jks`, alias `stufe`, certificate "CN=Yavor Nikolov,
+C=BG", SHA-256 `4746e20e15d681926ed99989362698c2c96c3f29bc294bc948ee7fc78ea4c139`.
+Check any APK with `apksigner verify --print-certs`.
 `key.properties`, `*.jks` and `*.keystore` are gitignored; never commit
 them, and keep a copy of the keystore and passwords somewhere safe: an
 update signed with a different key cannot be installed over the app.
