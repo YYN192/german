@@ -74,6 +74,27 @@ bottom of each section.
   always rendered in Noto Sans.
 - Licences ship in `assets/fonts/OFL-*.txt` and are registered with Flutter's
   `LicenseRegistry`, so they appear under About → Licences.
+- **Noto Sans is subset (W6).** Each of the four files went from about
+  630 KB to 180 KB (APK −0.8 MB). Kept: Basic Latin, Latin-1, Latin
+  Extended-A/B, IPA Extensions, Spacing Modifier Letters, Combining
+  Diacritical Marks, Cyrillic (a learner may write their own cards in
+  Bulgarian), Latin Extended Additional (ẞ), General Punctuation,
+  currency, letterlike symbols and maths operators; all name records and
+  the default OpenType features (kerning, mark positioning for the IPA's
+  combining breve). Hinting was kept: dropping it saved nothing. Command
+  (fonttools 4.66, originals in git history before this change):
+  `pyftsubset NotoSans-<style>.ttf --unicodes="U+0020-007E,U+00A0-024F,`
+  `U+0250-036F,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,`
+  `U+2200-22FF" --name-IDs='*' --name-languages='*'`.
+  `test/content/font_coverage_test.dart` reads each file's cmap and fails
+  if any character in the content or the Dart source, or in those typing
+  blocks, is missing. The arrows, ≥, ▶, ✓, ＋ and the emoji were never in
+  Noto Sans; Android draws them with a system font, as before. Fraunces
+  (231 KB for three files) is left whole: subsetting it saves ~100 KB.
+- **`timezone` keeps the full database.** `latest_10y` would save ~190 KB
+  but its transitions end about five years after the package's data
+  (2025), after which the reminder would drift by an hour at every
+  daylight-saving change until the package is updated.
 
 ## Text handling
 

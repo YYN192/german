@@ -162,3 +162,6 @@ survived the run. Before the phone run its database was copied to
 |---|---|---|---|---|---|---|
 | 2026-10-01 | 872bec7 | Mac build | release arm64 | APK size | 24.67 MB | before |
 | 2026-10-01 | 872bec7 | Mac build | release arm64, `--obfuscate --split-debug-info` | APK size | **23.30 MB** (−1.38 MB) | `libapp.so` 8.7 → 7.3 MB; symbols 3.9 MB in `build/symbols`. 16 KB aligned, no INTERNET; runs on the emulator over existing data |
+| 2026-10-01 | dce7b72+ | Mac build | – | Noto Sans ×4 (uncompressed) | 2,533 → **731 KB** | subset to Latin, IPA, Cyrillic, punctuation; coverage test |
+| 2026-10-01 | dce7b72+ | Mac build | release arm64, obfuscated | APK size | 23.30 → **22.47 MB** | total since the start of Phase 5: 24.67 → 22.47 MB (−2.2 MB, −9%). No INTERNET, 16 KB aligned, minSdk 24 / target 36 |
+| 2026-10-01 | – | – | – | `timezone` `latest_10y` (W6) | ~190 KB less data | **not worth it**: its transitions end ~2030 (5 years past 2025 data); after that the reminder would drift an hour at DST unless the package is updated |
