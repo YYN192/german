@@ -80,7 +80,7 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 |---|---|
 | §13 Definition of Done walk | todo |
 | W8 stale docs; HANDOFF, DECISIONS, README, WORKPLAN | todo |
-| W9 smaller items | todo |
+| W9 smaller items | done – speech `listenWhen` (3 → 0 TTS calls); Library search 3.4–4.4 ms with 300 own cards: no debounce; `Opacity` static: left |
 | `code-review-graph update` | todo |
 | Memory file `~/.claude/projects/-Users-yavor/memory/stufe-german-app.md` | todo (project memory for this repo is kept) |
 | Next-feature recommendation (accusative) in HANDOFF | todo |

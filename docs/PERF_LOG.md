@@ -166,3 +166,11 @@ survived the run. Before the phone run its database was copied to
 | 2026-10-01 | dce7b72+ | Mac build | release arm64, obfuscated | APK size | 23.30 → **22.47 MB** | total since the start of Phase 5: 24.67 → 22.47 MB (−2.2 MB, −9%). No INTERNET, 16 KB aligned, minSdk 24 / target 36 |
 | 2026-10-01 | – | – | – | `timezone` `latest_10y` (W6) | ~190 KB less data | **not worth it**: its transitions end ~2030 (5 years past 2025 data); after that the reminder would drift an hour at DST unless the package is updated |
 | 2026-10-01 | c21b112 | Mac build | release, obfuscated | App Bundle | 60.6 MB | builds; all ABIs (Play serves one per device) |
+
+## Phase 7: smaller items (W9)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-01 | 5804f64 | Mac | test | TTS engine calls when 3 study settings change | 3 → **0** | `listenWhen` on the four voice fields; a slider drag no longer calls the native engine on every step |
+| 2026-10-01 | 5804f64 | Mac | test (JIT) | Library search, one keystroke, 692 entries (300 own cards), 1-year data | 3.4–4.4 ms, UI stall ≤ 3.6 ms | **not worth it**: no debounce (it would add lag and code for a few ms) |
+| 2026-10-01 | 5804f64 | – | – | the two `Opacity` widgets | static dimming of unchosen options | **not worth it**: not animated, not in a list; phone raster 99th 3.1 ms |

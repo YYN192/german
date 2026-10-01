@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
+import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
@@ -112,6 +113,25 @@ void main() {
     await pumpUntil(tester, find.text('All progress was reset.'));
     expect(await hooks(tester), isEmpty);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Given Settings, when a study setting changes, then the TTS '
+      'engine is left alone; when the voice speed changes, it is updated '
+      'once', (tester) async {
+    final app = await openSettings(tester);
+    Future<void> change(Settings Function(Settings) f) async {
+      await tester.runAsync(() => sl<SettingsCubit>().update(f));
+      await tester.pump();
+    }
+
+    final before = app.tts.configured;
+    await change((s) => s.copyWith(newItemsPerDay: 12));
+    await change((s) => s.copyWith(maxReviewsPerSession: 200));
+    await change((s) => s.copyWith(desiredRetention: 0.88));
+    expect(app.tts.configured, before);
+
+    await change((s) => s.copyWith(normalRate: 0.55));
+    expect(app.tts.configured, before + 1);
   });
 
   testWidgets('Given the reminder switch, when turned on, then it is '

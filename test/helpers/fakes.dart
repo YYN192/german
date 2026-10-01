@@ -20,12 +20,15 @@ final class FakeTts implements TextToSpeech {
   final rates = <double?>[];
   final voices = <TtsVoice?>[];
   bool settingsOpened = false;
+  int configured = 0;
 
   @override
   Future<TtsStatus> check() async => status;
 
   @override
-  Future<void> configure({TtsVoice? voice, required double rate}) async {}
+  Future<void> configure({TtsVoice? voice, required double rate}) async {
+    configured++;
+  }
 
   @override
   Future<void> speak(String text, {double? rate, TtsVoice? voice}) async {

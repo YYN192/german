@@ -37,6 +37,13 @@ class _StufeAppState extends State<StufeApp> {
         child: MultiBlocListener(
           listeners: [
             BlocListener<SettingsCubit, Settings>(
+              // Only what speech uses: a slider drag in Study settings
+              // must not call into the TTS engine on every step.
+              listenWhen: (a, b) =>
+                  a.voiceName != b.voiceName ||
+                  a.normalRate != b.normalRate ||
+                  a.slowRate != b.slowRate ||
+                  a.varyVoices != b.varyVoices,
               listener: (context, settings) => context
                   .read<SpeechAvailabilityCubit>()
                   .updateSettings(settings),
