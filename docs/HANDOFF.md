@@ -50,27 +50,70 @@ so no APK build and no emulator. Still to do on a real machine:
 ```bash
 cd ~/StudioProjects/german_learning_app
 flutter pub get
-flutter emulators --launch <avd_id>      # or start one in Android Studio
-flutter run                              # debug
-flutter test integration_test/app_smoke_test.dart
+flutter emulators --launch Pixel_9_API_36   # or start it in Android Studio
+flutter run                                 # debug
+flutter test integration_test/app_smoke_test.dart -d emulator-5554   # emulator only
 
-flutter build apk --release
-# → build/app/outputs/flutter-apk/app-release.apk
+# Release: arm64 (the Xiaomi), obfuscated, debug symbols kept out of the APK
+flutter build apk --release --target-platform android-arm64 \
+  --obfuscate --split-debug-info=build/symbols
+# → build/app/outputs/flutter-apk/app-release.apk (~23.3 MB)
+# → build/symbols/app.android-arm64.symbols: copy it next to the APK you
+#   ship (build/ is wiped by `flutter clean`); `flutter symbolize` needs it
+#   to read a crash stack trace from that exact build.
 
-# Offline check (§13): the list must NOT contain android.permission.INTERNET
-~/Library/Android/sdk/build-tools/<version>/aapt2 dump permissions \
-  build/app/outputs/flutter-apk/app-release.apk
+# Checks on every release build (§13)
+BT=~/Library/Android/sdk/build-tools/37.0.0
+APK=build/app/outputs/flutter-apk/app-release.apk
+$BT/aapt2 dump permissions $APK            # must NOT list android.permission.INTERNET
+$BT/zipalign -c -P 16 -v 4 $APK | tail -1  # 16 KB aligned: "Verification successful"
+$BT/apksigner verify --print-certs $APK    # which key signed it
 ```
 
 `android/app/src/release/AndroidManifest.xml` removes INTERNET even if a
-plugin declares it; debug and profile builds keep it for hot reload. The
-release build is signed with the debug key (fine for sideloading; add a
-real signing config before any store upload).
+plugin declares it; debug and profile builds keep it for hot reload.
+Enum names survive `--obfuscate` (the database and backups store them;
+`Enum.name` is language-defined), so obfuscation is safe for stored data.
 
-**Sideloading on the Xiaomi:** either `adb install -r app-release.apk`
-with USB debugging and "Install via USB" enabled (Developer options), or
-copy the APK to the phone and open it in the file manager (allow "Install
-unknown apps" for that app when asked).
+### Signing
+
+Without `android/key.properties` the release build is signed with this
+Mac's **debug key** (`197cb1b9…6f61`), which is what the Xiaomi has
+installed. With it, the release build is signed with the release key.
+`key.properties`, `*.jks` and `*.keystore` are gitignored; never commit
+them, and keep a copy of the keystore and passwords somewhere safe: an
+update signed with a different key cannot be installed over the app.
+
+To create the release key (Yavor runs this himself and types the
+passwords; nobody else should see them):
+
+```bash
+keytool -genkey -v -keystore ~/stufe-release.jks -keyalg RSA \
+  -keysize 2048 -validity 10000 -alias stufe
+```
+
+Then create `android/key.properties`:
+
+```properties
+storePassword=<the store password>
+keyPassword=<the key password>
+keyAlias=stufe
+storeFile=/Users/yavor/stufe-release.jks
+```
+
+**Moving the phone to the release key is a one-time switch** that
+needs an uninstall, because Android refuses an update signed by a
+different key:
+1. In Stufe on the phone: Settings → Export backup, and keep the file.
+2. Uninstall Stufe (this deletes its data; the backup has it).
+3. Install the release-signed APK.
+4. Settings → Import backup. Due dates are restored exactly (tested in
+   `backup_test.dart`).
+
+**Sideloading on the Xiaomi:** `adb install -r app-release.apk` over USB
+or wireless debugging (README → "Installing on a phone"), or copy the
+APK to the phone and open it in the file manager (allow "Install unknown
+apps" for that app when asked).
 
 ## Never run `flutter drive` or integration tests on the phone
 

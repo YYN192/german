@@ -155,3 +155,10 @@ survived the run. Before the phone run its database was copied to
 | 2026-10-01 | 7ef1da9 | Xiaomi | profile | raster 90th / 99th / worst | 1.5 / 3.1 / 16.4 ms | median of 3: the emulator's 16.8 ms raster was its GPU, not the app |
 | 2026-10-01 | 7ef1da9 | Xiaomi | profile | frames over 8.3 ms (120 Hz budget) | 20 of 1,274 (1.6%) | run 3; none over 16.7 ms. Clustered once mid-session; worst = layout 6.7 + build 6.0 + glyph atlas 2.2 (first use) + semantics 3.2 (on in the test harness only). Within budget: not worth code |
 | 2026-10-01 | 7ef1da9 | emulator | profile | worst build (first run after install) | 89.9 ms | cold shader/glyph warm-up on the emulator; 16.1 ms on the next run, 16.3 on the phone |
+
+## Phase 5: release engineering and size
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-01 | 872bec7 | Mac build | release arm64 | APK size | 24.67 MB | before |
+| 2026-10-01 | 872bec7 | Mac build | release arm64, `--obfuscate --split-debug-info` | APK size | **23.30 MB** (−1.38 MB) | `libapp.so` 8.7 → 7.3 MB; symbols 3.9 MB in `build/symbols`. 16 KB aligned, no INTERNET; runs on the emulator over existing data |

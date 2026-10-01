@@ -444,3 +444,12 @@ police officers").
   reloads once when shown. A screen that never reports reloads at once,
   as before. Test: `test/app/tab_reload_test.dart` (fails without the
   change: the hidden Progress tab reloaded on every notification).
+- **Release signing with a debug fallback (W7).** `android/key.properties`
+  (gitignored) selects the release key; without it the release build is
+  signed with the local debug key, so a fresh clone still builds. The
+  keystore is Yavor's to create (`keytool` recipe in HANDOFF); moving
+  the phone to it needs one backup → uninstall → install → import.
+- **Release builds are obfuscated with split debug info.** −1.4 MB. The
+  stored enum names are safe: `Enum.name` is language-defined, and the
+  Flutter docs confirm enums are not obfuscated. The only `runtimeType`
+  text on screen is the debug-only content statistics page.
