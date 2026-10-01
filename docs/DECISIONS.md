@@ -480,3 +480,15 @@ police officers").
   opened; when something changed, Back asks "Discard this card?" (Keep
   editing / Discard). Typing and deleting again counts as unchanged.
   Test first: `library_flow_test.dart`.
+- **Pushed pages end above the system navigation bar (Phase 6,
+  edge to edge).** With targetSdk 36 the app draws behind the system
+  bars. Pages pushed over the tabs (Settings, About, Tables, Sound lab,
+  the word page, two debug pages) used scroll views with their own
+  padding, and Flutter adds the bar's inset only when a scroll view has
+  none: on the emulator with 3-button navigation, the last Settings row
+  and the last alphabet row sat under the bar. `withBottomInset(context)`
+  (`core/widgets/system_insets.dart`) adds it, so content still scrolls
+  behind the bar but ends above it. The tabs, the session (in a
+  SafeArea), the card form and both bottom sheets were already right.
+  Test: `test/app/edge_to_edge_test.dart` (48 dp bar; fails without the
+  fix for Settings, the word page and the alphabet).

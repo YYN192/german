@@ -72,7 +72,10 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 | Task | Status |
 |---|---|
 | "My card" back with unsaved input (code + test) | done – real bug: Back discarded typed input silently; now "Discard this card?" unless nothing changed |
-| Edge-to-edge, predictive back, TTS, STT, reminder, backup via share sheet, TalkBack, font scale on device | todo – phone paired; several need Yavor's hands |
+| Edge-to-edge (3-button and gesture navigation) | done – real bug: last rows of pushed pages under the nav bar; fixed with `withBottomInset`, test + emulator screenshots |
+| Backup via share sheet and file picker on the phone | done – Yavor's export → uninstall → import on 2026-10-01: same due count (40) and answers (53) after |
+| Predictive back, font scale 2.0 (emulator) | todo |
+| TTS voice, STT permission flow, reminder on HyperOS, TalkBack | todo – needs Yavor's hands |
 
 ## Phase 7: Finish and hand off
 

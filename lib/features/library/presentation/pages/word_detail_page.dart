@@ -8,6 +8,7 @@ import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/presentation/widgets/verb_form_text.dart';
@@ -58,7 +59,8 @@ class WordDetailPage extends StatelessWidget {
             child: Text('This entry is not in the course any more.'),
           ),
           final WordDetailReady s => ListView(
-            padding: const EdgeInsets.all(StufeTokens.lg),
+            padding: const EdgeInsets.all(StufeTokens.lg)
+                .withBottomInset(context),
             children: [
               _Header(item: s.item),
               const SizedBox(height: StufeTokens.lg),

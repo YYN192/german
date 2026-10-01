@@ -8,6 +8,7 @@ import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/backup/presentation/widgets/backup_section.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
@@ -86,7 +87,8 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text(S.settings)),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: StufeTokens.xxl),
+        padding: const EdgeInsets.only(bottom: StufeTokens.xxl)
+            .withBottomInset(context),
         children: [
           const _Header('Study'),
           _SliderTile(
@@ -395,7 +397,7 @@ class AboutPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('About Stufe')),
       body: ListView(
-        padding: const EdgeInsets.all(StufeTokens.lg),
+        padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
           Text('Stufe', style: tt.headlineMedium),
           const SizedBox(height: StufeTokens.sm),
@@ -445,7 +447,7 @@ class ContentStatsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Content counts')),
       body: ListView(
-        padding: const EdgeInsets.all(StufeTokens.lg),
+        padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
           Text('Version ${c.contentVersion}', style: tt.titleMedium),
           const SizedBox(height: StufeTokens.md),
@@ -491,7 +493,7 @@ class GlyphTestPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Glyph test')),
       body: ListView(
-        padding: const EdgeInsets.all(StufeTokens.lg),
+        padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
           Text('Noto Sans', style: tt.titleMedium),
           const Text(letters, style: TextStyle(fontSize: 28)),

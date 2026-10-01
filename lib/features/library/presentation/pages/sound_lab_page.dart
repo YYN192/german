@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/library/presentation/cubit/sound_lab_cubit.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
@@ -38,7 +39,7 @@ class _Home extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return ListView(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       children: [
         Card(
           margin: EdgeInsets.zero,
@@ -153,7 +154,7 @@ class _Results extends StatelessWidget {
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
     return ListView(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       children: [
         Text('${r.right} of ${r.total} right', style: tt.headlineMedium),
         const SizedBox(height: StufeTokens.xs),

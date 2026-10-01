@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/presentation/widgets/verb_form_text.dart';
@@ -64,7 +65,7 @@ class _Alphabet extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return GridView.builder(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       // Cell height follows the text size, so 1.6× text still fits.
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 120,
@@ -123,7 +124,7 @@ class _Sounds extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return ListView.separated(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       itemCount: rules.length,
       separatorBuilder: (_, _) => Divider(color: t.rule),
       itemBuilder: (context, i) {
@@ -177,7 +178,7 @@ class _Verbs extends StatelessWidget {
         if (!v.isTransferOnly && !v.meaningOnly) v,
     ];
     return ListView.separated(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       itemCount: verbs.length,
       separatorBuilder: (_, _) => const SizedBox(height: StufeTokens.lg),
       itemBuilder: (context, i) => ConjugationTable(
@@ -200,7 +201,7 @@ class _Pronouns extends StatelessWidget {
         .toList();
     final tt = Theme.of(context).textTheme;
     return ListView(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       children: [
         for (final p in pronouns)
           ListTile(
