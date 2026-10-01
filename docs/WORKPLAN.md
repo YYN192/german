@@ -82,12 +82,28 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 
 | Task | Status |
 |---|---|
-| §13 Definition of Done walk | todo |
-| W8 stale docs; HANDOFF, DECISIONS, README, WORKPLAN | todo |
+| §13 Definition of Done walk | done – table below; two proofs were missing and were added (restart persistence, speaking never reaches FSRS) |
+| W8 stale docs; HANDOFF, DECISIONS, README, WORKPLAN | done – cloud-host statements, the wrong "UTC offset" reminder claim, test counts, status |
 | W9 smaller items | done – speech `listenWhen` (3 → 0 TTS calls); Library search 3.4–4.4 ms with 300 own cards: no debounce; `Opacity` static: left |
-| `code-review-graph update` | todo |
-| Memory file `~/.claude/projects/-Users-yavor/memory/stufe-german-app.md` | todo (project memory for this repo is kept) |
-| Next-feature recommendation (accusative) in HANDOFF | todo |
+| `code-review-graph update` | done – 2026-10-01 |
+| Memory file `~/.claude/projects/-Users-yavor/memory/stufe-german-app.md` | done – 2026-10-01 |
+| Next-feature recommendation (accusative) in HANDOFF | done – HANDOFF → Next steps |
+
+## Brief §13: Definition of Done (walked 2026-10-01)
+
+| Item | Status | Proof |
+|---|---|---|
+| Every §9 item in content; integrity test passes | done | `test/content/brief_coverage_test.dart`, `content_integrity_test.dart` |
+| 27 exercise types implemented, reachable, tested, per the §5.1 matrix | done | `grammar_exercises_test` (every card × stage × plan), `generators_test`, `exercise_widgets_test`, `topic_sessions_test` |
+| FSRS persists across restarts; previews show; leeches handled | done | `app_database_test` (file closed and reopened: card identical, added 2026-10-01), `fsrs_scheduler_adapter_test` (previews), `leech_flow_test` |
+| Today → session → summary with no dead ends; retry queue; "I knew it" | done | `app_flow_test`, `smoke_test`, `session_bloc_test`, `integration_test/app_smoke_test.dart` on the emulator |
+| TTS voice rotation; graceful without German TTS/STT; speaking never affects the schedule | done in code, voice by hand pending | `speech_availability_cubit_test` (rotation, no voice), `session_bloc_test` ("Say it" leaves card and log untouched, added 2026-10-01); real voices: Yavor |
+| Release APK without INTERNET | done | `aapt2 dump permissions` on every release build (PERF_LOG, HANDOFF) |
+| Backup export/import round-trips | done | `backup_test` (identical due dates); on the phone 2026-10-01 |
+| Format, analyze, tests; integration test on the emulator | done | CI on every push; smoke test on `Pixel_9_API_36` |
+| Light and dark themes; TalkBack labels; 1.6× text | done in tests, TalkBack by hand pending | `accessibility_test` (both themes, 1.6×), 2.0× on the emulator; TalkBack on the phone: Yavor |
+| DECISIONS, RESEARCH, CONTENT_GUIDE, HANDOFF current | done | updated 2026-10-01 (W8) |
+| Release APK built; path and sideloading explained | done | README → "Installing on a phone", HANDOFF → Signing |
 
 ## Done outside the plan (2026-09-30)
 
@@ -98,13 +114,17 @@ screenshots, CI (`.github/workflows/ci.yml`), `main` as the only branch.
 ## Next session: start here
 
 Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
-`git log --oneline -20`, then run the gates. Next, in order:
+`git log --oneline -20`, then run the gates. Left, in order:
 
-1. **Phase 6** device checks (several need Yavor's hands), then
-   **Phase 7** (DoD walk, W8 docs, W9).
-2. When Yavor wants it: his release key (HANDOFF → Signing) and the
-   one-time backup → uninstall → install → import on the phone.
-4. Known risk: `flutter_tts` applies the Kotlin Gradle Plugin, which a
-   future Flutter will reject.
-5. Optional: backup export freezes the UI ~80 ms (Mac) at 1 year; fixing
-   it means snapshot + encode off the UI isolate together.
+1. **Hands-on phone checks with Yavor** (Phase 6): a German TTS voice and
+   how it sounds, the microphone permission and offline recognition, the
+   reminder firing on HyperOS (and after a reboot), TalkBack through a
+   session. Guide him step by step; check results over wireless adb.
+2. **Per-screen benchmark on the phone**: time from tap to content for
+   Today, Learn, a topic, Library, a word page, Progress, Settings, the
+   start of a session and its summary, with a year of data, for the
+   commit before the pass (`7adb8dd`) and the current one. Use the safe
+   install path of `tool/perf_frames.py`; never `flutter drive` installs.
+3. **The final performance report** (Yavor wants graphs and per-screen
+   before → after data): from `docs/PERF_LOG.md` plus step 2.
+4. Then features: Lesson 2 (needs his PDFs) or the accusative (HANDOFF).

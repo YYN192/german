@@ -5,23 +5,24 @@ brief is in `docs/BRIEF.md`; deviations and judgement calls are in
 `docs/DECISIONS.md`; the research table is in `docs/RESEARCH.md`; how to
 add content (Lesson 2 and later) is in `docs/CONTENT_GUIDE.md`.
 
-## Optimisation pass in progress (read first)
+## Optimisation pass (read first)
 
-An optimisation pass per `docs/OPUS_PROMPT.md` is under way. Progress,
-what is done and the exact next steps are in `docs/WORKPLAN.md`
-(section "Next session (on the Mac): start here"); measurements are in
-`docs/PERF_LOG.md`. Done so far: 1-year benchmark and frame benchmark
-harness (Phase 0), a real double-save bug on Finish fixed plus
-Stopwatch/Clock timing (Phase 1), parallel startup, background content
-parse and a 7× faster orphan scan (Phase 2, splash colours still to do).
+The optimise-and-finish pass in `docs/OPUS_PROMPT.md` is tracked task by
+task in `docs/WORKPLAN.md` (its last section says where to start);
+every measurement, before and after, is in `docs/PERF_LOG.md`, and every
+decision in `docs/DECISIONS.md`. As of 2026-10-01 Phases 0–5 are done
+and Phase 6's emulator checks are done; left are the hands-on phone
+checks (TTS voice, microphone, reminder, TalkBack), the per-screen
+benchmark on the phone and the final performance report.
 
 ## Status
 
-All milestones M0–M7 are implemented. Everything that can be checked
-without an Android device is checked: `dart format` clean, `flutter
-analyze` 0 issues, `flutter test` all green (367 tests: unit, bloc,
-widget, app-level flows, accessibility, and the §11 smoke scenario run
-headless).
+All milestones M0–M7 are implemented and running on Yavor's Xiaomi
+(release key since 2026-10-01). Gates: `dart format` clean, `flutter
+analyze` 0 issues, `flutter test` all green (~400 tests: unit, bloc,
+widget, app-level flows, accessibility, real-font layout, edge to edge,
+font coverage, and the §11 smoke scenario headless). The integration
+smoke test passes on the emulator.
 
 | Milestone | What | Proof in the repo |
 |---|---|---|
@@ -34,16 +35,14 @@ headless).
 | M6 | Library, Progress, Settings, Backup, reminder | `backup_test` (identical due dates after import), `settings_flow_test`, `library_flow_test`, `progress_test` |
 | M7 | My cards, leech flow, a11y, icon, docs, smoke test | `user_cards_test`, `leech_flow_test`, `accessibility_test`, `smoke_test`, `integration_test/app_smoke_test.dart` |
 
-### Not verifiable in the cloud container (do these on the Mac)
+### Checked on real Android (2026-09-30 / 10-01)
 
-The container has no Android SDK (`dl.google.com` is blocked) and no KVM,
-so no APK build and no emulator. Still to do on a real machine:
-
-1. `flutter build apk --release` and the permission check below.
-2. `flutter test integration_test/app_smoke_test.dart` on the emulator.
-3. Performance: a smooth (60 fps) session screen and startup under 1.5 s
-   on the emulator (`flutter run --profile`, DevTools timeline).
-4. Real TTS voices and speech recognition (the tests use fakes).
+Release APK (22.5 MB, no INTERNET, 16 KB aligned, release key), the smoke
+test on the emulator, startup and frames on the Xiaomi (PERF_LOG), edge
+to edge with gesture and 3-button navigation, predictive back, 2.0×
+text, and a backup round trip through the share sheet and file picker
+on the phone. Still by hand with Yavor: real TTS voices, the microphone
+permission and recognition, the reminder on HyperOS, TalkBack.
 
 ## Build, run and release (on the Mac)
 
@@ -147,10 +146,15 @@ reinstall the normal app with `adb install -r`.
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs  # after DB changes
-dart format --set-exit-if-changed lib test integration_test
+dart format --set-exit-if-changed lib test integration_test test_driver
 flutter analyze                 # must report 0 issues
-flutter test                    # all green
+flutter test                    # all green (CI runs the same three)
 python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
+
+# Performance (docs/PERF_LOG.md has every result)
+flutter test --tags benchmark --run-skipped test/benchmark   # 1-year data paths
+python3 tool/perf_frames.py DEVICE_ID    # frames; safe on the phone
+python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 ```
 
 ## Map of the code
@@ -182,12 +186,47 @@ python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
   updates happen then.
 - App sessions use an unseeded `Rng`; tests that need determinism build
   generators with a seeded one.
+- The test font makes every glyph a 1 em square with line height 1.0, so
+  widths and heights in widget tests are not real. Layout tests that
+  matter load Noto Sans with a `FontLoader` (see
+  `gender_badge_layout_test.dart`, `day_bar_chart_test.dart`).
+- Scroll views with their own `padding` on pages pushed over the tabs
+  need `.withBottomInset(context)`, or their end sits under the system
+  navigation bar (edge to edge).
+- Tab screens reload on `ProgressChanges` only while shown; hidden ones
+  reload when they come back (`ReloadWhenShown`). A new tab page needs the
+  wrapper in `router.dart`.
+- `flutter_tts` applies the Kotlin Gradle Plugin, which a future Flutter
+  will reject; check for a plugin update before upgrading Flutter.
 
 ## Next steps (most valuable first)
 
 1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
    changes are needed for nouns, verbs, phrases and guides).
-2. **The accusative** (den/einen): a new facet with cloze and translation
-   items; the error bank (E16) fits it naturally.
+2. **The accusative** (den/einen). Recommendation, from the code as it
+   is now:
+   - *What to learn:* only masculine articles change (der → den,
+     ein → einen, kein → keinen, mein → meinen); feminine, neuter and
+     plural stay. So the facet belongs on masculine nouns, with a few
+     feminine/neuter traps so "always add -n" is not rewarded.
+   - *Content (JSON only):* a `case_accusative` topic with a short guide
+     (try-first questions, then the rule); 30–40 sentences whose object is
+     a lesson noun, marked like the cloze sentences (noun id, article
+     kind definite/indefinite); 8–10 error-bank entries ("Ich habe der
+     Hund." → "den"). The verbs that take the accusative (haben,
+     brauchen, sehen, kaufen …) are already lesson verbs.
+   - *Code:* an `AccusativeFacet` (key `acc`; card ids are strings, so no
+     schema change and no migration), unlocked like gender-rule facets
+     when the topic's guide is opened and the noun's gender card is in
+     Review; a generator that reuses the cloze (E07) and article-choice
+     widgets; an evaluator rule that names the case when the nominative
+     article is given ("Masculine object: der → den"); E16 picks up the
+     new error entries as they are.
+   - *Size:* about 400–600 lines of Dart plus tests, and the JSON; a few
+     days, comparable to one M5 exercise group.
+   - *Risks:* German correctness of the new sentences (needs Yavor's
+     handout or a careful check), weak nouns (der Herr → den Herrn,
+     already flagged in DECISIONS) must be left out or handled, and the
+     accusative pronouns (mich, dich, ihn …) are a separate step.
 3. **Perfekt** (haben/sein + Partizip II): principal parts are already in
    the verb data (`principalParts`), so a new E14-style form facet is small.

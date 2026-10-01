@@ -10,30 +10,25 @@ bottom of each section.
 |---|---|
 | Flutter | 3.47.5 (stable, framework 6a19cca564, 2026-09-17) |
 | Dart | 3.13.4 |
-| Build host | Linux cloud container (Ubuntu 24.04), not the Mac described in §12 |
+| Build hosts | M0–M7 and the start of the optimisation pass: a Linux cloud container (Ubuntu 24.04) with no Android SDK. Since 2026-09-30: Yavor's Mac (Apple M5 Pro) with the Android SDK, the `Pixel_9_API_36` emulator and his Xiaomi over wireless adb |
 
 - **Where the project lives.** The learner asked for the
-  `StudioProjects/german_learning_app` folder (the one set up with Flutter and
-  the Android SDK on their machine), not `~/StudioProjects/stufe` as in §12.
-  The build happened in a cloud container whose only persistent storage is
-  the `german` git repository, so the project is at
-  `german/StudioProjects/german_learning_app` (with `~/StudioProjects`
-  symlinked to it during the build). The folder name differs from the Dart
-  package name (`stufe`) and the applicationId (`dev.yyn192.stufe`), which
-  follow the brief; Flutter does not need them to match. There is **no
-  separate `git init`**: the repository itself is the project's git history.
-- **No Android SDK in the build container.** The container's network policy
-  blocks `dl.google.com`, so the Android SDK, emulator and `aapt2` could not
-  be installed. Everything that runs on the host was verified here
-  (`dart format`, `flutter analyze`, `flutter test`, including widget and bloc
-  tests). The APK build, the emulator smoke test and the on-device checks
-  (TTS voices, letter names, glyph rendering) are listed in `HANDOFF.md` as
-  steps to run on the Mac.
-- **Local skills unavailable.** `~/.claude/skills/flutter-bloc` and
-  `flutter-distinctive-design` live on the learner's Mac and were not present
-  in the container. The architecture follows §6 of the brief (feature-first,
-  three layers, sealed `Result`, sealed immutable states with `Equatable`),
-  and the visual design follows §10.
+  `StudioProjects/german_learning_app` folder, not `~/StudioProjects/stufe`
+  as in §12. It started as `StudioProjects/german_learning_app/` inside
+  the `german` repository (the cloud container's only persistent storage)
+  and moved to the repository root on 2026-09-30; the Mac checkout is
+  `~/StudioProjects/german_learning_app`. The folder name differs from the
+  Dart package name (`stufe`) and the applicationId (`dev.yyn192.stufe`),
+  which follow the brief; Flutter does not need them to match. The only
+  branch is `main`.
+- **Verification history.** Everything up to M7 was verified headless in
+  the container (`dart format`, `flutter analyze`, `flutter test`). APK
+  builds, the emulator smoke test and the device checks were done on the
+  Mac from 2026-09-30 on; see `docs/WORKPLAN.md` and `docs/PERF_LOG.md`.
+- **Local skills.** The container did not have the `flutter-bloc` and
+  `flutter-distinctive-design` skills, so M0–M7 followed §6 and §10 of the
+  brief directly; the optimisation pass on the Mac used them and
+  `flutter-android-perf`.
 
 ## Packages and tooling
 
@@ -50,10 +45,12 @@ bottom of each section.
   is mechanical.
 - **`flutter_local_notifications` 22.x** requires core library desugaring, so
   `android/app/build.gradle.kts` enables it (`desugar_jdk_libs`).
-- **Daily reminder time zone:** the reminder is scheduled with the device's
-  current UTC offset (no `flutter_timezone` dependency). Across a daylight
-  saving change it can drift by an hour until the learner re-saves the
-  setting. Acceptable for a single optional reminder.
+- **Daily reminder time zone:** no `flutter_timezone` dependency. The app's
+  own method channel returns Android's zone id
+  (`TimeZone.getDefault().id`, e.g. `Europe/Sofia`) and the reminder is
+  scheduled in that zone with the `timezone` database, so it stays at the
+  set local time across daylight-saving changes. An unknown id falls
+  back to UTC.
 - **drift timestamps** are stored as ISO-8601 text
   (`store_date_time_values_as_text` in `build.yaml`) so FSRS timestamps keep
   full precision and their UTC marker (card → row → card equality).
@@ -68,7 +65,7 @@ bottom of each section.
 - **Noto Sans** (text and IPA) and **Fraunces** (display face for the big
   German prompt word), both SIL OFL 1.1, bundled as assets. They were taken
   from the `@expo-google-fonts/noto-sans` and `@expo-google-fonts/fraunces`
-  npm packages (the container could reach npm but not GitHub). Coverage was
+  npm packages (the build container could reach npm but not GitHub). Coverage was
   checked with fontTools: Noto Sans has every IPA symbol in §9.3 plus
   ä ö ü ß Ä Ö Ü ẞ; Fraunces has the German letters but not IPA, so IPA is
   always rendered in Noto Sans.

@@ -194,4 +194,34 @@ void main() {
       expect(sessions.single.endedAt, isNotNull);
     },
   );
+
+  test('Given a reviewed card, when "Say it" results are logged, then the '
+      'card and its review log are untouched: speaking never reaches FSRS '
+      '(§5 E12)', () async {
+    final bloc = sl<SessionBloc>()..add(const SessionStarted());
+    final s = await nextExercise(bloc);
+    final itemId = s.exercise!.itemId;
+    bloc.add(AnswerSubmitted(correctAnswerFor(s.exercise!)));
+    await next<SessionRunning>(bloc, (x) => x.phase == SessionPhase.feedback);
+    bloc.add(const FeedbackContinued());
+    await next<SessionRunning>(bloc, (x) => x.phase != SessionPhase.feedback);
+
+    final cards = (await repo.cardsForItem(itemId)).requireValue;
+    final logs = (await repo.attemptsForItem(itemId)).requireValue;
+    bloc
+      ..add(
+        SpeechAttemptLogged(itemId: itemId, transcript: 'x', matched: false),
+      )
+      ..add(
+        SpeechAttemptLogged(itemId: itemId, transcript: 'y', matched: true),
+      );
+    // Events run in order: once a later event is handled, both are saved.
+    bloc.add(const SessionFinishRequested());
+    await next<SessionDone>(bloc);
+
+    expect((await repo.cardsForItem(itemId)).requireValue, cards);
+    expect((await repo.attemptsForItem(itemId)).requireValue, logs);
+    expect((await repo.speechStats()).requireValue, (attempts: 2, matched: 1));
+    await bloc.close();
+  });
 }
