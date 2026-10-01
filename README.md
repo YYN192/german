@@ -174,8 +174,9 @@ Build a release APK for a 64-bit ARM phone (any phone from the last
 several years):
 
 ```bash
-flutter build apk --release --target-platform android-arm64
-# → build/app/outputs/flutter-apk/app-release.apk  (~24.6 MB)
+flutter build apk --release --target-platform android-arm64 \
+  --obfuscate --split-debug-info=build/symbols
+# → build/app/outputs/flutter-apk/app-release.apk  (~22.5 MB)
 ```
 
 **Over USB:** enable Developer options → USB debugging, then:
@@ -350,7 +351,8 @@ Current state:
 ## Release builds
 
 ```bash
-flutter build apk --release --target-platform android-arm64
+flutter build apk --release --target-platform android-arm64 \
+  --obfuscate --split-debug-info=build/symbols
 BT=~/Library/Android/sdk/build-tools/<version>
 $BT/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk   # no INTERNET
 $BT/zipalign -c -P 16 -v 4 build/app/outputs/flutter-apk/app-release.apk   # 16 KB aligned
@@ -359,9 +361,12 @@ $BT/apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
 
 `android/app/src/release/AndroidManifest.xml` removes `INTERNET`, even
 if a plugin declares it. Debug and profile builds keep it for hot reload.
-The release build is currently signed with the debug key, which is fine
-for sideloading. A proper release key is still to do (see
-[`docs/WORKPLAN.md`](docs/WORKPLAN.md), W7).
+Release signing comes from `android/key.properties` (gitignored); without
+it the build is signed with the local debug key, which is fine for
+sideloading. Creating the key and moving a phone over to it is described
+in [`docs/HANDOFF.md`](docs/HANDOFF.md#signing). The Noto Sans fonts are
+subset to what the app shows and what a learner may type, checked by
+`test/content/font_coverage_test.dart`.
 
 ## Privacy and permissions
 
@@ -417,8 +422,8 @@ and item when something is wrong.
 1. **Performance at scale:** make the Progress screen and the
    after-session reload cheap after a year of data (SQL aggregates, an
    index on `review_logs.item_id`, reloading only the visible tab).
-2. **Release engineering:** a real signing key, obfuscation, and smaller
-   fonts (subsetting).
+2. **Release key:** create it and move the phone over (one backup and
+   import; see HANDOFF).
 3. **Lesson 2** as JSON, once the next handouts are available.
 4. **The accusative** (den/einen) as a new facet; the error bank (E16)
    fits it.

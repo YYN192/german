@@ -165,3 +165,4 @@ survived the run. Before the phone run its database was copied to
 | 2026-10-01 | dce7b72+ | Mac build | – | Noto Sans ×4 (uncompressed) | 2,533 → **731 KB** | subset to Latin, IPA, Cyrillic, punctuation; coverage test |
 | 2026-10-01 | dce7b72+ | Mac build | release arm64, obfuscated | APK size | 23.30 → **22.47 MB** | total since the start of Phase 5: 24.67 → 22.47 MB (−2.2 MB, −9%). No INTERNET, 16 KB aligned, minSdk 24 / target 36 |
 | 2026-10-01 | – | – | – | `timezone` `latest_10y` (W6) | ~190 KB less data | **not worth it**: its transitions end ~2030 (5 years past 2025 data); after that the reminder would drift an hour at DST unless the package is updated |
+| 2026-10-01 | c21b112 | Mac build | release, obfuscated | App Bundle | 60.6 MB | builds; all ABIs (Play serves one per device) |

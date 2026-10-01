@@ -55,17 +55,17 @@ A fresh session resumes by reading this file, `docs/PERF_LOG.md`,
 
 | Task | Status |
 |---|---|
-| Re-run frame benchmark, fix misses | doing – build within budget on the emulator; raster needs the phone (the benchmark installs a test build over Stufe: ask Yavor first) |
+| Re-run frame benchmark, fix misses | done – Xiaomi at 120 Hz: build 90th/99th 5.0/9.1 ms, raster 1.5/3.1 ms, 1.6% over 8.3 ms, none over 16.7 ms; no code change. `tool/perf_frames.py` made safe (it never lets `flutter drive` install or uninstall) |
 
 ## Phase 5: Release engineering and size (W6, W7)
 
 | Task | Status |
 |---|---|
-| W7 key.properties signing with debug fallback | todo |
-| W7 documented release command with `--obfuscate --split-debug-info` | todo |
-| W6 fonts: drop unused weights, subset, coverage test | todo |
-| W6 timezone data file | todo |
-| Final release APK + checks (permissions, 16 KB, badging, apksigner, size), App Bundle | todo |
+| W7 key.properties signing with debug fallback | done – keystore creation is Yavor's (HANDOFF → Signing) |
+| W7 documented release command with `--obfuscate --split-debug-info` | done – 24.67 → 23.30 MB; enum names safe |
+| W6 fonts: drop unused weights, subset, coverage test | done – all four weights are used; subset 2,533 → 731 KB, cmap coverage test |
+| W6 timezone data file | skipped – not worth it: `latest_10y` ends ~2030, then the reminder would drift at DST |
+| Final release APK + checks (permissions, 16 KB, badging, apksigner, size), App Bundle | done – 22.47 MB, no INTERNET, 16 KB aligned, min 24 / target 36, debug key until Yavor's key exists; AAB builds |
 
 ## Phase 6: Android platform checks
 
@@ -96,14 +96,10 @@ screenshots, CI (`.github/workflows/ci.yml`), `main` as the only branch.
 Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
 `git log --oneline -20`, then run the gates. Next, in order:
 
-1. **Phase 5** – W7 signing (`key.properties` with debug fallback; Yavor
-   runs `keytool` himself), `--obfuscate --split-debug-info`, W6 font
-   subsetting with a coverage test, `timezone` `latest_10y`, final
-   release checks and an App Bundle.
-2. **Phase 4 on the phone** – `python3 tool/perf_frames.py <phone>` only
-   after Yavor agrees and exports a backup: it installs a profile test
-   build over the app (same key, data kept).
-3. **Phase 6** device checks, then **Phase 7** (DoD walk, W8 docs, W9).
+1. **Phase 6** device checks (several need Yavor's hands), then
+   **Phase 7** (DoD walk, W8 docs, W9).
+2. When Yavor wants it: his release key (HANDOFF → Signing) and the
+   one-time backup → uninstall → install → import on the phone.
 4. Known risk: `flutter_tts` applies the Kotlin Gradle Plugin, which a
    future Flutter will reject.
 5. Optional: backup export freezes the UI ~80 ms (Mac) at 1 year; fixing
