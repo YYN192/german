@@ -24,7 +24,7 @@ dart format --output=none --set-exit-if-changed lib test integration_test test_d
 flutter analyze --fatal-infos
 flutter test
 
-git commit -am "Release $new ($old → $next)"
+git commit -am "Release: $new ($old → $next)"
 git tag -a "v$new" -m "Stufe $new"
 if [[ "${2:-}" != "--no-push" ]]; then
   git push origin main "v$new"
