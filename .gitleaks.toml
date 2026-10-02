@@ -1,0 +1,9 @@
+# gitleaks: the default rules plus one narrow exception. Used by the
+# Security workflow and the pre-commit hook (tool/githooks/pre-commit).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "listen.html embeds a base64 map from hidden codes to TTS engine names (KEY=...), not a credential"
+targetRules = ["generic-api-key"]
+paths = ['''^tool/tts_research/listen\.html$''']

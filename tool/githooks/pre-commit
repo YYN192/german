@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Fast checks on what is being committed: secrets and Dart formatting.
+# Skip once with `git commit --no-verify` (CI still runs both).
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+
+gitleaks="$root/.git/tools/gitleaks"
+if [[ -x "$gitleaks" ]]; then
+  "$gitleaks" git --staged --no-banner --redact --config "$root/.gitleaks.toml" "$root" \
+    || { echo "✗ gitleaks found a possible secret in the staged changes."; exit 1; }
+else
+  echo "! gitleaks missing: run bash tool/githooks/install.sh"
+fi
+
+# bash 3.2 (macOS) has no mapfile: read the list line by line.
+dart_files=()
+while IFS= read -r f; do dart_files+=("$f"); done \
+  < <(git diff --cached --name-only --diff-filter=ACM -- '*.dart')
+if (( ${#dart_files[@]} )); then
+  dart format --output=none --set-exit-if-changed "${dart_files[@]}" >/dev/null \
+    || { echo "✗ Not formatted: run dart format on the staged files."; exit 1; }
+fi

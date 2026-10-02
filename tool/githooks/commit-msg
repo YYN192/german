@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Subject style: "Area: what changed", e.g. "Settings: only voice changes
+# reach the TTS engine (W9)" or "M7 (docs): final HANDOFF". The area feeds
+# the release notes (tool/ci/release_notes.sh). Hard limit 80 characters;
+# a missing area or more than 72 characters only warns.
+# Merge/Revert/fixup subjects pass. Skip with --no-verify.
+set -euo pipefail
+subject="$(grep -v '^#' "$1" | head -n1)"
+[[ "$subject" =~ ^(Merge|Revert|fixup!|squash!|amend!) ]] && exit 0
+len=${#subject}
+if (( len > 80 )); then
+  echo "✗ Subject is $len chars; the limit is 80 (details go in the body)."; exit 1
+fi
+(( len > 72 )) && echo "! Subject is $len chars; aim for 72 or fewer."
+if ! [[ "$subject" =~ ^[A-Za-z0-9][A-Za-z0-9\ _/+.\(\)\-]{0,39}:\ .+ ]]; then
+  echo "! No area prefix (\"Area: what changed\"); release notes will list it under Other."
+fi
+exit 0

@@ -1,0 +1,26 @@
+# Line endings: everything in the repo is LF; Git converts on checkout only
+# where a platform needs it.
+* text=auto eol=lf
+
+# Binary assets (never diffed or merged as text).
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.ttf  binary
+*.otf  binary
+*.ogg  binary
+*.wav  binary
+*.jar  binary
+*.jks  binary
+
+# Generated or machine-written files: collapsed in PR diffs and excluded
+# from the language statistics.
+lib/db/app_database.g.dart          linguist-generated=true
+pubspec.lock                        linguist-generated=true
+tool/tts_research/listen.html       linguist-generated=true -diff
+tool/tts_research/eval/*.json       linguist-generated=true
+tool/tts_research/enumerate/*.json  linguist-generated=true
+
+# Flutter scaffolding for platforms the app does not ship on.
+ios/**    linguist-vendored
+macos/**  linguist-vendored
