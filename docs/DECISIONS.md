@@ -521,9 +521,12 @@ police officers").
   merged by a workflow that waits for every check
   (`dependabot-automerge.yml`).
 - **Actions:**
-  - GitHub-owned actions plus an allow-list of seven publishers, every
+  - GitHub-owned actions plus an allow-list of six publishers, every
     one pinned to a full commit SHA (the repository setting enforces
-    pinning);
+    pinning, also for actions nested inside composite actions);
+  - Flutter is installed by a local action
+    (`.github/actions/setup-flutter`), because `subosito/flutter-action`
+    uses `actions/cache` by tag inside and the pinning policy blocks it;
   - the default token is read-only, and write scopes are granted per job;
   - `ci-ok` aggregates the path-filtered jobs, so a skipped job is not a
     failure;

@@ -1,0 +1,36 @@
+# Installs the pinned Flutter SDK and restores caches, with every nested
+# action pinned to a commit SHA (subosito/flutter-action uses
+# actions/cache by tag, which the repo's SHA-pinning policy rejects).
+name: Setup Flutter
+description: Pinned Flutter SDK from git, with SDK and pub caches.
+inputs:
+  version:
+    description: Flutter release tag, e.g. 3.47.5
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Cache Flutter SDK
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.tool_cache }}/flutter-${{ inputs.version }}
+        key: flutter-sdk-${{ runner.os }}-${{ inputs.version }}
+    - name: Cache pub packages
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.pub-cache
+        key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+        restore-keys: pub-${{ runner.os }}-
+    # GITHUB_PATH gets runner.tool_cache + our own pinned version only.
+    - name: Install Flutter
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        SDK: ${{ runner.tool_cache }}/flutter-${{ inputs.version }}
+      run: | # zizmor: ignore[github-env]
+        if [ ! -x "$SDK/bin/flutter" ]; then
+          git clone --depth 1 --branch "$VERSION" https://github.com/flutter/flutter.git "$SDK"
+        fi
+        echo "$SDK/bin" >> "$GITHUB_PATH"
+        "$SDK/bin/flutter" config --no-analytics --suppress-analytics >/dev/null
+        "$SDK/bin/flutter" --version
