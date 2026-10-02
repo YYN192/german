@@ -1,37 +1,183 @@
-# The same gates as locally (docs/HANDOFF.md): format, analyze, test.
-# No APK is built here: a CI debug key differs from the Mac's, so a CI
-# build could not be installed over the app on the phone.
+# CI: the same gates as locally (docs/HANDOFF.md) plus coverage, release
+# checks and workflow lint. Jobs run in parallel and only when the files
+# they care about changed; `ci-ok` is the one result to look at (a skipped
+# job counts as passed, a failed or cancelled one does not).
+#
+# The release check builds with the CI debug key, so its APK cannot be
+# installed over the app on Yavor's phone; it exists to prove "no INTERNET,
+# 16 KB aligned, within the size budget" on every relevant change.
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 5 * * 1" # Monday 05:00 UTC: full run, catches toolchain drift
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FLUTTER_VERSION: 3.47.5
+  # Release APK (arm64, obfuscated) may not grow past this. Raise it in the
+  # same commit that adds weight on purpose (e.g. bundled audio).
+  APK_BUDGET_MB: "24.0"
 
 jobs:
-  check:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+      release: ${{ steps.filter.outputs.release }}
+      workflows: ${{ steps.filter.outputs.workflows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            code:
+              - 'lib/**'
+              - 'test/**'
+              - 'assets/**'
+              - 'integration_test/**'
+              - 'test_driver/**'
+              - 'tool/**/*.dart'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - 'analysis_options.yaml'
+            release:
+              - 'android/**'
+              - 'assets/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+            workflows:
+              - '.github/workflows/**'
+
+  analyze:
+    name: Format and analyze
+    needs: changes
+    if: needs.changes.outputs.code == 'true' || github.event_name != 'pull_request' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - name: pubspec.lock is up to date
+        run: git diff --exit-code pubspec.lock
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver tool
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+  test:
+    name: Tests and coverage
+    needs: changes
+    if: needs.changes.outputs.code == 'true' || github.event_name != 'pull_request' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
-          flutter-version: 3.47.5
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-
       - run: flutter pub get
-
-      - name: Format
-        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
-
-      - name: Analyze
-        run: flutter analyze
-
       - name: Test
-        run: flutter test
+        run: flutter test --coverage
+      - name: Coverage summary
+        run: python3 tool/ci/coverage_summary.py coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          retention-days: 14
+
+  release-check:
+    name: Release APK checks
+    needs: changes
+    if: needs.changes.outputs.release == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK (arm64, obfuscated, CI debug key)
+        run: |
+          flutter build apk --release --target-platform android-arm64 \
+            --obfuscate --split-debug-info=build/symbols
+      - name: Check permissions, alignment and size
+        run: bash tool/ci/check_release_apk.sh build/app/outputs/flutter-apk/app-release.apk "$APK_BUDGET_MB" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: app-release-ci-debug-key
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
+
+  workflow-lint:
+    name: Workflow lint
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+        run: |
+          curl -sSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" | tar xz actionlint
+          ./actionlint -color
+      - name: zizmor (workflow security audit)
+        run: pipx run zizmor==1.30.1 --min-severity medium .github/workflows
+
+  ci-ok:
+    name: CI result
+    needs: [changes, analyze, test, release-check, workflow-lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: All jobs passed or were skipped
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -qE '"(failure|cancelled)"'; then exit 1; fi
