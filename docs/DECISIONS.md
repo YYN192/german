@@ -544,4 +544,15 @@ police officers").
   key, so there is no per-token bill. It uses the workflow `GITHUB_TOKEN`,
   so no GitHub App needs installing. The workflows skip when the secret is
   missing.
+- **`workflow_run` triggers** (commit rating, Dependabot auto-merge):
+  zizmor flags them as dangerous, because they run with a write token
+  after another workflow. Both are inline-ignored with a reason:
+  - the rating fires only for pushes to `main`, so it checks out `main`
+    itself, never PR code;
+  - the auto-merge never checks out code, and the branch name reaches its
+    script only through an environment variable.
+
+  The rating runs after CI whatever CI's result, because a push that broke
+  CI is the one most worth reviewing. `claude-code-action` refuses `push`
+  events, which is why the rating needs this trigger at all.
 

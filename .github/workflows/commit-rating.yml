@@ -4,7 +4,8 @@
 # summary; a real defect also becomes an issue labelled `from:commit-review`.
 # Uses the secret CLAUDE_CODE_OAUTH_TOKEN; without it the job is a no-op.
 #
-# Runs after CI on main (claude-code-action does not accept `push` events).
+# Runs after CI on main (claude-code-action does not accept `push` events),
+# whatever CI's result: a push that broke CI is the one most worth rating.
 # workflow_run is safe here: it only fires for pushes to main, so the code
 # checked out is main itself, never a pull request's.
 name: Commit rating
@@ -59,9 +60,12 @@ jobs:
           prev="$(gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&event=push&per_page=20" \
             --jq "[.workflow_runs[] | select(.id < $RUN_ID)][0].head_sha // empty")"
           if [ -z "$prev" ] || ! git merge-base --is-ancestor "$prev" "$HEAD_SHA"; then
-            prev="$(git rev-parse "$HEAD_SHA~1")"
+            # Previous run unknown or rewritten history: rate the head commit
+            # alone (against the empty tree when it is the root commit).
+            prev="$(git rev-parse -q --verify "$HEAD_SHA~1" || git hash-object -t tree /dev/null)"
           fi
           echo "base=$prev" >> "$GITHUB_OUTPUT"
+          echo "Rating \`${prev:0:7}..${HEAD_SHA:0:7}\` ($(git rev-list --count "$prev..$HEAD_SHA" 2>/dev/null || echo 1) commits)" >> "$GITHUB_STEP_SUMMARY"
       - uses: anthropics/claude-code-action@97c53473391bff1901034d4b454b5bac7ab7a029 # v1
         if: steps.token.outputs.present == 'true'
         with:
