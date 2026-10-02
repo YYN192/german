@@ -1,0 +1,8 @@
+strings with -chst: 9  espeak gives [ks]: 3
+   ('Sprichst du Deutsch?', 'ʃprˈɪkst duː dˈɔøtʃ?')
+   ('du sprichst', 'duː ʃprˈɪkst')
+   ('sprichst', 'ʃprˈɪkst')
+ok examples: [('du kochst', 'duː kˈɔxst'), ('du machst', 'duː mˈaxst'), ('du wäschst', 'duː vˈɛʃst'), ('kochst', 'kˈɔxst'), ('machst', 'mˈaxst')]
+-dchen/-tchen: [('das Brötchen', 'das brˈøːtçən'), ('das Mädchen', 'das mˈɛːdçən')]
+-ig: [('Der König ist alt.', 'dɛɾ kˈøːnɪç ɪst ˈalt.'), ('König', 'kˈøːnɪç'), ('Nouns ending in -ig, -ich, -ling are der', 'nˈuːns ˈɛndɪŋ ɪn ˈiːk, ɪç, lˈɪŋ ˈɑːrə dɛɾ'), ('billig', 'bˈɪlɪç'), ('der Essig', 'dɛɾ ˈɛsɪç'), ('der Honig', 'dɛɾ hˈoːnɪç'), ('der König', 'dɛɾ kˈøːnɪç'), ('richtig', 'rˈɪçtɪç')]
+missing symbols: []

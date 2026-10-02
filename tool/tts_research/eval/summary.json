@@ -1,0 +1,324 @@
+{
+ "chatterbox-v3-kerstin": {
+  "clips": 42,
+  "mean_wer": 0.952,
+  "exact_rate": 0.405,
+  "wer_by_kind": {
+   "letter": 2.6,
+   "minimal-pair": 0.4,
+   "noun": 0.625,
+   "conjugation": 0.75,
+   "sentence": 0.0,
+   "slow": 0.25
+  },
+  "mean_per": 2.48,
+  "targeted_pass": "10/15",
+  "length_ratios": {
+   "M02/M01": 1.1,
+   "M04/M03": 0.41,
+   "M05/M06": 0.76
+  },
+  "median_lufs": -25.200000000000003,
+  "median_lead_sil": 0.015,
+  "median_trail_sil": 0.4425,
+  "sr": 24000
+ },
+ "chatterbox-v3-thorsten": {
+  "clips": 42,
+  "mean_wer": 1.119,
+  "exact_rate": 0.5,
+  "wer_by_kind": {
+   "letter": 3.1,
+   "minimal-pair": 1.3,
+   "noun": 0.25,
+   "conjugation": 0.167,
+   "sentence": 0.0,
+   "slow": 0.0
+  },
+  "mean_per": 3.66,
+  "targeted_pass": "7/15",
+  "length_ratios": {
+   "M02/M01": 1.11,
+   "M04/M03": 0.58,
+   "M05/M06": 5.19
+  },
+  "median_lufs": -36.55,
+  "median_lead_sil": 0.02,
+  "median_trail_sil": 0.3375,
+  "sr": 24000
+ },
+ "human-commons": {
+  "clips": 5,
+  "mean_wer": 0.2,
+  "exact_rate": 0.8,
+  "wer_by_kind": {
+   "letter": 0.2
+  },
+  "mean_per": 1.0,
+  "targeted_pass": "0/0",
+  "length_ratios": {},
+  "median_lufs": -14.1,
+  "median_lead_sil": 0.484,
+  "median_trail_sil": 0.474,
+  "sr": 44100
+ },
+ "piper-eva_k-x_low": {
+  "clips": 42,
+  "mean_wer": 0.671,
+  "exact_rate": 0.405,
+  "wer_by_kind": {
+   "letter": 1.3,
+   "minimal-pair": 1.2,
+   "noun": 0.188,
+   "conjugation": 0.25,
+   "sentence": 0.033,
+   "slow": 0.0
+  },
+  "mean_per": 0.722,
+  "targeted_pass": "4/15",
+  "length_ratios": {
+   "M02/M01": 0.92,
+   "M04/M03": 0.67,
+   "M05/M06": 0.41
+  },
+  "median_lufs": -14.9,
+  "median_lead_sil": 0.055,
+  "median_trail_sil": 0.057499999999999996,
+  "sr": 16000
+ },
+ "piper-karlsson-low": {
+  "clips": 42,
+  "mean_wer": 0.552,
+  "exact_rate": 0.476,
+  "wer_by_kind": {
+   "letter": 1.0,
+   "minimal-pair": 1.1,
+   "noun": 0.0,
+   "conjugation": 0.333,
+   "sentence": 0.033,
+   "slow": 0.0
+  },
+  "mean_per": 0.723,
+  "targeted_pass": "6/15",
+  "length_ratios": {
+   "M02/M01": 1.32,
+   "M04/M03": 1.02,
+   "M05/M06": 1.2
+  },
+  "median_lufs": -14.2,
+  "median_lead_sil": 0.13,
+  "median_trail_sil": 0.075,
+  "sr": 16000
+ },
+ "piper-kerstin-low": {
+  "clips": 42,
+  "mean_wer": 1.1,
+  "exact_rate": 0.238,
+  "wer_by_kind": {
+   "letter": 1.8,
+   "minimal-pair": 1.7,
+   "noun": 0.75,
+   "conjugation": 0.833,
+   "sentence": 0.033,
+   "slow": 0.0
+  },
+  "mean_per": 1.001,
+  "targeted_pass": "2/15",
+  "length_ratios": {
+   "M02/M01": 1.0,
+   "M04/M03": 0.8,
+   "M05/M06": 0.73
+  },
+  "median_lufs": -15.149999999999999,
+  "median_lead_sil": 0.0,
+  "median_trail_sil": 0.0025,
+  "sr": 16000
+ },
+ "piper-mls-medium-s0": {
+  "clips": 42,
+  "mean_wer": 1.548,
+  "exact_rate": 0.0,
+  "wer_by_kind": {
+   "letter": 1.7,
+   "minimal-pair": 1.3,
+   "noun": 1.438,
+   "conjugation": 1.5,
+   "sentence": 1.792,
+   "slow": 1.875
+  },
+  "mean_per": 1.467,
+  "targeted_pass": "1/15",
+  "length_ratios": {
+   "M02/M01": 3.96,
+   "M04/M03": 0.68,
+   "M05/M06": 0.66
+  },
+  "median_lufs": -16.75,
+  "median_lead_sil": 0.0,
+  "median_trail_sil": 0.0,
+  "sr": 22050
+ },
+ "piper-mls-medium-s1": {
+  "clips": 42,
+  "mean_wer": 3.048,
+  "exact_rate": 0.0,
+  "wer_by_kind": {
+   "letter": 2.2,
+   "minimal-pair": 1.7,
+   "noun": 2.5,
+   "conjugation": 2.667,
+   "sentence": 8.045,
+   "slow": 2.375
+  },
+  "mean_per": 1.762,
+  "targeted_pass": "1/15",
+  "length_ratios": {
+   "M02/M01": 3.2,
+   "M04/M03": 1.01,
+   "M05/M06": 1.18
+  },
+  "median_lufs": -16.950000000000003,
+  "median_lead_sil": 0.0,
+  "median_trail_sil": 0.0,
+  "sr": 22050
+ },
+ "piper-ramona-low": {
+  "clips": 42,
+  "mean_wer": 0.754,
+  "exact_rate": 0.262,
+  "wer_by_kind": {
+   "letter": 1.2,
+   "minimal-pair": 1.0,
+   "noun": 0.688,
+   "conjugation": 0.583,
+   "sentence": 0.108,
+   "slow": 0.0
+  },
+  "mean_per": 0.703,
+  "targeted_pass": "4/15",
+  "length_ratios": {
+   "M02/M01": 0.82,
+   "M04/M03": 0.86,
+   "M05/M06": 0.47
+  },
+  "median_lufs": -15.4,
+  "median_lead_sil": 0.1275,
+  "median_trail_sil": 0.0775,
+  "sr": 16000
+ },
+ "piper-thorsten-high": {
+  "clips": 42,
+  "mean_wer": 0.393,
+  "exact_rate": 0.595,
+  "wer_by_kind": {
+   "letter": 0.9,
+   "minimal-pair": 0.7,
+   "noun": 0.062,
+   "conjugation": 0.0,
+   "sentence": 0.0,
+   "slow": 0.0
+  },
+  "mean_per": 0.69,
+  "targeted_pass": "4/15",
+  "length_ratios": {
+   "M02/M01": 0.86,
+   "M04/M03": 1.0,
+   "M05/M06": 0.77
+  },
+  "median_lufs": -16.7,
+  "median_lead_sil": 0.06,
+  "median_trail_sil": 0.09,
+  "sr": 22050
+ },
+ "piper-thorsten-medium": {
+  "clips": 42,
+  "mean_wer": 0.417,
+  "exact_rate": 0.595,
+  "wer_by_kind": {
+   "letter": 1.1,
+   "minimal-pair": 0.5,
+   "noun": 0.0,
+   "conjugation": 0.25,
+   "sentence": 0.0,
+   "slow": 0.0
+  },
+  "mean_per": 0.647,
+  "targeted_pass": "4/15",
+  "length_ratios": {
+   "M02/M01": 0.94,
+   "M04/M03": 1.07,
+   "M05/M06": 0.83
+  },
+  "median_lufs": -15.55,
+  "median_lead_sil": 0.07,
+  "median_trail_sil": 0.11,
+  "sr": 22050
+ },
+ "qwen3-vd-female": {
+  "clips": 42,
+  "mean_wer": 0.595,
+  "exact_rate": 0.571,
+  "wer_by_kind": {
+   "letter": 1.8,
+   "minimal-pair": 0.5,
+   "noun": 0.125,
+   "conjugation": 0.083,
+   "sentence": 0.0,
+   "slow": 0.25
+  },
+  "mean_per": 0.982,
+  "targeted_pass": "6/15",
+  "length_ratios": {
+   "M02/M01": 0.98,
+   "M04/M03": 1.01,
+   "M05/M06": 1.12
+  },
+  "median_lufs": -18.7,
+  "median_lead_sil": 0.015,
+  "median_trail_sil": 0.13,
+  "sr": 24000
+ },
+ "qwen3-vd-male": {
+  "clips": 42,
+  "mean_wer": 0.75,
+  "exact_rate": 0.69,
+  "wer_by_kind": {
+   "letter": 2.8,
+   "minimal-pair": 0.3,
+   "noun": 0.0,
+   "conjugation": 0.083,
+   "sentence": 0.0,
+   "slow": 0.0
+  },
+  "mean_per": 2.778,
+  "targeted_pass": "7/15",
+  "length_ratios": {
+   "M02/M01": 1.59,
+   "M04/M03": 0.96,
+   "M05/M06": 0.89
+  },
+  "median_lufs": -19.95,
+  "median_lead_sil": 0.015,
+  "median_trail_sil": 0.1225,
+  "sr": 24000
+ },
+ "qwen3-vd-female-carrier": {
+  "clips": 15,
+  "mean_wer": 0.8,
+  "exact_rate": 0.533,
+  "wer_by_kind": {
+   "letter": 1.5,
+   "minimal-pair": 0.0
+  },
+  "mean_per": 1.247,
+  "targeted_pass": "2/7",
+  "length_ratios": {
+   "M02/M01": 0.83,
+   "M05/M06": 0.53
+  },
+  "median_lufs": -21.9,
+  "median_lead_sil": 0.025,
+  "median_trail_sil": 0.17,
+  "sr": 24000
+ }
+}

@@ -1,0 +1,3 @@
+Reference clips (all CC0):
+- kerstin_ref.wav = rhasspy/dataset-voice-kerstin de_rhasspy-0010 + 0008 (CC0)
+- thorsten_ref.wav = Thorsten-Voice/TV-44kHz-Full TV-2022.10-Neutral rows 101-103 (CC0)

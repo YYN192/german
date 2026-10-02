@@ -1,0 +1,32 @@
+distinct German strings 1658, chars 16628  (64 seeds; 32 seeds gives the identical set)
+kind (a string can have several kinds): count, chars
+  feedback                    1538  15053
+  prompt-audio                 637   5142
+  intro/word-page              574   5223
+  say-it-model                 357   3199
+  conjugation-cell             330   3183
+  dictation-word               245   1453
+  example-sentence             215   3775
+  verb-form-bare               188   1093
+  sound-rule-word              109    549
+  guide-table-cell              74    758
+  sentence-bank                 58   1152
+  verb-infinitive               57    365
+  minimal-pair-word             46    222
+  letter-name                   30     67
+  dictation-sentence            30    716
+  phrase                        19    277
+  guide-audio                   11     85
+  chunk                         10    245
+  pronoun                        8     21
+  subject-context-sentence       7    140
+  settings-preview               1     10
+slow-flagged 1574 15472
+varied-flagged (minimal pairs, speakVaried) 46 222
+letter names used in spelling 30
+len median 9.0 p90 15 max 46
+single tokens 564
+1 voice(s): normal 16,628 + separate slow renders 15,472 = 32,100 chars
+4 voice(s): normal 66,512 + separate slow renders 61,888 = 128,400 chars
+6 voice(s): normal 99,768 + separate slow renders 92,832 = 192,600 chars
+English titles spoken by German TTS today (excluded): 30
