@@ -81,6 +81,10 @@ The project **Stufe** (GitHub Projects) shows every open issue and PR:
   - Needs Yavor: everything labelled `needs-yavor`.
 - **Automation**: new issues land in Backlog, and closed or merged items move to Done.
 
+The board is created by `python3 tool/github/create_board.py` (needs
+`gh auth refresh -s project` once). Views and built-in workflows are set
+in the browser; the script prints the exact steps.
+
 ### Writing a good issue
 
 - The title says the problem, not the fix: "Bug: slow replay plays at normal speed".
