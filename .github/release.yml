@@ -1,0 +1,22 @@
+# Categories for GitHub's generated release notes (pull requests only;
+# commits pushed straight to main are listed by tool/ci/release_notes.sh).
+changelog:
+  exclude:
+    labels: ["resolution:invalid", "resolution:duplicate", "resolution:wontfix"]
+  categories:
+    - title: Features
+      labels: ["type:feature"]
+    - title: Content (German)
+      labels: ["type:content", "area:content"]
+    - title: Pronunciation audio
+      labels: ["type:audio", "area:speech"]
+    - title: Fixes
+      labels: ["type:bug"]
+    - title: Performance
+      labels: ["type:performance"]
+    - title: Security
+      labels: ["type:security"]
+    - title: Dependencies
+      labels: ["type:dependencies"]
+    - title: Other
+      labels: ["*"]
