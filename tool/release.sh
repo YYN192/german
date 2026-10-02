@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Cut a release: bump pubspec version, commit, tag, push, then build the
-# signed APK for the phone. The tag makes the "Release" workflow publish
-# notes, so every build on the phone maps to a tag on GitHub.
+# Cut a release: bump pubspec version, commit, tag, push, build the signed
+# APK on this Mac and attach it to the GitHub release. The tag makes the
+# "Release" workflow publish the notes; the APK (signed with Yavor's key,
+# which never leaves the Mac) is uploaded from here, with its SHA-256.
 #
 #   tool/release.sh 1.1.0          # version 1.1.0, build number +1
 #   tool/release.sh 1.1.0 --no-push
@@ -32,6 +33,17 @@ fi
 flutter build apk --release --target-platform android-arm64 \
   --obfuscate --split-debug-info="build/symbols/v$new"
 bash tool/ci/check_release_apk.sh build/app/outputs/flutter-apk/app-release.apk 99
+asset="build/stufe-v$new-arm64.apk"
+cp build/app/outputs/flutter-apk/app-release.apk "$asset"
+(cd build && shasum -a 256 "stufe-v$new-arm64.apk" > "stufe-v$new-arm64.apk.sha256")
+
+if [[ "${2:-}" != "--no-push" ]]; then
+  # The Release workflow creates the release from the tag; wait for it.
+  for _ in $(seq 1 36); do gh release view "v$new" >/dev/null 2>&1 && break; sleep 5; done
+  gh release upload "v$new" "$asset" "$asset.sha256" --clobber
+  echo "Attached $asset to $(gh release view "v$new" --json url --jq .url)"
+fi
+
 echo
-echo "Built v$new. Install with: adb install -r build/app/outputs/flutter-apk/app-release.apk"
+echo "Built v$new. Install with: adb install -r $asset"
 echo "Keep build/symbols/v$new: it de-obfuscates crash traces of this build."

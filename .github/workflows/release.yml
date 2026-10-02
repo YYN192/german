@@ -1,7 +1,7 @@
 # A tag vX.Y.Z (made by tool/release.sh) becomes a GitHub release whose notes
 # list every commit since the previous tag, grouped by area, plus the PRs
-# GitHub groups by label (.github/release.yml). No APK is attached: release
-# builds are signed with Yavor's key on his Mac, never in CI.
+# GitHub groups by label (.github/release.yml). The signed APK is attached
+# by tool/release.sh from Yavor's Mac: the signing key never enters CI.
 name: Release
 
 on:

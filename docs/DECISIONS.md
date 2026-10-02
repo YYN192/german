@@ -535,7 +535,8 @@ police officers").
 - **Commit style:** "Area: what changed", hard limit 80 characters, with a
   warning past 72 or without an area. Checked against all 47 earlier
   subjects: none is rejected. The area groups the release notes.
-- **Releases:** tags `vX.Y.Z` from `tool/release.sh`. CI never signs:
+- **Releases:** tags `vX.Y.Z` from `tool/release.sh`, which also attaches
+  the APK signed on the Mac (and its SHA-256) to the GitHub release. CI never signs:
   Yavor's upload key stays on his Mac, and the CI release check uses the
   runner's debug key only to measure permissions, alignment and size
   (budget `APK_BUDGET_MB` = 24.0 in `ci.yml`; the audio work raises it).

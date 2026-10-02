@@ -148,9 +148,10 @@ tool/release.sh 1.1.0
 ```
 
 Checks a clean `main`, bumps `pubspec.yaml` (`1.1.0+<build+1>`), runs the
-gates, commits `Release 1.1.0`, tags `v1.1.0`, pushes, and builds the
-signed APK on the Mac (keys never leave it). The tag publishes the
-release notes. Every APK installed on the phone should come from a tag;
+gates, commits `Release 1.1.0`, tags `v1.1.0`, pushes, builds the signed
+APK on the Mac (keys never leave it) and attaches it to the release as
+`stufe-v1.1.0-arm64.apk` with its SHA-256. The tag publishes the release
+notes. Every APK installed on the phone should come from a tag;
 keep `build/symbols/v1.1.0` to de-obfuscate its crash traces.
 
 ## Dependencies
