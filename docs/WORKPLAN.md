@@ -173,11 +173,11 @@ the Free plan with a private repo (see DECISIONS → GitHub setup and
 | Actions policy: allow-list and SHA pinning required; read-only token | done |
 | CI rebuilt: path-filtered parallel jobs, `--fatal-infos`, coverage table, release APK gates, actionlint + zizmor, `ci-ok` | done |
 | Security workflow: gitleaks (history clean; one false positive allow-listed), OSV-Scanner (0 vulnerabilities in 162 packages) | done |
-| Claude review, `@claude`, commit rating | done – active once `CLAUDE_CODE_OAUTH_TOKEN` is set (needs Yavor) |
+| Claude review, `@claude`, commit rating | done – `CLAUDE_CODE_OAUTH_TOKEN` set 2026-10-02 |
 | Dependabot patch auto-merge | done |
 | Issue forms (6), labels as code, PR template, CODEOWNERS, SECURITY.md, CONTRIBUTING.md | done |
 | `.gitattributes`, `.editorconfig`, `.gitleaks.toml`, local hooks (`tool/githooks`) | done |
 | Release flow: `tool/release.sh`, Release workflow, notes by area | done |
 | Milestones and the first issues from WORKPLAN / HANDOFF / TTS decision | done |
-| Project board "Stufe" | needs Yavor – `gh auth refresh -s project` |
+| Project board "Stufe" | done – https://github.com/users/YYN192/projects/2 (`tool/github/create_board.py`); views and built-in workflows set in the browser |
 
