@@ -1,0 +1,60 @@
+# Dependabot version updates (security updates are switched on in the repo
+# settings and do not depend on this file). Weekly, grouped, so a week's
+# updates arrive as at most one PR per ecosystem. Patch updates are merged
+# automatically once CI passes (.github/workflows/dependabot-automerge.yml);
+# minor and major updates wait for a human.
+version: 2
+
+updates:
+  # Dart and Flutter packages (pubspec.yaml / pubspec.lock).
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Sofia
+    open-pull-requests-limit: 5
+    labels: ["type:dependencies", "area:build"]
+    commit-message:
+      prefix: "Deps"
+    groups:
+      pub-patch:
+        update-types: ["patch"]
+      pub-minor:
+        update-types: ["minor"]
+    ignore:
+      # The Flutter SDK pins these; they move with a Flutter upgrade, which is
+      # done by hand (see docs/HANDOFF.md, gotchas).
+      - dependency-name: "flutter_lints"
+        update-types: ["version-update:semver-major"]
+
+  # The actions used by the workflows (pinned to commit SHAs; Dependabot
+  # updates the SHA and the version comment together).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Sofia
+    labels: ["type:dependencies", "area:ci"]
+    commit-message:
+      prefix: "CI deps"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Android Gradle plugin, Kotlin and other Gradle dependencies.
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Sofia
+    labels: ["type:dependencies", "area:build"]
+    commit-message:
+      prefix: "Android deps"
+    groups:
+      gradle:
+        patterns: ["*"]

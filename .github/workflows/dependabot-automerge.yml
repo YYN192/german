@@ -1,0 +1,45 @@
+# Merges Dependabot's weekly *patch* group for Dart packages once CI passed
+# and every other check on the PR is green. GitHub's own auto-merge needs a
+# branch protection rule, which a private repo on the Free plan cannot have,
+# so this workflow does the waiting. Minor/major updates and action updates
+# always wait for Yavor.
+name: Dependabot auto-merge
+
+# workflow_run is safe here: no checkout, no PR code runs; the branch name
+# reaches the script only through an environment variable.
+on: # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/pub/pub-patch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    steps:
+      - name: Merge when every check is green
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          pr="$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          if [ -z "$pr" ]; then echo "No open PR for $BRANCH"; exit 0; fi
+          # Wait up to 10 minutes for the other workflows (Security) to finish.
+          gh pr checks "$pr" --repo "$REPO" --watch --interval 30 --fail-fast &
+          watcher=$!
+          ( sleep 600; kill "$watcher" 2>/dev/null ) &
+          wait "$watcher"
+          gh pr merge "$pr" --repo "$REPO" --squash --delete-branch
