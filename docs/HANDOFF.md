@@ -213,6 +213,13 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
   `spoken`, so the word page's speaker (and a SequenceSet intro) speaks
   English with the German voice. Known bug, to fix with the audio work
   (`docs/TTS_DECISION.md`).
+- **GitHub setup** (2026-10-02): read `CONTRIBUTING.md`.
+  - Issues use the forms and the labels in `.github/labels.yml`.
+  - `CI result` is the gate.
+  - A new third-party action must be added to the allow-list (Settings →
+    Actions) or it fails.
+  - Raise `APK_BUDGET_MB` in `ci.yml` when the APK grows on purpose.
+  - Run `bash tool/githooks/install.sh` once per clone.
 - `build/` is deleted by `flutter clean`. The audio research's working
   copy (models, renders) lives in `build/tts_research/`; the committed
   copy of its scripts and results is `tool/tts_research/`.

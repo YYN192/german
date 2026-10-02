@@ -1,0 +1,158 @@
+# How work happens in this repository
+
+One maintainer (Yavor), helped by Claude sessions. This page is the
+contract for both: where work is written down, how it reaches `main`, and
+what the automation checks. Project rules (architecture, offline, content
+as data) are in [`docs/HANDOFF.md`](docs/HANDOFF.md) and
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Setup (once per clone)
+
+```bash
+bash tool/githooks/install.sh
+```
+
+This points Git at `tool/githooks/` and fetches a pinned `gitleaks` into
+`.git/tools/` (nothing is installed globally):
+
+| Hook | Runs | Time |
+|---|---|---|
+| `pre-commit` | secret scan of the staged changes; `dart format` check of staged Dart files | < 1 s |
+| `commit-msg` | subject ≤ 80 chars; warns without an `Area:` prefix or past 72 chars | instant |
+| `pre-push` | `flutter analyze --fatal-infos` and `flutter test`, unless only docs changed | ~20 s |
+
+`--no-verify` skips a hook once; CI runs the same checks anyway.
+
+## Issues
+
+Every piece of work that takes more than a few minutes, and every bug or
+content mistake found, is an issue. Markdown plans (WORKPLAN, HANDOFF)
+describe phases and context; issues are the units of work, and commits
+and PRs close them.
+
+### Pick the form
+
+| Form | Use it for |
+|---|---|
+| **Bug** | The app behaves differently from how it should |
+| **German content error** | A wrong or missing word, article, plural, form, sentence or translation in the JSON; needs a source |
+| **Pronunciation / audio problem** | Wrong sound, unnatural voice, no sound, English spoken by the German voice |
+| **Feature** | New capability for the learner; must fit the fixed rules (offline, no gamification, content as data, speaking never schedules) |
+| **Performance** | Measured slowness or size; unmeasured hunches become a Task "measure X" |
+| **Task** | Engineering, docs, research, chores |
+
+Blank issues are switched off so every issue has the fields above.
+
+### Labels (defined in `.github/labels.yml`)
+
+- **exactly one `type:`**: set by the form.
+- **one or more `area:`**: content, practice, srs, speech, ui, db, build, ci, docs.
+- **exactly one `priority:`** at triage:
+  - `p0`: broken for the learner now. Fix before anything else.
+  - `p1`: next up.
+  - `p2`: planned.
+  - `p3`: someday.
+- **one `size:`** once understood:
+  - `s`: under 2 hours.
+  - `m`: up to a day.
+  - `l`: several days. Split it into **sub-issues** and keep the `l` on the parent.
+- **flags**:
+  - `needs-yavor`: only Yavor can do it (phone, ears, keys, accounts, a decision).
+  - `blocked`: say what blocks it in a comment.
+  - `needs-info`
+  - `from:commit-review`: opened by the commit rating.
+- **closing without a fix**: `resolution:duplicate` (link the other issue), `resolution:wontfix` (say why) or `resolution:invalid`.
+
+### Milestones
+
+One per goal, not per date: *Pronunciation audio*, *Phone checks*,
+*Performance report*, *Lesson 2*, *Accusative*, *Perfekt*. An issue
+belongs to at most one.
+
+### Board
+
+The project **Stufe** (GitHub Projects) shows every open issue and PR:
+
+- **Status** columns: Backlog → Ready → In progress → In review → Done.
+- **Fields**: Priority, Size and Area mirror the labels; Iteration is two-week blocks.
+- **Views**:
+  - Board.
+  - Roadmap, by milestone.
+  - Needs Yavor: everything labelled `needs-yavor`.
+- **Automation**: new issues land in Backlog, and closed or merged items move to Done.
+
+### Writing a good issue
+
+- The title says the problem, not the fix: "Bug: slow replay plays at normal speed".
+- One problem per issue. For German mistakes, give the source.
+- "Done when" is checkable by someone else.
+- Link what it touches: files, item ids, commits (`a1b2c3d`), other issues (`#12`).
+
+## Changes
+
+### Branches and pull requests (preferred)
+
+```text
+git switch -c area/short-description      # e.g. speech/bundled-audio, content/lesson-02
+… commits …
+git push -u origin HEAD && gh pr create --fill
+```
+
+- PR title = the squash-commit subject (`Area: what changed`), body uses
+  the template, `Closes #N` links the issue.
+- CI, **Security** and **Claude review** run on every PR; merge with
+  **Squash and merge** when `CI result` is green (only squash merges are
+  enabled; the branch is deleted after merging).
+- Direct pushes to `main` stay possible (the Free plan cannot protect a
+  private branch); they are rated afterwards by **Commit rating**.
+
+### Commit messages
+
+```text
+Area: what changed, in the present tense (≤ 72 chars, hard limit 80)
+
+Why it changed and what it means, wrapped at 72. Numbers if it is about
+performance; the issue it closes ("Closes #12").
+```
+
+Areas in use: `Content`, `Practice`, `SRS`, `Speech`, `Settings`, `Library`,
+`Progress`, `Today`, `Learn`, `DB`, `Build`, `CI`, `Docs`, `Deps`,
+`Release`, or a milestone tag such as `M7 (docs)`. The area groups the
+release notes.
+
+## Automation (`.github/workflows/`)
+
+| Workflow | When | What |
+|---|---|---|
+| **CI** | push to main, PRs, Mondays, manual | format + analyze (`--fatal-infos`), tests with a coverage table, release APK checks (no INTERNET, 16 KB, size budget `APK_BUDGET_MB`), workflow lint (actionlint, zizmor); jobs run only when their files changed; `CI result` is the gate |
+| **Security** | push to main, PRs, Mondays | gitleaks over the whole history; OSV-Scanner on `pubspec.lock` |
+| **Claude review** | every non-draft PR | inline review against the project rules, one verdict comment |
+| **Claude** | `@claude` in an issue or PR (owner only) | answers, or implements on a branch and opens a PR |
+| **Commit rating** | every push to main | scores the pushed commits (correctness, tests, architecture, constraints, docs, message) as a commit comment; a real defect becomes an issue |
+| **Dependabot auto-merge** | after CI on a Dependabot PR | squash-merges the weekly *patch* group when every check is green |
+| **Labels** | `.github/labels.yml` changes | makes the repo's labels match the file |
+| **Release** | a `v*` tag | GitHub release with notes grouped by area |
+
+The Claude workflows need the repository secret `CLAUDE_CODE_OAUTH_TOKEN`
+(Yavor: `claude setup-token`, then Settings → Secrets → Actions). Without
+it they skip.
+
+## Releases
+
+```bash
+tool/release.sh 1.1.0
+```
+
+Checks a clean `main`, bumps `pubspec.yaml` (`1.1.0+<build+1>`), runs the
+gates, commits `Release 1.1.0`, tags `v1.1.0`, pushes, and builds the
+signed APK on the Mac (keys never leave it). The tag publishes the
+release notes. Every APK installed on the phone should come from a tag;
+keep `build/symbols/v1.1.0` to de-obfuscate its crash traces.
+
+## Dependencies
+
+Dependabot opens grouped PRs on Mondays (pub weekly, Actions weekly,
+Gradle monthly). Patch updates of Dart packages merge themselves after CI;
+minor and major updates, and every Actions or Gradle update, wait for a
+look at the changelog. Upgrading Flutter itself is manual (HANDOFF →
+gotchas: `flutter_tts` and the Kotlin Gradle Plugin).

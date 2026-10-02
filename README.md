@@ -38,6 +38,7 @@ release build does not even request the `INTERNET` permission.
 - [Privacy and permissions](#privacy-and-permissions)
 - [Adding content](#adding-content)
 - [Tech stack](#tech-stack)
+- [GitHub workflow](#github-workflow)
 - [Documentation](#documentation)
 - [Roadmap](#roadmap)
 - [Licences](#licences)
@@ -443,13 +444,54 @@ and item when something is wrong.
 | Speech | `flutter_tts` (on-device voices), `speech_to_text`; bundled pre-rendered audio proposed (Qwen3-TTS + `just_audio`) |
 | Other | `flutter_local_notifications` + `timezone`, `share_plus`, `file_picker`, `fl_chart` |
 | Tests | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
-| CI | GitHub Actions: format, analyze, test on every push to `main` and every pull request |
+| CI | GitHub Actions: format, analyze, tests with coverage, release APK checks, secret and dependency scans, Claude review; Dependabot (see [GitHub workflow](#github-workflow)) |
+
+## GitHub workflow
+
+How work is tracked and checked is in
+[`CONTRIBUTING.md`](CONTRIBUTING.md). The short version:
+
+- **Issues** come from six forms: bug, German content error,
+  pronunciation, feature, performance and task. Every issue carries
+  `type:`, `area:`, `priority:` and `size:` labels
+  ([`.github/labels.yml`](.github/labels.yml)) and belongs to one
+  milestone. Big ones are split into sub-issues.
+- **Changes** go through a short-lived branch and a squash-merged PR
+  (template with the project rules). Direct pushes to `main` are still
+  possible, because the Free plan can't protect a private branch, and
+  every push is rated afterwards.
+- **CI** runs only the jobs whose files changed:
+  - format and analyze with `--fatal-infos`;
+  - tests with a coverage table (83 % of lines today);
+  - a release APK check: no INTERNET, 16 KB aligned, size budget;
+  - workflow lint (actionlint, zizmor).
+
+  `CI result` is the single gate.
+- **Security:** gitleaks over the whole history, OSV-Scanner on
+  `pubspec.lock`, Dependabot alerts and security updates. Every action
+  is pinned to a commit SHA and only allow-listed actions can run.
+  See [`SECURITY.md`](SECURITY.md).
+- **Dependabot** opens grouped PRs every Monday. Dart patch updates
+  merge themselves once CI is green.
+- **Claude:**
+  - reviews every PR;
+  - answers `@claude` in issues and PRs;
+  - rates every push to `main` (needs the `CLAUDE_CODE_OAUTH_TOKEN`
+    secret).
+- **Releases:** `tool/release.sh X.Y.Z` bumps the version, tags it and
+  builds the signed APK on the Mac. The tag publishes release notes
+  grouped by area.
+- **Local hooks** (`bash tool/githooks/install.sh` once):
+  - secret scan and format check before every commit;
+  - analyze and tests before every push.
 
 ## Documentation
 
 | File | What's in it |
 |---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, gotchas, a map of the code: start here |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issues, labels, branches, commits, releases and every workflow |
+| [`SECURITY.md`](SECURITY.md) | Reporting, leaked secrets, what guards the repository |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call |
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
 | [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson |

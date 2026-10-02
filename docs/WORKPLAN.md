@@ -158,3 +158,26 @@ contract: `docs/TTS_DECISION.md`, kit: `tool/tts_research/`.
 | Listening ratings | needs Yavor |
 | Tap-to-sound latency on a device | todo – acceptance check of the implementation |
 | `docs/TTS_RESEARCH.md`, `docs/TTS_DECISION.md` | done – commit 753c4fe |
+
+## GitHub setup (2026-10-02)
+
+Researched GitHub's plans and features, then set the repository up for
+the Free plan with a private repo (see DECISIONS → GitHub setup and
+`CONTRIBUTING.md`).
+
+| Task | Status |
+|---|---|
+| Research: plans, rulesets, scanning, Dependabot (pub), Actions billing and hardening, issue forms, Projects, Claude Code Action | done – sources in DECISIONS → GitHub setup |
+| Repo settings: squash only, delete merged branches, update branch, topics, description, wiki and discussions off | done |
+| Dependabot alerts and security updates; `dependabot.yml` (pub weekly, Actions weekly, Gradle monthly, grouped) | done |
+| Actions policy: allow-list and SHA pinning required; read-only token | done |
+| CI rebuilt: path-filtered parallel jobs, `--fatal-infos`, coverage table, release APK gates, actionlint + zizmor, `ci-ok` | done |
+| Security workflow: gitleaks (history clean; one false positive allow-listed), OSV-Scanner (0 vulnerabilities in 162 packages) | done |
+| Claude review, `@claude`, commit rating | done – active once `CLAUDE_CODE_OAUTH_TOKEN` is set (needs Yavor) |
+| Dependabot patch auto-merge | done |
+| Issue forms (6), labels as code, PR template, CODEOWNERS, SECURITY.md, CONTRIBUTING.md | done |
+| `.gitattributes`, `.editorconfig`, `.gitleaks.toml`, local hooks (`tool/githooks`) | done |
+| Release flow: `tool/release.sh`, Release workflow, notes by area | done |
+| Milestones and the first issues from WORKPLAN / HANDOFF / TTS decision | done |
+| Project board "Stufe" | needs Yavor – `gh auth refresh -s project` |
+

@@ -496,3 +496,49 @@ police officers").
   space is now measured from the widest label at the user's text size,
   plus fl_chart's 8 px gap; the side keeps at least its old 32 px. Test:
   the label's needed height vs. its box, with the real font, at 1× and 2×.
+
+## GitHub setup (2026-10-02)
+
+- **Free plan, private repo, by choice.** Yavor keeps the repository
+  private and stays on GitHub Free. Consequences, from GitHub's docs
+  (read 2026-10-02):
+  - rulesets and branch protection need Pro on private repos;
+  - code scanning and secret scanning need an organization with paid
+    add-ons;
+  - issue types and issue fields are organization-only.
+
+  So `main` cannot be protected. Instead:
+  - every gate runs in CI and in local hooks (`tool/githooks/`);
+  - every push to `main` is rated afterwards (**Commit rating**);
+  - secrets are scanned by gitleaks;
+  - dependencies are scanned by OSV-Scanner plus Dependabot alerts;
+  - issue "types" are `type:` labels.
+
+  CodeQL would not cover Dart anyway.
+- **Merges:** squash only, PR title and body become the commit, branches
+  are deleted after merging, and "update branch" is offered. GitHub's
+  auto-merge needs branch protection, so Dependabot's patch group is
+  merged by a workflow that waits for every check
+  (`dependabot-automerge.yml`).
+- **Actions:**
+  - GitHub-owned actions plus an allow-list of seven publishers, every
+    one pinned to a full commit SHA (the repository setting enforces
+    pinning);
+  - the default token is read-only, and write scopes are granted per job;
+  - `ci-ok` aggregates the path-filtered jobs, so a skipped job is not a
+    failure;
+  - a new third-party action must be added to the allow-list (Settings →
+    Actions) or its run fails.
+- **Commit style:** "Area: what changed", hard limit 80 characters, with a
+  warning past 72 or without an area. Checked against all 47 earlier
+  subjects: none is rejected. The area groups the release notes.
+- **Releases:** tags `vX.Y.Z` from `tool/release.sh`. CI never signs:
+  Yavor's upload key stays on his Mac, and the CI release check uses the
+  runner's debug key only to measure permissions, alignment and size
+  (budget `APK_BUDGET_MB` = 24.0 in `ci.yml`; the audio work raises it).
+- **AI review:** Claude Code Action with Yavor's subscription token
+  (`CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`) instead of an API
+  key, so there is no per-token bill. It uses the workflow `GITHUB_TOKEN`,
+  so no GitHub App needs installing. The workflows skip when the secret is
+  missing.
+
