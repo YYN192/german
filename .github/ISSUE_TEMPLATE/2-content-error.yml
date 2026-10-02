@@ -1,0 +1,58 @@
+name: German content error
+description: A word, article, plural, form, sentence or translation in the course is wrong or missing.
+title: "Content: "
+labels: ["type:content", "area:content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wrong German is worse than missing German. Give the source, so the fix can be checked.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of mistake
+      options:
+        - Spelling
+        - Article / gender
+        - Plural
+        - Verb form / conjugation
+        - English translation
+        - Example or sentence-bank sentence
+        - Sound rule / IPA / letter name
+        - Minimal pair
+        - Missing item
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: What the app shows
+      placeholder: "die Messer"
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: What is correct
+      placeholder: "das Messer"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Duden, Wiktionary, the course handout (page), a grammar rule … Links welcome.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app (and item id, if you know it)
+      placeholder: "Library → Messer; nouns.json, id noun_messer"
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: The same mistake may appear in other items (check the whole topic)

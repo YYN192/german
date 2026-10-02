@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem (leaked key, vulnerable dependency)
+    url: https://github.com/YYN192/german/blob/main/SECURITY.md
+    about: Read SECURITY.md first; never paste a secret into an issue.
+  - name: How issues work in this repo
+    url: https://github.com/YYN192/german/blob/main/CONTRIBUTING.md#issues
+    about: Labels, priorities, sizes and the board, in one page.

@@ -1,0 +1,45 @@
+name: Feature
+description: A new capability for the learner.
+title: "Feature: "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learner problem
+      description: What can a learner not do, or do badly, today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: research
+    attributes:
+      label: Why it helps learning
+      description: Link the research (docs/RESEARCH.md R-number or a source).
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Checkable acceptance criteria.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Fits the project's fixed rules
+      options:
+        - label: Works offline; no INTERNET permission, account or tracking
+          required: true
+        - label: No gamification (XP, streaks, hearts, timers)
+          required: true
+        - label: New German content goes into JSON, not Dart
+          required: true
+        - label: Speaking never affects scheduling
+          required: true

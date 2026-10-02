@@ -1,0 +1,75 @@
+name: Bug
+description: The app does something different from what it should.
+title: "Bug: "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One bug per issue. If German *content* is wrong (a word, article, plural, sentence), use **German content error** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Today → Start session
+        2. Answer "der Hund" with …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Today
+        - Learn / guide
+        - Session / exercise
+        - Feedback panel
+        - Library / word page / tables / Sound lab
+        - Progress
+        - My cards
+        - Settings / backup / reminder
+        - Speech (audio or microphone)
+        - Startup / whole app
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      options:
+        - Release on the phone (Xiaomi)
+        - Release on the emulator
+        - Debug / profile
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Settings → About, or the git tag / commit you built.
+      placeholder: v1.1.0 or 82186ec
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`adb logcat` lines, a stack trace, or test output. No secrets."
+      render: shell
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Screenshots or recording

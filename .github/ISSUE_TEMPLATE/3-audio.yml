@@ -1,0 +1,47 @@
+name: Pronunciation / audio problem
+description: A word or sentence is pronounced wrongly, sounds unnatural, or does not play.
+title: "Audio: "
+labels: ["type:audio", "area:speech"]
+body:
+  - type: input
+    id: text
+    attributes:
+      label: German text that was spoken
+      placeholder: "Hütte"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - Wrong sound (vowel length, ü/ö, ich/ach, r, final devoicing …)
+        - Wrong stress or intonation
+        - Unnatural / robotic
+        - Extra or missing syllables, cut off
+        - English spoken with the German voice
+        - Slow version is wrong or unnatural
+        - Wrong voice or speed
+        - No sound
+    validations:
+      required: true
+  - type: input
+    id: should
+    attributes:
+      label: How it should sound (IPA or a description)
+      placeholder: "[ˈhʏtə], short ü"
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      placeholder: "Sound lab → minimal pairs; or Session → dictation slow replay"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Audio source
+      options:
+        - Bundled audio
+        - Phone voice (own cards / fallback)
+        - Not sure

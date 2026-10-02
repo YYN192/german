@@ -1,0 +1,32 @@
+name: Performance
+description: Slow, janky, too big, or too hungry.
+title: "Perf: "
+labels: ["type:performance"]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: Screen or path
+      placeholder: "Progress tab after a year of data"
+    validations:
+      required: true
+  - type: textarea
+    id: measured
+    attributes:
+      label: Measurement
+      description: Numbers, device, build mode (profile/release), data size. Unmeasured slowness goes in a Task to measure first.
+      placeholder: "Xiaomi, profile, 1-year data: 99th percentile build 21 ms (budget 8.3 ms)"
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Budget
+      placeholder: "8.3 ms per frame at 120 Hz / cold start under 1.5 s / APK under 24 MB"
+  - type: checkboxes
+    id: log
+    attributes:
+      label: Measure-first rule
+      options:
+        - label: The before and after numbers will go into docs/PERF_LOG.md
+          required: true
