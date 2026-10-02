@@ -6,7 +6,7 @@ root="$(git rev-parse --show-toplevel)"
 
 gitleaks="$root/.git/tools/gitleaks"
 if [[ -x "$gitleaks" ]]; then
-  "$gitleaks" git --staged --no-banner --redact --config "$root/.gitleaks.toml" "$root" \
+  "$gitleaks" git --staged --no-banner --redact --log-level warn --config "$root/.gitleaks.toml" "$root" \
     || { echo "✗ gitleaks found a possible secret in the staged changes."; exit 1; }
 else
   echo "! gitleaks missing: run bash tool/githooks/install.sh"
