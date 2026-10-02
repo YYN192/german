@@ -12,13 +12,13 @@ The 76 isolated items where every engine is weakest (30 letter names,
 Google Chirp 3 HD clearly higher (one optional render with his own key),
 the same pipeline switches engine with one flag.
 
-Listening-test results: **pending Yavor** (`build/tts_research/listen.html`).
+Listening-test results: **pending Yavor** (`tool/tts_research/listen.html`).
 The decision contract is `docs/TTS_DECISION.md`.
 
 ## What the app actually says
 
 Measured, not grepped: a throwaway test
-(`build/tts_research/enumerate/speakable_test.dart`) loads the real
+(`tool/tts_research/enumerate/speakable_test.dart`) loads the real
 curriculum, walks every item, guide card and sentence bank, and runs
 `ExerciseFactory.build` for every item × facet × card state × planned
 exercise × 64 random seeds (1.43 M exercises), collecting every string
@@ -78,7 +78,7 @@ Whisper, see below). "Checks" = learner-critical phone checks passed
 
 ### Proxy measurements (42-item test set, Whisper large-v3 + wav2vec2 phones)
 
-All numbers in `build/tts_research/eval/summary.json`; per-clip transcripts
+All numbers in `tool/tts_research/eval/summary.json`; per-clip transcripts
 in `eval/<option>.json`. Proxies, not ears: Whisper normalises towards
 real words ("Staat" heard as "Stadt" may be Whisper's prior), and isolated
 vowels are hard for both recognisers (the human recording of "U" gave an
@@ -111,13 +111,18 @@ What the transcripts show (examples, not averages):
   as "Hauke" (phones h a t), "Hüte" as "Gut", "Bücher" as "Wiescher".
   Its espeak-ng front end turns "sprichst" into [ʃprɪkst] (all 3 strings
   with it), leaves "Mädchen" with a voiced [d], and says "Ypsilon" as
-  [ˈʏpsiːlˌoːn] (`build/tts_research/espeak_scan.txt`).
-- **Carrier sentences fix letters for Qwen3** ("Der Buchstabe heißt A.":
-  Whisper confirmed 18/20 letters and pair words in context, with A, O, Ö,
-  Hütte, Hüte, Stadt, Buch, Bücher correct in 4/4 takes), but cutting the
-  target out needs a real pause ("Hör genau hin. A.") and a silence-gap
-  cut; Whisper word timestamps alone left "…heißt" in the clip. Whisper
-  cannot certify an isolated letter, so letters need human approval.
+  [ˈʏpsiːlˌoːn] (`tool/tts_research/espeak_scan.txt`).
+- **Carrier sentences help, letters stay unproven.** "Der Buchstabe
+  heißt A." made Whisper confirm 18/20 letters and pair words *in
+  context* (A, O, Ö, Hütte, Hüte, Stadt, Buch, Bücher right in 4/4 takes),
+  but Whisper's word timestamps cut too early ("…heißt" stayed in the
+  clip). With a real pause ("Hör genau hin. Hütte.") and a silence-gap
+  cut, all 7 minimal-pair words that produced a clip transcribe exactly
+  (WER 0.0, `eval/qwen3-vd-female-carrier.json`); 5 items produced no
+  usable gap. For letters the cut is not reliable either (the "E" clip
+  still holds the whole carrier), and Whisper cannot certify an isolated
+  letter anyway (it writes a correct [ɛː] as "Äh."). So letters, and
+  every minimal-pair word, need human approval.
 - **Vowel length** (speech duration of long ÷ short member, should be
   > 1): Qwen3 male Hüte/Hütte 1.59, den/denn 0.89; Qwen3 female 0.98 /
   1.12; Piper thorsten-high 0.86 / 0.77; Staat/Stadt ≈ 1.0 for most
@@ -129,7 +134,7 @@ What the transcripts show (examples, not averages):
 ### Size (measured)
 
 All 1,658 strings rendered with Piper thorsten-high, silence trimmed,
-−18 LUFS (`build/tts_research/size_estimate/`): 21.3 min of speech.
+−18 LUFS (`tool/tts_research/size_estimate_sizes.json`): 21.3 min of speech.
 
 | Format | Full set, 1 voice |
 |---|---|
@@ -232,7 +237,7 @@ decision).
 
 ## Method
 
-- Test set (`build/tts_research/testset.json`, 42 items): letter names A,
+- Test set (`tool/tts_research/testset.json`, 42 items): letter names A,
   E, I, O, U, Ä, Ö, Ü, Eszett, Ypsilon; minimal-pair words Hütte/Hüte,
   Stadt/Staat, den/denn (content's long/short e pair; Beet/Bett is not in
   the content), schon/schön, Buch/Bücher; nouns der Tag, das Land, der
@@ -255,8 +260,10 @@ decision).
 
 ## Proposed tool files
 
-All in `build/tts_research/` (gitignored); the implementing session
-decides what to move to `tool/tts/`:
+Committed copy in `tool/tts_research/` (see its README; the working
+copy in `build/tts_research/` is gitignored and holds the ~19 GB of
+models and the audio renders). The implementing session decides what to
+move to `tool/tts/`:
 
 | File | Purpose |
 |---|---|

@@ -129,10 +129,32 @@ Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
    before → after data): from `docs/PERF_LOG.md` plus step 2.
 4. Then features: Lesson 2 (needs his PDFs) or the accusative (HANDOFF).
 
-**Pronunciation audio (2026-10-01):** Yavor finds every German voice on
-his phone unacceptable. Two prompts are ready: `docs/TTS_RESEARCH_PROMPT.md`
-(research only: produces `docs/TTS_RESEARCH.md`, `docs/TTS_DECISION.md`
-and a blind listening page) and `docs/TTS_IMPLEMENTATION_PROMPT.md` (run
-after he approves the decision). The reminder check passed on the phone
-(permission, delivery at 20:28, next day scheduled); the voice, microphone
-and TalkBack checks continue after the audio decision.
+**Pronunciation audio:** the research is done (section below); it waits
+for Yavor's listening ratings, then `docs/TTS_IMPLEMENTATION_PROMPT.md`.
+The reminder check passed on the phone (permission, delivery at 20:28,
+next day scheduled); the voice, microphone and TalkBack checks continue
+after the audio work.
+
+## Pronunciation audio research (2026-10-02, `docs/TTS_RESEARCH_PROMPT.md`)
+
+Yavor judged every German voice on his phone unacceptable (2026-10-01).
+Research only, no app code changed. Results: `docs/TTS_RESEARCH.md`,
+contract: `docs/TTS_DECISION.md`, kit: `tool/tts_research/`.
+
+| Task | Status |
+|---|---|
+| Exact list of what the app can speak (real curriculum + every generator, 64 seeds) | done – 1,658 German strings, 16,628 chars; 32 and 64 seeds identical |
+| Bug: English titles spoken by the German voice | found – 30 `GenderRule` / `SequenceSet` titles (word page, SequenceSet intro); fix with the audio work |
+| Prices, terms, licences (Google, Azure, Polly, ElevenLabs, OpenAI, Piper voices, M-AILABS, Qwen3, Chatterbox, Commons) | done – sources with dates in `docs/TTS_RESEARCH.md`; every cloud option fits a free tier |
+| Test set (42 items with reference IPA) | done – `tool/tts_research/testset.json` |
+| Local renders: 8 Piper voices, Chatterbox V3 ×2, Qwen3-TTS ×2, human letters | done |
+| Proxy scores (Whisper large-v3, wav2vec2 phones, vowel length, loudness) | done – Piper wrong on isolated words; generative models hallucinate on single letters, right on words and sentences |
+| Carrier-sentence fix for letters and minimal pairs (Qwen3) | done – minimal-pair words clean (WER 0.0), letters need human review |
+| Full-set size per format | done – 3.94 MB per voice at Opus 24 kbps (Piper pace; Qwen3 ≈ 5.5 MB) |
+| Playback package APK cost | done – just_audio +0.71 MB, flutter_soloud +4.00 MB, audioplayers +0.17 MB |
+| Human-recording coverage | done – 82 % of words, 0/30 letter names via Wikidata |
+| Blind listening page | done – `tool/tts_research/listen.html` (42 items × 8 options) |
+| Cloud renders (Google / Azure / Polly) | needs Yavor – script ready, keys only from his environment |
+| Listening ratings | needs Yavor |
+| Tap-to-sound latency on a device | todo – acceptance check of the implementation |
+| `docs/TTS_RESEARCH.md`, `docs/TTS_DECISION.md` | done – commit 753c4fe |

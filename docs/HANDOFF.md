@@ -15,6 +15,15 @@ and Phase 6's emulator checks are done; left are the hands-on phone
 checks (TTS voice, microphone, reminder, TalkBack), the per-screen
 benchmark on the phone and the final performance report.
 
+**Pronunciation audio (2026-10-02).** The research pass from
+`docs/TTS_RESEARCH_PROMPT.md` is done: `docs/TTS_RESEARCH.md` (evidence)
+and `docs/TTS_DECISION.md` (proposed contract: bundled Qwen3-TTS audio,
+just_audio, phone voice only for own cards). It waits for Yavor's blind
+listening ratings (`tool/tts_research/listen.html`); after he approves,
+run `docs/TTS_IMPLEMENTATION_PROMPT.md`. Scripts and scores are in
+`tool/tts_research/`; models (~19 GB) and renders stay in the gitignored
+`build/tts_research/`.
+
 ## Status
 
 All milestones M0–M7 are implemented and running on Yavor's Xiaomi
@@ -132,6 +141,8 @@ reinstall the normal app with `adb install -r`.
 1. **German voice:** Settings → System → Languages → Text-to-speech →
    Google Speech Services → install German (ideally several voices).
    Without one, Today shows a banner and the app still works silently.
+   (Yavor rejected every phone voice on 2026-10-01; bundled audio is
+   proposed in `docs/TTS_DECISION.md`.)
 2. **Microphone:** the first "Say it" asks for permission; for offline
    recognition install German in the Google app's offline speech settings.
    Refusing hides the speaking steps; nothing else changes.
@@ -198,9 +209,22 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
   wrapper in `router.dart`.
 - `flutter_tts` applies the Kotlin Gradle Plugin, which a future Flutter
   will reject; check for a plugin update before upgrading Flutter.
+- `GenderRule` and `SequenceSet` return their **English** title from
+  `spoken`, so the word page's speaker (and a SequenceSet intro) speaks
+  English with the German voice. Known bug, to fix with the audio work
+  (`docs/TTS_DECISION.md`).
+- `build/` is deleted by `flutter clean`. The audio research's working
+  copy (models, renders) lives in `build/tts_research/`; the committed
+  copy of its scripts and results is `tool/tts_research/`.
+- `tool/tts_research/enumerate/speakable_test.dart` is analysed by
+  `flutter analyze` (keep it lint-clean) but is not run by `flutter test`
+  (it is outside `test/`).
 
 ## Next steps (most valuable first)
 
+0. **Pronunciation audio:** Yavor rates `tool/tts_research/listen.html`
+   and answers the open questions in `docs/TTS_DECISION.md`; then a new
+   session runs `docs/TTS_IMPLEMENTATION_PROMPT.md`.
 1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
    changes are needed for nouns, verbs, phrases and guides).
 2. **The accusative** (den/einen). Recommendation, from the code as it

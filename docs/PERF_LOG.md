@@ -174,3 +174,18 @@ survived the run. Before the phone run its database was copied to
 | 2026-10-01 | 5804f64 | Mac | test | TTS engine calls when 3 study settings change | 3 → **0** | `listenWhen` on the four voice fields; a slider drag no longer calls the native engine on every step |
 | 2026-10-01 | 5804f64 | Mac | test (JIT) | Library search, one keystroke, 692 entries (300 own cards), 1-year data | 3.4–4.4 ms, UI stall ≤ 3.6 ms | **not worth it**: no debounce (it would add lag and code for a few ms) |
 | 2026-10-01 | 5804f64 | – | – | the two `Opacity` widgets | static dimming of unchosen options | **not worth it**: not animated, not in a list; phone raster 99th 3.1 ms |
+
+## Pronunciation audio research (2026-10-02)
+
+Research only; nothing in the app changed. Details in `docs/TTS_RESEARCH.md`.
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-02 | 753c4fe | Mac (M5 Pro) | – | Speakable German strings | 1,658 strings, 16,628 chars | all generators × facets × states × 64 seeds; 1.43 M exercises built in 93 s |
+| 2026-10-02 | 753c4fe | Mac | – | Full set, 1 voice, speech length | 21.3 min | Piper thorsten-high, untrimmed |
+| 2026-10-02 | 753c4fe | Mac | – | Full set, 1 voice, Ogg Opus 24 kbps | **3.94 MB** | trimmed, −18 LUFS; 16 kbps 2.81 MB, 32 kbps 5.07 MB, AAC 32k 6.85 MB, AAC 48k 9.32 MB, MP3 32k 5.40 MB |
+| 2026-10-02 | 753c4fe | Mac | release arm64, throwaway app | APK added by just_audio 0.10.6 | **+0.71 MB** | 15,487,490 → 16,194,058 B |
+| 2026-10-02 | 753c4fe | Mac | release arm64, throwaway app | APK added by flutter_soloud 5.1.5 | +4.00 MB | → 19,487,750 B |
+| 2026-10-02 | 753c4fe | Mac | release arm64, throwaway app | APK added by audioplayers 6.8.1 | +0.17 MB | → 15,652,583 B |
+| 2026-10-02 | 753c4fe | Mac (MPS) | – | Render time per clip | Piper 0.01–0.07 s, Qwen3 1.7B 1.6–2.1 s, Chatterbox V3 3.1–3.5 s | 42-item test set |
+| 2026-10-02 | 753c4fe | Mac | – | Expected APK with bundled audio | 22.5 → ≈ 29.2 MB (+6.7 MB) | Qwen3 voice ≈ 1.4 × Piper length; estimate, to be measured by the implementation |

@@ -1,6 +1,6 @@
 # German pronunciation audio: decision (2026-10-02)
 
-Status: **proposed, pending Yavor's listening ratings** (`build/tts_research/listen.html`).
+Status: **proposed, pending Yavor's listening ratings** (`tool/tts_research/listen.html`).
 Evidence: `docs/TTS_RESEARCH.md`. The implementing session follows this
 file literally; where it is silent, `docs/TTS_IMPLEMENTATION_PROMPT.md`.
 
@@ -21,7 +21,7 @@ Everything else in this file is engine-agnostic.
   clone" workflow), so the timbre stays the same across clips.
 - **First implementation step (not tested in the research):** design the
   four reference clips, clone-render the 42-item test set
-  (`build/tts_research/testset.json`) in each voice, and check that (a)
+  (`tool/tts_research/testset.json`) in each voice, and check that (a)
   each voice sounds like one person across clips and (b) the QA gate
   passes as well as the VoiceDesign renders did. If either fails, stop
   and ask Yavor (fallback: render with VoiceDesign + a fixed seed per
@@ -49,7 +49,7 @@ Everything else in this file is engine-agnostic.
   and table cells, letter names, sound-rule words, minimal pairs, phrases,
   chunks, pronouns, subject contexts, and "Guten Tag!".
 - The enumerator is the research one
-  (`build/tts_research/enumerate/speakable_test.dart`) moved to
+  (`tool/tts_research/enumerate/speakable_test.dart`) moved to
   `tool/tts/speakable_test.dart` plus a `tool/tts/enumerate.sh` that runs
   it and writes `tool/tts/speakable.json`. It must keep excluding
   `GenderRule` / `SequenceSet` titles (English).
@@ -277,7 +277,8 @@ drop to Opus 16 kbps (−30 %) or move audio to an install-time asset pack.
    "Correct"**, keep Qwen3. If not, or if you prefer: create a Google Cloud
    project with billing enabled (free tier covers it), set
    `GOOGLE_TTS_API_KEY` in your own terminal, run
-   `build/tts_research/venv_eval/bin/python build/tts_research/render_cloud.py`,
+   `build/tts_research/venv_eval/bin/python build/tts_research/render_cloud.py`
+   (set up as in `tool/tts_research/README.md`),
    re-run `make_listen.py` with the `google-chirp3hd-*` folders added, and
    rate again; the higher "Correct" score wins, ties go to Qwen3 (no
    account).

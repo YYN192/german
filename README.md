@@ -33,6 +33,7 @@ release build does not even request the `INTERNET` permission.
 - [Architecture](#architecture)
 - [Testing](#testing)
 - [Performance](#performance)
+- [Pronunciation audio](#pronunciation-audio)
 - [Release builds](#release-builds)
 - [Privacy and permissions](#privacy-and-permissions)
 - [Adding content](#adding-content)
@@ -58,6 +59,9 @@ release build does not even request the `INTERNET` permission.
 
 Everything works without a German text-to-speech voice. Listening
 exercises simply step aside, and a banner explains how to install one.
+Today the app speaks with the phone's own German voice; bundled,
+pre-rendered pronunciation audio is researched and proposed (see
+[Pronunciation audio](#pronunciation-audio)).
 
 ## How learning works
 
@@ -234,6 +238,7 @@ the address the phone actually announces.
 ├── integration_test/           # on-device smoke test and frame benchmark
 ├── test_driver/                # driver for the frame benchmark
 ├── tool/                       # icon generator, benchmark runners
+│   └── tts_research/           # pronunciation-audio research kit + listening page
 ├── docs/                       # brief, decisions, research, handoff, perf log
 ├── android/                    # the shipping platform
 └── ios/ macos/                 # Flutter scaffolding only, not supported
@@ -294,7 +299,8 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Testing
 
-**About 380 tests** in these layers:
+**About 400 tests** (399 pass, 2 benchmarks are skipped unless asked for)
+in these layers:
 
 | Kind | Where | Examples |
 |---|---|---|
@@ -338,15 +344,50 @@ flutter build apk --release --target-platform android-arm64
 python3 tool/perf_startup.py DEVICE_ID
 ```
 
-Current state:
+Current state (the optimisation pass is complete, see
+[`docs/WORKPLAN.md`](docs/WORKPLAN.md)):
 - **Frames** on a Xiaomi at 120 Hz with a year of data: 98.4% of frames
   within the 8.3 ms budget, none over 16.7 ms; drawing (raster) 3 ms at
   the 99th percentile.
 - **Cold start**: about 1.3 s on the Pixel 9 emulator and about 0.35–0.5 s
   on a Xiaomi (Android 17), against a 1.5 s budget.
-- **Slowest data paths**: the Progress screen after a year of use, and
-  all tabs reloading together after a session. Both are next on the
-  list (see [`docs/WORKPLAN.md`](docs/WORKPLAN.md)).
+- **Data paths at a year of use**: the Progress screen's UI stall went
+  from 17.7 to 6.5 ms and Today's from 7.9 to 6.2 ms (SQL aggregates);
+  after a session only the visible tab reloads (4 reloads → 1).
+- **Size**: release APK 24.67 → 22.47 MB (obfuscation, font subsetting).
+- **Left**: a per-screen tap-to-content benchmark on the phone and a
+  final report with graphs.
+
+## Pronunciation audio
+
+The phone's German voices were judged unacceptable for teaching
+pronunciation, so a research pass (2026-10-02) measured the
+alternatives. Full report: [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md);
+implementation contract: [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md).
+
+- **What the app says:** 1,658 distinct German strings (16,628
+  characters), counted by running every exercise generator over the real
+  curriculum, not by grepping JSON.
+- **Proposal:** pre-render all of them on the Mac with **Qwen3-TTS**
+  (Apache-2.0, free, no account or key), bundle them as Ogg Opus 24 kbps
+  played with `just_audio` (about +6.7 MB), four voices for minimal pairs
+  and letters, slow speech as 0.8× pitch-preserving playback, and keep the
+  phone's voice only for your own cards. Nothing changes about offline:
+  audio ships in the APK, the release build still has no `INTERNET`.
+- **Why not the others:** Piper mispronounces isolated words (Hütte,
+  Hüte, Bücher, "sprichst"); generative models (Qwen3, Chatterbox)
+  hallucinate on single letters, which a carrier sentence plus a one-time
+  human review of the 76 letters and minimal-pair words solves. Google
+  Chirp 3 HD is the drop-in alternative if it sounds better (free tier,
+  needs a Google Cloud account).
+- **Status:** waiting for the blind listening test,
+  [`tool/tts_research/listen.html`](tool/tts_research/listen.html) (open
+  it in a browser, rate, paste the summary back). Then
+  [`docs/TTS_IMPLEMENTATION_PROMPT.md`](docs/TTS_IMPLEMENTATION_PROMPT.md)
+  implements it.
+- **Bug found on the way:** the word page of a gender rule or a sequence
+  (days of the week …) speaks its English title with the German voice;
+  the fix is part of the audio work.
 
 ## Release builds
 
@@ -399,7 +440,7 @@ and item when something is wrong.
 | DI and routing | `get_it`, `go_router` |
 | Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |
 | Scheduling | `fsrs` 2.x behind a `SpacedRepetitionScheduler` interface |
-| Speech | `flutter_tts` (on-device voices), `speech_to_text` |
+| Speech | `flutter_tts` (on-device voices), `speech_to_text`; bundled pre-rendered audio proposed (Qwen3-TTS + `just_audio`) |
 | Other | `flutter_local_notifications` + `timezone`, `share_plus`, `file_picker`, `fl_chart` |
 | Tests | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
 | CI | GitHub Actions: format, analyze, test on every push to `main` and every pull request |
@@ -413,26 +454,36 @@ and item when something is wrong.
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
 | [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson |
 | [`docs/PERF_LOG.md`](docs/PERF_LOG.md) | Every performance measurement |
-| [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | The current optimisation pass, task by task |
+| [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | The optimisation pass and the audio research, task by task |
+| [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md) | Pronunciation-audio research: options, measurements, costs, licences, sources |
+| [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md) | The proposed audio implementation contract (pending the listening test) |
+| [`docs/TTS_RESEARCH_PROMPT.md`](docs/TTS_RESEARCH_PROMPT.md), [`docs/TTS_IMPLEMENTATION_PROMPT.md`](docs/TTS_IMPLEMENTATION_PROMPT.md) | The prompts for the audio research and its implementation |
+| [`tool/tts_research/README.md`](tool/tts_research/README.md) | The research scripts, test set, scores and the blind listening page |
 | [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief |
 | [`docs/OPUS_PROMPT.md`](docs/OPUS_PROMPT.md) | The prompt for the optimise-and-finish pass |
 
 ## Roadmap
 
-1. **Performance at scale:** make the Progress screen and the
-   after-session reload cheap after a year of data (SQL aggregates, an
-   index on `review_logs.item_id`, reloading only the visible tab).
-2. **Release key:** create it and move the phone over (one backup and
-   import; see HANDOFF).
-3. **Lesson 2** as JSON, once the next handouts are available.
-4. **The accusative** (den/einen) as a new facet; the error bank (E16)
+1. **Pronunciation audio:** rate the listening page, approve
+   `docs/TTS_DECISION.md`, then implement it with
+   `docs/TTS_IMPLEMENTATION_PROMPT.md`.
+2. **Phone checks by hand:** microphone and offline recognition,
+   TalkBack through a session (the reminder check passed).
+3. **Per-screen benchmark on the phone** and the final performance report
+   with graphs.
+4. **Lesson 2** as JSON, once the next handouts are available.
+5. **The accusative** (den/einen) as a new facet; the error bank (E16)
    fits it.
-5. **Perfekt** (haben/sein + Partizip II); principal parts are already in
+6. **Perfekt** (haben/sein + Partizip II); principal parts are already in
    the verb data.
+
+Done since the first README: the performance pass at scale (above) and
+the release signing key (the phone runs the release-key build).
 
 ## Licences
 
 The code is private and all rights are reserved. The bundled fonts, Noto
 Sans and Fraunces, are under the SIL Open Font License 1.1
 ([`assets/fonts/`](assets/fonts/)) and appear in the app under About →
-Licences.
+Licences. The proposed audio would add a credit line for Qwen3-TTS
+(Apache-2.0); see [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md#licences-and-attribution).
