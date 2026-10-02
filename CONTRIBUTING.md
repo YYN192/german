@@ -132,7 +132,7 @@ release notes.
 | **Security** | push to main, PRs, Mondays | gitleaks over the whole history; OSV-Scanner on `pubspec.lock` |
 | **Claude review** | every non-draft PR | inline review against the project rules, one verdict comment |
 | **Claude** | `@claude` in an issue or PR (owner only) | answers, or implements on a branch and opens a PR |
-| **Commit rating** | every push to main | scores the pushed commits (correctness, tests, architecture, constraints, docs, message) as a commit comment; a real defect becomes an issue |
+| **Commit rating** | after CI on every push to main | scores the pushed commits (correctness, tests, architecture, constraints, docs, message) as a commit comment; a real defect becomes an issue |
 | **Dependabot auto-merge** | after CI on a Dependabot PR | squash-merges the weekly *patch* group when every check is green |
 | **Labels** | `.github/labels.yml` changes | makes the repo's labels match the file |
 | **Release** | a `v*` tag | GitHub release with notes grouped by area |

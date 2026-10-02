@@ -3,10 +3,16 @@
 # a scored review as a commit comment on the newest commit and in the job
 # summary; a real defect also becomes an issue labelled `from:commit-review`.
 # Uses the secret CLAUDE_CODE_OAUTH_TOKEN; without it the job is a no-op.
+#
+# Runs after CI on main (claude-code-action does not accept `push` events).
+# workflow_run is safe here: it only fires for pushes to main, so the code
+# checked out is main itself, never a pull request's.
 name: Commit rating
 
-on:
-  push:
+on: # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
 
 permissions:
@@ -18,12 +24,16 @@ concurrency:
 
 jobs:
   rate:
-    if: github.actor != 'dependabot[bot]' && !contains(github.event.head_commit.message, '[skip rating]')
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.actor.login != 'dependabot[bot]' &&
+      !contains(github.event.workflow_run.head_commit.message, '[skip rating]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write # commit comments
       issues: write
+      actions: read # to find the previous run on main
     steps:
       - name: Token available?
         id: token
@@ -33,16 +43,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.token.outputs.present == 'true'
         with:
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Commits since the previous rated push
+        id: range
+        if: steps.token.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+        run: |
+          prev="$(gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&event=push&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id < $RUN_ID)][0].head_sha // empty")"
+          if [ -z "$prev" ] || ! git merge-base --is-ancestor "$prev" "$HEAD_SHA"; then
+            prev="$(git rev-parse "$HEAD_SHA~1")"
+          fi
+          echo "base=$prev" >> "$GITHUB_OUTPUT"
       - uses: anthropics/claude-code-action@97c53473391bff1901034d4b454b5bac7ab7a029 # v1
         if: steps.token.outputs.present == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Rate the commits pushed to main in ${{ github.repository }}: range ${{ github.event.before }}..${{ github.event.after }}
-            (if the first SHA is all zeros, rate only ${{ github.event.after }}). Use `git log` and `git show` to read them.
+            Rate the commits pushed to main in ${{ github.repository }}: range ${{ steps.range.outputs.base }}..${{ github.event.workflow_run.head_sha }}. Use `git log` and `git show` to read them.
             Project rules: CONTRIBUTING.md, docs/HANDOFF.md (gotchas), docs/DECISIONS.md.
 
             Score each criterion 1-5 with one line of evidence:
@@ -54,8 +80,8 @@ jobs:
             6. Commit message ("Area: what and why", body explains why)
             Then an overall score (1-10) and at most 3 concrete follow-ups.
 
-            Post the result as ONE commit comment on ${{ github.event.after }}:
-              gh api repos/${{ github.repository }}/commits/${{ github.event.after }}/comments -F body=@rating.md
+            Post the result as ONE commit comment on ${{ github.event.workflow_run.head_sha }}:
+              gh api repos/${{ github.repository }}/commits/${{ github.event.workflow_run.head_sha }}/comments -F body=@rating.md
             (write rating.md first). If you find a real defect (not a style point), also open
             ONE issue: gh issue create --label "type:bug,from:commit-review" with the commit SHA,
             the file and line, and how to reproduce. Never open an issue for style.
