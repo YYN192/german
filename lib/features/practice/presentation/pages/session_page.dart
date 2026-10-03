@@ -53,7 +53,10 @@ class _SessionViewState extends State<SessionView> {
     _shownKey = s.entryKey;
     _sinceShown.reset();
     _audioEnd = null;
-    final audio = s.exercise?.promptAudio ?? s.intro?.spoken;
+    final intro = s.intro;
+    final audio =
+        s.exercise?.promptAudio ??
+        (intro != null && intro.hasGermanSpeech ? intro.spoken : null);
     if (audio != null && _autoPlay) {
       _audioPlaying = true;
       unawaited(

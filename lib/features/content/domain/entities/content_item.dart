@@ -26,6 +26,10 @@ sealed class ContentItem extends Equatable {
   /// Text handed to TTS (letters speak their name, nouns their article).
   String get spoken => display;
 
+  /// False when [spoken] is not German (gender rules and sequences show
+  /// their English title), so nothing may speak it with a German voice.
+  bool get hasGermanSpeech => true;
+
   /// True for items that exist only to test transfer (never scheduled).
   bool get isTransferOnly => false;
 
@@ -355,6 +359,9 @@ final class GenderRule extends ContentItem {
   @override
   String get display => english;
 
+  @override
+  bool get hasGermanSpeech => false;
+
   /// The suffix of [lemma] this rule is about, if any (longest match).
   String? suffixOf(String lemma) {
     final lower = lemma.toLowerCase();
@@ -424,6 +431,9 @@ final class SequenceSet extends ContentItem {
 
   @override
   String get display => english;
+
+  @override
+  bool get hasGermanSpeech => false;
 }
 
 final class PronounItem extends ContentItem {

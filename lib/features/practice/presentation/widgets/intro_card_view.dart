@@ -83,7 +83,7 @@ class _IntroCardViewState extends State<IntroCardView> {
             gender: noun?.gender,
             pluralOnly: noun?.isPluralOnly ?? false,
             showBadge: noun != null,
-            speak: fb.speak ?? item.spoken,
+            speak: fb.speak ?? (item.hasGermanSpeech ? item.spoken : null),
           ),
           const SizedBox(height: StufeTokens.md),
           if (item is Letter)

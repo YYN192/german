@@ -136,8 +136,10 @@ class _Header extends StatelessWidget {
               textAlign: TextAlign.center,
               style: tt.displaySmall,
             ),
-            SpeakerButton(item.spoken),
-            SpeakerButton(item.spoken, slow: true, label: 'Play slowly'),
+            if (item.hasGermanSpeech) ...[
+              SpeakerButton(item.spoken),
+              SpeakerButton(item.spoken, slow: true, label: 'Play slowly'),
+            ],
           ],
         ),
         const SizedBox(height: StufeTokens.xs),
