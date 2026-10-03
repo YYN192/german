@@ -1,0 +1,5013 @@
+{
+ "version": 1,
+ "engine": "qwen3-tts-12hz-1.7b",
+ "format": "ogg-opus-24k-mono",
+ "voices": [
+  {
+   "id": "de-m1",
+   "name": "Jonas",
+   "gender": "male",
+   "primary": true
+  },
+  {
+   "id": "de-f1",
+   "name": "Lena",
+   "gender": "female",
+   "primary": false
+  }
+ ],
+ "clips": {
+  "A": {
+   "de-m1": "de-m1/85776cfdca59b81f.ogg",
+   "de-f1": "de-f1/62ffb7e9d2afe8c1.ogg"
+  },
+  "Abend": {
+   "de-m1": "de-m1/58a836eaabfc595e.ogg"
+  },
+  "Acht": {
+   "de-m1": "de-m1/a9df3abd8d7f376c.ogg"
+  },
+  "Adresse": {
+   "de-m1": "de-m1/5916f1a72695bc1c.ogg"
+  },
+  "Alphabet": {
+   "de-m1": "de-m1/85b42418165a47db.ogg"
+  },
+  "Am Abend liest er ein Buch.": {
+   "de-m1": "de-m1/cb2e09ed59e59ed6.ogg"
+  },
+  "Ameise": {
+   "de-m1": "de-m1/3c644dacdee8a03c.ogg"
+  },
+  "An der Wand hängt ein schönes Bild.": {
+   "de-m1": "de-m1/66ccb5c7bb7fd673.ogg"
+  },
+  "Anna": {
+   "de-m1": "de-m1/0bb0f5eef6338dbd.ogg"
+  },
+  "Apfel": {
+   "de-m1": "de-m1/a66f1e10463d258f.ogg"
+  },
+  "Aprikose": {
+   "de-m1": "de-m1/347bd800751b506f.ogg"
+  },
+  "April": {
+   "de-m1": "de-m1/bd7519e2673c4f97.ogg"
+  },
+  "Arzt": {
+   "de-m1": "de-m1/4e8fb4b26eb77548.ogg"
+  },
+  "Auch gut!": {
+   "de-m1": "de-m1/5c6c0242cdeda3d0.ogg"
+  },
+  "Auf Wiedersehen!": {
+   "de-m1": "de-m1/3d524b2de2ca1734.ogg"
+  },
+  "Auf der Wiese läuft eine weiße Gans.": {
+   "de-m1": "de-m1/7467506716e69d36.ogg"
+  },
+  "August": {
+   "de-m1": "de-m1/df490153349b3da0.ogg"
+  },
+  "Auto": {
+   "de-m1": "de-m1/88d898ff96edbaed.ogg"
+  },
+  "Baby": {
+   "de-m1": "de-m1/c8d03751eea903b7.ogg"
+  },
+  "Banane": {
+   "de-m1": "de-m1/8d218677fe23522c.ogg"
+  },
+  "Bau": {
+   "de-m1": "de-m1/86ef263aeb03bf01.ogg"
+  },
+  "Baum": {
+   "de-m1": "de-m1/061884fed4806175.ogg"
+  },
+  "Be": {
+   "de-m1": "de-m1/8bac6dc0fd708827.ogg",
+   "de-f1": "de-f1/69cfbb2fe4b509e2.ogg"
+  },
+  "Beine": {
+   "de-m1": "de-m1/0eb8d2728f03f4f0.ogg",
+   "de-f1": "de-f1/2fa2ffe886d9060f.ogg"
+  },
+  "Biene": {
+   "de-m1": "de-m1/dd2b8c6e8da55761.ogg",
+   "de-f1": "de-f1/4d5957fe3772226b.ogg"
+  },
+  "Biene / Beine": {
+   "de-m1": "de-m1/06722a92f0cec00f.ogg"
+  },
+  "Bier": {
+   "de-m1": "de-m1/de8ee99f0a2375a8.ogg"
+  },
+  "Bild": {
+   "de-m1": "de-m1/8a44bf32cda8d346.ogg"
+  },
+  "Biologe": {
+   "de-m1": "de-m1/360a457553168910.ogg"
+  },
+  "Birne": {
+   "de-m1": "de-m1/e7cbd04f75bedbba.ogg"
+  },
+  "Blei": {
+   "de-m1": "de-m1/6b97c7d7b63267c9.ogg"
+  },
+  "Boot": {
+   "de-m1": "de-m1/dae3d1a650487a7f.ogg"
+  },
+  "Brise": {
+   "de-m1": "de-m1/417e69c21fedfede.ogg"
+  },
+  "Bruder": {
+   "de-m1": "de-m1/3c152ed1cc29d9be.ogg",
+   "de-f1": "de-f1/bb8b5d7351260d7c.ogg"
+  },
+  "Bruder / Brüder": {
+   "de-m1": "de-m1/75a334bbe5881c96.ogg"
+  },
+  "Brüder": {
+   "de-m1": "de-m1/97fc3d6efbb35f0d.ogg",
+   "de-f1": "de-f1/a2f290f37b0c27fb.ogg"
+  },
+  "Buch": {
+   "de-m1": "de-m1/7998aff58128d521.ogg",
+   "de-f1": "de-f1/27dec72e67bfb438.ogg"
+  },
+  "Buch / Bücher": {
+   "de-m1": "de-m1/a9011d86831fdea3.ogg"
+  },
+  "Buchstabe": {
+   "de-m1": "de-m1/b55fa125c5f0d22d.ogg"
+  },
+  "Butter": {
+   "de-m1": "de-m1/d8d92cc125e3f0d0.ogg"
+  },
+  "Bäckerei": {
+   "de-m1": "de-m1/4fcfdce4f6580bac.ogg"
+  },
+  "Bücher": {
+   "de-m1": "de-m1/6a400c4eef809a55.ogg",
+   "de-f1": "de-f1/4c9d486ec58ceb5a.ogg"
+  },
+  "Bücherei": {
+   "de-m1": "de-m1/1d203cf66d8ef8d5.ogg"
+  },
+  "Büchlein": {
+   "de-m1": "de-m1/13b33968376df8d8.ogg"
+  },
+  "Ce": {
+   "de-m1": "de-m1/1586a82b1f969442.ogg",
+   "de-f1": "de-f1/20bfaa1a071d0dd7.ogg"
+  },
+  "Computer": {
+   "de-m1": "de-m1/0af5a28525707a4d.ogg"
+  },
+  "Dach": {
+   "de-m1": "de-m1/4b50cfe0109abb66.ogg"
+  },
+  "Dankbarkeit": {
+   "de-m1": "de-m1/72edd73f4f463e8b.ogg"
+  },
+  "Das Bier ist kalt.": {
+   "de-m1": "de-m1/dea3f3daa1fa70dd.ogg"
+  },
+  "Das Buch ist gut.": {
+   "de-m1": "de-m1/f6e7bc03261618fb.ogg"
+  },
+  "Das Haus ist schön.": {
+   "de-m1": "de-m1/adac6885a64b54a3.ogg"
+  },
+  "Das Kind hilft.": {
+   "de-m1": "de-m1/4da345bdac91786f.ogg"
+  },
+  "Das Kind schläft.": {
+   "de-m1": "de-m1/21496b958c59d821.ogg"
+  },
+  "Das Kind spielt Musik auf dem Xylophon.": {
+   "de-m1": "de-m1/0e7b791c6c73b39a.ogg"
+  },
+  "Das Kind spielt.": {
+   "de-m1": "de-m1/e7a8ba5f62d1d99d.ogg"
+  },
+  "Das Obst ist frisch.": {
+   "de-m1": "de-m1/23e87204d4c32b82.ogg"
+  },
+  "Das Obst ist sehr lecker.": {
+   "de-m1": "de-m1/897434242b695927.ogg"
+  },
+  "Das Pferd läuft schnell.": {
+   "de-m1": "de-m1/80d3544100728559.ogg"
+  },
+  "Das braune Pferd läuft schnell über das Feld.": {
+   "de-m1": "de-m1/0ce5b7d026cfcb0a.ogg"
+  },
+  "Das gefällt mir.": {
+   "de-m1": "de-m1/bb983cb89d850cbd.ogg"
+  },
+  "Das kleine Kind spielt im Park.": {
+   "de-m1": "de-m1/894cac0f628e7386.ogg"
+  },
+  "Das Öl ist sehr heiß.": {
+   "de-m1": "de-m1/a4f4411c5060cae4.ogg"
+  },
+  "De": {
+   "de-m1": "de-m1/e4cf668854965f49.ogg",
+   "de-f1": "de-f1/43b8300af088c0fb.ogg"
+  },
+  "Demonstrant": {
+   "de-m1": "de-m1/e2796a41a378aa40.ogg"
+  },
+  "Der Computer ist neu.": {
+   "de-m1": "de-m1/81042d83bce0b329.ogg"
+  },
+  "Der Elefant ist groß.": {
+   "de-m1": "de-m1/e300429451713c0b.ogg"
+  },
+  "Der Elefant ist sehr groß und grau.": {
+   "de-m1": "de-m1/2a859a7a718c1cc7.ogg"
+  },
+  "Der Elefant ist sehr groß.": {
+   "de-m1": "de-m1/e9d5511a6a83d180.ogg"
+  },
+  "Der Fisch schwimmt im klaren Wasser.": {
+   "de-m1": "de-m1/10c8649a68c652ae.ogg"
+  },
+  "Der Gast spricht kein Deutsch.": {
+   "de-m1": "de-m1/bed7669f2c5c8fd8.ogg"
+  },
+  "Der König ist alt.": {
+   "de-m1": "de-m1/41950f340d201a54.ogg"
+  },
+  "Der Mond scheint.": {
+   "de-m1": "de-m1/4cf91eca0bffc63a.ogg"
+  },
+  "Der Skorpion lebt in heißen Wüsten.": {
+   "de-m1": "de-m1/e4c2a245be3b5935.ogg"
+  },
+  "Der Tee ist heiß.": {
+   "de-m1": "de-m1/7028a14e82a2f1ee.ogg"
+  },
+  "Der Tiger hat schwarze Streifen im Fell.": {
+   "de-m1": "de-m1/87c50e224b30bb4c.ogg"
+  },
+  "Der Vogel singt ein Lied.": {
+   "de-m1": "de-m1/57dabe1339849876.ogg"
+  },
+  "Der Vogel singt.": {
+   "de-m1": "de-m1/46bf9f7fa97233ba.ogg"
+  },
+  "Der Vogel sitzt auf dem roten Dach.": {
+   "de-m1": "de-m1/9f9a597d5332a16c.ogg"
+  },
+  "Der Yeti ist eine legendäre Gestalt im Schnee.": {
+   "de-m1": "de-m1/ece3cfd1b0264468.ogg"
+  },
+  "Der Zoo in Sofia ist sehr schön.": {
+   "de-m1": "de-m1/4487ec13766d6dd7.ogg"
+  },
+  "Dezember": {
+   "de-m1": "de-m1/d2c2a5952714c659.ogg"
+  },
+  "Diamant": {
+   "de-m1": "de-m1/3a71497b86ac6d27.ogg"
+  },
+  "Die Eltern sind sehr nett.": {
+   "de-m1": "de-m1/bdbe9ff8b4d95867.ogg"
+  },
+  "Die Ferien in Bulgarien sind kurz.": {
+   "de-m1": "de-m1/332ea281e0a86b65.ogg"
+  },
+  "Die Ferien sind kurz.": {
+   "de-m1": "de-m1/4207edbb008dfec6.ogg"
+  },
+  "Die Freiheit ist schön.": {
+   "de-m1": "de-m1/c9e3a2ccf05e349b.ogg"
+  },
+  "Die Hexe fliegt auf einem Besen.": {
+   "de-m1": "de-m1/7cdc46b9bcb5f38a.ogg"
+  },
+  "Die Katze schläft.": {
+   "de-m1": "de-m1/bad6e395595f46c3.ogg"
+  },
+  "Die Königin lächelt.": {
+   "de-m1": "de-m1/e3abfd331d6cd4a0.ogg"
+  },
+  "Die Königin winkt den Menschen freundlich zu.": {
+   "de-m1": "de-m1/ee67f0ed9f113f25.ogg"
+  },
+  "Die Lampe auf dem Schreibtisch leuchtet hell.": {
+   "de-m1": "de-m1/939e700b1967daaf.ogg"
+  },
+  "Die Lampe leuchtet.": {
+   "de-m1": "de-m1/ee6f5430ad8bfab9.ogg"
+  },
+  "Die Mutter brät Fisch.": {
+   "de-m1": "de-m1/76e8b2e0d43fcba4.ogg"
+  },
+  "Die Suppe ist heiß.": {
+   "de-m1": "de-m1/5ebdda5cc2eab3ac.ogg"
+  },
+  "Die Uhr ist kaputt.": {
+   "de-m1": "de-m1/93e63c80cf5c903a.ogg"
+  },
+  "Die Woche hat sieben Tage.": {
+   "de-m1": "de-m1/cbda03f5e51d45e7.ogg"
+  },
+  "Die weiße Ziege frisst frisches Gras.": {
+   "de-m1": "de-m1/d49c3d0f0bfdb252.ogg"
+  },
+  "Die Übung ist einfach.": {
+   "de-m1": "de-m1/edc98d87837f6043.ogg"
+  },
+  "Dienstag": {
+   "de-m1": "de-m1/eec84391871e9404.ogg"
+  },
+  "Diese Grammatikübung ist sehr einfach.": {
+   "de-m1": "de-m1/9bf7bdbfd940fd30.ogg"
+  },
+  "Donnerstag": {
+   "de-m1": "de-m1/23ff19685d9cc6e9.ogg"
+  },
+  "Drei": {
+   "de-m1": "de-m1/effc8db1d9e0a038.ogg"
+  },
+  "Du bist sehr nett.": {
+   "de-m1": "de-m1/e8bd611aa462f419.ogg"
+  },
+  "Du bäckst Kuchen.": {
+   "de-m1": "de-m1/98926a11d3f1bd94.ogg"
+  },
+  "Du fährst sehr schnell.": {
+   "de-m1": "de-m1/44400cc862bc1347.ogg"
+  },
+  "Du heißt Anna.": {
+   "de-m1": "de-m1/47184a185b91284a.ogg"
+  },
+  "Du isst Obst.": {
+   "de-m1": "de-m1/5f2e6f6efc87d67f.ogg"
+  },
+  "Du liest ein Buch.": {
+   "de-m1": "de-m1/f2c412902894989a.ogg"
+  },
+  "Du läufst schnell.": {
+   "de-m1": "de-m1/09cf81fb8bf2e348.ogg"
+  },
+  "Du nimmst das Buch.": {
+   "de-m1": "de-m1/5753ebb5f2da7df6.ogg"
+  },
+  "Du reist nach Berlin.": {
+   "de-m1": "de-m1/ebee64e2aa9006e7.ogg"
+  },
+  "Du tanzt sehr gut.": {
+   "de-m1": "de-m1/d46bf2b87e5adf00.ogg"
+  },
+  "Du vergisst die Adresse.": {
+   "de-m1": "de-m1/a209352e24c90bc3.ogg"
+  },
+  "Du wohnst in Sofia.": {
+   "de-m1": "de-m1/b244c702cde04307.ogg"
+  },
+  "Du zeichnest ein Quadrat.": {
+   "de-m1": "de-m1/be8d8a86aa330728.ogg"
+  },
+  "Duett": {
+   "de-m1": "de-m1/75c4833c11c5b813.ogg"
+  },
+  "E": {
+   "de-m1": "de-m1/fcf194a2e5e50a76.ogg",
+   "de-f1": "de-f1/1a7360dec21b9e85.ogg"
+  },
+  "Eber": {
+   "de-m1": "de-m1/cb480e28640cf445.ogg"
+  },
+  "Eff": {
+   "de-m1": "de-m1/dc4bd44ba5325a06.ogg",
+   "de-f1": "de-f1/fe6a7653af2a559c.ogg"
+  },
+  "Ehepaar": {
+   "de-m1": "de-m1/02e1880c828a1fdb.ogg"
+  },
+  "Ei": {
+   "de-m1": "de-m1/948f1f687bebea63.ogg"
+  },
+  "Eiche": {
+   "de-m1": "de-m1/71183e29d504f851.ogg"
+  },
+  "Eigentum": {
+   "de-m1": "de-m1/219bfb2e33eb1768.ogg"
+  },
+  "Ein kleiner Vogel singt ein schönes Lied.": {
+   "de-m1": "de-m1/c0869bef077224be.ogg"
+  },
+  "Eine kleine Ameise läuft auf dem Tisch.": {
+   "de-m1": "de-m1/53884def453a99b7.ogg"
+  },
+  "Eins": {
+   "de-m1": "de-m1/0119321cc7ba3493.ogg"
+  },
+  "Eisen": {
+   "de-m1": "de-m1/67eb5aaa409736ba.ogg"
+  },
+  "El": {
+   "de-m1": "de-m1/1da770eabc1f5eb9.ogg",
+   "de-f1": "de-f1/6a94053bb25b780d.ogg"
+  },
+  "Elefant": {
+   "de-m1": "de-m1/0c7684fe9fd7c7ef.ogg"
+  },
+  "Elf": {
+   "de-m1": "de-m1/1be55c58d9f94e9b.ogg"
+  },
+  "Eltern": {
+   "de-m1": "de-m1/0fd6fc09313a0ee8.ogg"
+  },
+  "Em": {
+   "de-m1": "de-m1/efd93a2a474d324d.ogg",
+   "de-f1": "de-f1/66b1617b867f1c2f.ogg"
+  },
+  "En": {
+   "de-m1": "de-m1/12f730fdf7312756.ogg",
+   "de-f1": "de-f1/a34380780bbd7262.ogg"
+  },
+  "Ente": {
+   "de-m1": "de-m1/34bc800ad5a6f2e5.ogg"
+  },
+  "Er": {
+   "de-m1": "de-m1/95e7905f7b9304e7.ogg",
+   "de-f1": "de-f1/bfffac098f53c8fa.ogg"
+  },
+  "Er fährt nach Berlin.": {
+   "de-m1": "de-m1/8287b465b4ccca65.ogg"
+  },
+  "Er ist groß.": {
+   "de-m1": "de-m1/d91421286f89adf0.ogg"
+  },
+  "Er ist heiß.": {
+   "de-m1": "de-m1/03bcbd29f04e7ecd.ogg"
+  },
+  "Er ist neu.": {
+   "de-m1": "de-m1/0dfb8cfc08a12323.ogg"
+  },
+  "Er kommt aus der Schweiz.": {
+   "de-m1": "de-m1/34133e89b8092715.ogg"
+  },
+  "Er liest ein Buch.": {
+   "de-m1": "de-m1/674f31b949f571b9.ogg"
+  },
+  "Er läuft schnell.": {
+   "de-m1": "de-m1/60f9c9477812f56f.ogg"
+  },
+  "Er nimmt das Buch.": {
+   "de-m1": "de-m1/841487d0076b76e9.ogg"
+  },
+  "Er reist nach Berlin.": {
+   "de-m1": "de-m1/8c022460f8a1a616.ogg"
+  },
+  "Er scheint.": {
+   "de-m1": "de-m1/af5d89492b6f367a.ogg"
+  },
+  "Er schläft lange.": {
+   "de-m1": "de-m1/f6878b63ca874e13.ogg"
+  },
+  "Er singt.": {
+   "de-m1": "de-m1/6061c164558397ec.ogg"
+  },
+  "Er spricht Deutsch.": {
+   "de-m1": "de-m1/288522850e44833a.ogg"
+  },
+  "Er tanzt gut.": {
+   "de-m1": "de-m1/c543855e7f3b5433.ogg"
+  },
+  "Er weiß es.": {
+   "de-m1": "de-m1/912c29eaf2ae185c.ogg"
+  },
+  "Er wohnt in Berlin.": {
+   "de-m1": "de-m1/3dce59f313703c34.ogg"
+  },
+  "Erdbeere": {
+   "de-m1": "de-m1/b5836900b50a14c0.ogg"
+  },
+  "Ereignis": {
+   "de-m1": "de-m1/e987dc695ca315a3.ogg"
+  },
+  "Es": {
+   "de-m1": "de-m1/6e069aedd81c76eb.ogg",
+   "de-f1": "de-f1/cb823a89f2c0c463.ogg"
+  },
+  "Es gab viel Ärger wegen der Verspätung.": {
+   "de-m1": "de-m1/6b7d6e64b0b4bd47.ogg"
+  },
+  "Es geht.": {
+   "de-m1": "de-m1/23e6bd4fd258384f.ogg"
+  },
+  "Es gibt Suppe.": {
+   "de-m1": "de-m1/ee1d69b663fd368a.ogg"
+  },
+  "Es ist gut.": {
+   "de-m1": "de-m1/7088b9ea39276e3f.ogg"
+  },
+  "Es ist kalt, ich ziehe meine warme Jacke an.": {
+   "de-m1": "de-m1/ffb19fda3ef66fc6.ogg"
+  },
+  "Es ist schön.": {
+   "de-m1": "de-m1/6c4e266d9649f51a.ogg"
+  },
+  "Es klingelt.": {
+   "de-m1": "de-m1/c16f19bd57bb7b8d.ogg"
+  },
+  "Es läuft schnell.": {
+   "de-m1": "de-m1/c039341a5f7b25b5.ogg"
+  },
+  "Es spielt.": {
+   "de-m1": "de-m1/c6902a41598a8147.ogg"
+  },
+  "Essen": {
+   "de-m1": "de-m1/bf00d548893147e1.ogg"
+  },
+  "Eszett": {
+   "de-m1": "de-m1/1390701ad1475222.ogg",
+   "de-f1": "de-f1/17298fc4e14d739e.ogg"
+  },
+  "Ewigkeit": {
+   "de-m1": "de-m1/5ad5e756210bb6a0.ogg"
+  },
+  "Februar": {
+   "de-m1": "de-m1/d3bfe9640941b5ce.ogg"
+  },
+  "Ferien": {
+   "de-m1": "de-m1/f1e503deadea2f3d.ogg"
+  },
+  "Ferkel": {
+   "de-m1": "de-m1/ef0e1f8a034ff9fe.ogg"
+  },
+  "Fisch": {
+   "de-m1": "de-m1/b2c7a999b0294e51.ogg"
+  },
+  "Fohlen": {
+   "de-m1": "de-m1/d32f0182bae8c5cb.ogg"
+  },
+  "Frau": {
+   "de-m1": "de-m1/69f432fc7a40ca24.ogg"
+  },
+  "Frau Schumacher ist sehr schön.": {
+   "de-m1": "de-m1/841e62ab987f0f80.ogg"
+  },
+  "Freiheit": {
+   "de-m1": "de-m1/77aeb0e7e50dda1c.ogg"
+  },
+  "Freitag": {
+   "de-m1": "de-m1/3f0466909af111e2.ogg"
+  },
+  "Freundin": {
+   "de-m1": "de-m1/a61f805acfdb761d.ogg"
+  },
+  "Freundschaft": {
+   "de-m1": "de-m1/165e8dd3af34ff32.ogg"
+  },
+  "Frisches Obst ist sehr gesund für den Körper.": {
+   "de-m1": "de-m1/a6f417d8a8eac500.ogg"
+  },
+  "Friseur": {
+   "de-m1": "de-m1/47e66f458ced24c5.ogg"
+  },
+  "Frühling": {
+   "de-m1": "de-m1/2a65688774fc3bb9.ogg"
+  },
+  "Fünf": {
+   "de-m1": "de-m1/b7d9727d95b17bb8.ogg"
+  },
+  "Ge": {
+   "de-m1": "de-m1/b1a790a7c1a7b956.ogg",
+   "de-f1": "de-f1/83e8e4052b3b5fcc.ogg"
+  },
+  "Gesundheit": {
+   "de-m1": "de-m1/5e9e45296006cbcd.ogg"
+  },
+  "Gut, danke!": {
+   "de-m1": "de-m1/ac5545de1120d477.ogg"
+  },
+  "Gute": {
+   "de-m1": "de-m1/6010b42493817013.ogg"
+  },
+  "Guten Morgen!": {
+   "de-m1": "de-m1/0ac94a9fc1372985.ogg"
+  },
+  "Guten Tag!": {
+   "de-m1": "de-m1/e2f6beeea11c2848.ogg"
+  },
+  "Guten Tag, Frau Weber!": {
+   "de-m1": "de-m1/1e567196b5eab139.ogg"
+  },
+  "Guten Tag, Herr Sauer!": {
+   "de-m1": "de-m1/162e25e456211f0f.ogg"
+  },
+  "Guten Tag, Herr Weber!": {
+   "de-m1": "de-m1/c0cae9ee8da426ce.ogg"
+  },
+  "Ha": {
+   "de-m1": "de-m1/a84f7dc14576f1b2.ogg",
+   "de-f1": "de-f1/e868865dfea3bd2f.ogg"
+  },
+  "Hagel": {
+   "de-m1": "de-m1/010c5fc7c39b6545.ogg"
+  },
+  "Hahn": {
+   "de-m1": "de-m1/93587a2d4d4ef1e2.ogg"
+  },
+  "Hallo, Jörg!": {
+   "de-m1": "de-m1/b06d6f821711c685.ogg"
+  },
+  "Hallo, Max!": {
+   "de-m1": "de-m1/7d84c95bfe606cef.ogg"
+  },
+  "Hast du ein Heft?": {
+   "de-m1": "de-m1/868153c39818c832.ogg"
+  },
+  "Haus": {
+   "de-m1": "de-m1/9131a6dbb2d3235f.ogg"
+  },
+  "Heft": {
+   "de-m1": "de-m1/82f8340e2c4056da.ogg"
+  },
+  "Hengst": {
+   "de-m1": "de-m1/2a0cc352e34743ab.ogg"
+  },
+  "Henne": {
+   "de-m1": "de-m1/1227f5047f19b32d.ogg"
+  },
+  "Herbst": {
+   "de-m1": "de-m1/c277ab5ad45ff4a6.ogg"
+  },
+  "Herr": {
+   "de-m1": "de-m1/23f711407605a2d2.ogg"
+  },
+  "Herr Schumacher ist sehr talentiert.": {
+   "de-m1": "de-m1/a832fa9e20ca02e2.ogg"
+  },
+  "Heute ist Montag.": {
+   "de-m1": "de-m1/aebac504defd35fa.ogg"
+  },
+  "Heute lerne ich Deutsch.": {
+   "de-m1": "de-m1/790314cbce1d5a5b.ogg"
+  },
+  "Hexe": {
+   "de-m1": "de-m1/33ae93e91166c10a.ogg"
+  },
+  "Hobby": {
+   "de-m1": "de-m1/ff05a6a8dbc0f345.ogg"
+  },
+  "Huhn": {
+   "de-m1": "de-m1/5e670f90d420eea0.ogg"
+  },
+  "Häuser": {
+   "de-m1": "de-m1/fe57ce3366a40e0b.ogg"
+  },
+  "Hüte": {
+   "de-m1": "de-m1/63d8d3ed5a79c721.ogg",
+   "de-f1": "de-f1/11f1cf33ce12d311.ogg"
+  },
+  "Hütte": {
+   "de-m1": "de-m1/1095c9a71de4fb0d.ogg",
+   "de-f1": "de-f1/1c9edf1d91f56e74.ogg"
+  },
+  "Hütte / Hüte": {
+   "de-m1": "de-m1/144c3802100a95aa.ogg"
+  },
+  "I": {
+   "de-m1": "de-m1/308a07920ca98137.ogg",
+   "de-f1": "de-f1/6ca63411f53d2cf5.ogg"
+  },
+  "Ich bin Student.": {
+   "de-m1": "de-m1/32b9d74c6016fda1.ogg"
+  },
+  "Ich heiße Maria und komme aus Sofia.": {
+   "de-m1": "de-m1/25d7ab051b9d25c9.ogg"
+  },
+  "Ich heiße Maria.": {
+   "de-m1": "de-m1/7a77eb23933984fe.ogg"
+  },
+  "Ich kenne Berlin.": {
+   "de-m1": "de-m1/48f4098bd966ff8d.ogg"
+  },
+  "Ich komme aus Bulgarien.": {
+   "de-m1": "de-m1/580c2d7218812542.ogg"
+  },
+  "Ich komme aus Deutschland.": {
+   "de-m1": "de-m1/ff79f4462e2b1d16.ogg"
+  },
+  "Ich komme aus Sofia.": {
+   "de-m1": "de-m1/dc900c6f2bb20b9c.ogg"
+  },
+  "Ich komme aus dem Irak.": {
+   "de-m1": "de-m1/619ba980200cb80b.ogg"
+  },
+  "Ich komme aus dem Iran.": {
+   "de-m1": "de-m1/fcf60f09431721e0.ogg"
+  },
+  "Ich komme aus den Niederlanden.": {
+   "de-m1": "de-m1/2a7bf4e3b754745a.ogg"
+  },
+  "Ich komme aus den USA.": {
+   "de-m1": "de-m1/f12cfd2eb34e878c.ogg"
+  },
+  "Ich komme aus der Schweiz.": {
+   "de-m1": "de-m1/4fabdb344545732a.ogg"
+  },
+  "Ich komme aus der Türkei.": {
+   "de-m1": "de-m1/4d4abdb02ef93455.ogg"
+  },
+  "Ich komme aus Österreich.": {
+   "de-m1": "de-m1/4b6e51493bbd77fe.ogg"
+  },
+  "Ich lerne Deutsch.": {
+   "de-m1": "de-m1/35ddf044df7b6d9a.ogg"
+  },
+  "Ich lächle.": {
+   "de-m1": "de-m1/8a8e0c34739d1c5d.ogg"
+  },
+  "Ich packe meine Bücher in den Rucksack.": {
+   "de-m1": "de-m1/9ae5735af29bdd7a.ogg"
+  },
+  "Ich sammle Bilder.": {
+   "de-m1": "de-m1/7ce6254c16bb87a8.ogg"
+  },
+  "Ich spiele oft am Computer.": {
+   "de-m1": "de-m1/f8b605f0c73b03de.ogg"
+  },
+  "Ich spreche nicht lange.": {
+   "de-m1": "de-m1/6b27f89ee7501f28.ogg"
+  },
+  "Ich weiß es nicht.": {
+   "de-m1": "de-m1/b718c18e38c30489.ogg"
+  },
+  "Ich weiß es.": {
+   "de-m1": "de-m1/2396d6368251ac99.ogg"
+  },
+  "Igel": {
+   "de-m1": "de-m1/2369aa0d772741ca.ogg"
+  },
+  "Ihr bildet Sätze.": {
+   "de-m1": "de-m1/1cdb16ae9ccc34ab.ogg"
+  },
+  "Ihr esst Suppe.": {
+   "de-m1": "de-m1/cf813d1ed0fdd641.ogg"
+  },
+  "Ihr fahrt schnell.": {
+   "de-m1": "de-m1/9ca62968b34a067e.ogg"
+  },
+  "Ihr hört Musik.": {
+   "de-m1": "de-m1/9ab7fe6791b1bc3a.ogg"
+  },
+  "Ihr kommt aus Berlin.": {
+   "de-m1": "de-m1/6065fc8e02a615a8.ogg"
+  },
+  "Ihr schlaft lange.": {
+   "de-m1": "de-m1/eaf6e532bf4cd920.ogg"
+  },
+  "Ihr seid sehr nett.": {
+   "de-m1": "de-m1/86cf053368c76a46.ogg"
+  },
+  "Ihr tanzt gut.": {
+   "de-m1": "de-m1/5ff3cd90676e95be.ogg"
+  },
+  "Ihre Tochter spricht schon gut.": {
+   "de-m1": "de-m1/e121af7eed2e4880.ogg"
+  },
+  "Im Baum gibt es ein kleines Vogelnest.": {
+   "de-m1": "de-m1/e9c76ff7bfc981d3.ogg"
+  },
+  "Im Garten sehe ich einen kleinen Igel.": {
+   "de-m1": "de-m1/abb2a56a18fbae10.ogg"
+  },
+  "Im Winter ist es kalt.": {
+   "de-m1": "de-m1/e0b70c6b4e40014d.ogg"
+  },
+  "In der Nacht scheint der Mond am Himmel.": {
+   "de-m1": "de-m1/628386c6b51798e6.ogg"
+  },
+  "Information": {
+   "de-m1": "de-m1/5b95f7cf11932cbb.ogg"
+  },
+  "Ingenieur": {
+   "de-m1": "de-m1/5b43b3fa9c631b71.ogg"
+  },
+  "Ix": {
+   "de-m1": "de-m1/1fa70f56f683d8b7.ogg",
+   "de-f1": "de-f1/99992393a83e16c6.ogg"
+  },
+  "Jacke": {
+   "de-m1": "de-m1/38edae8eafeb7225.ogg"
+  },
+  "Januar": {
+   "de-m1": "de-m1/e2cd9fe1e77adcb7.ogg"
+  },
+  "Jott": {
+   "de-m1": "de-m1/22b76da1438176b0.ogg",
+   "de-f1": "de-f1/eabd3272dea9279f.ogg"
+  },
+  "Juli": {
+   "de-m1": "de-m1/ad79c1ef7daa1a70.ogg"
+  },
+  "Junge": {
+   "de-m1": "de-m1/56015eb40b907d77.ogg"
+  },
+  "Juni": {
+   "de-m1": "de-m1/52a7aa0f7390d889.ogg"
+  },
+  "Jörg": {
+   "de-m1": "de-m1/747e2014fea0ad14.ogg"
+  },
+  "Ka": {
+   "de-m1": "de-m1/680c15b7a6e91347.ogg",
+   "de-f1": "de-f1/737303d1bf2f3a77.ogg"
+  },
+  "Kahn": {
+   "de-m1": "de-m1/6c123b4477e2fb12.ogg",
+   "de-f1": "de-f1/14994af3356248c2.ogg"
+  },
+  "Kandidat": {
+   "de-m1": "de-m1/d69dd431a684a320.ogg"
+  },
+  "Kaninchen": {
+   "de-m1": "de-m1/be9e0c32aaaccf74.ogg"
+  },
+  "Kater": {
+   "de-m1": "de-m1/e2890959ae9a3735.ogg"
+  },
+  "Katze": {
+   "de-m1": "de-m1/d0d15352ab1f7657.ogg"
+  },
+  "Kette": {
+   "de-m1": "de-m1/316bb91598ffb173.ogg"
+  },
+  "Kind": {
+   "de-m1": "de-m1/704204208f79f0bf.ogg"
+  },
+  "Kino": {
+   "de-m1": "de-m1/cc09af372860440d.ogg"
+  },
+  "Kirsche": {
+   "de-m1": "de-m1/bfefd8a859e47239.ogg"
+  },
+  "Klima": {
+   "de-m1": "de-m1/075ff3795ab6d0ba.ogg"
+  },
+  "Koma": {
+   "de-m1": "de-m1/46d0f29810de2449.ogg",
+   "de-f1": "de-f1/68f7b3c596b52934.ogg"
+  },
+  "Koma / Komma": {
+   "de-m1": "de-m1/0ee86a35e90cdc23.ogg"
+  },
+  "Komma": {
+   "de-m1": "de-m1/396c6345e4094fb9.ogg",
+   "de-f1": "de-f1/8a98fbf24467bd65.ogg"
+  },
+  "Konto": {
+   "de-m1": "de-m1/06eb38f21dc590bf.ogg"
+  },
+  "Kopf": {
+   "de-m1": "de-m1/d2eb7d4f334c7b1b.ogg"
+  },
+  "Ku": {
+   "de-m1": "de-m1/2453ad88c4375e99.ogg",
+   "de-f1": "de-f1/7e2d32c65def6936.ogg"
+  },
+  "Kuchen": {
+   "de-m1": "de-m1/140a64b233981660.ogg",
+   "de-f1": "de-f1/f740fa716f40affc.ogg"
+  },
+  "Kuchen / Küchen": {
+   "de-m1": "de-m1/ef73890bdc4d60c7.ogg"
+  },
+  "Kuh": {
+   "de-m1": "de-m1/15b0a1d1b3f8a1ab.ogg"
+  },
+  "Käse": {
+   "de-m1": "de-m1/5c9183bcd4b4eba5.ogg"
+  },
+  "Kätzchen": {
+   "de-m1": "de-m1/25f09e2959c31ccc.ogg"
+  },
+  "König": {
+   "de-m1": "de-m1/9062ebcfe1c6ecf6.ogg"
+  },
+  "Königin": {
+   "de-m1": "de-m1/b57b058cec461088.ogg"
+  },
+  "Können Sie bitte das Foto unterschreiben?": {
+   "de-m1": "de-m1/fd220f84d1c686a5.ogg"
+  },
+  "Küchen": {
+   "de-m1": "de-m1/3ebceef831a3c94c.ogg",
+   "de-f1": "de-f1/de23f9b8fdf276ea.ogg"
+  },
+  "Küken": {
+   "de-m1": "de-m1/2ad15f1a032cc791.ogg"
+  },
+  "Lampe": {
+   "de-m1": "de-m1/413d77eee9d429c8.ogg"
+  },
+  "Land": {
+   "de-m1": "de-m1/8bc5024bcbef1c2c.ogg"
+  },
+  "Laute": {
+   "de-m1": "de-m1/bfa5fccf591b8b1a.ogg",
+   "de-f1": "de-f1/ee3ee2066ba5b572.ogg"
+  },
+  "Lehrer": {
+   "de-m1": "de-m1/4e4cb2db39a10e63.ogg"
+  },
+  "Lehrerin": {
+   "de-m1": "de-m1/95e5ec55c1c34792.ogg"
+  },
+  "Leid": {
+   "de-m1": "de-m1/61ffce921a211d69.ogg",
+   "de-f1": "de-f1/dede6d074602b6fb.ogg"
+  },
+  "Lernen": {
+   "de-m1": "de-m1/5cd766632d7665e9.ogg"
+  },
+  "Lesen": {
+   "de-m1": "de-m1/17299a5cdd5574d2.ogg"
+  },
+  "Leute": {
+   "de-m1": "de-m1/3d988ad162cec2da.ogg",
+   "de-f1": "de-f1/d382745f967809df.ogg"
+  },
+  "Leute / Laute": {
+   "de-m1": "de-m1/6e9016d89908b8a1.ogg"
+  },
+  "Lied": {
+   "de-m1": "de-m1/fee61f5402f229b1.ogg",
+   "de-f1": "de-f1/0c6066cb9e986af9.ogg"
+  },
+  "Lied / Leid": {
+   "de-m1": "de-m1/05fc0b107c55b9d6.ogg"
+  },
+  "Löwe": {
+   "de-m1": "de-m1/31428f54a236dcf2.ogg"
+  },
+  "Löwin": {
+   "de-m1": "de-m1/ea6ae46090c76b24.ogg"
+  },
+  "Mai": {
+   "de-m1": "de-m1/4514c4c3226b4d69.ogg"
+  },
+  "Mann": {
+   "de-m1": "de-m1/a2a87bed8632b358.ogg"
+  },
+  "Maria": {
+   "de-m1": "de-m1/5979e5a635652234.ogg"
+  },
+  "Max": {
+   "de-m1": "de-m1/d9938efe9a6f83ea.ogg"
+  },
+  "Meine Eltern sind sehr nett.": {
+   "de-m1": "de-m1/6559badeff6bd17a.ogg"
+  },
+  "Miete": {
+   "de-m1": "de-m1/69b90c4184fbb332.ogg",
+   "de-f1": "de-f1/d693bfeb4a523832.ogg"
+  },
+  "Mittag": {
+   "de-m1": "de-m1/194e7518a398c5fc.ogg"
+  },
+  "Mitte": {
+   "de-m1": "de-m1/33c9d369f1095739.ogg",
+   "de-f1": "de-f1/21169a16a0e6fcd2.ogg"
+  },
+  "Mitte / Miete": {
+   "de-m1": "de-m1/ba7f55afd9cc5ece.ogg"
+  },
+  "Mittwoch": {
+   "de-m1": "de-m1/72f1f45d2444acd2.ogg"
+  },
+  "Mond": {
+   "de-m1": "de-m1/a06da54bf6af1230.ogg"
+  },
+  "Montag": {
+   "de-m1": "de-m1/2288e40a3fb8e40c.ogg"
+  },
+  "Morgen": {
+   "de-m1": "de-m1/f4d06d31a96cd68a.ogg"
+  },
+  "Museum": {
+   "de-m1": "de-m1/2ebe6d2c13f4103f.ogg"
+  },
+  "Mutter": {
+   "de-m1": "de-m1/03fc2a5de20a8f61.ogg",
+   "de-f1": "de-f1/9576271d3497c9bd.ogg"
+  },
+  "Mutter / Mütter": {
+   "de-m1": "de-m1/81911e6fe2ca5b35.ogg"
+  },
+  "März": {
+   "de-m1": "de-m1/c48836ca031f1e48.ogg"
+  },
+  "Möhre": {
+   "de-m1": "de-m1/a17bde8a86b97ddc.ogg"
+  },
+  "Mütter": {
+   "de-m1": "de-m1/2fd8f69a8c0d8114.ogg",
+   "de-f1": "de-f1/8c0bcc28f477b967.ogg"
+  },
+  "Nach dem Regen kriecht ein Wurm aus der Erde.": {
+   "de-m1": "de-m1/be4d36c696199d93.ogg"
+  },
+  "Nachbar": {
+   "de-m1": "de-m1/12cad89db0fc438d.ogg"
+  },
+  "Nachbarin": {
+   "de-m1": "de-m1/d221c36f20f7db1a.ogg"
+  },
+  "Nachmittag": {
+   "de-m1": "de-m1/057d0aa2c5131be9.ogg"
+  },
+  "Nacht": {
+   "de-m1": "de-m1/56667b601b74035c.ogg",
+   "de-f1": "de-f1/db2c6a3bd2aa414c.ogg"
+  },
+  "Nacht / Nächte": {
+   "de-m1": "de-m1/da8b31c49bb16b25.ogg"
+  },
+  "Name": {
+   "de-m1": "de-m1/fa91fd468525d0df.ogg"
+  },
+  "Natrium": {
+   "de-m1": "de-m1/5b7efd757c83aed8.ogg"
+  },
+  "Nelke": {
+   "de-m1": "de-m1/d696949e37ecd4f1.ogg"
+  },
+  "Nest": {
+   "de-m1": "de-m1/f399c281a3fb00d3.ogg"
+  },
+  "Neun": {
+   "de-m1": "de-m1/820e80be558176de.ogg"
+  },
+  "Nicht so gut.": {
+   "de-m1": "de-m1/3d8fc03f5330eb5d.ogg"
+  },
+  "Norden": {
+   "de-m1": "de-m1/f13693e4bfb52584.ogg"
+  },
+  "Nordosten": {
+   "de-m1": "de-m1/12fd3291ae851fd6.ogg"
+  },
+  "Nordwesten": {
+   "de-m1": "de-m1/1560eb256d0a139b.ogg"
+  },
+  "November": {
+   "de-m1": "de-m1/3c5d3b0189f2b66e.ogg"
+  },
+  "Nächte": {
+   "de-m1": "de-m1/5586b8fb3aa5e414.ogg",
+   "de-f1": "de-f1/c11261764f2f77a5.ogg"
+  },
+  "O": {
+   "de-m1": "de-m1/997b01e6a1bfb903.ogg",
+   "de-f1": "de-f1/7193f8af1c6de283.ogg"
+  },
+  "Obst": {
+   "de-m1": "de-m1/7c2c2919b94bf85e.ogg"
+  },
+  "Ofen": {
+   "de-m1": "de-m1/0e0f38273e46cc02.ogg",
+   "de-f1": "de-f1/949e92a7358d1604.ogg"
+  },
+  "Oktober": {
+   "de-m1": "de-m1/9036d197c1f2f3be.ogg"
+  },
+  "Optimist": {
+   "de-m1": "de-m1/8cf8f5ad4f53da43.ogg"
+  },
+  "Osten": {
+   "de-m1": "de-m1/cc524c3febe47723.ogg"
+  },
+  "Parlament": {
+   "de-m1": "de-m1/baae3d0e135d702c.ogg"
+  },
+  "Passat": {
+   "de-m1": "de-m1/35d71efe51a5e997.ogg"
+  },
+  "Pause": {
+   "de-m1": "de-m1/9d7dd8271b6e1a74.ogg"
+  },
+  "Pe": {
+   "de-m1": "de-m1/b9ea9df828841782.ogg",
+   "de-f1": "de-f1/55cadbeb43a4c80c.ogg"
+  },
+  "Pferd": {
+   "de-m1": "de-m1/cbdbbe6485b70788.ogg"
+  },
+  "Pfirsich": {
+   "de-m1": "de-m1/afaeba3e052bdaa4.ogg"
+  },
+  "Pflaume": {
+   "de-m1": "de-m1/3c4060697ae25f08.ogg"
+  },
+  "Pianist": {
+   "de-m1": "de-m1/f9e8b56bf7d8a563.ogg"
+  },
+  "Politiker": {
+   "de-m1": "de-m1/0f3451cff6892b7e.ogg"
+  },
+  "Politikerin": {
+   "de-m1": "de-m1/e4b07d33a2f96003.ogg"
+  },
+  "Post": {
+   "de-m1": "de-m1/11046f7c8378fcb2.ogg"
+  },
+  "Praktikum": {
+   "de-m1": "de-m1/21ccb742f9240cd2.ogg"
+  },
+  "Puppe": {
+   "de-m1": "de-m1/2efca8dab5ea927c.ogg"
+  },
+  "Quadrat": {
+   "de-m1": "de-m1/5b7a9aea4391dcc7.ogg"
+  },
+  "Quelle": {
+   "de-m1": "de-m1/2b1b6a1829428695.ogg"
+  },
+  "Regen": {
+   "de-m1": "de-m1/24f719af7db121fe.ogg"
+  },
+  "Reichtum": {
+   "de-m1": "de-m1/9ae3cb41d987b40b.ogg"
+  },
+  "Reise": {
+   "de-m1": "de-m1/06ab4a5f8ed8a8fe.ogg"
+  },
+  "Rhythmus": {
+   "de-m1": "de-m1/b9695b08a67613fe.ogg"
+  },
+  "Rose": {
+   "de-m1": "de-m1/18485a8b2591de5e.ogg"
+  },
+  "Rucksack": {
+   "de-m1": "de-m1/e26986ec38bed436.ogg"
+  },
+  "Samstag": {
+   "de-m1": "de-m1/367b3afd75b2649d.ogg"
+  },
+  "Satz": {
+   "de-m1": "de-m1/74996ea3c219aea9.ogg"
+  },
+  "Sau": {
+   "de-m1": "de-m1/a1a1a3d0a4a9a11d.ogg"
+  },
+  "Schicksal": {
+   "de-m1": "de-m1/81804b11e6080864.ogg"
+  },
+  "Schnaps": {
+   "de-m1": "de-m1/1720bfdfd5b9c0d2.ogg"
+  },
+  "Schnee": {
+   "de-m1": "de-m1/773de717da8815a6.ogg"
+  },
+  "Schumacher": {
+   "de-m1": "de-m1/197c063581bd480d.ogg"
+  },
+  "Schwein": {
+   "de-m1": "de-m1/56b7301b96288086.ogg"
+  },
+  "Schwester": {
+   "de-m1": "de-m1/161e016c22e4fb82.ogg"
+  },
+  "Schöne": {
+   "de-m1": "de-m1/cd507da7b13d4b16.ogg"
+  },
+  "Schüler": {
+   "de-m1": "de-m1/f7bb08078a980279.ogg"
+  },
+  "Schülerin": {
+   "de-m1": "de-m1/798c09bea7d9f2e3.ogg"
+  },
+  "Sechs": {
+   "de-m1": "de-m1/d8621b5a226f322d.ogg"
+  },
+  "Sehr gut, danke!": {
+   "de-m1": "de-m1/6431ea5c8523d276.ogg"
+  },
+  "Seite": {
+   "de-m1": "de-m1/fa6c05cb0706c5e2.ogg"
+  },
+  "September": {
+   "de-m1": "de-m1/e605be2ff809616a.ogg"
+  },
+  "Sie": {
+   "de-m1": "de-m1/534524d14e9616fc.ogg"
+  },
+  "Sie ist einfach.": {
+   "de-m1": "de-m1/0dbb541c2bc9e43e.ogg"
+  },
+  "Sie ist heiß.": {
+   "de-m1": "de-m1/17559ff05f585687.ogg"
+  },
+  "Sie ist kaputt.": {
+   "de-m1": "de-m1/98045319f18db23e.ogg"
+  },
+  "Sie kommen": {
+   "de-m1": "de-m1/93bbfae4e07cac0a.ogg"
+  },
+  "Sie kommen aus Sofia.": {
+   "de-m1": "de-m1/e0afae6caa0fc74f.ogg"
+  },
+  "Sie kommt aus Österreich.": {
+   "de-m1": "de-m1/8848bc525c2bf6e3.ogg"
+  },
+  "Sie leuchtet.": {
+   "de-m1": "de-m1/11613aa0033bcf6c.ogg"
+  },
+  "Sie schläft.": {
+   "de-m1": "de-m1/786ec943b9ae4240.ogg"
+  },
+  "Sie sind ein schönes Paar.": {
+   "de-m1": "de-m1/6391d9837da5ffe3.ogg"
+  },
+  "Sie sind kurz.": {
+   "de-m1": "de-m1/535db2e87d274390.ogg"
+  },
+  "Sie sind nett.": {
+   "de-m1": "de-m1/1b5794612aa90409.ogg"
+  },
+  "Sie sind sehr nett.": {
+   "de-m1": "de-m1/241fc2c16f440b27.ogg"
+  },
+  "Sie singen ein Lied.": {
+   "de-m1": "de-m1/b04032826f66f52b.ogg"
+  },
+  "Sie spielen im Park.": {
+   "de-m1": "de-m1/1c1c272ff872d5e6.ogg"
+  },
+  "Sie spielt im Park.": {
+   "de-m1": "de-m1/a219c84c60744f3d.ogg"
+  },
+  "Sie tanzen sehr gut.": {
+   "de-m1": "de-m1/76efbf482c1d66d1.ogg"
+  },
+  "Sie wohnen in Berlin.": {
+   "de-m1": "de-m1/b58e106e3627dc88.ogg"
+  },
+  "Sie wäscht die Jacke.": {
+   "de-m1": "de-m1/f1cd4f71fc443c04.ogg"
+  },
+  "Sie zeichnet ein Quadrat.": {
+   "de-m1": "de-m1/6648b093bf6cc5d7.ogg"
+  },
+  "Sieben": {
+   "de-m1": "de-m1/27d50e47c679931e.ogg"
+  },
+  "Siehst du das Haus?": {
+   "de-m1": "de-m1/f8cb5241a4e33de5.ogg"
+  },
+  "Silbe": {
+   "de-m1": "de-m1/6f11801c86814c75.ogg"
+  },
+  "Skorpion": {
+   "de-m1": "de-m1/c95d21fd14aecf40.ogg"
+  },
+  "Sofia": {
+   "de-m1": "de-m1/2187b529f7f3b14c.ogg"
+  },
+  "Sommer": {
+   "de-m1": "de-m1/c008498515926968.ogg"
+  },
+  "Sonntag": {
+   "de-m1": "de-m1/9bb3a239164de359.ogg"
+  },
+  "Spielen": {
+   "de-m1": "de-m1/831c816bf8e9f5fc.ogg"
+  },
+  "Sprechen Sie bitte lauter!": {
+   "de-m1": "de-m1/f11693556e8bb1d2.ogg"
+  },
+  "Sprecht ihr eine Fremdsprache?": {
+   "de-m1": "de-m1/c8c4f28ba7c8b7ad.ogg"
+  },
+  "Sprichst du Deutsch?": {
+   "de-m1": "de-m1/616caf663ead456d.ogg"
+  },
+  "Staat": {
+   "de-m1": "de-m1/60de36fe715b65f3.ogg",
+   "de-f1": "de-f1/d64495877657a7d7.ogg"
+  },
+  "Stadt": {
+   "de-m1": "de-m1/d2ff0e253703f4c0.ogg",
+   "de-f1": "de-f1/9480fce9923128d2.ogg"
+  },
+  "Stadt / Staat": {
+   "de-m1": "de-m1/4c7d9899458db43d.ogg"
+  },
+  "Stipendium": {
+   "de-m1": "de-m1/767d8e68d2d825c9.ogg"
+  },
+  "Student": {
+   "de-m1": "de-m1/44bdd07932c569ad.ogg"
+  },
+  "Studium": {
+   "de-m1": "de-m1/6efd0907134b1eed.ogg"
+  },
+  "Stufe": {
+   "de-m1": "de-m1/3fcab7ccc768230c.ogg"
+  },
+  "Stunde": {
+   "de-m1": "de-m1/0e9c75f94c424ebd.ogg"
+  },
+  "Stute": {
+   "de-m1": "de-m1/ac2eec656edb5906.ogg"
+  },
+  "Suppe": {
+   "de-m1": "de-m1/995081d6a962f486.ogg"
+  },
+  "Sätze": {
+   "de-m1": "de-m1/f26c19aecb5e74a5.ogg"
+  },
+  "Süden": {
+   "de-m1": "de-m1/ecee018eeb15bec1.ogg"
+  },
+  "Südosten": {
+   "de-m1": "de-m1/ee6610e8d2ba018e.ogg"
+  },
+  "Südwesten": {
+   "de-m1": "de-m1/916bc8132b9a9d95.ogg"
+  },
+  "Tag": {
+   "de-m1": "de-m1/e53917de096472c8.ogg"
+  },
+  "Tanne": {
+   "de-m1": "de-m1/090794afcb92064a.ogg"
+  },
+  "Te": {
+   "de-m1": "de-m1/6c5bc6428c4ae7a3.ogg",
+   "de-f1": "de-f1/3629b32ce77d8843.ogg"
+  },
+  "Techniker": {
+   "de-m1": "de-m1/b563712ef63ff9d1.ogg"
+  },
+  "Technikerin": {
+   "de-m1": "de-m1/6cce5ea59acad5ea.ogg"
+  },
+  "Tee": {
+   "de-m1": "de-m1/d7693caf692ba05f.ogg"
+  },
+  "Tempo": {
+   "de-m1": "de-m1/df08b56f19047da7.ogg"
+  },
+  "Text": {
+   "de-m1": "de-m1/d34e7a8c90346140.ogg"
+  },
+  "Theater": {
+   "de-m1": "de-m1/b6faeac186eb4173.ogg"
+  },
+  "Tiger": {
+   "de-m1": "de-m1/5e7eb6af7201dd2b.ogg"
+  },
+  "Topas": {
+   "de-m1": "de-m1/b015e3da4fd83dae.ogg"
+  },
+  "Traube": {
+   "de-m1": "de-m1/d21a9b9dff2abe04.ogg"
+  },
+  "Treppe": {
+   "de-m1": "de-m1/501151a77547cb22.ogg"
+  },
+  "Tschüs!": {
+   "de-m1": "de-m1/e7df8d49ac76d42f.ogg"
+  },
+  "Tulpe": {
+   "de-m1": "de-m1/31b88a6085b22144.ogg"
+  },
+  "Typ": {
+   "de-m1": "de-m1/7341365d9d957864.ogg"
+  },
+  "Tür": {
+   "de-m1": "de-m1/bf31948e412578eb.ogg"
+  },
+  "U": {
+   "de-m1": "de-m1/5d56d90afbced420.ogg",
+   "de-f1": "de-f1/066ef887a14a2a2a.ogg"
+  },
+  "Uhr": {
+   "de-m1": "de-m1/a4785a6826e548fa.ogg"
+  },
+  "Vase": {
+   "de-m1": "de-m1/4b012f4bc33c16ad.ogg"
+  },
+  "Vater": {
+   "de-m1": "de-m1/45ad80341e71f03b.ogg",
+   "de-f1": "de-f1/eefbfc49b8e8e1f8.ogg"
+  },
+  "Vater / Väter": {
+   "de-m1": "de-m1/ab9756cb6520d9af.ogg"
+  },
+  "Vau": {
+   "de-m1": "de-m1/7f8dcbaf03420c3a.ogg",
+   "de-f1": "de-f1/74e1917ed9bba6e4.ogg"
+  },
+  "Verb": {
+   "de-m1": "de-m1/c9ab9b1186a22c71.ogg"
+  },
+  "Verkäufer": {
+   "de-m1": "de-m1/085295eb339d2456.ogg"
+  },
+  "Verkäuferin": {
+   "de-m1": "de-m1/b01678c782b13b96.ogg"
+  },
+  "Vier": {
+   "de-m1": "de-m1/19db8ffe322e4c51.ogg"
+  },
+  "Vogel": {
+   "de-m1": "de-m1/495e8020bbabc1a1.ogg"
+  },
+  "Vokal": {
+   "de-m1": "de-m1/7e6ba96353e8fb7b.ogg"
+  },
+  "Vormittag": {
+   "de-m1": "de-m1/60ff09b04e540495.ogg"
+  },
+  "Väter": {
+   "de-m1": "de-m1/a9c47076977c211d.ogg",
+   "de-f1": "de-f1/4a9f0ecb31c5fe0b.ogg"
+  },
+  "Wasser": {
+   "de-m1": "de-m1/f721f1935d44de5d.ogg"
+  },
+  "We": {
+   "de-m1": "de-m1/1c5c653ad1e0a35a.ogg",
+   "de-f1": "de-f1/18918bec755887fa.ogg"
+  },
+  "Weber": {
+   "de-m1": "de-m1/4409ce854c4c0a99.ogg"
+  },
+  "Weide": {
+   "de-m1": "de-m1/b8e40db3d7b24f82.ogg"
+  },
+  "Wein": {
+   "de-m1": "de-m1/1ceccdfe067845fe.ogg"
+  },
+  "Weißt du das?": {
+   "de-m1": "de-m1/8f54f33d093f3f7b.ogg"
+  },
+  "Wer spricht jetzt?": {
+   "de-m1": "de-m1/40857744c96b08f0.ogg"
+  },
+  "Wespe": {
+   "de-m1": "de-m1/443f1ec61e55fcf6.ogg"
+  },
+  "Westen": {
+   "de-m1": "de-m1/a2b812244d6f33cb.ogg"
+  },
+  "Whisky": {
+   "de-m1": "de-m1/1cda75b4774c8021.ogg"
+  },
+  "Wie geht es Ihnen?": {
+   "de-m1": "de-m1/a14c09dd68fb194b.ogg"
+  },
+  "Wie geht es dir?": {
+   "de-m1": "de-m1/d46fdef6334cf51b.ogg"
+  },
+  "Wie heißen Sie?": {
+   "de-m1": "de-m1/f274eaac16f92769.ogg"
+  },
+  "Wie heißt du?": {
+   "de-m1": "de-m1/9bcffaf77c1ea624.ogg"
+  },
+  "Wie viel Uhr ist es? Meine Uhr zeigt drei Uhr.": {
+   "de-m1": "de-m1/93670616fe779871.ogg"
+  },
+  "Wind": {
+   "de-m1": "de-m1/74cdacf403771d2e.ogg"
+  },
+  "Winter": {
+   "de-m1": "de-m1/d1d3857780898bf6.ogg"
+  },
+  "Wir bummeln durch die Stadt.": {
+   "de-m1": "de-m1/1ebb4c3a9d8de9f3.ogg"
+  },
+  "Wir haben Ferien.": {
+   "de-m1": "de-m1/c99b31d9a06a10e7.ogg"
+  },
+  "Wir lernen Deutsch.": {
+   "de-m1": "de-m1/e6a3eeba69d4c9f8.ogg"
+  },
+  "Wir spielen im Park.": {
+   "de-m1": "de-m1/1843caebbf720160.ogg"
+  },
+  "Wir sprechen schon gut Deutsch.": {
+   "de-m1": "de-m1/6f556f4b6880dc3b.ogg"
+  },
+  "Wir wissen das.": {
+   "de-m1": "de-m1/d65068f252ac9fd0.ogg"
+  },
+  "Wir wohnen in Sofia.": {
+   "de-m1": "de-m1/d56adfe8b26b79e4.ogg"
+  },
+  "Wissenschaft": {
+   "de-m1": "de-m1/8ac98e88a6327977.ogg"
+  },
+  "Woche": {
+   "de-m1": "de-m1/b2b46403dddcbdd1.ogg"
+  },
+  "Wodka": {
+   "de-m1": "de-m1/b04173069abff1d9.ogg"
+  },
+  "Woher kommen Sie?": {
+   "de-m1": "de-m1/fb0961a5a17719ce.ogg"
+  },
+  "Woher kommst du?": {
+   "de-m1": "de-m1/0df9ef606a0d8068.ogg"
+  },
+  "Wurm": {
+   "de-m1": "de-m1/cb2b835d604ffb3d.ogg"
+  },
+  "Wörter": {
+   "de-m1": "de-m1/1a4d6e129fa1c331.ogg"
+  },
+  "Xylophon": {
+   "de-m1": "de-m1/6cf1c9ed9e1fdcad.ogg"
+  },
+  "Yeti": {
+   "de-m1": "de-m1/af74aa3fbeae2cb9.ogg"
+  },
+  "Ypsilon": {
+   "de-m1": "de-m1/d1c191cf7b99ba0f.ogg",
+   "de-f1": "de-f1/cfdfa4b4f8bb1c5f.ogg"
+  },
+  "Zahl": {
+   "de-m1": "de-m1/800d55354296dc02.ogg"
+  },
+  "Zehn": {
+   "de-m1": "de-m1/93b180d221117d09.ogg"
+  },
+  "Zeichne bitte ein großes Quadrat ins Heft!": {
+   "de-m1": "de-m1/57a7b69d93b34133.ogg"
+  },
+  "Zett": {
+   "de-m1": "de-m1/53dab527e1906ed4.ogg",
+   "de-f1": "de-f1/f8f29e09bcc0ec11.ogg"
+  },
+  "Ziege": {
+   "de-m1": "de-m1/76b3872f730f8133.ogg"
+  },
+  "Zwei": {
+   "de-m1": "de-m1/b5a948a9e72b2224.ogg"
+  },
+  "Zwilling": {
+   "de-m1": "de-m1/18ffe474c41bbf27.ogg"
+  },
+  "Zwölf": {
+   "de-m1": "de-m1/c22142cda085c868.ogg"
+  },
+  "acht": {
+   "de-m1": "de-m1/3dc4c01cf808779a.ogg"
+  },
+  "alle": {
+   "de-m1": "de-m1/3624ef671a465959.ogg"
+  },
+  "alles": {
+   "de-m1": "de-m1/1ab51786cd62875e.ogg"
+  },
+  "arbeiten": {
+   "de-m1": "de-m1/a6928556eb509d00.ogg"
+  },
+  "backe": {
+   "de-m1": "de-m1/f65f85122e58c0db.ogg"
+  },
+  "backen": {
+   "de-m1": "de-m1/b75a9d91686ac3b4.ogg"
+  },
+  "backt": {
+   "de-m1": "de-m1/7fedcb236405f000.ogg"
+  },
+  "bequem": {
+   "de-m1": "de-m1/96d5eb9f27a7a2da.ogg"
+  },
+  "bilde": {
+   "de-m1": "de-m1/03cc6ce6c7b2d755.ogg"
+  },
+  "bilden": {
+   "de-m1": "de-m1/e546394b51a0f01a.ogg"
+  },
+  "bildest": {
+   "de-m1": "de-m1/e843709f421b3467.ogg"
+  },
+  "bildet": {
+   "de-m1": "de-m1/5800f470bc715a81.ogg"
+  },
+  "billig": {
+   "de-m1": "de-m1/9d22fcd8b3b824af.ogg"
+  },
+  "bin": {
+   "de-m1": "de-m1/4c5aa3fd64b86ed2.ogg"
+  },
+  "bist": {
+   "de-m1": "de-m1/9800c0ddc9f00351.ogg"
+  },
+  "bitte": {
+   "de-m1": "de-m1/314062656726bb4d.ogg",
+   "de-f1": "de-f1/a416a6da3cc354bd.ogg"
+  },
+  "bitte / bitter": {
+   "de-m1": "de-m1/65572cd75a9d1fdf.ogg"
+  },
+  "bitter": {
+   "de-m1": "de-m1/c43692bc7c480e50.ogg",
+   "de-f1": "de-f1/3c76e6b43efacd3f.ogg"
+  },
+  "brate": {
+   "de-m1": "de-m1/222fe2128ed84efa.ogg"
+  },
+  "braten": {
+   "de-m1": "de-m1/8f7d3853947624f7.ogg"
+  },
+  "bratet": {
+   "de-m1": "de-m1/5a0b781c26bb1eb9.ogg"
+  },
+  "brät": {
+   "de-m1": "de-m1/ed267cc91188f414.ogg"
+  },
+  "brätst": {
+   "de-m1": "de-m1/600f173ae23c6156.ogg"
+  },
+  "bummeln": {
+   "de-m1": "de-m1/a912b36d9b44529e.ogg"
+  },
+  "bummelst": {
+   "de-m1": "de-m1/4f4d2dc3decf36f8.ogg"
+  },
+  "bummelt": {
+   "de-m1": "de-m1/dd2dccc2404f5a5a.ogg"
+  },
+  "bäckst": {
+   "de-m1": "de-m1/f5c5b2f68a7a6a23.ogg"
+  },
+  "bäckt": {
+   "de-m1": "de-m1/7775025807e1c75a.ogg"
+  },
+  "danke": {
+   "de-m1": "de-m1/03a70bc3a1a9f058.ogg"
+  },
+  "das A": {
+   "de-m1": "de-m1/8529890aa0812cd6.ogg"
+  },
+  "das Afrika": {
+   "de-m1": "de-m1/fc7dac45d35af1ce.ogg"
+  },
+  "das Alphabet": {
+   "de-m1": "de-m1/de2c8d09bf359431.ogg"
+  },
+  "das Aluminium": {
+   "de-m1": "de-m1/35c3b23816da82c6.ogg"
+  },
+  "das Amerika": {
+   "de-m1": "de-m1/b08a06e767bc3d89.ogg"
+  },
+  "das Asien": {
+   "de-m1": "de-m1/d4e2c53b3b185585.ogg"
+  },
+  "das Auge": {
+   "de-m1": "de-m1/1048d0aff8bb0fd8.ogg"
+  },
+  "das Australien": {
+   "de-m1": "de-m1/cfeebd00a705d2b9.ogg"
+  },
+  "das Auto": {
+   "de-m1": "de-m1/89a436d2a81c6804.ogg"
+  },
+  "das Baby": {
+   "de-m1": "de-m1/c4afbaae50d7ea5b.ogg"
+  },
+  "das Ballett": {
+   "de-m1": "de-m1/bc033e59c47e06f5.ogg"
+  },
+  "das Berlin": {
+   "de-m1": "de-m1/1e0d0b6f6935a63d.ogg"
+  },
+  "das Bier": {
+   "de-m1": "de-m1/5798ccdd0ea2f5bd.ogg"
+  },
+  "das Bild": {
+   "de-m1": "de-m1/19919cf5243dc43f.ogg"
+  },
+  "das Blei": {
+   "de-m1": "de-m1/bfe62a4f265fe6f9.ogg"
+  },
+  "das Boot": {
+   "de-m1": "de-m1/61de01b91a8b79f7.ogg"
+  },
+  "das Brötchen": {
+   "de-m1": "de-m1/bdfc6d058ab74c5c.ogg"
+  },
+  "das Buch": {
+   "de-m1": "de-m1/996706bea9441f5a.ogg"
+  },
+  "das Buch → das Büchlein": {
+   "de-m1": "de-m1/38a43d9f9087c2d2.ogg"
+  },
+  "das Bulgarien": {
+   "de-m1": "de-m1/510c817cc8f5784f.ogg"
+  },
+  "das Büchlein": {
+   "de-m1": "de-m1/8c4165b79b2ae92c.ogg"
+  },
+  "das Büro": {
+   "de-m1": "de-m1/73bd8b22be589d8b.ogg"
+  },
+  "das Dach": {
+   "de-m1": "de-m1/8544b6b73ce7d20c.ogg"
+  },
+  "das Datum": {
+   "de-m1": "de-m1/ef2e8aa576e98764.ogg"
+  },
+  "das Deutschland": {
+   "de-m1": "de-m1/e6536d8e615ee416.ogg"
+  },
+  "das Dokument": {
+   "de-m1": "de-m1/92c093b78b324198.ogg"
+  },
+  "das Drama": {
+   "de-m1": "de-m1/b4e73ccc0d982e1f.ogg"
+  },
+  "das Duett": {
+   "de-m1": "de-m1/0e01d54102fcd52e.ogg"
+  },
+  "das Ehepaar": {
+   "de-m1": "de-m1/be2cd1570e596b8a.ogg"
+  },
+  "das Ei": {
+   "de-m1": "de-m1/ce1ce5047bbc69e1.ogg"
+  },
+  "das Eigentum": {
+   "de-m1": "de-m1/6949d4837022a1b3.ogg"
+  },
+  "das Eisen": {
+   "de-m1": "de-m1/6d499fa3bbc9dc5a.ogg"
+  },
+  "das Ende": {
+   "de-m1": "de-m1/707aef6ee779727b.ogg"
+  },
+  "das Ereignis": {
+   "de-m1": "de-m1/fd9ba31563030cf5.ogg"
+  },
+  "das Ergebnis": {
+   "de-m1": "de-m1/0d0a4c0b67869d3e.ogg"
+  },
+  "das Essen": {
+   "de-m1": "de-m1/1958a749d6248c05.ogg"
+  },
+  "das Europa": {
+   "de-m1": "de-m1/c0de245d0a2e3aa4.ogg"
+  },
+  "das Ferkel": {
+   "de-m1": "de-m1/8bcf5df031b642ff.ogg"
+  },
+  "das Fohlen": {
+   "de-m1": "de-m1/d150f45b533ee36f.ogg"
+  },
+  "das Frankreich": {
+   "de-m1": "de-m1/09efe2d164816319.ogg"
+  },
+  "das Fräulein": {
+   "de-m1": "de-m1/085bd5fb82316f1b.ogg"
+  },
+  "das Gold": {
+   "de-m1": "de-m1/a820b4359843f5c0.ogg"
+  },
+  "das Gute": {
+   "de-m1": "de-m1/75da6c5196b3d4ce.ogg"
+  },
+  "das Haus": {
+   "de-m1": "de-m1/9ddf9d09309e0b95.ogg"
+  },
+  "das Heft": {
+   "de-m1": "de-m1/5e539ff1a5eb11b5.ogg"
+  },
+  "das Hobby": {
+   "de-m1": "de-m1/da2482a4124495b7.ogg"
+  },
+  "das Huhn": {
+   "de-m1": "de-m1/41f83162647428f1.ogg"
+  },
+  "das Häuschen": {
+   "de-m1": "de-m1/7521f4942358f30a.ogg"
+  },
+  "das Instrument": {
+   "de-m1": "de-m1/dbb867fcec3bf466.ogg"
+  },
+  "das Italien": {
+   "de-m1": "de-m1/5cd9ce80d36ff8b4.ogg"
+  },
+  "das Kalb": {
+   "de-m1": "de-m1/de8947f44f384c16.ogg"
+  },
+  "das Kaninchen": {
+   "de-m1": "de-m1/a4695fa60313683b.ogg"
+  },
+  "das Kind": {
+   "de-m1": "de-m1/c99c24827ff3e366.ogg"
+  },
+  "das Kino": {
+   "de-m1": "de-m1/2c09d3a57e85cfe7.ogg"
+  },
+  "das Klima": {
+   "de-m1": "de-m1/7117694da86886af.ogg"
+  },
+  "das Kochen": {
+   "de-m1": "de-m1/541c6daa7fff4378.ogg"
+  },
+  "das Konto": {
+   "de-m1": "de-m1/fbef3c0b534f72fb.ogg"
+  },
+  "das Kupfer": {
+   "de-m1": "de-m1/ea98ef7c68c107b4.ogg"
+  },
+  "das Kätzchen": {
+   "de-m1": "de-m1/84c93ce7a7233f31.ogg"
+  },
+  "das Küken": {
+   "de-m1": "de-m1/448a24e17092acce.ogg"
+  },
+  "das Lamm": {
+   "de-m1": "de-m1/ee293c14cd0b1d71.ogg"
+  },
+  "das Land": {
+   "de-m1": "de-m1/e95053ac6782054d.ogg"
+  },
+  "das Lernen": {
+   "de-m1": "de-m1/645b03f8825253c6.ogg"
+  },
+  "das Lesen": {
+   "de-m1": "de-m1/d8ee936d7c1b1607.ogg"
+  },
+  "das Museum": {
+   "de-m1": "de-m1/12099c33420ff827.ogg"
+  },
+  "das Mädchen": {
+   "de-m1": "de-m1/8971bd9e36c3e5b2.ogg"
+  },
+  "das Natrium": {
+   "de-m1": "de-m1/6c72df217bf1c3dc.ogg"
+  },
+  "das Nest": {
+   "de-m1": "de-m1/838b25dc4712b6ec.ogg"
+  },
+  "das Neue": {
+   "de-m1": "de-m1/9cc19aa625f843d3.ogg"
+  },
+  "das Obst": {
+   "de-m1": "de-m1/5fc441554c028ce1.ogg"
+  },
+  "das Paris": {
+   "de-m1": "de-m1/f36a8508586dcc9f.ogg"
+  },
+  "das Parlament": {
+   "de-m1": "de-m1/a12fafa3c65138d2.ogg"
+  },
+  "das Pferd": {
+   "de-m1": "de-m1/1950a8ff80c59ccf.ogg"
+  },
+  "das Praktikum": {
+   "de-m1": "de-m1/78e1f723538e5557.ogg"
+  },
+  "das Quadrat": {
+   "de-m1": "de-m1/7728177d1ca6c920.ogg"
+  },
+  "das Radio": {
+   "de-m1": "de-m1/2da593679f1991e8.ogg"
+  },
+  "das Reisen": {
+   "de-m1": "de-m1/0bfa278c89bed25b.ogg"
+  },
+  "das Resultat": {
+   "de-m1": "de-m1/caedd24c775c0471.ogg"
+  },
+  "das Schicksal": {
+   "de-m1": "de-m1/712a7f6f05044987.ogg"
+  },
+  "das Schwein": {
+   "de-m1": "de-m1/88f5bfcaa83258b8.ogg"
+  },
+  "das Schwimmen": {
+   "de-m1": "de-m1/a380762438819d88.ogg"
+  },
+  "das Schöne": {
+   "de-m1": "de-m1/b3b72f92f52d1946.ogg"
+  },
+  "das Silber": {
+   "de-m1": "de-m1/12fda001cb3efd16.ogg"
+  },
+  "das Singen": {
+   "de-m1": "de-m1/2303f5d294e4d68e.ogg"
+  },
+  "das Sofia": {
+   "de-m1": "de-m1/735ef8b0495ae901.ogg"
+  },
+  "das Spielen": {
+   "de-m1": "de-m1/a4bda4ed134e7401.ogg"
+  },
+  "das Stipendium": {
+   "de-m1": "de-m1/f7979d5fd832f442.ogg"
+  },
+  "das Studium": {
+   "de-m1": "de-m1/515033425279e018.ogg"
+  },
+  "das Tanzen": {
+   "de-m1": "de-m1/de23e3eb285427ba.ogg"
+  },
+  "das Tempo": {
+   "de-m1": "de-m1/d4a174c4e70cc7bb.ogg"
+  },
+  "das Theater": {
+   "de-m1": "de-m1/4538b62b4da0f418.ogg"
+  },
+  "das Thema": {
+   "de-m1": "de-m1/fc52eaef26992cf6.ogg"
+  },
+  "das Verb": {
+   "de-m1": "de-m1/149d0e7b1048ba37.ogg"
+  },
+  "das Wachstum": {
+   "de-m1": "de-m1/c43cef5f2d646191.ogg"
+  },
+  "das Wasser": {
+   "de-m1": "de-m1/6c15429f880eec10.ogg"
+  },
+  "das Wien": {
+   "de-m1": "de-m1/4a29c7ffd283a7b4.ogg"
+  },
+  "das Xylophon": {
+   "de-m1": "de-m1/60f29b96fe6199eb.ogg"
+  },
+  "das Zentrum": {
+   "de-m1": "de-m1/547b461c059fdd85.ogg"
+  },
+  "das Zeugnis": {
+   "de-m1": "de-m1/5416f125561acc3b.ogg"
+  },
+  "das Öl": {
+   "de-m1": "de-m1/4cef2023ca8e2bf6.ogg"
+  },
+  "das Österreich": {
+   "de-m1": "de-m1/3774b3959a61be9e.ogg"
+  },
+  "das Ü": {
+   "de-m1": "de-m1/e1d4623cb7157575.ogg"
+  },
+  "den": {
+   "de-m1": "de-m1/9acfb68efce4a8df.ogg",
+   "de-f1": "de-f1/7609b5eccd3c314d.ogg"
+  },
+  "den / denn": {
+   "de-m1": "de-m1/5bf52147636ebb63.ogg"
+  },
+  "denn": {
+   "de-m1": "de-m1/fa4c8f37668c8c37.ogg",
+   "de-f1": "de-f1/b9df5f724691e1e0.ogg"
+  },
+  "der Abend": {
+   "de-m1": "de-m1/fac4e3ad1bb1b037.ogg"
+  },
+  "der Ahorn": {
+   "de-m1": "de-m1/24ab70ecca6253b0.ogg"
+  },
+  "der Apfel": {
+   "de-m1": "de-m1/401ef33b008f7294.ogg"
+  },
+  "der April": {
+   "de-m1": "de-m1/9d83600dd037fd7a.ogg"
+  },
+  "der Arzt": {
+   "de-m1": "de-m1/19e3528ecdd92408.ogg"
+  },
+  "der Audi": {
+   "de-m1": "de-m1/065ea4b9c0e2b7a1.ogg"
+  },
+  "der August": {
+   "de-m1": "de-m1/069da39e2718d9b0.ogg"
+  },
+  "der BMW": {
+   "de-m1": "de-m1/369159dec92cc2dc.ogg"
+  },
+  "der Bau": {
+   "de-m1": "de-m1/04cd6269be68c7da.ogg"
+  },
+  "der Baum": {
+   "de-m1": "de-m1/430eadd78da22ac5.ogg"
+  },
+  "der Biologe": {
+   "de-m1": "de-m1/fabf7b471d11955a.ogg"
+  },
+  "der Bruder": {
+   "de-m1": "de-m1/99bbb19e2ff7684b.ogg"
+  },
+  "der Buchstabe": {
+   "de-m1": "de-m1/2735fe3036300276.ogg"
+  },
+  "der Computer": {
+   "de-m1": "de-m1/04ec4f7abe742d23.ogg"
+  },
+  "der Demonstrant": {
+   "de-m1": "de-m1/855c3a11362048d6.ogg"
+  },
+  "der Dezember": {
+   "de-m1": "de-m1/da6594413dfc655f.ogg"
+  },
+  "der Diamant": {
+   "de-m1": "de-m1/35a4fbab81434631.ogg"
+  },
+  "der Dienstag": {
+   "de-m1": "de-m1/96e7db7e81dd8e95.ogg"
+  },
+  "der Donnerstag": {
+   "de-m1": "de-m1/87e833b6f7b07856.ogg"
+  },
+  "der Eber": {
+   "de-m1": "de-m1/03edfb54c4bd9437.ogg"
+  },
+  "der Eber, die Sau, das Ferkel": {
+   "de-m1": "de-m1/0ffa5f61a942d461.ogg"
+  },
+  "der Elefant": {
+   "de-m1": "de-m1/2c7a12e1ee69035b.ogg"
+  },
+  "der Essig": {
+   "de-m1": "de-m1/9c70139186752a59.ogg"
+  },
+  "der Everest": {
+   "de-m1": "de-m1/3d0466f542dc8376.ogg"
+  },
+  "der Februar": {
+   "de-m1": "de-m1/37f1382c6a334d29.ogg"
+  },
+  "der Fiat": {
+   "de-m1": "de-m1/29c9b38e544b3399.ogg"
+  },
+  "der Fisch": {
+   "de-m1": "de-m1/e71381bde66fa997.ogg"
+  },
+  "der Freitag": {
+   "de-m1": "de-m1/59ae3fb11148321b.ogg"
+  },
+  "der Friseur": {
+   "de-m1": "de-m1/e392c3ff416fedda.ogg"
+  },
+  "der Frühling": {
+   "de-m1": "de-m1/a89f082920087f82.ogg"
+  },
+  "der Hagel": {
+   "de-m1": "de-m1/93a0653ee59f076f.ogg"
+  },
+  "der Hahn": {
+   "de-m1": "de-m1/374a7867d9448cde.ogg"
+  },
+  "der Hahn, die Henne, das Küken": {
+   "de-m1": "de-m1/c60b6324ece98ecc.ogg"
+  },
+  "der Hengst": {
+   "de-m1": "de-m1/af6f4aa90f1fe001.ogg"
+  },
+  "der Hengst, die Stute, das Fohlen": {
+   "de-m1": "de-m1/01b4a1f89253115e.ogg"
+  },
+  "der Herbst": {
+   "de-m1": "de-m1/51141d14945f264c.ogg"
+  },
+  "der Herr": {
+   "de-m1": "de-m1/4b8e87b3d3d1b2ce.ogg"
+  },
+  "der Honig": {
+   "de-m1": "de-m1/08ce1499f5eccff2.ogg"
+  },
+  "der Igel": {
+   "de-m1": "de-m1/5435dd81584610d4.ogg"
+  },
+  "der Ingenieur": {
+   "de-m1": "de-m1/c7037f1de25367b5.ogg"
+  },
+  "der Irak": {
+   "de-m1": "de-m1/f09a39702d7a9480.ogg"
+  },
+  "der Iran": {
+   "de-m1": "de-m1/fbd00b504eb0ef9e.ogg"
+  },
+  "der Januar": {
+   "de-m1": "de-m1/621f2c87d4e20785.ogg"
+  },
+  "der Journalist": {
+   "de-m1": "de-m1/7f4dda04eb1ad680.ogg"
+  },
+  "der Juli": {
+   "de-m1": "de-m1/e2bb8dbc0739cde9.ogg"
+  },
+  "der Junge": {
+   "de-m1": "de-m1/d1d71665621acb80.ogg"
+  },
+  "der Juni": {
+   "de-m1": "de-m1/2a380c1007c82fb0.ogg"
+  },
+  "der Kandidat": {
+   "de-m1": "de-m1/d6493d8a704199c2.ogg"
+  },
+  "der Kater": {
+   "de-m1": "de-m1/da888f9f5ffc6cd3.ogg"
+  },
+  "der Kopf": {
+   "de-m1": "de-m1/c3249d0092581250.ogg"
+  },
+  "der Kuchen": {
+   "de-m1": "de-m1/b2ba080325020aa9.ogg"
+  },
+  "der Käse": {
+   "de-m1": "de-m1/ff44c08aa509499e.ogg"
+  },
+  "der König": {
+   "de-m1": "de-m1/24c8b1a2904a081e.ogg"
+  },
+  "der Lehrer": {
+   "de-m1": "de-m1/8d95d7932732d3b7.ogg"
+  },
+  "der Lehrling": {
+   "de-m1": "de-m1/05090de6abc82e64.ogg"
+  },
+  "der Likör": {
+   "de-m1": "de-m1/800145ce2bb83a6f.ogg"
+  },
+  "der Löwe": {
+   "de-m1": "de-m1/278c54735f74c664.ogg"
+  },
+  "der Mai": {
+   "de-m1": "de-m1/ee27fb024405cfe1.ogg"
+  },
+  "der Mann": {
+   "de-m1": "de-m1/aee7972473467a62.ogg"
+  },
+  "der Mercedes": {
+   "de-m1": "de-m1/01567428c55ec885.ogg"
+  },
+  "der Mittag": {
+   "de-m1": "de-m1/1d0609faceae2078.ogg"
+  },
+  "der Mittwoch": {
+   "de-m1": "de-m1/5b2fafcaee5cc535.ogg"
+  },
+  "der Mond": {
+   "de-m1": "de-m1/e3c0ae63ad7a7497.ogg"
+  },
+  "der Monsun": {
+   "de-m1": "de-m1/272a9f7f7e73a50c.ogg"
+  },
+  "der Mont Blanc": {
+   "de-m1": "de-m1/e48130e0e8414f40.ogg"
+  },
+  "der Montag": {
+   "de-m1": "de-m1/3de5416df19700d7.ogg"
+  },
+  "der Morgen": {
+   "de-m1": "de-m1/f6e2e9017f85ce29.ogg"
+  },
+  "der Musala": {
+   "de-m1": "de-m1/47daf4b70cb75c4b.ogg"
+  },
+  "der März": {
+   "de-m1": "de-m1/63787c13ae37f332.ogg"
+  },
+  "der Nachbar": {
+   "de-m1": "de-m1/16b75add788b3fc5.ogg"
+  },
+  "der Nachmittag": {
+   "de-m1": "de-m1/01c70be90ffb8f47.ogg"
+  },
+  "der Name": {
+   "de-m1": "de-m1/1d13abfc17910988.ogg"
+  },
+  "der Nieselregen": {
+   "de-m1": "de-m1/bba173e28a3bc160.ogg"
+  },
+  "der Norden": {
+   "de-m1": "de-m1/1003c5e201d8820e.ogg"
+  },
+  "der Nordosten": {
+   "de-m1": "de-m1/e42dde2f237a21b3.ogg"
+  },
+  "der Nordwesten": {
+   "de-m1": "de-m1/f3dc9f25aeb52db9.ogg"
+  },
+  "der November": {
+   "de-m1": "de-m1/021d8859e90f987e.ogg"
+  },
+  "der Oktober": {
+   "de-m1": "de-m1/d252795195bf0f66.ogg"
+  },
+  "der Olymp": {
+   "de-m1": "de-m1/509bd049a19692d8.ogg"
+  },
+  "der Onkel": {
+   "de-m1": "de-m1/2d11bc85fc5d9831.ogg"
+  },
+  "der Opa": {
+   "de-m1": "de-m1/acb70c42b56f0412.ogg"
+  },
+  "der Opel": {
+   "de-m1": "de-m1/d328afef0863e32a.ogg"
+  },
+  "der Optimist": {
+   "de-m1": "de-m1/763ab1c40c6f11fe.ogg"
+  },
+  "der Osten": {
+   "de-m1": "de-m1/21bfb23fc577e8ef.ogg"
+  },
+  "der Passat": {
+   "de-m1": "de-m1/e6bc53177b1fceac.ogg"
+  },
+  "der Patient": {
+   "de-m1": "de-m1/223a4aae89c784cb.ogg"
+  },
+  "der Pfirsich": {
+   "de-m1": "de-m1/18b16043126136b5.ogg"
+  },
+  "der Pianist": {
+   "de-m1": "de-m1/1e585431fe43c2da.ogg"
+  },
+  "der Politiker": {
+   "de-m1": "de-m1/e3a0b6c9e9a47a69.ogg"
+  },
+  "der Porsche": {
+   "de-m1": "de-m1/31fd3818d06e2417.ogg"
+  },
+  "der Praktikant": {
+   "de-m1": "de-m1/bb88b61185f1745f.ogg"
+  },
+  "der Präsident": {
+   "de-m1": "de-m1/02f09cd0d3757338.ogg"
+  },
+  "der Psychologe": {
+   "de-m1": "de-m1/28ded52adaf996ad.ogg"
+  },
+  "der Quarz": {
+   "de-m1": "de-m1/ccb7d877ced814c5.ogg"
+  },
+  "der Regen": {
+   "de-m1": "de-m1/76ece4a39e2b88bc.ogg"
+  },
+  "der Reichtum": {
+   "de-m1": "de-m1/ad8a410c2c0e09c5.ogg"
+  },
+  "der Rhythmus": {
+   "de-m1": "de-m1/1ae511dff60acf60.ogg"
+  },
+  "der Rubin": {
+   "de-m1": "de-m1/f5a96f715513e040.ogg"
+  },
+  "der Rucksack": {
+   "de-m1": "de-m1/1d48d4d16afc7b3e.ogg"
+  },
+  "der Rum": {
+   "de-m1": "de-m1/2dd5e4b3cc10b26c.ogg"
+  },
+  "der Samstag": {
+   "de-m1": "de-m1/ad3e7f53ed449f0d.ogg"
+  },
+  "der Satz": {
+   "de-m1": "de-m1/5f1fd405dd7d3e9d.ogg"
+  },
+  "der Schmetterling": {
+   "de-m1": "de-m1/5c458b1b45feb217.ogg"
+  },
+  "der Schnaps": {
+   "de-m1": "de-m1/fbea3230acd2c93e.ogg"
+  },
+  "der Schnee": {
+   "de-m1": "de-m1/a2145254a57f3662.ogg"
+  },
+  "der Schüler": {
+   "de-m1": "de-m1/f84419bdc7af4fd2.ogg"
+  },
+  "der Sekt": {
+   "de-m1": "de-m1/cd937ef0da2e6e76.ogg"
+  },
+  "der September": {
+   "de-m1": "de-m1/13e2dba9c5269e76.ogg"
+  },
+  "der Skorpion": {
+   "de-m1": "de-m1/3a32890e66a09e73.ogg"
+  },
+  "der Sohn": {
+   "de-m1": "de-m1/610b13622805ac16.ogg"
+  },
+  "der Soldat": {
+   "de-m1": "de-m1/5ea703aa1b2a35ad.ogg"
+  },
+  "der Sommer": {
+   "de-m1": "de-m1/044ef8066b67137f.ogg"
+  },
+  "der Sonntag": {
+   "de-m1": "de-m1/e2e1a570e9be63cf.ogg"
+  },
+  "der Student": {
+   "de-m1": "de-m1/2802ba9be59ebdde.ogg"
+  },
+  "der Sturm": {
+   "de-m1": "de-m1/c85364455c879e76.ogg"
+  },
+  "der Süden": {
+   "de-m1": "de-m1/cf7f04b83e483d50.ogg"
+  },
+  "der Südosten": {
+   "de-m1": "de-m1/a61506c58d7702a6.ogg"
+  },
+  "der Südwesten": {
+   "de-m1": "de-m1/5fbe263ea9196ad8.ogg"
+  },
+  "der Tag": {
+   "de-m1": "de-m1/9933cf61a5fe580f.ogg"
+  },
+  "der Taifun": {
+   "de-m1": "de-m1/cd3d4329da345f21.ogg"
+  },
+  "der Techniker": {
+   "de-m1": "de-m1/fe7f4a0dc87d00a2.ogg"
+  },
+  "der Tee": {
+   "de-m1": "de-m1/14c1fe42248f52d2.ogg"
+  },
+  "der Teppich": {
+   "de-m1": "de-m1/334be516033717a7.ogg"
+  },
+  "der Text": {
+   "de-m1": "de-m1/835c7fc4da7185ce.ogg"
+  },
+  "der Tiger": {
+   "de-m1": "de-m1/75edffc0dc6ffb45.ogg"
+  },
+  "der Topas": {
+   "de-m1": "de-m1/4012eff607e1dff4.ogg"
+  },
+  "der Tourist": {
+   "de-m1": "de-m1/c506c1d60945b8b7.ogg"
+  },
+  "der Typ": {
+   "de-m1": "de-m1/2a5489c551f1baf3.ogg"
+  },
+  "der Vater": {
+   "de-m1": "de-m1/8a69d74c4b1bbb09.ogg"
+  },
+  "der Verkäufer": {
+   "de-m1": "de-m1/64f398141e832349.ogg"
+  },
+  "der Vogel": {
+   "de-m1": "de-m1/74610646c119c0a5.ogg"
+  },
+  "der Vokal": {
+   "de-m1": "de-m1/a0caa7796067ca56.ogg"
+  },
+  "der Vormittag": {
+   "de-m1": "de-m1/2814ec7680efee91.ogg"
+  },
+  "der Wein": {
+   "de-m1": "de-m1/5ac1d6ec14fec972.ogg"
+  },
+  "der Westen": {
+   "de-m1": "de-m1/f63161abd2998e1f.ogg"
+  },
+  "der Whisky": {
+   "de-m1": "de-m1/e59cbbfcf440cbc7.ogg"
+  },
+  "der Wind": {
+   "de-m1": "de-m1/b4d9727bd1c64a28.ogg"
+  },
+  "der Winter": {
+   "de-m1": "de-m1/e50d41f58df63fc0.ogg"
+  },
+  "der Wodka": {
+   "de-m1": "de-m1/8148eaa35afc709f.ogg"
+  },
+  "der Wurm": {
+   "de-m1": "de-m1/afd34612dd55997b.ogg"
+  },
+  "der Yeti": {
+   "de-m1": "de-m1/8772e09c110092ae.ogg"
+  },
+  "der Zoo": {
+   "de-m1": "de-m1/5340a5ab14f64b23.ogg"
+  },
+  "der Zwilling": {
+   "de-m1": "de-m1/3cd2f34dbca41272.ogg"
+  },
+  "der Ärger": {
+   "de-m1": "de-m1/b82ba8d50febe86e.ogg"
+  },
+  "die Abende": {
+   "de-m1": "de-m1/6293fcd82f5fde15.ogg"
+  },
+  "die Acht": {
+   "de-m1": "de-m1/501eb57ef4a02629.ogg"
+  },
+  "die Adresse": {
+   "de-m1": "de-m1/7c7a79a869cd54e3.ogg"
+  },
+  "die Adressen": {
+   "de-m1": "de-m1/71d0263b2732b462.ogg"
+  },
+  "die Alphabete": {
+   "de-m1": "de-m1/cd536044b45fb526.ogg"
+  },
+  "die Ameise": {
+   "de-m1": "de-m1/83ee43d8d50aea8e.ogg"
+  },
+  "die Ameisen": {
+   "de-m1": "de-m1/0c98a0ca7fe0c38a.ogg"
+  },
+  "die Antarktis": {
+   "de-m1": "de-m1/d255c1a9aacaf971.ogg"
+  },
+  "die Aprikose": {
+   "de-m1": "de-m1/9e7938afb0053a53.ogg"
+  },
+  "die Aprikosen": {
+   "de-m1": "de-m1/7a21bb4e5faa91c1.ogg"
+  },
+  "die Autos": {
+   "de-m1": "de-m1/4d39da0f3ad2462c.ogg"
+  },
+  "die Babys": {
+   "de-m1": "de-m1/3128e43a8c43d5da.ogg"
+  },
+  "die Banane": {
+   "de-m1": "de-m1/b107d82020899357.ogg"
+  },
+  "die Bananen": {
+   "de-m1": "de-m1/aa911aad4bc846da.ogg"
+  },
+  "die Bauten": {
+   "de-m1": "de-m1/e8379129d39aa624.ogg"
+  },
+  "die Biere": {
+   "de-m1": "de-m1/6f15ba26b951bc08.ogg"
+  },
+  "die Bilder": {
+   "de-m1": "de-m1/ec88501f160d6570.ogg"
+  },
+  "die Biologen": {
+   "de-m1": "de-m1/995493584be6a48c.ogg"
+  },
+  "die Biologie": {
+   "de-m1": "de-m1/681caa3961303395.ogg"
+  },
+  "die Birke": {
+   "de-m1": "de-m1/02b2ad8e9249f501.ogg"
+  },
+  "die Birne": {
+   "de-m1": "de-m1/62d257efedfb80de.ogg"
+  },
+  "die Birnen": {
+   "de-m1": "de-m1/ad698c37f51eeb26.ogg"
+  },
+  "die Blume": {
+   "de-m1": "de-m1/38c2468383425ab6.ogg"
+  },
+  "die Boote": {
+   "de-m1": "de-m1/120601209cb45d4b.ogg"
+  },
+  "die Brise": {
+   "de-m1": "de-m1/318dea90a3872320.ogg"
+  },
+  "die Brisen": {
+   "de-m1": "de-m1/3eacbfbbdc5d3a77.ogg"
+  },
+  "die Brüder": {
+   "de-m1": "de-m1/4c89954b81f288d4.ogg"
+  },
+  "die Buchstaben": {
+   "de-m1": "de-m1/0c8ef1af3923606e.ogg"
+  },
+  "die Butter": {
+   "de-m1": "de-m1/47f032fb9972fd96.ogg"
+  },
+  "die Bäckerei": {
+   "de-m1": "de-m1/141c21b4756707bf.ogg"
+  },
+  "die Bäckereien": {
+   "de-m1": "de-m1/8d8cc2e05963b198.ogg"
+  },
+  "die Bäume": {
+   "de-m1": "de-m1/68fd653a30d1967b.ogg"
+  },
+  "die Bücher": {
+   "de-m1": "de-m1/b84d8b760b617fc9.ogg"
+  },
+  "die Bücherei": {
+   "de-m1": "de-m1/2e7d470165001cf4.ogg"
+  },
+  "die Büchereien": {
+   "de-m1": "de-m1/0f215b0553bddda1.ogg"
+  },
+  "die Büchlein": {
+   "de-m1": "de-m1/16b4066f599a708c.ogg"
+  },
+  "die Computer": {
+   "de-m1": "de-m1/75b8821f1b8ef655.ogg"
+  },
+  "die Dankbarkeit": {
+   "de-m1": "de-m1/cba229ad272a22a7.ogg"
+  },
+  "die Demonstranten": {
+   "de-m1": "de-m1/f4a56d55e3bf0b2d.ogg"
+  },
+  "die Diamanten": {
+   "de-m1": "de-m1/47496135dc19d04e.ogg"
+  },
+  "die Dienstage": {
+   "de-m1": "de-m1/50a7b4efe093ea39.ogg"
+  },
+  "die Donnerstage": {
+   "de-m1": "de-m1/b0a151db4d3323ad.ogg"
+  },
+  "die Drei": {
+   "de-m1": "de-m1/dcdbac76d420848f.ogg"
+  },
+  "die Duette": {
+   "de-m1": "de-m1/b6376a19b991de47.ogg"
+  },
+  "die Dächer": {
+   "de-m1": "de-m1/a046f19ef5cc8190.ogg"
+  },
+  "die Eber": {
+   "de-m1": "de-m1/a35ed9ecab86284c.ogg"
+  },
+  "die Ehepaare": {
+   "de-m1": "de-m1/1f2f12287bc0c683.ogg"
+  },
+  "die Eiche": {
+   "de-m1": "de-m1/ea5b07cca2af2cff.ogg"
+  },
+  "die Eichen": {
+   "de-m1": "de-m1/2ce2762f1a37df83.ogg"
+  },
+  "die Eier": {
+   "de-m1": "de-m1/15865ea5b69822d3.ogg"
+  },
+  "die Eins": {
+   "de-m1": "de-m1/f995fbc8ba4ff676.ogg"
+  },
+  "die Elefanten": {
+   "de-m1": "de-m1/fb3e6dc6a143749b.ogg"
+  },
+  "die Elf": {
+   "de-m1": "de-m1/8c352ea37e2ff1df.ogg"
+  },
+  "die Eltern": {
+   "de-m1": "de-m1/3ef31ab3a4a9a68b.ogg"
+  },
+  "die Energie": {
+   "de-m1": "de-m1/63c98a060df4b7f5.ogg"
+  },
+  "die Ente": {
+   "de-m1": "de-m1/e57e3c2cd4bd4c46.ogg"
+  },
+  "die Enten": {
+   "de-m1": "de-m1/966d5d213871818d.ogg"
+  },
+  "die Erdbeere": {
+   "de-m1": "de-m1/ac59574f29ff51ef.ogg"
+  },
+  "die Erdbeeren": {
+   "de-m1": "de-m1/09beebbe4dec2a0a.ogg"
+  },
+  "die Ereignisse": {
+   "de-m1": "de-m1/6c8bd6d0a12ae2b3.ogg"
+  },
+  "die Ewigkeit": {
+   "de-m1": "de-m1/502a1353a02d3bfd.ogg"
+  },
+  "die Ewigkeiten": {
+   "de-m1": "de-m1/d5ef98bacd71160b.ogg"
+  },
+  "die Ferien": {
+   "de-m1": "de-m1/6b3800b6031b37d3.ogg"
+  },
+  "die Ferkel": {
+   "de-m1": "de-m1/065108b98cbebb1a.ogg"
+  },
+  "die Fische": {
+   "de-m1": "de-m1/5a452922d4f71ecd.ogg"
+  },
+  "die Fohlen": {
+   "de-m1": "de-m1/01086f8e6b01c8e9.ogg"
+  },
+  "die Frau": {
+   "de-m1": "de-m1/89dd6c4898a6e24f.ogg"
+  },
+  "die Frauen": {
+   "de-m1": "de-m1/76b49ff8b5a235d4.ogg"
+  },
+  "die Freiheit": {
+   "de-m1": "de-m1/22a05ec93b358489.ogg"
+  },
+  "die Freiheiten": {
+   "de-m1": "de-m1/01cb6c40483b0605.ogg"
+  },
+  "die Freitage": {
+   "de-m1": "de-m1/b635faa53d4e2a0b.ogg"
+  },
+  "die Freundin": {
+   "de-m1": "de-m1/a85520591b88de52.ogg"
+  },
+  "die Freundinnen": {
+   "de-m1": "de-m1/cf1a3fc40225df5d.ogg"
+  },
+  "die Freundschaft": {
+   "de-m1": "de-m1/a3169c55a41d4d28.ogg"
+  },
+  "die Freundschaften": {
+   "de-m1": "de-m1/5debb93a6f8691da.ogg"
+  },
+  "die Friseure": {
+   "de-m1": "de-m1/2bb091f0c0018c9a.ogg"
+  },
+  "die Frühlinge": {
+   "de-m1": "de-m1/096b8125e41fc005.ogg"
+  },
+  "die Fünf": {
+   "de-m1": "de-m1/c16c9cd7bd06b3c0.ogg"
+  },
+  "die Gans": {
+   "de-m1": "de-m1/1ef5a4c538405e06.ogg"
+  },
+  "die Gesundheit": {
+   "de-m1": "de-m1/e096160ceffe6ff6.ogg"
+  },
+  "die Gänse": {
+   "de-m1": "de-m1/5f02ff09a5287174.ogg"
+  },
+  "die Hefte": {
+   "de-m1": "de-m1/f9aa8e517e1ca395.ogg"
+  },
+  "die Hengste": {
+   "de-m1": "de-m1/c190ff5295e4bd5e.ogg"
+  },
+  "die Henne": {
+   "de-m1": "de-m1/61e6f5db71fbf141.ogg"
+  },
+  "die Hennen": {
+   "de-m1": "de-m1/0eb4e13311906124.ogg"
+  },
+  "die Herbste": {
+   "de-m1": "de-m1/999507fa91b8f9f5.ogg"
+  },
+  "die Herren": {
+   "de-m1": "de-m1/85158c6fb752da21.ogg"
+  },
+  "die Hexe": {
+   "de-m1": "de-m1/607d453137d92dd9.ogg"
+  },
+  "die Hexen": {
+   "de-m1": "de-m1/14866330d8a5df12.ogg"
+  },
+  "die Hobbys": {
+   "de-m1": "de-m1/60607fcadf64c640.ogg"
+  },
+  "die Hähne": {
+   "de-m1": "de-m1/7cf8c66643f0c8e5.ogg"
+  },
+  "die Häuser": {
+   "de-m1": "de-m1/b167e64f982b3ad3.ogg"
+  },
+  "die Hühner": {
+   "de-m1": "de-m1/58108a0add829c30.ogg"
+  },
+  "die Igel": {
+   "de-m1": "de-m1/2a80c41b2975b49f.ogg"
+  },
+  "die Information": {
+   "de-m1": "de-m1/12a9965990498ab3.ogg"
+  },
+  "die Informationen": {
+   "de-m1": "de-m1/cf62315d72e5af32.ogg"
+  },
+  "die Ingenieure": {
+   "de-m1": "de-m1/bc68520bb3b2d056.ogg"
+  },
+  "die Jacke": {
+   "de-m1": "de-m1/bb3f4e8f45cb7065.ogg"
+  },
+  "die Jacken": {
+   "de-m1": "de-m1/897271709b9ef007.ogg"
+  },
+  "die Jungen": {
+   "de-m1": "de-m1/dc473b7a18bff6bb.ogg"
+  },
+  "die Kandidaten": {
+   "de-m1": "de-m1/0835644091619df7.ogg"
+  },
+  "die Kandidatin": {
+   "de-m1": "de-m1/4c804d40fc58bad6.ogg"
+  },
+  "die Kaninchen": {
+   "de-m1": "de-m1/6f9339e647073e46.ogg"
+  },
+  "die Katze": {
+   "de-m1": "de-m1/f854456a8ef82b2b.ogg"
+  },
+  "die Katze → das Kätzchen": {
+   "de-m1": "de-m1/c9436ac8c5a3c883.ogg"
+  },
+  "die Katzen": {
+   "de-m1": "de-m1/727e95649bafdb3f.ogg"
+  },
+  "die Kette": {
+   "de-m1": "de-m1/27f5a35c0d0e2456.ogg"
+  },
+  "die Ketten": {
+   "de-m1": "de-m1/e870813cacac8b5c.ogg"
+  },
+  "die Kinder": {
+   "de-m1": "de-m1/794bf2b363855a20.ogg"
+  },
+  "die Kinos": {
+   "de-m1": "de-m1/73ae17c1c00d61d5.ogg"
+  },
+  "die Kirsche": {
+   "de-m1": "de-m1/a9b8c0d1f54e6923.ogg"
+  },
+  "die Kirschen": {
+   "de-m1": "de-m1/2200636cd3517a14.ogg"
+  },
+  "die Klimas": {
+   "de-m1": "de-m1/14f86027cfc8aec7.ogg"
+  },
+  "die Konten": {
+   "de-m1": "de-m1/c3a3f43f5154a2ff.ogg"
+  },
+  "die Krankheit": {
+   "de-m1": "de-m1/084ed92f04deb167.ogg"
+  },
+  "die Kuchen": {
+   "de-m1": "de-m1/099312a21f51ec30.ogg"
+  },
+  "die Kuh": {
+   "de-m1": "de-m1/8bce8682090b564f.ogg"
+  },
+  "die Käse": {
+   "de-m1": "de-m1/0a590c16ce559318.ogg"
+  },
+  "die Kätzchen": {
+   "de-m1": "de-m1/ca8147f06fc39be9.ogg"
+  },
+  "die Könige": {
+   "de-m1": "de-m1/0be5198778efa999.ogg"
+  },
+  "die Königin": {
+   "de-m1": "de-m1/d262fae8be95f66e.ogg"
+  },
+  "die Königinnen": {
+   "de-m1": "de-m1/e29d9ee11ddb5ee7.ogg"
+  },
+  "die Köpfe": {
+   "de-m1": "de-m1/38c6e99beb7deff6.ogg"
+  },
+  "die Kühe": {
+   "de-m1": "de-m1/469ccb27aeebc1f4.ogg"
+  },
+  "die Küken": {
+   "de-m1": "de-m1/52ccb15a23da2f86.ogg"
+  },
+  "die Lampe": {
+   "de-m1": "de-m1/136b679aa8b388fa.ogg"
+  },
+  "die Lampen": {
+   "de-m1": "de-m1/9d43c94b1278ece0.ogg"
+  },
+  "die Landschaft": {
+   "de-m1": "de-m1/bbb09abb115894fa.ogg"
+  },
+  "die Lehrer": {
+   "de-m1": "de-m1/58bb8bcb00a90f29.ogg"
+  },
+  "die Lehrerin": {
+   "de-m1": "de-m1/e7092f105c8e524a.ogg"
+  },
+  "die Lehrerinnen": {
+   "de-m1": "de-m1/c569a89b6faf0d25.ogg"
+  },
+  "die Leute": {
+   "de-m1": "de-m1/8666b100bb158ccd.ogg"
+  },
+  "die Lilie": {
+   "de-m1": "de-m1/0d98d12231d47912.ogg"
+  },
+  "die Länder": {
+   "de-m1": "de-m1/ef9a378e9d898132.ogg"
+  },
+  "die Löwen": {
+   "de-m1": "de-m1/7ac7e4bc5d812f99.ogg"
+  },
+  "die Löwin": {
+   "de-m1": "de-m1/a39d4f1dac4baccc.ogg"
+  },
+  "die Löwinnen": {
+   "de-m1": "de-m1/1fa920310412b873.ogg"
+  },
+  "die Mannschaft": {
+   "de-m1": "de-m1/6b4175c3f0be5204.ogg"
+  },
+  "die Meinung": {
+   "de-m1": "de-m1/a834b65842ba5c96.ogg"
+  },
+  "die Mittage": {
+   "de-m1": "de-m1/deaae10ecdd62351.ogg"
+  },
+  "die Mittwoche": {
+   "de-m1": "de-m1/1f7e9c5e915b820f.ogg"
+  },
+  "die Monde": {
+   "de-m1": "de-m1/00ecccf221a88cb6.ogg"
+  },
+  "die Montage": {
+   "de-m1": "de-m1/54dc4f4a0a1dcb5c.ogg"
+  },
+  "die Morgen": {
+   "de-m1": "de-m1/c756f71613e7f1ff.ogg"
+  },
+  "die Museen": {
+   "de-m1": "de-m1/cf6913a1c7b31f41.ogg"
+  },
+  "die Mutter": {
+   "de-m1": "de-m1/a2b7f12153366c38.ogg"
+  },
+  "die Männer": {
+   "de-m1": "de-m1/47b32b7cad7f882b.ogg"
+  },
+  "die Möglichkeit": {
+   "de-m1": "de-m1/3e471d0aa57db24f.ogg"
+  },
+  "die Möhre": {
+   "de-m1": "de-m1/ab46fb23cecf14ec.ogg"
+  },
+  "die Möhren": {
+   "de-m1": "de-m1/a117af7f9f3e6ab9.ogg"
+  },
+  "die Mütter": {
+   "de-m1": "de-m1/9136e95c54b1e0cd.ogg"
+  },
+  "die Nachbarin": {
+   "de-m1": "de-m1/c580bfb88a57a2de.ogg"
+  },
+  "die Nachbarinnen": {
+   "de-m1": "de-m1/9bb73c293d3cc214.ogg"
+  },
+  "die Nachbarn": {
+   "de-m1": "de-m1/9e81ebdfc9ddc6b2.ogg"
+  },
+  "die Nachmittage": {
+   "de-m1": "de-m1/b1a81b4d67ec7250.ogg"
+  },
+  "die Nacht": {
+   "de-m1": "de-m1/33c9f9cc688ab20a.ogg"
+  },
+  "die Namen": {
+   "de-m1": "de-m1/f9a1488da9dcb136.ogg"
+  },
+  "die Nelke": {
+   "de-m1": "de-m1/b274d4dd2b00a360.ogg"
+  },
+  "die Nelken": {
+   "de-m1": "de-m1/e491bec588230af6.ogg"
+  },
+  "die Nester": {
+   "de-m1": "de-m1/5eefc2db3e9cbd78.ogg"
+  },
+  "die Neun": {
+   "de-m1": "de-m1/63e2393d787fff65.ogg"
+  },
+  "die Niederlande": {
+   "de-m1": "de-m1/7833cd6ad596752b.ogg"
+  },
+  "die Nächte": {
+   "de-m1": "de-m1/9e4a16b63b30394a.ogg"
+  },
+  "die Optimisten": {
+   "de-m1": "de-m1/eaa67309c2e87db5.ogg"
+  },
+  "die Orange": {
+   "de-m1": "de-m1/521890d75e5f3668.ogg"
+  },
+  "die Parlamente": {
+   "de-m1": "de-m1/99b11560fb794dbb.ogg"
+  },
+  "die Passate": {
+   "de-m1": "de-m1/797557f8d34e461b.ogg"
+  },
+  "die Pause": {
+   "de-m1": "de-m1/395c1f5fd7d1de12.ogg"
+  },
+  "die Pausen": {
+   "de-m1": "de-m1/6f6dd81150f491e8.ogg"
+  },
+  "die Pferde": {
+   "de-m1": "de-m1/3716cc885b7c85fe.ogg"
+  },
+  "die Pfirsiche": {
+   "de-m1": "de-m1/f40c583fd1ffe113.ogg"
+  },
+  "die Pflaume": {
+   "de-m1": "de-m1/947fc1349bb00737.ogg"
+  },
+  "die Pflaumen": {
+   "de-m1": "de-m1/177669b2537c8fd2.ogg"
+  },
+  "die Pianisten": {
+   "de-m1": "de-m1/ed14e5d900b81af3.ogg"
+  },
+  "die Pianistin": {
+   "de-m1": "de-m1/0b47d7c11698e13b.ogg"
+  },
+  "die Politiker": {
+   "de-m1": "de-m1/831fc805803d135e.ogg"
+  },
+  "die Politikerin": {
+   "de-m1": "de-m1/842017c5e1fde1c2.ogg"
+  },
+  "die Politikerinnen": {
+   "de-m1": "de-m1/feb692e93f3c69e7.ogg"
+  },
+  "die Polizei": {
+   "de-m1": "de-m1/52325f59016219e4.ogg"
+  },
+  "die Post": {
+   "de-m1": "de-m1/c311389ca1bc29b7.ogg"
+  },
+  "die Praktika": {
+   "de-m1": "de-m1/89dd0b2ad59042f6.ogg"
+  },
+  "die Puppe": {
+   "de-m1": "de-m1/c4681fcde579669a.ogg"
+  },
+  "die Puppen": {
+   "de-m1": "de-m1/01ac754e62171c87.ogg"
+  },
+  "die Quadrate": {
+   "de-m1": "de-m1/3efb6c458f52b1e8.ogg"
+  },
+  "die Quelle": {
+   "de-m1": "de-m1/f3f80b81dbcea71e.ogg"
+  },
+  "die Quellen": {
+   "de-m1": "de-m1/22186b7d5d436fa6.ogg"
+  },
+  "die Reichtümer": {
+   "de-m1": "de-m1/bddcf44783cc1002.ogg"
+  },
+  "die Reise": {
+   "de-m1": "de-m1/8b305048aaf90973.ogg"
+  },
+  "die Reisen": {
+   "de-m1": "de-m1/a5bf69f92564040a.ogg"
+  },
+  "die Rhythmen": {
+   "de-m1": "de-m1/dfa4e6488b8ccc4a.ogg"
+  },
+  "die Rose": {
+   "de-m1": "de-m1/e8cf5934ba0f4aa2.ogg"
+  },
+  "die Rosen": {
+   "de-m1": "de-m1/9b71e1ed18becb16.ogg"
+  },
+  "die Rucksäcke": {
+   "de-m1": "de-m1/00873cf1b643628f.ogg"
+  },
+  "die Samstage": {
+   "de-m1": "de-m1/bd5ac4b5153542c7.ogg"
+  },
+  "die Sau": {
+   "de-m1": "de-m1/1b2049befb2fc330.ogg"
+  },
+  "die Schicksale": {
+   "de-m1": "de-m1/a59d5e57164fb794.ogg"
+  },
+  "die Schnäpse": {
+   "de-m1": "de-m1/db512ec58272f36d.ogg"
+  },
+  "die Schule": {
+   "de-m1": "de-m1/68deda024d3bb5e5.ogg"
+  },
+  "die Schweine": {
+   "de-m1": "de-m1/9dfad0540c8c73d5.ogg"
+  },
+  "die Schweiz": {
+   "de-m1": "de-m1/041dbc06722cb3a2.ogg"
+  },
+  "die Schwester": {
+   "de-m1": "de-m1/f84c71a18693d90e.ogg"
+  },
+  "die Schwestern": {
+   "de-m1": "de-m1/e61b13466e42f634.ogg"
+  },
+  "die Schönheit": {
+   "de-m1": "de-m1/efec8b2c1076163a.ogg"
+  },
+  "die Schüler": {
+   "de-m1": "de-m1/163a0a3f4808669f.ogg"
+  },
+  "die Schülerin": {
+   "de-m1": "de-m1/65678485d8524cd8.ogg"
+  },
+  "die Schülerinnen": {
+   "de-m1": "de-m1/0ad8dfc7cab6fd10.ogg"
+  },
+  "die Sechs": {
+   "de-m1": "de-m1/f6afd347edd500f2.ogg"
+  },
+  "die Seite": {
+   "de-m1": "de-m1/0c0c7b68c181f175.ogg"
+  },
+  "die Seiten": {
+   "de-m1": "de-m1/9f49f70a0d05b712.ogg"
+  },
+  "die Sieben": {
+   "de-m1": "de-m1/669317de837f33bf.ogg"
+  },
+  "die Silbe": {
+   "de-m1": "de-m1/2fb1a590f2b09ac0.ogg"
+  },
+  "die Silben": {
+   "de-m1": "de-m1/0abae234bd66bfb6.ogg"
+  },
+  "die Skorpione": {
+   "de-m1": "de-m1/9b53a62b336738ce.ogg"
+  },
+  "die Slowakei": {
+   "de-m1": "de-m1/d92504716dd18971.ogg"
+  },
+  "die Sommer": {
+   "de-m1": "de-m1/0c9b176bbe9cf6ac.ogg"
+  },
+  "die Sonntage": {
+   "de-m1": "de-m1/264e96e6f4d143f0.ogg"
+  },
+  "die Stadt": {
+   "de-m1": "de-m1/887ba117f274aa42.ogg"
+  },
+  "die Stipendien": {
+   "de-m1": "de-m1/463f20af1f1dbf44.ogg"
+  },
+  "die Straße": {
+   "de-m1": "de-m1/50fff291bedfae0b.ogg"
+  },
+  "die Studenten": {
+   "de-m1": "de-m1/367b4f1fe18ecd48.ogg"
+  },
+  "die Studentin": {
+   "de-m1": "de-m1/d431d6eaff4f2f7f.ogg"
+  },
+  "die Stufe": {
+   "de-m1": "de-m1/8a018648a79e1e47.ogg"
+  },
+  "die Stufen": {
+   "de-m1": "de-m1/0a977d7e9a5a8930.ogg"
+  },
+  "die Stunde": {
+   "de-m1": "de-m1/ac1ee2a1e7cf757e.ogg"
+  },
+  "die Stunden": {
+   "de-m1": "de-m1/81c7b53192871d89.ogg"
+  },
+  "die Stute": {
+   "de-m1": "de-m1/99c91fe2926afdd5.ogg"
+  },
+  "die Stuten": {
+   "de-m1": "de-m1/bb6ffa483df10ec8.ogg"
+  },
+  "die Städte": {
+   "de-m1": "de-m1/60dd74248eee1041.ogg"
+  },
+  "die Suppe": {
+   "de-m1": "de-m1/4ff31dabcf3db6bd.ogg"
+  },
+  "die Suppen": {
+   "de-m1": "de-m1/07f54726efb932a0.ogg"
+  },
+  "die Sätze": {
+   "de-m1": "de-m1/1bcc1b693f2eeaeb.ogg"
+  },
+  "die Säue": {
+   "de-m1": "de-m1/4256d5542bcc7d0d.ogg"
+  },
+  "die Tage": {
+   "de-m1": "de-m1/c01636ffd42e5737.ogg"
+  },
+  "die Tanne": {
+   "de-m1": "de-m1/ba9e064e498694d1.ogg"
+  },
+  "die Tannen": {
+   "de-m1": "de-m1/b7972c990952d835.ogg"
+  },
+  "die Tasche": {
+   "de-m1": "de-m1/6129f29f5d5acabc.ogg"
+  },
+  "die Techniker": {
+   "de-m1": "de-m1/37e08042eca96b84.ogg"
+  },
+  "die Technikerin": {
+   "de-m1": "de-m1/ca6a8dfa0da591be.ogg"
+  },
+  "die Technikerinnen": {
+   "de-m1": "de-m1/bae411f9edcfc92a.ogg"
+  },
+  "die Tees": {
+   "de-m1": "de-m1/6360ae9a11751112.ogg"
+  },
+  "die Tempos": {
+   "de-m1": "de-m1/61663c9694f3ccff.ogg"
+  },
+  "die Texte": {
+   "de-m1": "de-m1/e5af319aca50b230.ogg"
+  },
+  "die Theater": {
+   "de-m1": "de-m1/d086647074807557.ogg"
+  },
+  "die Tiger": {
+   "de-m1": "de-m1/f863a47ef2ac0375.ogg"
+  },
+  "die Topase": {
+   "de-m1": "de-m1/ef59a8310c485258.ogg"
+  },
+  "die Traube": {
+   "de-m1": "de-m1/52f7a01063f2a73c.ogg"
+  },
+  "die Trauben": {
+   "de-m1": "de-m1/9ac2c86dd7b65c56.ogg"
+  },
+  "die Treppe": {
+   "de-m1": "de-m1/cc87a3045401616c.ogg"
+  },
+  "die Treppen": {
+   "de-m1": "de-m1/5c4c71473e388648.ogg"
+  },
+  "die Tulpe": {
+   "de-m1": "de-m1/195af06c64f9ba64.ogg"
+  },
+  "die Tulpen": {
+   "de-m1": "de-m1/65939dfcfc6d2685.ogg"
+  },
+  "die Typen": {
+   "de-m1": "de-m1/bf14ea51f57a9002.ogg"
+  },
+  "die Tür": {
+   "de-m1": "de-m1/e752321512bd3b8b.ogg"
+  },
+  "die Türen": {
+   "de-m1": "de-m1/fd69ce6f5ea18fa4.ogg"
+  },
+  "die Türkei": {
+   "de-m1": "de-m1/dbfe7f72630d0a2b.ogg"
+  },
+  "die USA": {
+   "de-m1": "de-m1/ff3e7a1e17756d63.ogg"
+  },
+  "die Uhr": {
+   "de-m1": "de-m1/23706a8887ca4c29.ogg"
+  },
+  "die Uhren": {
+   "de-m1": "de-m1/5e565f3f6487c1da.ogg"
+  },
+  "die Ukraine": {
+   "de-m1": "de-m1/f4a6c22fe401d7d6.ogg"
+  },
+  "die Vase": {
+   "de-m1": "de-m1/9c8af3a82cb6eeb5.ogg"
+  },
+  "die Vasen": {
+   "de-m1": "de-m1/5557b33da6d69e09.ogg"
+  },
+  "die Verben": {
+   "de-m1": "de-m1/8bcc01baa5086e62.ogg"
+  },
+  "die Verkäufer": {
+   "de-m1": "de-m1/ab5aac87fdf3902d.ogg"
+  },
+  "die Verkäuferin": {
+   "de-m1": "de-m1/65800315dcac1d55.ogg"
+  },
+  "die Verkäuferinnen": {
+   "de-m1": "de-m1/f21b44c032c8ced0.ogg"
+  },
+  "die Vier": {
+   "de-m1": "de-m1/03d27623d85e109f.ogg"
+  },
+  "die Vokale": {
+   "de-m1": "de-m1/5d192928747d2078.ogg"
+  },
+  "die Vormittage": {
+   "de-m1": "de-m1/b9a64b75532df120.ogg"
+  },
+  "die Väter": {
+   "de-m1": "de-m1/4cf4d127af823c24.ogg"
+  },
+  "die Vögel": {
+   "de-m1": "de-m1/4ff8e41527cf5d30.ogg"
+  },
+  "die Wasser": {
+   "de-m1": "de-m1/eb61488c8e70a2a3.ogg"
+  },
+  "die Weide": {
+   "de-m1": "de-m1/2282323092e9882f.ogg"
+  },
+  "die Weiden": {
+   "de-m1": "de-m1/566518ae13123838.ogg"
+  },
+  "die Weine": {
+   "de-m1": "de-m1/1784e44e25621eb6.ogg"
+  },
+  "die Wespe": {
+   "de-m1": "de-m1/ee32f33c953bebbe.ogg"
+  },
+  "die Wespen": {
+   "de-m1": "de-m1/a641bd3347c2e956.ogg"
+  },
+  "die Whiskys": {
+   "de-m1": "de-m1/2f61888d8a969864.ogg"
+  },
+  "die Winde": {
+   "de-m1": "de-m1/2b92fe861e6e48a8.ogg"
+  },
+  "die Winter": {
+   "de-m1": "de-m1/5c1f7f7691c5fa00.ogg"
+  },
+  "die Wissenschaft": {
+   "de-m1": "de-m1/23c2a4df5426b6a8.ogg"
+  },
+  "die Wissenschaften": {
+   "de-m1": "de-m1/aa4430c4f7df92b8.ogg"
+  },
+  "die Woche": {
+   "de-m1": "de-m1/154b98a316f88c4b.ogg"
+  },
+  "die Wochen": {
+   "de-m1": "de-m1/5642beafeb859487.ogg"
+  },
+  "die Wodkas": {
+   "de-m1": "de-m1/884bfd5db0cf3ba7.ogg"
+  },
+  "die Wohnung": {
+   "de-m1": "de-m1/9cc0b38fdf3ded4d.ogg"
+  },
+  "die Würmer": {
+   "de-m1": "de-m1/1a37f7ca53cecea5.ogg"
+  },
+  "die Yetis": {
+   "de-m1": "de-m1/5fdbbd5adb2623c5.ogg"
+  },
+  "die Zahl": {
+   "de-m1": "de-m1/486c48787d1cb538.ogg"
+  },
+  "die Zahlen": {
+   "de-m1": "de-m1/c5f0e3dd0f24cdf8.ogg"
+  },
+  "die Zehn": {
+   "de-m1": "de-m1/3a139f49574b8ffc.ogg"
+  },
+  "die Zeitung": {
+   "de-m1": "de-m1/d330df934293762b.ogg"
+  },
+  "die Ziege": {
+   "de-m1": "de-m1/0690f75b6a82bf5d.ogg"
+  },
+  "die Ziegen": {
+   "de-m1": "de-m1/3664b089d8892d71.ogg"
+  },
+  "die Zitrone": {
+   "de-m1": "de-m1/c0d5cd932e6b654a.ogg"
+  },
+  "die Zoos": {
+   "de-m1": "de-m1/8765a1af95db4387.ogg"
+  },
+  "die Zugspitze": {
+   "de-m1": "de-m1/be711bdc2c612ff4.ogg"
+  },
+  "die Zwei": {
+   "de-m1": "de-m1/589bb48b0565872f.ogg"
+  },
+  "die Zwillinge": {
+   "de-m1": "de-m1/bd2eebef1df29907.ogg"
+  },
+  "die Zwölf": {
+   "de-m1": "de-m1/55cf7be88492a6a3.ogg"
+  },
+  "die Äpfel": {
+   "de-m1": "de-m1/2733485fb7a6ee29.ogg"
+  },
+  "die Ärzte": {
+   "de-m1": "de-m1/f464e65b5922f63f.ogg"
+  },
+  "die Ärztin": {
+   "de-m1": "de-m1/8d190b9d818ff3bb.ogg"
+  },
+  "die Ärztinnen": {
+   "de-m1": "de-m1/49a05e54abb6f6a6.ogg"
+  },
+  "die Öle": {
+   "de-m1": "de-m1/3510b77adc7abff1.ogg"
+  },
+  "die Übung": {
+   "de-m1": "de-m1/8e4772347e694be7.ogg"
+  },
+  "die Übungen": {
+   "de-m1": "de-m1/359032e350f955dc.ogg"
+  },
+  "drei": {
+   "de-m1": "de-m1/ab55097a6d2aa2d4.ogg"
+  },
+  "du": {
+   "de-m1": "de-m1/8033af48b02a59a5.ogg"
+  },
+  "du arbeitest": {
+   "de-m1": "de-m1/ea1f4a9b3c08689e.ogg"
+  },
+  "du bildest": {
+   "de-m1": "de-m1/4e2a3d877f4140c2.ogg"
+  },
+  "du bist": {
+   "de-m1": "de-m1/4a831ee007a1ec9f.ogg"
+  },
+  "du brätst": {
+   "de-m1": "de-m1/a4232df268bcc959.ogg"
+  },
+  "du bummelst": {
+   "de-m1": "de-m1/1cafc0736c0ef7a7.ogg"
+  },
+  "du bäckst": {
+   "de-m1": "de-m1/563a32f3a1ee8b44.ogg"
+  },
+  "du empfiehlst": {
+   "de-m1": "de-m1/a48d6e3d830d8b5b.ogg"
+  },
+  "du erzählst": {
+   "de-m1": "de-m1/45fcff6b2907b683.ogg"
+  },
+  "du findest": {
+   "de-m1": "de-m1/4ec8bcf0e5f93781.ogg"
+  },
+  "du fährst": {
+   "de-m1": "de-m1/9dc8fabf84aefe1a.ogg"
+  },
+  "du gefällst": {
+   "de-m1": "de-m1/1c31388cf4d8cbd9.ogg"
+  },
+  "du gibst": {
+   "de-m1": "de-m1/80aa350b0b5b5930.ogg"
+  },
+  "du hast": {
+   "de-m1": "de-m1/881196998d5a7df3.ogg"
+  },
+  "du heißt": {
+   "de-m1": "de-m1/f41293641499c6d8.ogg"
+  },
+  "du hilfst": {
+   "de-m1": "de-m1/7542ac4fb6e613c9.ogg"
+  },
+  "du hörst": {
+   "de-m1": "de-m1/8ac0e17ae2f7e372.ogg"
+  },
+  "du isst": {
+   "de-m1": "de-m1/6a33c98b97358dbf.ogg"
+  },
+  "du kennst": {
+   "de-m1": "de-m1/ffdb242252c6b8d8.ogg"
+  },
+  "du klingelst": {
+   "de-m1": "de-m1/871d98ffacff8673.ogg"
+  },
+  "du kochst": {
+   "de-m1": "de-m1/3a6018439518ec98.ogg"
+  },
+  "du kommst": {
+   "de-m1": "de-m1/d9104552342059ed.ogg"
+  },
+  "du küsst": {
+   "de-m1": "de-m1/6a2cab4a0107a622.ogg"
+  },
+  "du lebst": {
+   "de-m1": "de-m1/79f4e6ae5d86fbcd.ogg"
+  },
+  "du lernst": {
+   "de-m1": "de-m1/f2756a06888a3f96.ogg"
+  },
+  "du liest": {
+   "de-m1": "de-m1/5caf4f89029a3fed.ogg"
+  },
+  "du lächelst": {
+   "de-m1": "de-m1/0b93ca51a9ee0cc1.ogg"
+  },
+  "du läufst": {
+   "de-m1": "de-m1/35f9bcb1129bb0b1.ogg"
+  },
+  "du machst": {
+   "de-m1": "de-m1/bd4de99c175d2b66.ogg"
+  },
+  "du nimmst": {
+   "de-m1": "de-m1/e9384eae4a52a0d1.ogg"
+  },
+  "du rechnest": {
+   "de-m1": "de-m1/321d63a963e41068.ogg"
+  },
+  "du reist": {
+   "de-m1": "de-m1/4145c12f6150a7f2.ogg"
+  },
+  "du sagst": {
+   "de-m1": "de-m1/d4d14f95ddb9e08c.ogg"
+  },
+  "du sammelst": {
+   "de-m1": "de-m1/493e1ea357496153.ogg"
+  },
+  "du schläfst": {
+   "de-m1": "de-m1/638193c971de4b66.ogg"
+  },
+  "du schwimmst": {
+   "de-m1": "de-m1/3f5ffa44c3d45fd2.ogg"
+  },
+  "du siehst": {
+   "de-m1": "de-m1/aecd5bc23a7ecea6.ogg"
+  },
+  "du singst": {
+   "de-m1": "de-m1/8be838cdc4a18184.ogg"
+  },
+  "du sitzt": {
+   "de-m1": "de-m1/c262c674d980ae2a.ogg"
+  },
+  "du spielst": {
+   "de-m1": "de-m1/b6c271e16f1b2f41.ogg"
+  },
+  "du sprichst": {
+   "de-m1": "de-m1/660d6ab8964e58f7.ogg"
+  },
+  "du stehst": {
+   "de-m1": "de-m1/66a79f424bd75b7f.ogg"
+  },
+  "du stiehlst": {
+   "de-m1": "de-m1/c205f3f0337c3c8b.ogg"
+  },
+  "du stirbst": {
+   "de-m1": "de-m1/a35c77cd31d8ce5c.ogg"
+  },
+  "du tanzt": {
+   "de-m1": "de-m1/37594bbdd1174b74.ogg"
+  },
+  "du triffst": {
+   "de-m1": "de-m1/2c63708a190e4ce9.ogg"
+  },
+  "du trägst": {
+   "de-m1": "de-m1/9ec8936590e45488.ogg"
+  },
+  "du vergisst": {
+   "de-m1": "de-m1/fdc6c10b3ae60832.ogg"
+  },
+  "du weißt": {
+   "de-m1": "de-m1/e080bc5e00dea017.ogg"
+  },
+  "du wirfst": {
+   "de-m1": "de-m1/b70973e5ed0c6df6.ogg"
+  },
+  "du wohnst": {
+   "de-m1": "de-m1/4b23bbf9f7ac82a4.ogg"
+  },
+  "du wäschst": {
+   "de-m1": "de-m1/f611bcf5d79b143e.ogg"
+  },
+  "du zahlst": {
+   "de-m1": "de-m1/0f0396ee0eb72942.ogg"
+  },
+  "du zeichnest": {
+   "de-m1": "de-m1/e6b4d7b6385c3da4.ogg"
+  },
+  "du zählst": {
+   "de-m1": "de-m1/c3f003340f0568bf.ogg"
+  },
+  "du öffnest": {
+   "de-m1": "de-m1/264fb5aa0c6ee56b.ogg"
+  },
+  "eben": {
+   "de-m1": "de-m1/8e38eed4ea8e33f7.ogg"
+  },
+  "einfach": {
+   "de-m1": "de-m1/74c96eafebd2725b.ogg"
+  },
+  "eins": {
+   "de-m1": "de-m1/bd7b302115f03d3d.ogg"
+  },
+  "elf": {
+   "de-m1": "de-m1/d1be03eeca3054d8.ogg"
+  },
+  "empfehlen": {
+   "de-m1": "de-m1/353ef4d7ee778ddb.ogg"
+  },
+  "er": {
+   "de-m1": "de-m1/a255631eecafa8bc.ogg"
+  },
+  "er arbeitet": {
+   "de-m1": "de-m1/30c941b12b710fd3.ogg"
+  },
+  "er bildet": {
+   "de-m1": "de-m1/d4df8397c981b718.ogg"
+  },
+  "er brät": {
+   "de-m1": "de-m1/a918f5f2d578b2f7.ogg"
+  },
+  "er bummelt": {
+   "de-m1": "de-m1/67e981b530fff3d4.ogg"
+  },
+  "er bäckt": {
+   "de-m1": "de-m1/0816a1fb877b6369.ogg"
+  },
+  "er empfiehlt": {
+   "de-m1": "de-m1/23bec5e3e6d2d01a.ogg"
+  },
+  "er erzählt": {
+   "de-m1": "de-m1/34d1d2520da5a679.ogg"
+  },
+  "er findet": {
+   "de-m1": "de-m1/93ebcc26d5abf55b.ogg"
+  },
+  "er fährt": {
+   "de-m1": "de-m1/3c5117495f951906.ogg"
+  },
+  "er gefällt": {
+   "de-m1": "de-m1/bd08e278debfa3bf.ogg"
+  },
+  "er gibt": {
+   "de-m1": "de-m1/c3c22e7dabbfde06.ogg"
+  },
+  "er hat": {
+   "de-m1": "de-m1/46f217e180627a1f.ogg"
+  },
+  "er heißt": {
+   "de-m1": "de-m1/2f8515c0f9d66874.ogg"
+  },
+  "er hilft": {
+   "de-m1": "de-m1/9b9144fc4de1ca25.ogg"
+  },
+  "er hört": {
+   "de-m1": "de-m1/d74c0cb6951f5867.ogg"
+  },
+  "er isst": {
+   "de-m1": "de-m1/ad8e12499ada5e8b.ogg"
+  },
+  "er ist": {
+   "de-m1": "de-m1/ec45e626c9000c75.ogg"
+  },
+  "er kennt": {
+   "de-m1": "de-m1/b7c26e9a3bbcee3a.ogg"
+  },
+  "er klingelt": {
+   "de-m1": "de-m1/01fe862b51b163ae.ogg"
+  },
+  "er kocht": {
+   "de-m1": "de-m1/029b38cbdcbaa257.ogg"
+  },
+  "er kommt": {
+   "de-m1": "de-m1/9af669af8da6fb8b.ogg"
+  },
+  "er küsst": {
+   "de-m1": "de-m1/1c63c7a33ba526c2.ogg"
+  },
+  "er lebt": {
+   "de-m1": "de-m1/c8abd3cff555dc84.ogg"
+  },
+  "er lernt": {
+   "de-m1": "de-m1/eefcee7237e3d71a.ogg"
+  },
+  "er liest": {
+   "de-m1": "de-m1/216226d8aada9834.ogg"
+  },
+  "er lächelt": {
+   "de-m1": "de-m1/8d3df90628d7d956.ogg"
+  },
+  "er läuft": {
+   "de-m1": "de-m1/4d936ea074346e8b.ogg"
+  },
+  "er macht": {
+   "de-m1": "de-m1/08483468d6bdeb17.ogg"
+  },
+  "er nimmt": {
+   "de-m1": "de-m1/12d3343f3489b013.ogg"
+  },
+  "er rechnet": {
+   "de-m1": "de-m1/a0832fd372587f4f.ogg"
+  },
+  "er reist": {
+   "de-m1": "de-m1/23e84da974cdd76d.ogg"
+  },
+  "er sagt": {
+   "de-m1": "de-m1/6a1e6e4d8b26a0fb.ogg"
+  },
+  "er sammelt": {
+   "de-m1": "de-m1/057293096babcf05.ogg"
+  },
+  "er schläft": {
+   "de-m1": "de-m1/c63dfa9f6a592c9e.ogg"
+  },
+  "er schwimmt": {
+   "de-m1": "de-m1/12897f8c17ca3a7d.ogg"
+  },
+  "er sieht": {
+   "de-m1": "de-m1/b006858077b15fe5.ogg"
+  },
+  "er singt": {
+   "de-m1": "de-m1/a244518ae96ea071.ogg"
+  },
+  "er sitzt": {
+   "de-m1": "de-m1/8da76d8e21e90392.ogg"
+  },
+  "er spielt": {
+   "de-m1": "de-m1/c1e7c26cc1996d0e.ogg"
+  },
+  "er spricht": {
+   "de-m1": "de-m1/d1bf4bc472cca5c2.ogg"
+  },
+  "er steht": {
+   "de-m1": "de-m1/67e57e1b69b6ca7e.ogg"
+  },
+  "er stiehlt": {
+   "de-m1": "de-m1/9eda9daf3c0a7850.ogg"
+  },
+  "er stirbt": {
+   "de-m1": "de-m1/794274df4084ad1c.ogg"
+  },
+  "er tanzt": {
+   "de-m1": "de-m1/7a1935632688d20c.ogg"
+  },
+  "er trifft": {
+   "de-m1": "de-m1/9f6b4d544ae435cf.ogg"
+  },
+  "er trägt": {
+   "de-m1": "de-m1/76c2e61a9ac83a0b.ogg"
+  },
+  "er vergisst": {
+   "de-m1": "de-m1/60c4758882612ca7.ogg"
+  },
+  "er weiß": {
+   "de-m1": "de-m1/440cc23bfc34b173.ogg"
+  },
+  "er wirft": {
+   "de-m1": "de-m1/fb1501f46f093988.ogg"
+  },
+  "er wohnt": {
+   "de-m1": "de-m1/4a96e59c02870903.ogg"
+  },
+  "er wäscht": {
+   "de-m1": "de-m1/4d91c8b278f3d3b2.ogg"
+  },
+  "er zahlt": {
+   "de-m1": "de-m1/fb3aceee6b4ad861.ogg"
+  },
+  "er zeichnet": {
+   "de-m1": "de-m1/df234c5a005bc20b.ogg"
+  },
+  "er zählt": {
+   "de-m1": "de-m1/680c95e981315353.ogg"
+  },
+  "er öffnet": {
+   "de-m1": "de-m1/caabc1a101b2d2f0.ogg"
+  },
+  "erzähle": {
+   "de-m1": "de-m1/422356d5a05575fe.ogg"
+  },
+  "erzählen": {
+   "de-m1": "de-m1/37d306c5fe9158c2.ogg"
+  },
+  "erzählst": {
+   "de-m1": "de-m1/e82378639c0655f7.ogg"
+  },
+  "erzählt": {
+   "de-m1": "de-m1/a5bbf82181f3d494.ogg"
+  },
+  "es": {
+   "de-m1": "de-m1/fdb9958465a350f0.ogg"
+  },
+  "esse": {
+   "de-m1": "de-m1/8020e0aab4ba4271.ogg"
+  },
+  "essen": {
+   "de-m1": "de-m1/1cccebd17090e012.ogg"
+  },
+  "fahre": {
+   "de-m1": "de-m1/504658eb1cb1cdb2.ogg"
+  },
+  "fahren": {
+   "de-m1": "de-m1/b2979f41f7ce810b.ogg"
+  },
+  "fahrt": {
+   "de-m1": "de-m1/17bbd535bd17bd90.ogg"
+  },
+  "finden": {
+   "de-m1": "de-m1/90bd6973b81f952b.ogg"
+  },
+  "fährt": {
+   "de-m1": "de-m1/e8c40921c9f13728.ogg"
+  },
+  "fünf": {
+   "de-m1": "de-m1/8e6a1425e4f81033.ogg"
+  },
+  "gebe": {
+   "de-m1": "de-m1/24b3797780b61730.ogg"
+  },
+  "geben": {
+   "de-m1": "de-m1/abbeaa949314d0c7.ogg"
+  },
+  "gebt": {
+   "de-m1": "de-m1/49a7275f76465042.ogg"
+  },
+  "gefalle": {
+   "de-m1": "de-m1/0e84b74a929e3462.ogg"
+  },
+  "gefallen": {
+   "de-m1": "de-m1/04989b0547541467.ogg"
+  },
+  "gefallt": {
+   "de-m1": "de-m1/fcd8bae11347ad81.ogg"
+  },
+  "gefällst": {
+   "de-m1": "de-m1/0e2a77b1450e266f.ogg"
+  },
+  "gefällt": {
+   "de-m1": "de-m1/3be6fee68a4cae69.ogg"
+  },
+  "gibst": {
+   "de-m1": "de-m1/318db743b38ed7a7.ogg"
+  },
+  "gibt": {
+   "de-m1": "de-m1/448346f169b0de9b.ogg"
+  },
+  "gut": {
+   "de-m1": "de-m1/0b13183275640c7d.ogg"
+  },
+  "habe": {
+   "de-m1": "de-m1/5cfaecedad3d4ed2.ogg"
+  },
+  "haben": {
+   "de-m1": "de-m1/cd7da9046ef11711.ogg"
+  },
+  "habt": {
+   "de-m1": "de-m1/312a6944d78d3cfe.ogg"
+  },
+  "hast": {
+   "de-m1": "de-m1/29c26c98c7929355.ogg"
+  },
+  "hat": {
+   "de-m1": "de-m1/c4fab7f2c9ea0c5c.ogg"
+  },
+  "heiß": {
+   "de-m1": "de-m1/20317ece0e1877cf.ogg"
+  },
+  "heiße": {
+   "de-m1": "de-m1/8e80e0059df625bf.ogg"
+  },
+  "heißen": {
+   "de-m1": "de-m1/71299cfa779a2129.ogg"
+  },
+  "heißt": {
+   "de-m1": "de-m1/b096dcc8d382a24f.ogg"
+  },
+  "helfe": {
+   "de-m1": "de-m1/77a66a0a72b12a2e.ogg"
+  },
+  "helfen": {
+   "de-m1": "de-m1/9d2edace312a24a7.ogg"
+  },
+  "heute": {
+   "de-m1": "de-m1/3685bad0bfa3eb28.ogg"
+  },
+  "hilfst": {
+   "de-m1": "de-m1/3ed5ca9f72500429.ogg"
+  },
+  "hilft": {
+   "de-m1": "de-m1/81a701c4ed64cd99.ogg"
+  },
+  "höre": {
+   "de-m1": "de-m1/a0a216f70b440ff8.ogg"
+  },
+  "hören": {
+   "de-m1": "de-m1/5afc60eeba067d08.ogg"
+  },
+  "hörst": {
+   "de-m1": "de-m1/1dab89d066995bf4.ogg"
+  },
+  "hört": {
+   "de-m1": "de-m1/e4ea8cbdb40a751a.ogg"
+  },
+  "ich": {
+   "de-m1": "de-m1/15931684fc369bc0.ogg"
+  },
+  "ich arbeite": {
+   "de-m1": "de-m1/a84f71692737d652.ogg"
+  },
+  "ich backe": {
+   "de-m1": "de-m1/bc76e63d745bc048.ogg"
+  },
+  "ich bilde": {
+   "de-m1": "de-m1/c2d92eb5205938e0.ogg"
+  },
+  "ich bin": {
+   "de-m1": "de-m1/7372e45e58e7b7ce.ogg"
+  },
+  "ich brate": {
+   "de-m1": "de-m1/456bfbe79cd69b0d.ogg"
+  },
+  "ich bummle": {
+   "de-m1": "de-m1/569199f7c34ee47d.ogg"
+  },
+  "ich empfehle": {
+   "de-m1": "de-m1/4307aff3399ae709.ogg"
+  },
+  "ich erzähle": {
+   "de-m1": "de-m1/ac92c3cca35a0327.ogg"
+  },
+  "ich esse": {
+   "de-m1": "de-m1/50269e8780ad8e21.ogg"
+  },
+  "ich fahre": {
+   "de-m1": "de-m1/933a57e70d25522d.ogg"
+  },
+  "ich finde": {
+   "de-m1": "de-m1/f9d0ab244b5f4c74.ogg"
+  },
+  "ich gebe": {
+   "de-m1": "de-m1/e66a83d932933038.ogg"
+  },
+  "ich gefalle": {
+   "de-m1": "de-m1/ba7753ae5d33bcc4.ogg"
+  },
+  "ich habe": {
+   "de-m1": "de-m1/9071088676f57492.ogg"
+  },
+  "ich heiße": {
+   "de-m1": "de-m1/890ea5421286a93e.ogg"
+  },
+  "ich helfe": {
+   "de-m1": "de-m1/6e0e67fe2d86a73f.ogg"
+  },
+  "ich höre": {
+   "de-m1": "de-m1/d4ead4cf11f8b6fb.ogg"
+  },
+  "ich kenne": {
+   "de-m1": "de-m1/480a8411748efdd2.ogg"
+  },
+  "ich klingle": {
+   "de-m1": "de-m1/74dc1131d907634c.ogg"
+  },
+  "ich koche": {
+   "de-m1": "de-m1/9a0b48168b915d8b.ogg"
+  },
+  "ich komme": {
+   "de-m1": "de-m1/46ca0c49eda0204e.ogg"
+  },
+  "ich küsse": {
+   "de-m1": "de-m1/3b24064c3b827535.ogg"
+  },
+  "ich laufe": {
+   "de-m1": "de-m1/45b77bb82145ed4c.ogg"
+  },
+  "ich lebe": {
+   "de-m1": "de-m1/bbe5cfc0caec0709.ogg"
+  },
+  "ich lerne": {
+   "de-m1": "de-m1/a5c9a0f85240aaf2.ogg"
+  },
+  "ich lese": {
+   "de-m1": "de-m1/bfc8b90f6228aaac.ogg"
+  },
+  "ich lächle": {
+   "de-m1": "de-m1/1e853c6e95ad685b.ogg"
+  },
+  "ich mache": {
+   "de-m1": "de-m1/c4d164e2ae4dc2cd.ogg"
+  },
+  "ich nehme": {
+   "de-m1": "de-m1/def80ba5a6f79404.ogg"
+  },
+  "ich rechne": {
+   "de-m1": "de-m1/32f9c993bc7e038d.ogg"
+  },
+  "ich reise": {
+   "de-m1": "de-m1/84a538d37b15b3a2.ogg"
+  },
+  "ich sage": {
+   "de-m1": "de-m1/e11cfc6441a7f16c.ogg"
+  },
+  "ich sammle": {
+   "de-m1": "de-m1/6b16b908c3c67b97.ogg"
+  },
+  "ich schlafe": {
+   "de-m1": "de-m1/a5ae9f6cc45ba8eb.ogg"
+  },
+  "ich schwimme": {
+   "de-m1": "de-m1/a52308e1012de07c.ogg"
+  },
+  "ich sehe": {
+   "de-m1": "de-m1/d6a17885ffe00140.ogg"
+  },
+  "ich singe": {
+   "de-m1": "de-m1/85f7c73a29d1f95a.ogg"
+  },
+  "ich sitze": {
+   "de-m1": "de-m1/e9956b762c7af55c.ogg"
+  },
+  "ich spiele": {
+   "de-m1": "de-m1/62f7943b5de68f45.ogg"
+  },
+  "ich spreche": {
+   "de-m1": "de-m1/16a533f4a8797854.ogg"
+  },
+  "ich stehe": {
+   "de-m1": "de-m1/97c0001948224f63.ogg"
+  },
+  "ich stehle": {
+   "de-m1": "de-m1/dfc4f06225123a54.ogg"
+  },
+  "ich sterbe": {
+   "de-m1": "de-m1/05cfba57c1c274ff.ogg"
+  },
+  "ich tanze": {
+   "de-m1": "de-m1/feb8760d5dcfa4f6.ogg"
+  },
+  "ich trage": {
+   "de-m1": "de-m1/fb34b31e8714ddd9.ogg"
+  },
+  "ich treffe": {
+   "de-m1": "de-m1/60d509a70c030734.ogg"
+  },
+  "ich vergesse": {
+   "de-m1": "de-m1/9b7dbccddaf50339.ogg"
+  },
+  "ich wasche": {
+   "de-m1": "de-m1/9000c5fd044ad320.ogg"
+  },
+  "ich weiß": {
+   "de-m1": "de-m1/a7dc8731b367c30b.ogg"
+  },
+  "ich werfe": {
+   "de-m1": "de-m1/656965ccb01cffee.ogg"
+  },
+  "ich wohne": {
+   "de-m1": "de-m1/0632366436a8f4a8.ogg"
+  },
+  "ich zahle": {
+   "de-m1": "de-m1/e4491465f0317c55.ogg"
+  },
+  "ich zeichne": {
+   "de-m1": "de-m1/b934041a9299eee6.ogg"
+  },
+  "ich zähle": {
+   "de-m1": "de-m1/704fc7ac394360b9.ogg"
+  },
+  "ich öffne": {
+   "de-m1": "de-m1/a2e8033f1b571bef.ogg"
+  },
+  "ihn": {
+   "de-m1": "de-m1/3c815fbcdb446091.ogg"
+  },
+  "ihr": {
+   "de-m1": "de-m1/f12e06085546a97d.ogg"
+  },
+  "ihr arbeitet": {
+   "de-m1": "de-m1/eb8fcf52cac2f81e.ogg"
+  },
+  "ihr backt": {
+   "de-m1": "de-m1/b8e95b4ab1c24028.ogg"
+  },
+  "ihr bildet": {
+   "de-m1": "de-m1/d56981e2d33b1105.ogg"
+  },
+  "ihr bratet": {
+   "de-m1": "de-m1/27c70b33357ce6d3.ogg"
+  },
+  "ihr bummelt": {
+   "de-m1": "de-m1/5eb4e4eb5dfcc2fe.ogg"
+  },
+  "ihr empfehlt": {
+   "de-m1": "de-m1/ac92576234cb0b7b.ogg"
+  },
+  "ihr erzählt": {
+   "de-m1": "de-m1/59da567b47340e56.ogg"
+  },
+  "ihr esst": {
+   "de-m1": "de-m1/3dfa2490e6fe2e6f.ogg"
+  },
+  "ihr fahrt": {
+   "de-m1": "de-m1/8bda22bd2c727b0d.ogg"
+  },
+  "ihr findet": {
+   "de-m1": "de-m1/99331335f7cf4a31.ogg"
+  },
+  "ihr gebt": {
+   "de-m1": "de-m1/c39335bcb89e73a9.ogg"
+  },
+  "ihr habt": {
+   "de-m1": "de-m1/c9a4a7565fb3f263.ogg"
+  },
+  "ihr heißt": {
+   "de-m1": "de-m1/b3fc9b01de96bcd5.ogg"
+  },
+  "ihr helft": {
+   "de-m1": "de-m1/49a741009be5f6d2.ogg"
+  },
+  "ihr hört": {
+   "de-m1": "de-m1/edb7cb3044ef5b02.ogg"
+  },
+  "ihr kennt": {
+   "de-m1": "de-m1/50f3a20eb7d4fcc1.ogg"
+  },
+  "ihr klingelt": {
+   "de-m1": "de-m1/44fc28f8248d2ee0.ogg"
+  },
+  "ihr kocht": {
+   "de-m1": "de-m1/3a99cc6f7a34c794.ogg"
+  },
+  "ihr kommt": {
+   "de-m1": "de-m1/c5f3064ef3295d0e.ogg"
+  },
+  "ihr küsst": {
+   "de-m1": "de-m1/274772aefe1eb79d.ogg"
+  },
+  "ihr lauft": {
+   "de-m1": "de-m1/db6bc79329630c41.ogg"
+  },
+  "ihr lebt": {
+   "de-m1": "de-m1/dda8ed730b7bd4e1.ogg"
+  },
+  "ihr lernt": {
+   "de-m1": "de-m1/0df25a96eb1eabf0.ogg"
+  },
+  "ihr lest": {
+   "de-m1": "de-m1/0614d3699d182770.ogg"
+  },
+  "ihr lächelt": {
+   "de-m1": "de-m1/07baa010085ae9a5.ogg"
+  },
+  "ihr macht": {
+   "de-m1": "de-m1/2ee58d471cc115f1.ogg"
+  },
+  "ihr nehmt": {
+   "de-m1": "de-m1/4ec074781afc69e9.ogg"
+  },
+  "ihr rechnet": {
+   "de-m1": "de-m1/08ea7e41c3d8372f.ogg"
+  },
+  "ihr reist": {
+   "de-m1": "de-m1/77011b13c9bf0c98.ogg"
+  },
+  "ihr sagt": {
+   "de-m1": "de-m1/b83bec65a015ecb9.ogg"
+  },
+  "ihr sammelt": {
+   "de-m1": "de-m1/2c27b11faf1af5e4.ogg"
+  },
+  "ihr schlaft": {
+   "de-m1": "de-m1/cb909b327961d907.ogg"
+  },
+  "ihr schwimmt": {
+   "de-m1": "de-m1/2b2396347b771ba7.ogg"
+  },
+  "ihr seht": {
+   "de-m1": "de-m1/37f611e42b9aba8e.ogg"
+  },
+  "ihr seid": {
+   "de-m1": "de-m1/0ffefa68a1dd569c.ogg"
+  },
+  "ihr singt": {
+   "de-m1": "de-m1/ec93dfb0767c1b2a.ogg"
+  },
+  "ihr sitzt": {
+   "de-m1": "de-m1/d934c7e0205a013b.ogg"
+  },
+  "ihr spielt": {
+   "de-m1": "de-m1/7445ca93b2efab23.ogg"
+  },
+  "ihr sprecht": {
+   "de-m1": "de-m1/7f46d29cebd39856.ogg"
+  },
+  "ihr stehlt": {
+   "de-m1": "de-m1/7fabb79eb67b8331.ogg"
+  },
+  "ihr steht": {
+   "de-m1": "de-m1/591a827f073510e2.ogg"
+  },
+  "ihr sterbt": {
+   "de-m1": "de-m1/57c7726d34105939.ogg"
+  },
+  "ihr tanzt": {
+   "de-m1": "de-m1/e112786016d2b5b5.ogg"
+  },
+  "ihr tragt": {
+   "de-m1": "de-m1/e47f7a1242e422b4.ogg"
+  },
+  "ihr trefft": {
+   "de-m1": "de-m1/3665523720f3e234.ogg"
+  },
+  "ihr vergesst": {
+   "de-m1": "de-m1/c3ac9a84f2f99460.ogg"
+  },
+  "ihr wascht": {
+   "de-m1": "de-m1/c3dcc28c511be3a2.ogg"
+  },
+  "ihr werft": {
+   "de-m1": "de-m1/cb7b4f1d63869d88.ogg"
+  },
+  "ihr wisst": {
+   "de-m1": "de-m1/6acbe012b04e8be4.ogg"
+  },
+  "ihr wohnt": {
+   "de-m1": "de-m1/810ebaf9dab4f693.ogg"
+  },
+  "ihr zahlt": {
+   "de-m1": "de-m1/d8f04aa3ca955350.ogg"
+  },
+  "ihr zeichnet": {
+   "de-m1": "de-m1/19e5cbe3afd34748.ogg"
+  },
+  "ihr zählt": {
+   "de-m1": "de-m1/03dd7a55247062a5.ogg"
+  },
+  "ihr öffnet": {
+   "de-m1": "de-m1/c68ae22da6f5e2b2.ogg"
+  },
+  "in": {
+   "de-m1": "de-m1/f031b78a2a1c8e31.ogg"
+  },
+  "isst": {
+   "de-m1": "de-m1/e510c5158bffee36.ogg"
+  },
+  "ist": {
+   "de-m1": "de-m1/0fe151e184b1e75f.ogg"
+  },
+  "ja": {
+   "de-m1": "de-m1/c82727fb98624948.ogg"
+  },
+  "kann": {
+   "de-m1": "de-m1/73d27081341931a8.ogg",
+   "de-f1": "de-f1/6073a47b66c04b2d.ogg"
+  },
+  "kann / Kahn": {
+   "de-m1": "de-m1/784c68206a554824.ogg"
+  },
+  "kaputt": {
+   "de-m1": "de-m1/0eb7d9a5928f0b8b.ogg"
+  },
+  "kenne": {
+   "de-m1": "de-m1/3473d282ee86f1bf.ogg"
+  },
+  "kennen": {
+   "de-m1": "de-m1/96cded877c328e8b.ogg"
+  },
+  "kennst": {
+   "de-m1": "de-m1/f35bca20cc4f281f.ogg"
+  },
+  "kennt": {
+   "de-m1": "de-m1/a8440476519beea9.ogg"
+  },
+  "klingeln": {
+   "de-m1": "de-m1/c92ed8a0c0c5c470.ogg"
+  },
+  "klingelst": {
+   "de-m1": "de-m1/e4b238cb508feb95.ogg"
+  },
+  "klingelt": {
+   "de-m1": "de-m1/30a9f5f30f047c15.ogg"
+  },
+  "klingle": {
+   "de-m1": "de-m1/a1593be55804df74.ogg"
+  },
+  "koche": {
+   "de-m1": "de-m1/e522b2728a6f6bc1.ogg"
+  },
+  "kochen": {
+   "de-m1": "de-m1/d7aaa96ddf051014.ogg"
+  },
+  "kochst": {
+   "de-m1": "de-m1/cf47ab62452ff5ea.ogg"
+  },
+  "kocht": {
+   "de-m1": "de-m1/e9d97555741fe255.ogg"
+  },
+  "komme": {
+   "de-m1": "de-m1/8e1c9de9504c7899.ogg"
+  },
+  "kommen": {
+   "de-m1": "de-m1/c3bf29fa02eed69c.ogg"
+  },
+  "kommst": {
+   "de-m1": "de-m1/d685e4e6954d9b96.ogg"
+  },
+  "kommt": {
+   "de-m1": "de-m1/20aac0d5f7a7e5cc.ogg"
+  },
+  "kurz": {
+   "de-m1": "de-m1/05453851a2f184ca.ogg"
+  },
+  "kühl": {
+   "de-m1": "de-m1/6b1fcb47d9d58873.ogg"
+  },
+  "küssen": {
+   "de-m1": "de-m1/73652ba76b6864ac.ogg"
+  },
+  "laufe": {
+   "de-m1": "de-m1/3afa34f2c852cdc1.ogg"
+  },
+  "laufen": {
+   "de-m1": "de-m1/9a9f67abc20c7cd3.ogg"
+  },
+  "lauft": {
+   "de-m1": "de-m1/085dcf7747a6ffe6.ogg"
+  },
+  "lebe": {
+   "de-m1": "de-m1/9d97db90cdc35812.ogg"
+  },
+  "leben": {
+   "de-m1": "de-m1/425ed8df04e3e8b8.ogg"
+  },
+  "lebst": {
+   "de-m1": "de-m1/daf60fdf79a6cc6f.ogg"
+  },
+  "lebt": {
+   "de-m1": "de-m1/e5d7c4883b30511c.ogg"
+  },
+  "lecker": {
+   "de-m1": "de-m1/625fd3c687f2d7c9.ogg"
+  },
+  "lerne": {
+   "de-m1": "de-m1/da4e7cd6425b29dd.ogg"
+  },
+  "lernen": {
+   "de-m1": "de-m1/a4d9b9b2dfa50c40.ogg"
+  },
+  "lernst": {
+   "de-m1": "de-m1/20dd8974b1ce5aae.ogg"
+  },
+  "lernt": {
+   "de-m1": "de-m1/3f97c0b0ada26e77.ogg"
+  },
+  "lese": {
+   "de-m1": "de-m1/fe2c56dc092f9669.ogg"
+  },
+  "lesen": {
+   "de-m1": "de-m1/9c86c2e1d408ec35.ogg"
+  },
+  "liest": {
+   "de-m1": "de-m1/8f2f77fdc820b942.ogg"
+  },
+  "lächeln": {
+   "de-m1": "de-m1/59fa43f780a18970.ogg"
+  },
+  "lächelst": {
+   "de-m1": "de-m1/caec1c072a408270.ogg"
+  },
+  "lächelt": {
+   "de-m1": "de-m1/28c5c2d8333524d9.ogg"
+  },
+  "lächle": {
+   "de-m1": "de-m1/28a8c1dd0d45d61c.ogg"
+  },
+  "läufst": {
+   "de-m1": "de-m1/fd21ca8469897961.ogg"
+  },
+  "läuft": {
+   "de-m1": "de-m1/14a374bee0cb53be.ogg"
+  },
+  "mache": {
+   "de-m1": "de-m1/307797158689ccda.ogg"
+  },
+  "machen": {
+   "de-m1": "de-m1/54a606a35ea30db0.ogg"
+  },
+  "macht": {
+   "de-m1": "de-m1/28ec229a593ee49e.ogg"
+  },
+  "mich": {
+   "de-m1": "de-m1/f96d0c92a2b5be85.ogg"
+  },
+  "möchten": {
+   "de-m1": "de-m1/1049a42ee384bfb1.ogg"
+  },
+  "müssen": {
+   "de-m1": "de-m1/99b43e381fd74dea.ogg"
+  },
+  "nehme": {
+   "de-m1": "de-m1/1fb1a2f2d1eb6b27.ogg"
+  },
+  "nehmen": {
+   "de-m1": "de-m1/26e0b2c0a0750795.ogg"
+  },
+  "nehmt": {
+   "de-m1": "de-m1/a26ff5863fdd9d41.ogg"
+  },
+  "nein": {
+   "de-m1": "de-m1/58d99e9691df2c9d.ogg"
+  },
+  "nett": {
+   "de-m1": "de-m1/dababba4a6fc37b9.ogg"
+  },
+  "neun": {
+   "de-m1": "de-m1/75cce048a6bb0942.ogg"
+  },
+  "nimmst": {
+   "de-m1": "de-m1/adac7b5a37aab1f7.ogg"
+  },
+  "nimmt": {
+   "de-m1": "de-m1/e9f03d043bd6791d.ogg"
+  },
+  "oder": {
+   "de-m1": "de-m1/94082504713551fc.ogg"
+  },
+  "offen": {
+   "de-m1": "de-m1/8bd189badeebc969.ogg",
+   "de-f1": "de-f1/e8cc9b83cb427b82.ogg"
+  },
+  "offen / Ofen": {
+   "de-m1": "de-m1/c2fe7b62cd5f6757.ogg"
+  },
+  "rechnen": {
+   "de-m1": "de-m1/fde1cf3622587369.ogg"
+  },
+  "reise": {
+   "de-m1": "de-m1/3cf14c931bc0e6a2.ogg"
+  },
+  "reisen": {
+   "de-m1": "de-m1/461c0cd681adf2f7.ogg",
+   "de-f1": "de-f1/390b59072ae3f885.ogg"
+  },
+  "reisen / reißen": {
+   "de-m1": "de-m1/2ec2c5116ac7f511.ogg"
+  },
+  "reist": {
+   "de-m1": "de-m1/ad29821fbf2b9986.ogg"
+  },
+  "reißen": {
+   "de-m1": "de-m1/5db8f4bdf76e9fa6.ogg",
+   "de-f1": "de-f1/11e38c5f7de9507a.ogg"
+  },
+  "richtig": {
+   "de-m1": "de-m1/1e77186dc129e421.ogg"
+  },
+  "sage": {
+   "de-m1": "de-m1/4a3f19b9c29ce96d.ogg"
+  },
+  "sagen": {
+   "de-m1": "de-m1/aa76de3da3608061.ogg"
+  },
+  "sagst": {
+   "de-m1": "de-m1/4913fd3545d1e374.ogg"
+  },
+  "sagt": {
+   "de-m1": "de-m1/7e08c2290fca35da.ogg"
+  },
+  "sammeln": {
+   "de-m1": "de-m1/134cce2af1c953cd.ogg"
+  },
+  "sammelst": {
+   "de-m1": "de-m1/9bd16cf717781984.ogg"
+  },
+  "sammelt": {
+   "de-m1": "de-m1/c308c9e3c12047ce.ogg"
+  },
+  "sammle": {
+   "de-m1": "de-m1/7b2aebfbc02fc5f5.ogg"
+  },
+  "schlafe": {
+   "de-m1": "de-m1/eab1bd6d9f94f8f4.ogg"
+  },
+  "schlafen": {
+   "de-m1": "de-m1/e4388d25d1f4f306.ogg"
+  },
+  "schlaft": {
+   "de-m1": "de-m1/6b35ec66033fa90d.ogg"
+  },
+  "schläfst": {
+   "de-m1": "de-m1/a85417d6afd4665e.ogg"
+  },
+  "schläft": {
+   "de-m1": "de-m1/d1075f64222c3606.ogg"
+  },
+  "schon": {
+   "de-m1": "de-m1/e2296791a65e7a1c.ogg",
+   "de-f1": "de-f1/0c4475fe33da4974.ogg"
+  },
+  "schon / schön": {
+   "de-m1": "de-m1/3bdf2ee878d2bdf8.ogg"
+  },
+  "schwimme": {
+   "de-m1": "de-m1/1ac34c356e4bf436.ogg"
+  },
+  "schwimmen": {
+   "de-m1": "de-m1/e1c91afc05782779.ogg"
+  },
+  "schwimmst": {
+   "de-m1": "de-m1/33899bf478a19b20.ogg"
+  },
+  "schwimmt": {
+   "de-m1": "de-m1/9ef8190b71971d75.ogg"
+  },
+  "schön": {
+   "de-m1": "de-m1/42df0c25e9f6f226.ogg",
+   "de-f1": "de-f1/4f359253d1d70e7c.ogg"
+  },
+  "sechs": {
+   "de-m1": "de-m1/1a380ef40bc2f258.ogg"
+  },
+  "sehen": {
+   "de-m1": "de-m1/b84ca345375b5659.ogg"
+  },
+  "sehr": {
+   "de-m1": "de-m1/bae68f06ee481c11.ogg"
+  },
+  "seht": {
+   "de-m1": "de-m1/5b68cbd90435dfa9.ogg"
+  },
+  "seid": {
+   "de-m1": "de-m1/3363759176cd88ff.ogg"
+  },
+  "sein": {
+   "de-m1": "de-m1/c1fed3c9bce8a293.ogg"
+  },
+  "sie": {
+   "de-m1": "de-m1/e17b914edf07c2ce.ogg"
+  },
+  "sie arbeiten": {
+   "de-m1": "de-m1/26c5e74e5d876313.ogg"
+  },
+  "sie backen": {
+   "de-m1": "de-m1/5ca7b6c9e2ef230a.ogg"
+  },
+  "sie bilden": {
+   "de-m1": "de-m1/39d5ee96d5880d14.ogg"
+  },
+  "sie braten": {
+   "de-m1": "de-m1/d4b94384f42dd0b0.ogg"
+  },
+  "sie bummeln": {
+   "de-m1": "de-m1/d5eea0c735a0f04f.ogg"
+  },
+  "sie empfehlen": {
+   "de-m1": "de-m1/e35d28f14a22c463.ogg"
+  },
+  "sie erzählen": {
+   "de-m1": "de-m1/c64d56cdeda2437d.ogg"
+  },
+  "sie essen": {
+   "de-m1": "de-m1/9a48eec5b5465094.ogg"
+  },
+  "sie fahren": {
+   "de-m1": "de-m1/2338660f648e5a26.ogg"
+  },
+  "sie finden": {
+   "de-m1": "de-m1/f4a4d93c5695e23b.ogg"
+  },
+  "sie geben": {
+   "de-m1": "de-m1/6232f17bab467549.ogg"
+  },
+  "sie gefallen": {
+   "de-m1": "de-m1/e8a98eaafe84f1fa.ogg"
+  },
+  "sie haben": {
+   "de-m1": "de-m1/fe4113892bb3ee60.ogg"
+  },
+  "sie heißen": {
+   "de-m1": "de-m1/3229cc9e9a59f683.ogg"
+  },
+  "sie helfen": {
+   "de-m1": "de-m1/f8cb687590f54b87.ogg"
+  },
+  "sie hören": {
+   "de-m1": "de-m1/1d6946ca22360720.ogg"
+  },
+  "sie kennen": {
+   "de-m1": "de-m1/49cccd5e4dc9c78d.ogg"
+  },
+  "sie klingeln": {
+   "de-m1": "de-m1/60d2f01e7f3713e9.ogg"
+  },
+  "sie kochen": {
+   "de-m1": "de-m1/db74ff1282f3977a.ogg"
+  },
+  "sie kommen": {
+   "de-m1": "de-m1/768e7020a7d2d27c.ogg"
+  },
+  "sie kommt": {
+   "de-m1": "de-m1/d7fad1f623d34dbf.ogg"
+  },
+  "sie küssen": {
+   "de-m1": "de-m1/9d73fe6c8c76f866.ogg"
+  },
+  "sie laufen": {
+   "de-m1": "de-m1/2d664782f755f92c.ogg"
+  },
+  "sie leben": {
+   "de-m1": "de-m1/ea905f104847c52f.ogg"
+  },
+  "sie lernen": {
+   "de-m1": "de-m1/33d3db198a2f1571.ogg"
+  },
+  "sie lesen": {
+   "de-m1": "de-m1/c9e225576349bb3a.ogg"
+  },
+  "sie lächeln": {
+   "de-m1": "de-m1/eba8a2d146355317.ogg"
+  },
+  "sie machen": {
+   "de-m1": "de-m1/8b35c95198c3de78.ogg"
+  },
+  "sie nehmen": {
+   "de-m1": "de-m1/8e2ac65a485a18d5.ogg"
+  },
+  "sie rechnen": {
+   "de-m1": "de-m1/5fe1879410247134.ogg"
+  },
+  "sie reisen": {
+   "de-m1": "de-m1/bed8d9038e491396.ogg"
+  },
+  "sie sagen": {
+   "de-m1": "de-m1/af2a0f343215b4e9.ogg"
+  },
+  "sie sammeln": {
+   "de-m1": "de-m1/0e007620696e7669.ogg"
+  },
+  "sie schlafen": {
+   "de-m1": "de-m1/a46b9dfd1c7929de.ogg"
+  },
+  "sie schwimmen": {
+   "de-m1": "de-m1/59e5058e91be5b36.ogg"
+  },
+  "sie sehen": {
+   "de-m1": "de-m1/9e167fd78d51ac52.ogg"
+  },
+  "sie sind": {
+   "de-m1": "de-m1/9cd13191e819f77d.ogg"
+  },
+  "sie singen": {
+   "de-m1": "de-m1/c574acc66591e96e.ogg"
+  },
+  "sie sitzen": {
+   "de-m1": "de-m1/c737cc1c4ea9c29d.ogg"
+  },
+  "sie spielen": {
+   "de-m1": "de-m1/e8699751380ca4dd.ogg"
+  },
+  "sie sprechen": {
+   "de-m1": "de-m1/05adaa0a03078676.ogg"
+  },
+  "sie stehen": {
+   "de-m1": "de-m1/92c8c5671ee9fdd6.ogg"
+  },
+  "sie stehlen": {
+   "de-m1": "de-m1/f357beb89e94b2a9.ogg"
+  },
+  "sie sterben": {
+   "de-m1": "de-m1/2d7d26bea4c39142.ogg"
+  },
+  "sie tanzen": {
+   "de-m1": "de-m1/16b40ba51a3cc810.ogg"
+  },
+  "sie tragen": {
+   "de-m1": "de-m1/3980edfa154929b1.ogg"
+  },
+  "sie treffen": {
+   "de-m1": "de-m1/6a0c1286bf221606.ogg"
+  },
+  "sie vergessen": {
+   "de-m1": "de-m1/6662989989a2eac0.ogg"
+  },
+  "sie waschen": {
+   "de-m1": "de-m1/46a2c6ffcb7ff461.ogg"
+  },
+  "sie werfen": {
+   "de-m1": "de-m1/cd13ef2e2478a8b9.ogg"
+  },
+  "sie wissen": {
+   "de-m1": "de-m1/c9ae7d07c6be8077.ogg"
+  },
+  "sie wohnen": {
+   "de-m1": "de-m1/c27ebb4af3aa349a.ogg"
+  },
+  "sie zahlen": {
+   "de-m1": "de-m1/771dd160b034a4be.ogg"
+  },
+  "sie zeichnen": {
+   "de-m1": "de-m1/e962bffa1e6e0725.ogg"
+  },
+  "sie zählen": {
+   "de-m1": "de-m1/68900a16a530d23b.ogg"
+  },
+  "sie öffnen": {
+   "de-m1": "de-m1/faaaf06e8e68a2d3.ogg"
+  },
+  "sieben": {
+   "de-m1": "de-m1/08945cf42b65a0b2.ogg"
+  },
+  "siehst": {
+   "de-m1": "de-m1/d9b0c647154a3e6f.ogg"
+  },
+  "sieht": {
+   "de-m1": "de-m1/ef85ac3eba5aa626.ogg"
+  },
+  "sind": {
+   "de-m1": "de-m1/2d267010d72c7e80.ogg"
+  },
+  "singe": {
+   "de-m1": "de-m1/1bc6b71a39af8fc2.ogg"
+  },
+  "singen": {
+   "de-m1": "de-m1/ef5bc3518c5c17c2.ogg"
+  },
+  "singst": {
+   "de-m1": "de-m1/7282484846533e85.ogg"
+  },
+  "singt": {
+   "de-m1": "de-m1/37438c42d36c671a.ogg"
+  },
+  "sitzen": {
+   "de-m1": "de-m1/0093e9a5d7ca9187.ogg"
+  },
+  "spiele": {
+   "de-m1": "de-m1/8ef02e50b828e5c8.ogg"
+  },
+  "spielen": {
+   "de-m1": "de-m1/f115e9b8c970cede.ogg"
+  },
+  "spielst": {
+   "de-m1": "de-m1/d1576973c7aeb833.ogg"
+  },
+  "spielt": {
+   "de-m1": "de-m1/32a142220c761cc1.ogg"
+  },
+  "spreche": {
+   "de-m1": "de-m1/7003b66e81b382ad.ogg"
+  },
+  "sprechen": {
+   "de-m1": "de-m1/d9bdc84f7a363cca.ogg"
+  },
+  "sprecht": {
+   "de-m1": "de-m1/1f203fea53c36e42.ogg"
+  },
+  "sprichst": {
+   "de-m1": "de-m1/1f9a1f675998c410.ogg"
+  },
+  "spricht": {
+   "de-m1": "de-m1/aa457bd45658d7b0.ogg"
+  },
+  "stehe": {
+   "de-m1": "de-m1/05f000c6383f2c1d.ogg"
+  },
+  "stehen": {
+   "de-m1": "de-m1/fa394886f0fe170f.ogg"
+  },
+  "stehlen": {
+   "de-m1": "de-m1/e531a85b60698d09.ogg"
+  },
+  "stehst": {
+   "de-m1": "de-m1/d13dab3c03d6d870.ogg"
+  },
+  "steht": {
+   "de-m1": "de-m1/47b32f3e8b0b3e3d.ogg"
+  },
+  "sterben": {
+   "de-m1": "de-m1/9bdd07b20a889742.ogg"
+  },
+  "tanze": {
+   "de-m1": "de-m1/2f443483334ad91c.ogg"
+  },
+  "tanzen": {
+   "de-m1": "de-m1/70f6b964e5380dcf.ogg"
+  },
+  "tanzt": {
+   "de-m1": "de-m1/057c8537aa1e51ec.ogg"
+  },
+  "tragen": {
+   "de-m1": "de-m1/2bed3b076abe5eab.ogg"
+  },
+  "treffe": {
+   "de-m1": "de-m1/0636a93bafb2bdf0.ogg"
+  },
+  "treffen": {
+   "de-m1": "de-m1/2c7cfbd8aa7168e5.ogg"
+  },
+  "trefft": {
+   "de-m1": "de-m1/63bbe48f049afc23.ogg"
+  },
+  "triffst": {
+   "de-m1": "de-m1/9cb526018b7fb13f.ogg"
+  },
+  "trifft": {
+   "de-m1": "de-m1/fed50a8bb032a22a.ogg"
+  },
+  "vergesse": {
+   "de-m1": "de-m1/97eaab33cd86239c.ogg"
+  },
+  "vergessen": {
+   "de-m1": "de-m1/ecaedd532237062c.ogg"
+  },
+  "vergesst": {
+   "de-m1": "de-m1/f44ed5e2748081ae.ogg"
+  },
+  "vergisst": {
+   "de-m1": "de-m1/c87df6d03b1e574c.ogg"
+  },
+  "vier": {
+   "de-m1": "de-m1/5f7f829db9c35f53.ogg",
+   "de-f1": "de-f1/f0a80b7885cd2fd9.ogg"
+  },
+  "vier / wir": {
+   "de-m1": "de-m1/df3203c610766022.ogg"
+  },
+  "wasche": {
+   "de-m1": "de-m1/96eb82ed81f76bfc.ogg"
+  },
+  "waschen": {
+   "de-m1": "de-m1/f8626f3d3b49d87b.ogg"
+  },
+  "wascht": {
+   "de-m1": "de-m1/c9a30a1a483e6097.ogg"
+  },
+  "weiß": {
+   "de-m1": "de-m1/5aa69bd86c7bcbb8.ogg"
+  },
+  "weißt": {
+   "de-m1": "de-m1/6a171eca956dd75f.ogg"
+  },
+  "werfen": {
+   "de-m1": "de-m1/74409d53e563f52d.ogg"
+  },
+  "wir": {
+   "de-m1": "de-m1/433ff5f35da14a2c.ogg",
+   "de-f1": "de-f1/fa243cdb9bc0b066.ogg"
+  },
+  "wir arbeiten": {
+   "de-m1": "de-m1/d7e7eb626b445d8e.ogg"
+  },
+  "wir backen": {
+   "de-m1": "de-m1/271023444569365c.ogg"
+  },
+  "wir bilden": {
+   "de-m1": "de-m1/550f225c4cd9da8d.ogg"
+  },
+  "wir braten": {
+   "de-m1": "de-m1/fe3380b0d3eacab7.ogg"
+  },
+  "wir bummeln": {
+   "de-m1": "de-m1/adc1f5c88a6945d5.ogg"
+  },
+  "wir empfehlen": {
+   "de-m1": "de-m1/24a40544a4004f56.ogg"
+  },
+  "wir erzählen": {
+   "de-m1": "de-m1/96f86f0e04d789af.ogg"
+  },
+  "wir essen": {
+   "de-m1": "de-m1/e6c9a884e7fc7a12.ogg"
+  },
+  "wir fahren": {
+   "de-m1": "de-m1/c105af0f11f9b81a.ogg"
+  },
+  "wir finden": {
+   "de-m1": "de-m1/b9693941c77dc852.ogg"
+  },
+  "wir geben": {
+   "de-m1": "de-m1/631e1fc7f560ad46.ogg"
+  },
+  "wir gefallen": {
+   "de-m1": "de-m1/8d561c5cf0d69f5e.ogg"
+  },
+  "wir haben": {
+   "de-m1": "de-m1/634e2bd9ca2036bd.ogg"
+  },
+  "wir heißen": {
+   "de-m1": "de-m1/bb3aa25aca74569f.ogg"
+  },
+  "wir helfen": {
+   "de-m1": "de-m1/2b6d20e7d1875eb5.ogg"
+  },
+  "wir hören": {
+   "de-m1": "de-m1/d69167a346f04424.ogg"
+  },
+  "wir kennen": {
+   "de-m1": "de-m1/50962ef738c97fc4.ogg"
+  },
+  "wir klingeln": {
+   "de-m1": "de-m1/d0d81c24f66684f0.ogg"
+  },
+  "wir kochen": {
+   "de-m1": "de-m1/acd592063a33ab5b.ogg"
+  },
+  "wir kommen": {
+   "de-m1": "de-m1/8564c73be7b6dcd6.ogg"
+  },
+  "wir küssen": {
+   "de-m1": "de-m1/1a5d91ca1baa1f7d.ogg"
+  },
+  "wir laufen": {
+   "de-m1": "de-m1/f8c9f0bb9cab8972.ogg"
+  },
+  "wir leben": {
+   "de-m1": "de-m1/e5290b6ba51cae8d.ogg"
+  },
+  "wir lernen": {
+   "de-m1": "de-m1/ddf7b641288ba401.ogg"
+  },
+  "wir lesen": {
+   "de-m1": "de-m1/6bd4bf1d590543dd.ogg"
+  },
+  "wir lächeln": {
+   "de-m1": "de-m1/b992198a3b2601c9.ogg"
+  },
+  "wir machen": {
+   "de-m1": "de-m1/1767b687b219979a.ogg"
+  },
+  "wir nehmen": {
+   "de-m1": "de-m1/f7da978a24457f70.ogg"
+  },
+  "wir rechnen": {
+   "de-m1": "de-m1/102a54f327eb8675.ogg"
+  },
+  "wir reisen": {
+   "de-m1": "de-m1/82cab8a093afc80a.ogg"
+  },
+  "wir sagen": {
+   "de-m1": "de-m1/afefec1d0ae1327e.ogg"
+  },
+  "wir sammeln": {
+   "de-m1": "de-m1/55d569c2fb4ddc0d.ogg"
+  },
+  "wir schlafen": {
+   "de-m1": "de-m1/2a7c2d6399327b5a.ogg"
+  },
+  "wir schwimmen": {
+   "de-m1": "de-m1/782c1b7ec1d9a93e.ogg"
+  },
+  "wir sehen": {
+   "de-m1": "de-m1/c1d1ab3fb3b26128.ogg"
+  },
+  "wir sind": {
+   "de-m1": "de-m1/f9066934db67e470.ogg"
+  },
+  "wir singen": {
+   "de-m1": "de-m1/6b11d5b5a15af1db.ogg"
+  },
+  "wir sitzen": {
+   "de-m1": "de-m1/3b289aa132ae83c1.ogg"
+  },
+  "wir spielen": {
+   "de-m1": "de-m1/9fa3743e402e6606.ogg"
+  },
+  "wir sprechen": {
+   "de-m1": "de-m1/8c4846c8ad57f2b7.ogg"
+  },
+  "wir stehen": {
+   "de-m1": "de-m1/77e3f350dfc2b7d0.ogg"
+  },
+  "wir stehlen": {
+   "de-m1": "de-m1/115db6df70869ed8.ogg"
+  },
+  "wir sterben": {
+   "de-m1": "de-m1/a47c7d01b3021eef.ogg"
+  },
+  "wir tanzen": {
+   "de-m1": "de-m1/4a1e9effc233a248.ogg"
+  },
+  "wir tragen": {
+   "de-m1": "de-m1/5b4b6cf1e2f4d3c6.ogg"
+  },
+  "wir treffen": {
+   "de-m1": "de-m1/d75c769937ce261c.ogg"
+  },
+  "wir vergessen": {
+   "de-m1": "de-m1/040e411a75a6ca3e.ogg"
+  },
+  "wir waschen": {
+   "de-m1": "de-m1/1c7171b96ca4b452.ogg"
+  },
+  "wir werfen": {
+   "de-m1": "de-m1/cc3ea251244167df.ogg"
+  },
+  "wir wissen": {
+   "de-m1": "de-m1/b2931316966aa269.ogg"
+  },
+  "wir wohnen": {
+   "de-m1": "de-m1/179754112f8340b9.ogg"
+  },
+  "wir zahlen": {
+   "de-m1": "de-m1/9d3963b548f9510d.ogg"
+  },
+  "wir zeichnen": {
+   "de-m1": "de-m1/fb2c78b713551aaf.ogg"
+  },
+  "wir zählen": {
+   "de-m1": "de-m1/6f593e0a27812bc4.ogg"
+  },
+  "wir öffnen": {
+   "de-m1": "de-m1/9ab63ca862ffdfff.ogg"
+  },
+  "wissen": {
+   "de-m1": "de-m1/6113b811dc43c02a.ogg"
+  },
+  "wisst": {
+   "de-m1": "de-m1/b7d2a618b049fd40.ogg"
+  },
+  "wohne": {
+   "de-m1": "de-m1/25c289f553628494.ogg"
+  },
+  "wohnen": {
+   "de-m1": "de-m1/1b7235b87261769d.ogg"
+  },
+  "wohnst": {
+   "de-m1": "de-m1/e49611bc9609c64c.ogg"
+  },
+  "wohnt": {
+   "de-m1": "de-m1/fee5880fb89f885a.ogg"
+  },
+  "wäschst": {
+   "de-m1": "de-m1/325e7615c38e8802.ogg"
+  },
+  "zahle": {
+   "de-m1": "de-m1/7e3691fe5d162409.ogg"
+  },
+  "zahlen": {
+   "de-m1": "de-m1/62fece475d6829bd.ogg",
+   "de-f1": "de-f1/661a986c49296c35.ogg"
+  },
+  "zahlen / zählen": {
+   "de-m1": "de-m1/adc979c418a86f11.ogg"
+  },
+  "zahlst": {
+   "de-m1": "de-m1/3849dddc33892538.ogg"
+  },
+  "zahlt": {
+   "de-m1": "de-m1/a7cdff02d1b92871.ogg"
+  },
+  "zehn": {
+   "de-m1": "de-m1/8ebe3c28f3a72274.ogg"
+  },
+  "zeichne": {
+   "de-m1": "de-m1/46c51fcce80f6251.ogg"
+  },
+  "zeichnen": {
+   "de-m1": "de-m1/3f934ba80e1b03cf.ogg"
+  },
+  "zeichnest": {
+   "de-m1": "de-m1/89601fd0fa02e1e0.ogg"
+  },
+  "zeichnet": {
+   "de-m1": "de-m1/3be69ce068a85dc5.ogg"
+  },
+  "zusammen": {
+   "de-m1": "de-m1/c9395fe6cf3f2a91.ogg"
+  },
+  "zwei": {
+   "de-m1": "de-m1/cd41cc3e1153db04.ogg"
+  },
+  "zwölf": {
+   "de-m1": "de-m1/c7eb2eb24b25ae33.ogg"
+  },
+  "zähle": {
+   "de-m1": "de-m1/81a007be23851c0a.ogg"
+  },
+  "zählen": {
+   "de-m1": "de-m1/407849e6e0c0a250.ogg",
+   "de-f1": "de-f1/b33463caa26310df.ogg"
+  },
+  "zählst": {
+   "de-m1": "de-m1/e844b52db4b44c53.ogg"
+  },
+  "zählt": {
+   "de-m1": "de-m1/24ffa55ca2642500.ogg"
+  },
+  "Ä": {
+   "de-m1": "de-m1/a9118e888b4b3d52.ogg",
+   "de-f1": "de-f1/8eb138dedaae6395.ogg"
+  },
+  "Ärger": {
+   "de-m1": "de-m1/5d958a269e45a142.ogg"
+  },
+  "Ärztin": {
+   "de-m1": "de-m1/140f8242b314d17b.ogg"
+  },
+  "Ö": {
+   "de-m1": "de-m1/468b70f7acaf1c4f.ogg",
+   "de-f1": "de-f1/dc7fb2ab071880d3.ogg"
+  },
+  "Öl": {
+   "de-m1": "de-m1/828bb339e830b3a7.ogg"
+  },
+  "Ü": {
+   "de-m1": "de-m1/bbe75eeb389ee244.ogg",
+   "de-f1": "de-f1/4047ca9ee4b22adf.ogg"
+  },
+  "Übung": {
+   "de-m1": "de-m1/64a8b3417637ad93.ogg"
+  },
+  "öffnen": {
+   "de-m1": "de-m1/8a185eaed5e26575.ogg"
+  }
+ }
+}

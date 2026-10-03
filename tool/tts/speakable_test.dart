@@ -1,9 +1,9 @@
-// Throwaway research script (not part of the app): lists every German
-// string Stufe can hand to the speech seam, tagged by kind.
+// Lists every German string Stufe can hand to the speech seam, tagged by
+// kind, for the bundled-audio render (tool/tts/render.py).
 //
 // Run from the repo root:
-//   flutter test build/tts_research/enumerate/speakable_test.dart
-// Writes build/tts_research/enumerate/speakable.json and prints counts.
+//   flutter test tool/tts/speakable_test.dart
+// Writes tool/tts/speakable.json and prints counts.
 import 'dart:convert';
 import 'dart:io';
 
@@ -21,7 +21,7 @@ import 'package:stufe/features/practice/domain/services/extras_builder.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/services/facet_unlocker.dart';
 
-import '../../../test/helpers/content_fixture.dart';
+import '../../test/helpers/content_fixture.dart';
 
 /// key = NFC-ish normalised text (trimmed, single spaces).
 final _out = <String, Map<String, Object>>{};
@@ -252,9 +252,9 @@ void main() {
           ..sort(
             (a, b) => (a['text']! as String).compareTo(b['text']! as String),
           );
-    File('build/tts_research/enumerate/speakable.json')
+    File('tool/tts/speakable.json')
         .writeAsStringSync(const JsonEncoder.withIndent(' ').convert(list));
-    File('build/tts_research/enumerate/english_spoken_by_german_tts.txt')
+    File('tool/tts/english_spoken_by_german_tts.txt')
         .writeAsStringSync(english.join('\n'));
     final chars = list.fold<int>(
       0,

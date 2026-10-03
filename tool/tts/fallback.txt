@@ -1,0 +1,20 @@
+# Strings whose clips failed the check: they use the phone voice.
+# Listen, fix (e.g. a carrier or respelling), then run with --retry-failed.
+Gans
+Teer
+Tier
+Tier / Teer
+Zoo
+Zoo / so
+bummle
+die Kater
+die Xylophone
+esst
+fährst
+helft
+ihr gefallt
+lest
+machst
+sehe
+so
+wäscht

@@ -19,7 +19,7 @@ The hidden codes are pinned in `listen_codes.json`.
 
 | File | What it is |
 |---|---|
-| `enumerate/speakable_test.dart` | Lists every German string the app can speak: loads the real curriculum and runs every exercise generator (1.43 M exercises). Output in `enumerate/speakable.json` (1,658 strings), counts in `enumerate/summary.txt`, the 30 English titles the app speaks today in `enumerate/english_spoken_by_german_tts.txt` |
+| `../tts/speakable_test.dart` (moved to `tool/tts/` on 2026-10-03) | Lists every German string the app can speak: loads the real curriculum and runs every exercise generator (1.43 M exercises). Output in `enumerate/speakable.json` (1,658 strings), counts in `enumerate/summary.txt`, the 30 English titles the app speaks today in `enumerate/english_spoken_by_german_tts.txt` |
 | `testset.json` | The 42-item test set (letters, minimal pairs, nouns, verb forms, sentences, slow) with reference IPA |
 | `render_piper.py`, `render_chatterbox.py`, `render_qwen.py`, `render_qwen_carrier.py` | Local renders of the test set (Piper, Chatterbox V3, Qwen3-TTS VoiceDesign, Qwen3 carrier + silence-gap cut + best of 4) |
 | `render_cloud.py` | Google Chirp 3 HD / Azure / Polly renders; keys **only** from environment variables (`GOOGLE_TTS_API_KEY`, `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION`, AWS variables) |
@@ -47,7 +47,7 @@ uv venv -p 3.12 venv_eval  && VIRTUAL_ENV=$PWD/venv_eval  uv pip install mlx-whi
 uv venv -p 3.12 venv_cb    && VIRTUAL_ENV=$PWD/venv_cb    uv pip install "git+https://github.com/resemble-ai/chatterbox.git"
 uv venv -p 3.12 venv_qwen  && VIRTUAL_ENV=$PWD/venv_qwen  uv pip install qwen-tts soundfile mlx-whisper
 cd ../..
-flutter test build/tts_research/enumerate/speakable_test.dart
+flutter test tool/tts/speakable_test.dart
 ```
 
 Piper voices: `venv_piper/bin/python -m piper.download_voices --data-dir models/piper de_DE-thorsten-high …`.

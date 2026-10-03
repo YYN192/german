@@ -1,0 +1,25 @@
+{
+  "engine": "qwen3-tts-12hz-1.7b",
+  "base_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "design_tail": "Native speaker of standard High German (Hochdeutsch) from Germany, clear studio recording, neutral friendly tone, careful articulation like a language teacher, natural pace.",
+  "reference_text": "Guten Morgen! Heute lernen wir neue Wörter: das Brötchen, die Tür und der Käse. Hör genau hin und sprich mir nach.",
+  "voices": [
+    {
+      "id": "de-m1",
+      "name": "Jonas",
+      "gender": "male",
+      "primary": true,
+      "role": "all",
+      "design": "A man in his forties with a calm, clear baritone voice."
+    },
+    {
+      "id": "de-f1",
+      "name": "Lena",
+      "gender": "female",
+      "primary": false,
+      "role": "rotation",
+      "design": "A woman in her thirties with a warm, clear voice."
+    }
+  ]
+}

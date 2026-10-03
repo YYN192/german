@@ -20,6 +20,9 @@ pubspec.lock                        linguist-generated=true
 tool/tts_research/listen.html       linguist-generated=true -diff
 tool/tts_research/eval/*.json       linguist-generated=true
 tool/tts_research/enumerate/*.json  linguist-generated=true
+assets/audio/manifest.json          linguist-generated=true
+tool/tts/speakable.json             linguist-generated=true
+tool/tts/cache.json                 linguist-generated=true
 
 # Flutter scaffolding for platforms the app does not ship on.
 ios/**    linguist-vendored
