@@ -56,12 +56,12 @@ release build does not even request the `INTERNET` permission.
 | **Word page** | Article badge, plural, example, rule, audio, your memory hook, and every card's schedule. A card can be paused. |
 | **Progress** | Reviews per day, **true retention** (first-try answers on cards in review against your target), a 14-day due forecast, mastery per topic, slowest items and leeches. |
 | **My cards** | Your own nouns, with the same validation, badges and exercises as the course. |
-| **Settings** | Daily new items, retention target (0.80–0.95), theme, gender colours on/off, speech, a daily reminder, and **backup/restore** as a JSON file. |
+| **Settings** | Daily new items, retention target (0.80–0.95), theme, gender colours on/off, speech (phone voice or the bundled **Stufe voices**), a daily reminder, and **backup/restore** as a JSON file. |
 
 Everything works without a German text-to-speech voice. Listening
 exercises simply step aside, and a banner explains how to install one.
-Today the app speaks with the phone's own German voice; bundled,
-pre-rendered pronunciation audio is researched and proposed (see
+It speaks with the phone's own German voice, or, if you choose
+"Stufe voices" in Settings, with recordings bundled in the app (see
 [Pronunciation audio](#pronunciation-audio)).
 
 ## How learning works
@@ -181,7 +181,7 @@ several years):
 ```bash
 flutter build apk --release --target-platform android-arm64 \
   --obfuscate --split-debug-info=build/symbols
-# → build/app/outputs/flutter-apk/app-release.apk  (~22.5 MB)
+# → build/app/outputs/flutter-apk/app-release.apk  (~27.6 MB)
 ```
 
 **Over USB:** enable Developer options → USB debugging, then:
@@ -361,34 +361,32 @@ Current state (the optimisation pass is complete, see
 
 ## Pronunciation audio
 
-The phone's German voices were judged unacceptable for teaching
-pronunciation, so a research pass (2026-10-02) measured the
-alternatives. Full report: [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md);
-implementation contract: [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md).
+Stufe speaks with the phone's own German voice by default. **Settings →
+Speech → Voice → Stufe voices** switches the course to recordings bundled
+in the app. They work offline, and the release build still has no
+`INTERNET` permission.
 
-- **What the app says:** 1,658 distinct German strings (16,628
-  characters), counted by running every exercise generator over the real
-  curriculum, not by grepping JSON.
-- **Proposal:** pre-render all of them on the Mac with **Qwen3-TTS**
-  (Apache-2.0, free, no account or key), bundle them as Ogg Opus 24 kbps
-  played with `just_audio` (about +6.7 MB), four voices for minimal pairs
-  and letters, slow speech as 0.8× pitch-preserving playback, and keep the
-  phone's voice only for your own cards. Nothing changes about offline:
-  audio ships in the APK, the release build still has no `INTERNET`.
-- **Why not the others:** Piper mispronounces isolated words (Hütte,
-  Hüte, Bücher, "sprichst"); generative models (Qwen3, Chatterbox)
-  hallucinate on single letters, which a carrier sentence plus a one-time
-  human review of the 76 letters and minimal-pair words solves. Google
-  Chirp 3 HD is the drop-in alternative if it sounds better (free tier,
-  needs a Google Cloud account).
-- **Status:** waiting for the blind listening test,
-  [`tool/tts_research/listen.html`](tool/tts_research/listen.html) (open
-  it in a browser, rate, paste the summary back). Then
-  [`docs/TTS_IMPLEMENTATION_PROMPT.md`](docs/TTS_IMPLEMENTATION_PROMPT.md)
-  implements it.
-- **Bug found on the way:** the word page of a gender rule or a sequence
-  (days of the week …) speaks its English title with the German voice;
-  the fix is part of the audio work.
+- **What is recorded:** all 1,658 German strings the course can speak,
+  counted by running every exercise generator over the real curriculum.
+  1,640 of them have clips. The other 18 failed the automatic check and
+  stay on the phone voice; they are listed in `tool/tts/fallback.txt`.
+- **Two voices:**
+  - Jonas speaks everything.
+  - Lena joins him for the minimal pairs and letter names, so listening
+    drills still rotate voices.
+  - Both come from Qwen3-TTS (Apache-2.0), rendered on the Mac. Each voice
+    is designed once and every clip is cloned from it.
+- **Size:** 3.8 MB of Ogg Opus, played with `just_audio`. The release APK
+  goes from 22.5 to 27.6 MB.
+- **Your own cards** always use the phone voice.
+- **Why it is optional:** in a blind listening test, Qwen3 clearly beat the
+  open alternatives. Its sentences scored 5/5, but its letters only about
+  3/5, and it was not judged substantially better than a good phone voice.
+  - Research: [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md).
+  - Decision: [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md).
+- **New content:** run `tool/tts/render.sh`. It renders only what changed,
+  and the first run downloads about 13 GB of models into `build/tts/`.
+  `flutter test` fails until every new string has audio.
 
 ## Release builds
 
@@ -430,7 +428,8 @@ the share sheet and the file picker.
 New lessons are JSON only: no Dart changes are needed for nouns, verbs,
 phrases or guides. See [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md),
 then run `flutter test test/content`. The integrity test names the file
-and item when something is wrong.
+and item when something is wrong. Then run `tool/tts/render.sh`, so the
+optional Stufe voices cover the new German.
 
 ## Tech stack
 
@@ -441,7 +440,7 @@ and item when something is wrong.
 | DI and routing | `get_it`, `go_router` |
 | Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |
 | Scheduling | `fsrs` 2.x behind a `SpacedRepetitionScheduler` interface |
-| Speech | `flutter_tts` (on-device voices), `speech_to_text`; bundled pre-rendered audio proposed (Qwen3-TTS + `just_audio`) |
+| Speech | `flutter_tts` (phone voices), optional bundled audio (Qwen3-TTS clips played with `just_audio`), `speech_to_text` |
 | Other | `flutter_local_notifications` + `timezone`, `share_plus`, `file_picker`, `fl_chart` |
 | Tests | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
 | CI | GitHub Actions: format, analyze, tests with coverage, release APK checks, secret and dependency scans, Claude review; Dependabot (see [GitHub workflow](#github-workflow)) |
@@ -506,9 +505,8 @@ How work is tracked and checked is in
 
 ## Roadmap
 
-1. **Pronunciation audio:** rate the listening page, approve
-   `docs/TTS_DECISION.md`, then implement it with
-   `docs/TTS_IMPLEMENTATION_PROMPT.md`.
+1. **Stufe voices review:** listen to the letter clips and the 18
+   held-back strings (`tool/tts/fallback.txt`; issue #7).
 2. **Phone checks by hand:** microphone and offline recognition,
    TalkBack through a session (the reminder check passed).
 3. **Per-screen benchmark on the phone** and the final performance report
