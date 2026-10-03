@@ -557,3 +557,30 @@ police officers").
   CI is the one most worth reviewing. `claude-code-action` refuses `push`
   events, which is why the rating needs this trigger at all.
 
+## Bundled audio, optional (2026-10-03)
+
+- **Phone voice stays the default; "Stufe voices" is an option.** Yavor
+  rated the blind listening page, and Qwen3-TTS won (Correct 3.8 / Natural
+  3.8 for the male voice; sentences 5.0). He still judged it not
+  substantially better than a phone voice and wanted to keep room for a
+  more online app, so it ships switched off.
+  - Settings → Speech → Voice selects it. `Settings.speechSource` is
+    `phone` by default.
+  - The routing lives in `SpeechAvailabilityCubit`, behind a small domain
+    interface (`BundledSpeech`), and the callers did not change.
+  - Details are in `docs/TTS_DECISION.md` → Implementation.
+- **Two voices instead of four** (size): Jonas speaks everything, and Lena
+  is added only for minimal pairs and letter names.
+- **`just_audio`** plays the clips: +0.71 MB, its own Ogg/Opus pipeline
+  on every supported Android, pitch-preserving speed, no permissions
+  (`docs/TTS_RESEARCH.md` → Playback packages).
+- **The audio is committed to git** (Ogg Opus, a few MB), so a fresh clone
+  builds without a 13 GB model download. `tool/tts/cache.json` records
+  what was rendered, so `render.sh` only renders what is new.
+- **The APK grows even when the option is off.** The clips are always in
+  the APK. If that becomes a problem: drop Lena, go to Opus 16 kbps, or
+  move the clips into a downloadable pack.
+- **English titles are not speech.** `ContentItem.hasGermanSpeech` is false
+  for gender rules and sequences. The word page hides its speaker buttons
+  for them, and a sequence intro no longer autoplays.
+

@@ -181,3 +181,20 @@ the Free plan with a private repo (see DECISIONS → GitHub setup and
 | Milestones and the first issues from WORKPLAN / HANDOFF / TTS decision | done |
 | Project board "Stufe" | done – https://github.com/users/YYN192/projects/2 (`tool/github/create_board.py`); views and built-in workflows set in the browser |
 
+## Bundled audio as an option (2026-10-03)
+
+Yavor rated the listening page (Qwen3 won) and asked for the audio as a
+switchable option, with the phone voice kept as the default.
+
+| Task | Status |
+|---|---|
+| Listening ratings decoded and written into `docs/TTS_RESEARCH.md` | done (#2) |
+| Open questions answered (optional source, phone default, two voices) | done (#3) |
+| Design-then-clone voices verified (same speaker across clips) | done (#4); reference clips in `tool/tts/voices/` |
+| Render pipeline `tool/tts/` (enumerator, render, gate, carrier cut, pair joins, fallback) | done (#5): 1,640 strings, 3.79 MB |
+| Playback service (`just_audio`), Settings → Voice, routing, licence credit | done (#6) |
+| English titles no longer spoken | done (#8) |
+| Tests: routing, settings, manifest, coverage, current list | done: 418 pass |
+| Emulator: switch, preview, word page normal + slow, player reuse | done |
+| Listen to letters and the 18 held-back strings | needs Yavor (#7) |
+

@@ -189,3 +189,13 @@ Research only; nothing in the app changed. Details in `docs/TTS_RESEARCH.md`.
 | 2026-10-02 | 753c4fe | Mac | release arm64, throwaway app | APK added by audioplayers 6.8.1 | +0.17 MB | → 15,652,583 B |
 | 2026-10-02 | 753c4fe | Mac (MPS) | – | Render time per clip | Piper 0.01–0.07 s, Qwen3 1.7B 1.6–2.1 s, Chatterbox V3 3.1–3.5 s | 42-item test set |
 | 2026-10-02 | 753c4fe | Mac | – | Expected APK with bundled audio | 22.5 → ≈ 29.2 MB (+6.7 MB) | Qwen3 voice ≈ 1.4 × Piper length; estimate, to be measured by the implementation |
+
+## Bundled audio ("Stufe voices", optional) (2026-10-03)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-03 | 8abd2f6+ | Mac (M5 Pro, MPS) | – | Render, Qwen3-TTS 1.7B Base clone | 1.8 s per clip; 1,734 clips in ~55 min | plus a 12-take retry of 49 failed clips |
+| 2026-10-03 | 8abd2f6+ | Mac | – | Audio in the APK | **3.79 MB** (1,712 Ogg Opus 24 kbps clips, 1,640 strings) | Jonas: all strings; Lena: 72 rotation strings; 18 strings held back for the phone voice |
+| 2026-10-03 | 8abd2f6+ | Mac build | release arm64, obfuscated | APK size | 22.54 → **27.59 MB** (+5.05 MB) | estimate was +6.7 MB; no INTERNET, 16 KB aligned; CI budget 24.0 → 28.5 MB |
+| 2026-10-03 | 8abd2f6+ | Pixel_9_API_36 emulator | release | Clip load → decoder ready | ~30 ms (ExoPlayer init → Opus decoder configured), output starts within ~50 ms | from logcat; Flutter → platform channel not included |
+| 2026-10-03 | 8abd2f6+ | Pixel_9_API_36 emulator | release | Players per session | 1 (was 1 per clip) | `pause()` instead of `stop()` before the next clip keeps ExoPlayer alive |

@@ -12,8 +12,10 @@ The 76 isolated items where every engine is weakest (30 letter names,
 Google Chirp 3 HD clearly higher (one optional render with his own key),
 the same pipeline switches engine with one flag.
 
-Listening-test results: **pending Yavor** (`tool/tts_research/listen.html`).
-The decision contract is `docs/TTS_DECISION.md`.
+Listening-test results (Yavor, 2026-10-03, 272 blind ratings): see
+[Listening test](#listening-test). Qwen3-TTS won; Yavor chose to ship it as
+an **optional** source next to the phone voice (default), see
+`docs/TTS_DECISION.md` → Implementation.
 
 ## What the app actually says
 
@@ -73,6 +75,33 @@ Whisper, see below). "Checks" = learner-critical phone checks passed
 | Piper / Kokoro on device (sherpa-onnx) | same front end as Piper; Kokoro has no German | low–medium | per model | $0 | 60–115 MB per voice + runtime | covered | model load + synth | large |
 | Human recordings (Commons/Lingua Libre) | correct when present | natural | dozens, inconsistent | $0, CC BY-SA attribution | small | — | — | coverage gaps |
 | Phone voice (status quo) | rejected by Yavor by ear | rejected | what the phone has | $0 | 0 | covered | engine | none |
+
+## Listening test
+
+Blind ratings by Yavor on `tool/tts_research/listen.html` (1–5; Correct =
+every sound right for a learner, Natural = sounds like a person; codes
+decoded with `listen_codes.json`):
+
+| Option | Correct | Natural | Letters | Minimal pairs | Nouns | Verb forms | Sentences | Ratings |
+|---|---|---|---|---|---|---|---|---|
+| Human (Commons, vowels only) | **4.6** | **4.6** | 4.6 | – | – | – | – | 5 |
+| Qwen3 VoiceDesign male | **3.8** | 3.8 | 2.7 | 3.5 | **4.2** | **4.7** | **5.0** | 37 |
+| Qwen3 female, carrier cut | 3.7 | **4.1** | **3.2** | **4.1** | – | – | – | 15 |
+| Qwen3 VoiceDesign female | 3.4 | 3.8 | 2.7 | 2.8 | 3.9 | 4.0 | 5.0 | 37 |
+| Piper thorsten-high | 2.5 | 1.7 | 2.9 | 2.2 | 2.0 | 3.2 | – | 33 |
+| Chatterbox V3 (Thorsten ref.) | 2.2 | 1.3 | 1.5 | 1.5 | 3.1 | 3.2 | – | 33 |
+| Chatterbox V3 (Kerstin ref.) | 2.0 | 1.4 | 1.2 | 2.3 | 2.4 | 2.2 | 3.0 | 34 |
+| Piper kerstin-low | 1.4 | 1.0 | 1.0 | 1.0 | 2.1 | 1.8 | – | 33 |
+
+- The proxies were right about the ranking: Qwen3 first, Piper and
+  Chatterbox far behind.
+- Qwen3 is excellent on sentences and verb forms, and good on nouns.
+- Letters stay weak for every generated voice (2.7–3.2) against 4.6 for
+  the human recordings. Minimal pairs improve with the carrier cut
+  (2.8 → 4.1).
+- Yavor's verdict: good, but "nothing out of the ordinary or substantially
+  better" than a decent phone voice, and not worth making the default.
+  Keep the phone voice and offer Qwen3 as an option.
 
 ## Evidence
 

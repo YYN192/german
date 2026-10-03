@@ -312,5 +312,56 @@ Say Lesson 2 adds the topic "Family" with two nouns and one verb.
 4. Add `- assets/content/lesson02/` to `pubspec.yaml`, bump
    `contentVersion`, and run `flutter test test/content`.
 
+5. Render the optional audio for the new strings (section 6) and listen
+   to the new minimal-pair words and any new letter names.
+
 The new topic appears in Learn, its nouns and verb get the same facets and
 exercises as Lesson 1 items, and existing progress is untouched.
+
+## 6. Audio ("Stufe voices")
+
+The app speaks with the phone's voice by default. Settings → Speech →
+Voice → **Stufe voices** switches the course to recordings bundled with
+the app (`assets/audio/`). They have to be rendered for every new string,
+and `flutter test` fails until they are (`test/content/audio_coverage_test.dart`
+names the missing text).
+
+After changing any German in the content:
+
+```bash
+tool/tts/render.sh
+```
+
+What the command does:
+
+1. Lists every string the app can speak, by running every exercise
+   generator over the real curriculum. Output: `tool/tts/speakable.json`.
+2. Renders only the strings that are new or changed, with Qwen3-TTS on
+   the Mac. Each takes about 2 seconds; the full set takes about an hour.
+3. Checks each clip with Whisper and retries up to 6 takes.
+4. Writes `assets/audio/<voice>/<hash>.ogg` and
+   `assets/audio/manifest.json`.
+
+The first run downloads about 13 GB of models into `build/tts/`. It needs
+no account and no key. Failures are listed in `tool/tts/report.txt`, and
+the command exits with an error when there are any.
+
+- **Write German exactly as it is spoken.** The audio is keyed on the exact
+  text, after trimming and collapsing spaces. Changing a comma means a new
+  clip.
+- **Letters and minimal-pair words** are rendered at the end of a carrier
+  sentence ("Hör genau hin. Hütte.") and cut out. The automatic check
+  cannot judge a lone letter, so listen to new ones before releasing.
+- **Two voices:**
+  - Jonas (`de-m1`) speaks everything.
+  - Lena (`de-f1`) also speaks the minimal-pair words and letter names,
+    which the listening drills rotate. Both voices are defined in
+    `tool/tts/voices.json`, each from one reference clip in
+    `tool/tts/voices/`. Never re-design a voice without re-rendering all of
+    its clips.
+- **Size:** about 5.5 MB per lesson-sized set of strings.
+- **Text the app cannot know in advance** (your own cards) always uses
+  the phone's voice.
+- **Gender rules and sequences** have English titles. They are never
+  spoken (`hasGermanSpeech` is false), so they get no audio.
+

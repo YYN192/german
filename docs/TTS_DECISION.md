@@ -1,11 +1,44 @@
 # German pronunciation audio: decision (2026-10-02)
 
-Status: **proposed, pending Yavor's listening ratings** (`tool/tts_research/listen.html`).
+Status: **implemented 2026-10-03 as an optional voice source**; see
+[Implementation](#implementation-2026-10-03), which overrides the sections
+below where they differ.
 Evidence: `docs/TTS_RESEARCH.md`. The implementing session follows this
 file literally; where it is silent, `docs/TTS_IMPLEMENTATION_PROMPT.md`.
 
 **Before implementing, check the engine gate** (Open questions, item 1).
 Everything else in this file is engine-agnostic.
+
+## Implementation (2026-10-03)
+
+Yavor rated the listening page: Qwen3 won (`docs/TTS_RESEARCH.md` →
+Listening test). He decided:
+- **Keep the phone voice as the default.** In his words, the audio is not
+  "substantially better", and bundled audio may not fit a future, more
+  online app.
+- **Add the bundled audio as an option** that can be switched on and off in
+  Settings.
+
+What was built, and where it differs from the sections below:
+
+| Topic | Built |
+|---|---|
+| Choice | Settings → Speech → **Voice**: *Phone voice* (default) or *Stufe voices*. The choice shows only when audio is bundled, and it is stored in `Settings.speechSource` (and in backups). |
+| Routing | `SpeechAvailabilityCubit`: with Stufe voices on, a text that has a clip plays the clip; any other text (own cards) goes to the phone engine. Callers are unchanged. |
+| Voices | **Two, not four**, to keep size down: **Jonas** (`de-m1`, male, primary) speaks all 1,658 strings; **Lena** (`de-f1`, female) also speaks the 76-string rotation set (minimal-pair words, letter names). `speakVaried` rotates them when "Vary voices" is on. |
+| Engine | Each voice is designed once with `Qwen3-TTS-12Hz-1.7B-VoiceDesign` (reference clip in `tool/tts/voices/`). Every clip is cloned from that reference with `Qwen3-TTS-12Hz-1.7B-Base`, so a voice stays one person. |
+| Letters and pairs | Rendered at the end of the carrier sentence "Hör genau hin. X.". The cut is anchored on the carrier word "hin", because Whisper often does not hear the lone letter. Letter clips are 0.28–0.65 s long. |
+| Quality gate | Whisper must hear words exactly (digits are mapped to German number words; one Whisper bias is accepted: Staat heard as "Start"). Sentences may differ by one word in four. Letters get the length check only and are marked for review in `tool/tts/cache.json`. Up to 6 takes per clip. |
+| Slow and varied | Slow speech is the normal clip at 0.8× (pitch kept, `just_audio` `setSpeed`). The speed settings map as rate ÷ 0.5 (clamped 0.7–1.3); slow is 0.8 × slowRate ÷ 0.35 (clamped 0.6–1.0); minimal pairs play at 0.8 / 1.0 / 1.1. |
+| Key | Trim and collapse whitespace (Dart `bundledKey`, Python `key_of`). The renderer refuses non-NFC content instead of normalising it in Dart. |
+| Pipeline | `tool/tts/render.sh` runs `speakable_test.dart` → `speakable.json`, then `render.py` → `assets/audio/`. Models go into `build/tts/`. There is no review page yet: letters need a listen (issue #7). |
+| Player | `just_audio` 0.10.6 (`JustAudioBundledSpeech`). |
+| Held back | 18 strings failed the check even after 12 takes, either real errors or Whisper bias the gate cannot tell apart: Teer (heard "Tier"), Zoo ("So"), bummle ("Bummele"), die Kater ("Karte") and others. They stay on the phone voice, listed in `tool/tts/fallback.txt`. A minimal pair is held back as a whole (Tier/Teer, Zoo/so), so the voice cannot give the answer away. Pair labels "a / b" are joined from the two verified word clips. |
+| Size | 3.79 MB of audio; the release APK is 22.54 → 27.59 MB (+5.05 MB, against +6.7 MB estimated). |
+| Bug fixed with it | Gender rules and sequences no longer speak their English titles (`ContentItem.hasGermanSpeech`, issue #8). |
+| Tests | Routing and settings: `test/features/speech/bundled_speech_routing_test.dart`. Manifest and loader: `just_audio_bundled_speech_test.dart`. Coverage, orphans, a current string list and no English: `test/content/audio_coverage_test.dart`. |
+
+Size, render time and latency are in `docs/PERF_LOG.md` → Bundled audio.
 
 ## Engines and voices
 

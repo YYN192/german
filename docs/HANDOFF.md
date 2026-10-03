@@ -220,6 +220,14 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
     Actions) or it fails.
   - Raise `APK_BUDGET_MB` in `ci.yml` when the APK grows on purpose.
   - Run `bash tool/githooks/install.sh` once per clone.
+- **Bundled audio** ("Stufe voices", optional):
+  - After any change to German content, run `tool/tts/render.sh`.
+    `test/content/audio_coverage_test.dart` fails until you do, and names
+    the missing text.
+  - The first run downloads about 13 GB of models into `build/tts/`.
+  - Never re-design a voice in `tool/tts/voices/` without re-rendering all
+    of its clips.
+  - Letters cannot be checked automatically: listen to new ones.
 - `build/` is deleted by `flutter clean`. The audio research's working
   copy (models, renders) lives in `build/tts_research/`; the committed
   copy of its scripts and results is `tool/tts_research/`.
