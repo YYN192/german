@@ -32,6 +32,15 @@ abstract final class S {
       'Services → Install voice data → German. Stufe works without audio, but '
       'listening practice needs it.';
   static const openTtsSettings = 'Open TTS settings';
+  static const voiceSourceTitle = 'Voice';
+  static const voiceSourcePhone = 'Phone voice';
+  static const voiceSourceBundled = 'Stufe voices';
+  static const voiceSourcePhoneHint =
+      "Your phone's own text-to-speech engine speaks everything.";
+  static const voiceSourceBundledHint =
+      'Recordings built into Stufe speak the course: two voices, offline. '
+      "Your own cards still use the phone's voice.";
+  static const phoneVoiceForOwnCards = 'Phone voice (your own cards)';
   static const dismiss = 'Dismiss';
 
   // Session

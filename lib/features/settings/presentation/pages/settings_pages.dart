@@ -165,6 +165,49 @@ class SettingsPage extends StatelessWidget {
             }, style: tt.bodySmall?.copyWith(color: t.inkMuted)),
           ),
           const _Header('Speech'),
+          if (speech.bundledAvailable) ...[
+            ListTile(
+              title: const Text(S.voiceSourceTitle),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: StufeTokens.sm),
+                child: SegmentedButton<SpeechSource>(
+                  segments: const [
+                    ButtonSegment(
+                      value: SpeechSource.phone,
+                      label: Text(S.voiceSourcePhone),
+                      icon: Icon(Icons.phone_android_outlined),
+                    ),
+                    ButtonSegment(
+                      value: SpeechSource.bundled,
+                      label: Text(S.voiceSourceBundled),
+                      icon: Icon(Icons.record_voice_over_outlined),
+                    ),
+                  ],
+                  selected: {settings.speechSource},
+                  onSelectionChanged: (v) async {
+                    // Preview in the new voice once speech has the change.
+                    await cubit.update(
+                      (s) => s.copyWith(speechSource: v.first),
+                    );
+                    if (context.mounted) {
+                      await context.read<SpeechAvailabilityCubit>().speak(
+                        'Guten Tag!',
+                      );
+                    }
+                  },
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: StufeTokens.lg),
+              child: Text(
+                settings.speechSource == SpeechSource.bundled
+                    ? S.voiceSourceBundledHint
+                    : S.voiceSourcePhoneHint,
+                style: tt.bodySmall?.copyWith(color: t.inkMuted),
+              ),
+            ),
+          ],
           if (!speech.germanTts)
             const ListTile(
               leading: Icon(Icons.volume_off_outlined),
@@ -173,7 +216,9 @@ class SettingsPage extends StatelessWidget {
             ),
           if (speech.tts.voices.isNotEmpty)
             ListTile(
-              title: const Text('German voice'),
+              title: Text(
+                speech.usesBundled ? S.phoneVoiceForOwnCards : 'German voice',
+              ),
               subtitle: Text(settings.voiceName ?? 'System default'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _pickVoice(context),
@@ -210,7 +255,9 @@ class SettingsPage extends StatelessWidget {
           SwitchListTile(
             title: const Text('Vary voices in listening drills'),
             subtitle: Text(
-              speech.tts.voices.length > 1
+              speech.usesBundled
+                  ? '${speech.voiceCount} Stufe voices in minimal pairs'
+                  : speech.tts.voices.length > 1
                   ? '${speech.tts.voices.length} German voices installed'
                   : 'Install more German voices for better training',
             ),
@@ -413,7 +460,8 @@ class AboutPage extends StatelessWidget {
             'permission in its release build.\n'
             '• Your progress stays on this device. Backups are files you '
             'save or share yourself.\n'
-            '• Audio uses your phone\'s own text-to-speech engine.\n'
+            '• Audio uses your phone\'s own text-to-speech engine, or, if '
+            'you choose "Stufe voices", recordings built into the app.\n'
             '• Speaking steps use your phone\'s speech recogniser. Stufe asks '
             'for on-device recognition and sends nothing anywhere itself. If '
             'no offline German model is installed, the system recogniser may '

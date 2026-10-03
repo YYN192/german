@@ -41,6 +41,7 @@ class _StufeAppState extends State<StufeApp> {
               // must not call into the TTS engine on every step.
               listenWhen: (a, b) =>
                   a.voiceName != b.voiceName ||
+                  a.speechSource != b.speechSource ||
                   a.normalRate != b.normalRate ||
                   a.slowRate != b.slowRate ||
                   a.varyVoices != b.varyVoices,

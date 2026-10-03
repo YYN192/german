@@ -33,6 +33,7 @@ import 'package:stufe/features/settings/data/settings_repository_impl.dart';
 import 'package:stufe/features/settings/domain/repositories/settings_repository.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/speech/domain/services/bundled_speech.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
@@ -73,6 +74,7 @@ Future<void> configureDependencies({
   required ContentDataSource content,
   required TextToSpeech tts,
   required SpeechRecognizer recognizer,
+  BundledSpeech bundledSpeech = const NoBundledSpeech(),
   required BackupFiles backupFiles,
   required ReminderScheduler reminders,
   Clock clock = const SystemClock(),
@@ -141,10 +143,12 @@ Future<void> configureDependencies({
   // Speech
   sl
     ..registerSingleton<TextToSpeech>(tts)
+    ..registerSingleton<BundledSpeech>(bundledSpeech)
     ..registerSingleton<SpeechRecognizer>(recognizer)
     ..registerLazySingleton<SpeechAvailabilityCubit>(
       () => SpeechAvailabilityCubit(
         tts: sl<TextToSpeech>(),
+        bundled: sl<BundledSpeech>(),
         recognizer: sl<SpeechRecognizer>(),
       ),
     );

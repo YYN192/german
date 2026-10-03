@@ -32,6 +32,7 @@ dependencies:
   uuid: ^4.6.0
   bloc_concurrency: ^0.3.0
   fl_chart: ^1.2.0
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -54,6 +55,10 @@ flutter:
   assets:
     - assets/content/
     - assets/content/lesson01/
+    # Optional bundled audio ("Stufe voices"), rendered by tool/tts/render.sh.
+    - assets/audio/
+    - assets/audio/de-m1/
+    - assets/audio/de-f1/
     - assets/fonts/OFL-NotoSans.txt
     - assets/fonts/OFL-Fraunces.txt
 

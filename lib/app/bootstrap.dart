@@ -23,6 +23,12 @@ void registerFontLicenses() {
       final text = await rootBundle.loadString(file);
       yield LicenseEntryWithLineBreaks([family], text);
     }
+    // The optional "Stufe voices" (assets/audio, tool/tts/render.sh).
+    yield const LicenseEntryWithLineBreaks(
+      ['Stufe voices (German audio)'],
+      '''
+German speech audio generated with Qwen3-TTS (Qwen team, Alibaba Cloud), licensed under the Apache License, Version 2.0. The voices are synthetic; they do not imitate any real person.''',
+    );
   });
 }
 

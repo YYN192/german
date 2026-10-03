@@ -6,6 +6,7 @@ import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/backup/domain/services/backup_files.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
+import 'package:stufe/features/speech/domain/services/bundled_speech.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
 
@@ -44,6 +45,44 @@ final class FakeTts implements TextToSpeech {
   Future<bool> openSettings() async {
     settingsOpened = true;
     return true;
+  }
+}
+
+/// Bundled clips for a fixed set of texts; records what played.
+final class FakeBundledSpeech implements BundledSpeech {
+  FakeBundledSpeech({
+    this.voices = const [
+      BundledVoice(id: 'de-m1', name: 'Jonas', primary: true),
+      BundledVoice(id: 'de-f1', name: 'Lena', primary: false),
+    ],
+    this.clips = const {},
+  });
+
+  final List<BundledVoice> voices;
+
+  /// Text → voice ids with a clip (primary first).
+  final Map<String, List<String>> clips;
+  final played = <(String text, String voice, double speed)>[];
+  int stops = 0;
+
+  @override
+  Future<List<BundledVoice>> load() async => voices;
+
+  @override
+  List<String> voicesFor(String text) => clips[bundledKey(text)] ?? const [];
+
+  @override
+  Future<void> play(
+    String text, {
+    required String voiceId,
+    double speed = 1,
+  }) async {
+    played.add((text, voiceId, speed));
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
   }
 }
 

@@ -504,7 +504,7 @@ class _MinimalPairViewState extends State<MinimalPairView> {
     final settings = context.read<SettingsCubit>();
     // Say once that more voices would make the training better (§5 E11).
     if (speech.state.germanTts &&
-        speech.state.tts.voices.length <= 1 &&
+        speech.state.voiceCount <= 1 &&
         !settings.state.onlyOneVoiceNoticeShown) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         const SnackBar(

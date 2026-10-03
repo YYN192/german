@@ -14,6 +14,16 @@ enum TypingStrictness {
 
 enum AppThemeMode { system, light, dark }
 
+/// Where German audio comes from.
+enum SpeechSource {
+  /// The phone's own text-to-speech engine (default).
+  phone,
+
+  /// Clips bundled with the app ("Stufe voices"); text without a clip
+  /// (own cards) still uses the phone's engine.
+  bundled,
+}
+
 /// Every learner setting (§3.6), with the brief's defaults.
 final class Settings extends Equatable {
   const Settings({
@@ -22,6 +32,7 @@ final class Settings extends Equatable {
     this.desiredRetention = 0.90,
     this.voiceName,
     this.voiceLocale,
+    this.speechSource = SpeechSource.phone,
     this.normalRate = 0.5,
     this.slowRate = 0.35,
     this.autoPlay = true,
@@ -46,6 +57,9 @@ final class Settings extends Equatable {
   /// Chosen German TTS voice (null = engine default).
   final String? voiceName;
   final String? voiceLocale;
+
+  /// Phone voice or the bundled "Stufe voices".
+  final SpeechSource speechSource;
   final double normalRate;
   final double slowRate;
 
@@ -73,6 +87,7 @@ final class Settings extends Equatable {
     double? desiredRetention,
     String? Function()? voiceName,
     String? Function()? voiceLocale,
+    SpeechSource? speechSource,
     double? normalRate,
     double? slowRate,
     bool? autoPlay,
@@ -92,6 +107,7 @@ final class Settings extends Equatable {
       desiredRetention: desiredRetention ?? this.desiredRetention,
       voiceName: voiceName != null ? voiceName() : this.voiceName,
       voiceLocale: voiceLocale != null ? voiceLocale() : this.voiceLocale,
+      speechSource: speechSource ?? this.speechSource,
       normalRate: normalRate ?? this.normalRate,
       slowRate: slowRate ?? this.slowRate,
       autoPlay: autoPlay ?? this.autoPlay,
@@ -115,6 +131,7 @@ final class Settings extends Equatable {
     'desiredRetention': desiredRetention,
     'voiceName': voiceName,
     'voiceLocale': voiceLocale,
+    'speechSource': speechSource.name,
     'normalRate': normalRate,
     'slowRate': slowRate,
     'autoPlay': autoPlay,
@@ -164,6 +181,11 @@ final class Settings extends Equatable {
       voiceLocale: m['voiceLocale'] is String
           ? m['voiceLocale']! as String
           : null,
+      speechSource: pickEnum(
+        'speechSource',
+        SpeechSource.values,
+        d.speechSource,
+      ),
       normalRate: pickDouble('normalRate', d.normalRate).clamp(0.1, 1.0),
       slowRate: pickDouble('slowRate', d.slowRate).clamp(0.1, 1.0),
       autoPlay: pick('autoPlay', d.autoPlay),
