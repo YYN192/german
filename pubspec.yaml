@@ -2,7 +2,7 @@ name: stufe
 description: "Stufe: an offline German course with spaced repetition."
 publish_to: 'none'
 
-version: 1.0.0+2
+version: 1.1.0+3
 
 environment:
   sdk: ^3.13.4
