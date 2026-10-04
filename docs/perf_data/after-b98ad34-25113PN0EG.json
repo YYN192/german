@@ -1,0 +1,831 @@
+{
+ "label": "after-b98ad34",
+ "model": "25113PN0EG",
+ "runs": [
+  {
+   "refresh_rate_hz": 120.00003051757812,
+   "steps": [
+    {
+     "name": "Today (first frame)",
+     "visible_ms": 41.218,
+     "built_ms": 38.093,
+     "settled_ms": 311.833,
+     "frames": 36,
+     "over_budget": 1,
+     "worst_build_ms": 10.555,
+     "worst_raster_ms": 2.677
+    },
+    {
+     "name": "Learn",
+     "visible_ms": 26.404,
+     "built_ms": 34.718,
+     "settled_ms": 894.844,
+     "frames": 108,
+     "over_budget": 1,
+     "worst_build_ms": 2.689,
+     "worst_raster_ms": 8.354
+    },
+    {
+     "name": "Topic",
+     "visible_ms": 59.128,
+     "built_ms": 58.619,
+     "settled_ms": 336.335,
+     "frames": 39,
+     "over_budget": 0,
+     "worst_build_ms": 4.697,
+     "worst_raster_ms": 2.787
+    },
+    {
+     "name": "Topic \u2192 back",
+     "visible_ms": 12.079,
+     "built_ms": 17.892,
+     "settled_ms": 325.003,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 2.988,
+     "worst_raster_ms": 1.528
+    },
+    {
+     "name": "Library",
+     "visible_ms": 60.685,
+     "built_ms": 60.204,
+     "settled_ms": 906.283,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 7.702,
+     "worst_raster_ms": 4.085
+    },
+    {
+     "name": "Word page",
+     "visible_ms": 39.913,
+     "built_ms": 36.059,
+     "settled_ms": 305.479,
+     "frames": 35,
+     "over_budget": 1,
+     "worst_build_ms": 10.639,
+     "worst_raster_ms": 7.833
+    },
+    {
+     "name": "Word page \u2192 back",
+     "visible_ms": 11.191,
+     "built_ms": 16.619,
+     "settled_ms": 316.637,
+     "frames": 37,
+     "over_budget": 0,
+     "worst_build_ms": 2.569,
+     "worst_raster_ms": 1.241
+    },
+    {
+     "name": "Progress",
+     "visible_ms": 92.377,
+     "built_ms": 85.488,
+     "settled_ms": 897.501,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 7.481,
+     "worst_raster_ms": 6.138
+    },
+    {
+     "name": "Today",
+     "visible_ms": 13.301,
+     "built_ms": 16.572,
+     "settled_ms": 899.518,
+     "frames": 107,
+     "over_budget": 0,
+     "worst_build_ms": 3.912,
+     "worst_raster_ms": 1.494
+    },
+    {
+     "name": "Settings",
+     "visible_ms": 20.911,
+     "built_ms": 20.565,
+     "settled_ms": 293.248,
+     "frames": 34,
+     "over_budget": 1,
+     "worst_build_ms": 9.655,
+     "worst_raster_ms": 5.03
+    },
+    {
+     "name": "Settings \u2192 back",
+     "visible_ms": 6.238,
+     "built_ms": 7.779,
+     "settled_ms": 311.61,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 0.664,
+     "worst_raster_ms": 2.013
+    },
+    {
+     "name": "Session start",
+     "visible_ms": 61.292,
+     "built_ms": 61.49,
+     "settled_ms": 866.251,
+     "frames": 97,
+     "over_budget": 0,
+     "worst_build_ms": 3.873,
+     "worst_raster_ms": 1.437
+    },
+    {
+     "name": "Session summary",
+     "visible_ms": 20.215,
+     "built_ms": 16.001,
+     "settled_ms": 746.016,
+     "frames": 89,
+     "over_budget": 0,
+     "worst_build_ms": 4.675,
+     "worst_raster_ms": 5.167
+    },
+    {
+     "name": "Today after a session",
+     "visible_ms": 7.775,
+     "built_ms": 13.303,
+     "settled_ms": 335.898,
+     "frames": 37,
+     "over_budget": 0,
+     "worst_build_ms": 2.222,
+     "worst_raster_ms": 2.025
+    },
+    {
+     "name": "Progress after a session",
+     "visible_ms": 13.135,
+     "built_ms": 14.605,
+     "settled_ms": 898.198,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 4.105,
+     "worst_raster_ms": 2.672
+    },
+    {
+     "name": "Library after a session",
+     "visible_ms": 11.28,
+     "built_ms": 14.071,
+     "settled_ms": 897.484,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 3.704,
+     "worst_raster_ms": 2.115
+    }
+   ]
+  },
+  {
+   "refresh_rate_hz": 90.0000228881836,
+   "steps": [
+    {
+     "name": "Today (first frame)",
+     "visible_ms": 46.578,
+     "built_ms": 45.406,
+     "settled_ms": 322.379,
+     "frames": 37,
+     "over_budget": 1,
+     "worst_build_ms": 13.193,
+     "worst_raster_ms": 4.35
+    },
+    {
+     "name": "Learn",
+     "visible_ms": 45.901,
+     "built_ms": 43.837,
+     "settled_ms": 898.192,
+     "frames": 108,
+     "over_budget": 0,
+     "worst_build_ms": 2.915,
+     "worst_raster_ms": 3.246
+    },
+    {
+     "name": "Topic",
+     "visible_ms": 58.572,
+     "built_ms": 60.283,
+     "settled_ms": 333.7,
+     "frames": 39,
+     "over_budget": 0,
+     "worst_build_ms": 3.351,
+     "worst_raster_ms": 2.607
+    },
+    {
+     "name": "Topic \u2192 back",
+     "visible_ms": 10.835,
+     "built_ms": 14.571,
+     "settled_ms": 313.219,
+     "frames": 36,
+     "over_budget": 0,
+     "worst_build_ms": 2.486,
+     "worst_raster_ms": 2.185
+    },
+    {
+     "name": "Library",
+     "visible_ms": 62.828,
+     "built_ms": 64.168,
+     "settled_ms": 899.135,
+     "frames": 103,
+     "over_budget": 0,
+     "worst_build_ms": 8.762,
+     "worst_raster_ms": 4.067
+    },
+    {
+     "name": "Word page",
+     "visible_ms": 28.227,
+     "built_ms": 25.705,
+     "settled_ms": 298.902,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 8.165,
+     "worst_raster_ms": 5.398
+    },
+    {
+     "name": "Word page \u2192 back",
+     "visible_ms": 10.59,
+     "built_ms": 17.791,
+     "settled_ms": 320.287,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 3.536,
+     "worst_raster_ms": 1.31
+    },
+    {
+     "name": "Progress",
+     "visible_ms": 99.259,
+     "built_ms": 97.723,
+     "settled_ms": 891.909,
+     "frames": 103,
+     "over_budget": 1,
+     "worst_build_ms": 14.867,
+     "worst_raster_ms": 2.529
+    },
+    {
+     "name": "Today",
+     "visible_ms": 11.254,
+     "built_ms": 12.727,
+     "settled_ms": 892.853,
+     "frames": 107,
+     "over_budget": 0,
+     "worst_build_ms": 3.661,
+     "worst_raster_ms": 1.701
+    },
+    {
+     "name": "Settings",
+     "visible_ms": 28.421,
+     "built_ms": 29.02,
+     "settled_ms": 300.654,
+     "frames": 34,
+     "over_budget": 1,
+     "worst_build_ms": 15.423,
+     "worst_raster_ms": 4.964
+    },
+    {
+     "name": "Settings \u2192 back",
+     "visible_ms": 8.271,
+     "built_ms": 10.977,
+     "settled_ms": 318.452,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 2.06,
+     "worst_raster_ms": 1.399
+    },
+    {
+     "name": "Session start",
+     "visible_ms": 81.042,
+     "built_ms": 79.555,
+     "settled_ms": 872.185,
+     "frames": 101,
+     "over_budget": 0,
+     "worst_build_ms": 4.958,
+     "worst_raster_ms": 3.574
+    },
+    {
+     "name": "Session summary",
+     "visible_ms": 23.918,
+     "built_ms": 21.141,
+     "settled_ms": 434.959,
+     "frames": 53,
+     "over_budget": 0,
+     "worst_build_ms": 2.294,
+     "worst_raster_ms": 3.361
+    },
+    {
+     "name": "Today after a session",
+     "visible_ms": 17.739,
+     "built_ms": 20.445,
+     "settled_ms": 342.093,
+     "frames": 35,
+     "over_budget": 1,
+     "worst_build_ms": 13.082,
+     "worst_raster_ms": 1.538
+    },
+    {
+     "name": "Progress after a session",
+     "visible_ms": 13.258,
+     "built_ms": 15.799,
+     "settled_ms": 907.562,
+     "frames": 105,
+     "over_budget": 0,
+     "worst_build_ms": 4.26,
+     "worst_raster_ms": 1.638
+    },
+    {
+     "name": "Library after a session",
+     "visible_ms": 12.866,
+     "built_ms": 15.173,
+     "settled_ms": 896.756,
+     "frames": 103,
+     "over_budget": 0,
+     "worst_build_ms": 4.615,
+     "worst_raster_ms": 1.942
+    }
+   ]
+  },
+  {
+   "refresh_rate_hz": 120.00003051757812,
+   "steps": [
+    {
+     "name": "Today (first frame)",
+     "visible_ms": 44.3,
+     "built_ms": 42.572,
+     "settled_ms": 314.179,
+     "frames": 36,
+     "over_budget": 1,
+     "worst_build_ms": 15.437,
+     "worst_raster_ms": 2.564
+    },
+    {
+     "name": "Learn",
+     "visible_ms": 58.558,
+     "built_ms": 55.646,
+     "settled_ms": 892.462,
+     "frames": 106,
+     "over_budget": 0,
+     "worst_build_ms": 3.54,
+     "worst_raster_ms": 4.265
+    },
+    {
+     "name": "Topic",
+     "visible_ms": 68.418,
+     "built_ms": 65.198,
+     "settled_ms": 335.242,
+     "frames": 37,
+     "over_budget": 0,
+     "worst_build_ms": 4.908,
+     "worst_raster_ms": 3.443
+    },
+    {
+     "name": "Topic \u2192 back",
+     "visible_ms": 11.522,
+     "built_ms": 15.862,
+     "settled_ms": 308.584,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 3.102,
+     "worst_raster_ms": 1.332
+    },
+    {
+     "name": "Library",
+     "visible_ms": 59.944,
+     "built_ms": 59.645,
+     "settled_ms": 891.115,
+     "frames": 101,
+     "over_budget": 0,
+     "worst_build_ms": 8.139,
+     "worst_raster_ms": 4.263
+    },
+    {
+     "name": "Word page",
+     "visible_ms": 28.236,
+     "built_ms": 23.016,
+     "settled_ms": 297.285,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 6.972,
+     "worst_raster_ms": 7.826
+    },
+    {
+     "name": "Word page \u2192 back",
+     "visible_ms": 10.405,
+     "built_ms": 14.199,
+     "settled_ms": 321.429,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 3.223,
+     "worst_raster_ms": 1.246
+    },
+    {
+     "name": "Progress",
+     "visible_ms": 94.926,
+     "built_ms": 96.148,
+     "settled_ms": 904.473,
+     "frames": 103,
+     "over_budget": 1,
+     "worst_build_ms": 12.131,
+     "worst_raster_ms": 2.516
+    },
+    {
+     "name": "Today",
+     "visible_ms": 12.087,
+     "built_ms": 14.118,
+     "settled_ms": 904.878,
+     "frames": 108,
+     "over_budget": 0,
+     "worst_build_ms": 3.833,
+     "worst_raster_ms": 1.587
+    },
+    {
+     "name": "Settings",
+     "visible_ms": 21.397,
+     "built_ms": 20.507,
+     "settled_ms": 289.788,
+     "frames": 34,
+     "over_budget": 1,
+     "worst_build_ms": 8.726,
+     "worst_raster_ms": 4.836
+    },
+    {
+     "name": "Settings \u2192 back",
+     "visible_ms": 9.028,
+     "built_ms": 12.701,
+     "settled_ms": 315.296,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 1.312,
+     "worst_raster_ms": 1.419
+    },
+    {
+     "name": "Session start",
+     "visible_ms": 84.113,
+     "built_ms": 83.832,
+     "settled_ms": 867.45,
+     "frames": 96,
+     "over_budget": 0,
+     "worst_build_ms": 5.311,
+     "worst_raster_ms": 3.14
+    },
+    {
+     "name": "Session summary",
+     "visible_ms": 22.068,
+     "built_ms": 18.094,
+     "settled_ms": 748.126,
+     "frames": 88,
+     "over_budget": 0,
+     "worst_build_ms": 5.461,
+     "worst_raster_ms": 4.895
+    },
+    {
+     "name": "Today after a session",
+     "visible_ms": 8.545,
+     "built_ms": 13.672,
+     "settled_ms": 337.406,
+     "frames": 37,
+     "over_budget": 0,
+     "worst_build_ms": 2.467,
+     "worst_raster_ms": 2.466
+    },
+    {
+     "name": "Progress after a session",
+     "visible_ms": 13.287,
+     "built_ms": 15.753,
+     "settled_ms": 895.245,
+     "frames": 103,
+     "over_budget": 0,
+     "worst_build_ms": 5.296,
+     "worst_raster_ms": 2.437
+    },
+    {
+     "name": "Library after a session",
+     "visible_ms": 9.829,
+     "built_ms": 11.167,
+     "settled_ms": 902.47,
+     "frames": 106,
+     "over_budget": 0,
+     "worst_build_ms": 3.117,
+     "worst_raster_ms": 1.945
+    }
+   ]
+  },
+  {
+   "refresh_rate_hz": 120.00003051757812,
+   "steps": [
+    {
+     "name": "Today (first frame)",
+     "visible_ms": 47.501,
+     "built_ms": 45.155,
+     "settled_ms": 321.388,
+     "frames": 37,
+     "over_budget": 1,
+     "worst_build_ms": 15.059,
+     "worst_raster_ms": 3.782
+    },
+    {
+     "name": "Learn",
+     "visible_ms": 56.66,
+     "built_ms": 55.73,
+     "settled_ms": 898.414,
+     "frames": 107,
+     "over_budget": 0,
+     "worst_build_ms": 4.426,
+     "worst_raster_ms": 4.313
+    },
+    {
+     "name": "Topic",
+     "visible_ms": 53.322,
+     "built_ms": 52.251,
+     "settled_ms": 322.031,
+     "frames": 37,
+     "over_budget": 0,
+     "worst_build_ms": 5.1,
+     "worst_raster_ms": 2.654
+    },
+    {
+     "name": "Topic \u2192 back",
+     "visible_ms": 15.981,
+     "built_ms": 20.553,
+     "settled_ms": 300.414,
+     "frames": 34,
+     "over_budget": 0,
+     "worst_build_ms": 2.298,
+     "worst_raster_ms": 1.446
+    },
+    {
+     "name": "Library",
+     "visible_ms": 56.783,
+     "built_ms": 56.277,
+     "settled_ms": 942.799,
+     "frames": 103,
+     "over_budget": 1,
+     "worst_build_ms": 8.99,
+     "worst_raster_ms": 4.631
+    },
+    {
+     "name": "Word page",
+     "visible_ms": 26.874,
+     "built_ms": 25.153,
+     "settled_ms": 296.022,
+     "frames": 35,
+     "over_budget": 1,
+     "worst_build_ms": 10.011,
+     "worst_raster_ms": 4.473
+    },
+    {
+     "name": "Word page \u2192 back",
+     "visible_ms": 10.227,
+     "built_ms": 16.984,
+     "settled_ms": 320.155,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 3.102,
+     "worst_raster_ms": 1.316
+    },
+    {
+     "name": "Progress",
+     "visible_ms": 106.945,
+     "built_ms": 100.101,
+     "settled_ms": 898.34,
+     "frames": 103,
+     "over_budget": 1,
+     "worst_build_ms": 9.609,
+     "worst_raster_ms": 6.382
+    },
+    {
+     "name": "Today",
+     "visible_ms": 10.6,
+     "built_ms": 11.84,
+     "settled_ms": 897.704,
+     "frames": 108,
+     "over_budget": 0,
+     "worst_build_ms": 2.471,
+     "worst_raster_ms": 1.451
+    },
+    {
+     "name": "Settings",
+     "visible_ms": 23.306,
+     "built_ms": 22.823,
+     "settled_ms": 297.04,
+     "frames": 34,
+     "over_budget": 1,
+     "worst_build_ms": 11.922,
+     "worst_raster_ms": 4.712
+    },
+    {
+     "name": "Settings \u2192 back",
+     "visible_ms": 8.173,
+     "built_ms": 11.064,
+     "settled_ms": 320.629,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 2.015,
+     "worst_raster_ms": 1.37
+    },
+    {
+     "name": "Session start",
+     "visible_ms": 89.64,
+     "built_ms": 89.794,
+     "settled_ms": 881.532,
+     "frames": 95,
+     "over_budget": 0,
+     "worst_build_ms": 4.84,
+     "worst_raster_ms": 2.982
+    },
+    {
+     "name": "Session summary",
+     "visible_ms": 21.611,
+     "built_ms": 17.432,
+     "settled_ms": 746.914,
+     "frames": 88,
+     "over_budget": 0,
+     "worst_build_ms": 4.039,
+     "worst_raster_ms": 5.234
+    },
+    {
+     "name": "Today after a session",
+     "visible_ms": 9.049,
+     "built_ms": 15.013,
+     "settled_ms": 330.505,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 2.71,
+     "worst_raster_ms": 1.956
+    },
+    {
+     "name": "Progress after a session",
+     "visible_ms": 12.524,
+     "built_ms": 14.313,
+     "settled_ms": 897.574,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 5.894,
+     "worst_raster_ms": 3.177
+    },
+    {
+     "name": "Library after a session",
+     "visible_ms": 11.985,
+     "built_ms": 14.131,
+     "settled_ms": 898.902,
+     "frames": 106,
+     "over_budget": 0,
+     "worst_build_ms": 3.279,
+     "worst_raster_ms": 1.657
+    }
+   ]
+  },
+  {
+   "refresh_rate_hz": 120.00003051757812,
+   "steps": [
+    {
+     "name": "Today (first frame)",
+     "visible_ms": 32.861,
+     "built_ms": 32.863,
+     "settled_ms": 302.357,
+     "frames": 36,
+     "over_budget": 1,
+     "worst_build_ms": 9.74,
+     "worst_raster_ms": 4.156
+    },
+    {
+     "name": "Learn",
+     "visible_ms": 67.696,
+     "built_ms": 58.112,
+     "settled_ms": 892.468,
+     "frames": 105,
+     "over_budget": 1,
+     "worst_build_ms": 13.984,
+     "worst_raster_ms": 9.258
+    },
+    {
+     "name": "Topic",
+     "visible_ms": 64.201,
+     "built_ms": 61.854,
+     "settled_ms": 339.449,
+     "frames": 39,
+     "over_budget": 0,
+     "worst_build_ms": 4.501,
+     "worst_raster_ms": 4.746
+    },
+    {
+     "name": "Topic \u2192 back",
+     "visible_ms": 11.162,
+     "built_ms": 22.081,
+     "settled_ms": 307.619,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 2.69,
+     "worst_raster_ms": 1.375
+    },
+    {
+     "name": "Library",
+     "visible_ms": 74.621,
+     "built_ms": 75.242,
+     "settled_ms": 898.747,
+     "frames": 102,
+     "over_budget": 1,
+     "worst_build_ms": 10.852,
+     "worst_raster_ms": 4.302
+    },
+    {
+     "name": "Word page",
+     "visible_ms": 36.87,
+     "built_ms": 31.779,
+     "settled_ms": 303.676,
+     "frames": 35,
+     "over_budget": 1,
+     "worst_build_ms": 9.316,
+     "worst_raster_ms": 7.817
+    },
+    {
+     "name": "Word page \u2192 back",
+     "visible_ms": 13.4,
+     "built_ms": 18.421,
+     "settled_ms": 310.55,
+     "frames": 36,
+     "over_budget": 0,
+     "worst_build_ms": 5.74,
+     "worst_raster_ms": 1.424
+    },
+    {
+     "name": "Progress",
+     "visible_ms": 101.505,
+     "built_ms": 97.714,
+     "settled_ms": 907.321,
+     "frames": 104,
+     "over_budget": 1,
+     "worst_build_ms": 12.227,
+     "worst_raster_ms": 6.066
+    },
+    {
+     "name": "Today",
+     "visible_ms": 11.309,
+     "built_ms": 11.935,
+     "settled_ms": 895.88,
+     "frames": 108,
+     "over_budget": 0,
+     "worst_build_ms": 3.708,
+     "worst_raster_ms": 1.566
+    },
+    {
+     "name": "Settings",
+     "visible_ms": 22.614,
+     "built_ms": 21.757,
+     "settled_ms": 296.514,
+     "frames": 34,
+     "over_budget": 1,
+     "worst_build_ms": 10.41,
+     "worst_raster_ms": 4.912
+    },
+    {
+     "name": "Settings \u2192 back",
+     "visible_ms": 7.911,
+     "built_ms": 12.722,
+     "settled_ms": 318.936,
+     "frames": 38,
+     "over_budget": 0,
+     "worst_build_ms": 1.96,
+     "worst_raster_ms": 1.351
+    },
+    {
+     "name": "Session start",
+     "visible_ms": 75.265,
+     "built_ms": 77.379,
+     "settled_ms": 859.236,
+     "frames": 90,
+     "over_budget": 0,
+     "worst_build_ms": 5.353,
+     "worst_raster_ms": 2.81
+    },
+    {
+     "name": "Session summary",
+     "visible_ms": 22.709,
+     "built_ms": 19.402,
+     "settled_ms": 738.898,
+     "frames": 86,
+     "over_budget": 0,
+     "worst_build_ms": 4.728,
+     "worst_raster_ms": 4.878
+    },
+    {
+     "name": "Today after a session",
+     "visible_ms": 10.339,
+     "built_ms": 18.497,
+     "settled_ms": 323.787,
+     "frames": 35,
+     "over_budget": 0,
+     "worst_build_ms": 2.314,
+     "worst_raster_ms": 2.637
+    },
+    {
+     "name": "Progress after a session",
+     "visible_ms": 10.525,
+     "built_ms": 11.539,
+     "settled_ms": 901.298,
+     "frames": 104,
+     "over_budget": 0,
+     "worst_build_ms": 3.617,
+     "worst_raster_ms": 3.001
+    },
+    {
+     "name": "Library after a session",
+     "visible_ms": 11.674,
+     "built_ms": 14.327,
+     "settled_ms": 898.741,
+     "frames": 106,
+     "over_budget": 0,
+     "worst_build_ms": 3.038,
+     "worst_raster_ms": 1.608
+    }
+   ]
+  }
+ ]
+}

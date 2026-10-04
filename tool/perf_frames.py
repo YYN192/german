@@ -7,12 +7,13 @@ mode N times on a device and prints the median of each frame metric.
 Safe on a phone with real progress. `flutter drive` must never install
 the app: if a normal install fails it uninstalls and reinstalls, and
 when the run ends it uninstalls the app, both of which delete the app's
-data. So this script builds the APK itself, installs it with plain
-`adb install -r` (which fails without touching anything), launches it,
-and attaches the driver with `--use-existing-app`, which neither
-installs, stops nor uninstalls. The benchmark uses its own database
-file, so the app's data is not read or changed. Afterwards the device
-runs the benchmark build: reinstall the app with `adb install -r`.
+data. So this script builds the APK itself as a separate app,
+dev.yyn192.stufe.perf (-P stufe-perf=true), installs it with plain
+`adb install -r`, launches it, and attaches the driver with
+`--use-existing-app`, which neither installs, stops nor uninstalls. The
+installed Stufe is never replaced, and the benchmark uses its own
+database file. Remove the benchmark app afterwards with
+`adb uninstall dev.yyn192.stufe.perf` (never the package without .perf).
 
 Rows for docs/PERF_LOG.md are printed at the end.
 """
@@ -23,7 +24,8 @@ import subprocess
 import sys
 import time
 
-PACKAGE = "dev.yyn192.stufe"
+PACKAGE = "dev.yyn192.stufe.perf"
+ACTIVITY = f"{PACKAGE}/dev.yyn192.stufe.MainActivity"
 APK = "build/app/outputs/flutter-apk/app-profile.apk"
 TARGET = "integration_test/perf_session_test.dart"
 SUMMARY = "build/session_timeline.timeline_summary.json"
@@ -55,7 +57,10 @@ def adb(device: str, *args: str) -> str:
 
 def build_and_install(device: str) -> None:
     run(["flutter", "build", "apk", "--profile",
-         "--target-platform", "android-arm64", f"--target={TARGET}"])
+         "--target-platform", "android-arm64", f"--target={TARGET}",
+         "--android-project-arg", "stufe-perf=true",
+         # The same version code as tool/perf_screens.py (shared package).
+         "--build-number=999999"])
     out = adb(device, "install", "-r", APK)
     if "Success" not in out:
         sys.exit(f"install failed, nothing changed on the device:\n{out}")
@@ -66,7 +71,7 @@ def launch(device: str) -> str:
     adb(device, "shell", "am", "force-stop", PACKAGE)
     adb(device, "logcat", "-c")
     # An endless trace buffer, or the ring buffer drops most of the run.
-    adb(device, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity",
+    adb(device, "shell", "am", "start", "-n", ACTIVITY,
         "--ez", "endless-trace-buffer", "true")
     pattern = re.compile(r"listening on (http://127\.0\.0\.1:(\d+)/\S*)")
     for _ in range(60):

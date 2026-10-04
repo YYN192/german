@@ -206,3 +206,82 @@ Research only; nothing in the app changed. Details in `docs/TTS_RESEARCH.md`.
 |---|---|---|---|---|---|---|
 | 2026-10-04 | 6ef308d | Mac build | release arm64, obfuscated | gen_snapshot `app.so` → `libapp.so` in the APK | 11,854,608 → **7,734,152 B** | AGP `stripReleaseDebugSymbols` removes `.debug_*`, `.symtab`, `.strtab`; same build ID |
 | 2026-10-04 | 6ef308d+ | Mac build | release arm64, obfuscated | APK size with `--extra-gen-snapshot-options=--strip` | 27,590,235 → **27,590,235 B** (±0) | `libapp.so` and split debug info byte-identical; only the DWARF warning goes away |
+
+## Per-screen: tap → content (#11) (2026-10-04)
+
+How long from a tap until the screen's content is on the display, for
+every screen, with the 1-year dataset. "Before" is `7adb8dd` (before the
+optimisation pass), "after" is `b98ad34`. Both run the same benchmark:
+`integration_test/perf_screens_test.dart` and the same seed were copied
+into a worktree of `7adb8dd` and compiled there unchanged.
+
+- **Method.** Profile build, 5 fresh launches per commit, medians. Each
+  step takes `Timeline.now` before the tap, then polls between frames
+  (every 2 ms, never forcing a frame) until the content is built and no
+  loading spinner is on screen. "Visible" is the raster end of the first
+  frame that contained the content, from the engine's own `FrameTiming`,
+  minus the tap. A real finger's touch → Dart latency is not included.
+  Every screen is opened once per launch, so these are first opens in a
+  fresh process; the last three steps are the reloads after a session.
+- **Frames over budget** counts frames in the step (until the screen is
+  quiet again, including the tap ripple) whose build or raster took
+  longer than one refresh: 8.3 ms on the Xiaomi (120 Hz), 16.7 ms on the
+  emulator (60 Hz).
+- **Safe on the phone.** `tool/perf_screens.py` builds the benchmark as a
+  separate app, `dev.yyn192.stufe.perf`; Stufe and its data were not
+  touched.
+- Raw runs (every step, every metric): `docs/perf_data/*.json`.
+  Re-run: `python3 tool/perf_screens.py DEVICE_ID [--source DIR]`, then
+  `python3 tool/perf_screens.py --compare BEFORE.json AFTER.json`.
+
+**Xiaomi 25113PN0EG, Android 17, 120 Hz** (the phone):
+
+| Step | visible ms | change | frames over budget |
+|---|---|---|---|
+| Today (first frame) | 72.4 → **44.3** | -39% | 1 → 1 |
+| Learn | 38.1 → **56.7** | +49% | 0 → 0 |
+| Topic | 62.3 → **59.1** | -5% | 0 → 0 |
+| Topic → back | 12.7 → **11.5** | -9% | 0 → 0 |
+| Library | 71.5 → **60.7** | -15% | 1 → 0 |
+| Word page | 40.9 → **28.2** | -31% | 1 → 1 |
+| Word page → back | 12.6 → **10.6** | -16% | 0 → 0 |
+| Progress | 198.8 → **99.3** | -50% | 0 → 1 |
+| Today | 14.4 → **11.3** | -22% | 0 → 0 |
+| Settings | 30.2 → **22.6** | -25% | 1 → 1 |
+| Settings → back | 9.8 → **8.2** | -17% | 0 → 0 |
+| Session start | 82.1 → **81.0** | -1% | 0 → 0 |
+| Session summary | 27.9 → **22.1** | -21% | 0 → 0 |
+| Today after a session | 10.4 → **9.0** | -13% | 0 → 0 |
+| Progress after a session | 14.7 → **13.1** | -11% | 0 → 0 |
+| Library after a session | 13.2 → **11.7** | -11% | 0 → 0 |
+
+**Pixel_9_API_36 emulator, 60 Hz:**
+
+| Step | visible ms | change | frames over budget |
+|---|---|---|---|
+| Today (first frame) | 82.3 → **103.1** | +25% | 8 → 9 |
+| Learn | 73.4 → **64.5** | -12% | 21 → 17 |
+| Topic | 66.6 → **61.0** | -8% | 8 → 7 |
+| Topic → back | 26.8 → **27.6** | +3% | 8 → 5 |
+| Library | 38.7 → **50.7** | +31% | 17 → 18 |
+| Word page | 46.0 → **40.6** | -12% | 8 → 8 |
+| Word page → back | 27.7 → **23.9** | -14% | 7 → 8 |
+| Progress | 109.5 → **65.8** | -40% | 22 → 22 |
+| Today | 24.6 → **30.0** | +22% | 24 → 22 |
+| Settings | 34.7 → **32.3** | -7% | 6 → 6 |
+| Settings → back | 30.0 → **29.0** | -3% | 9 → 8 |
+| Session start | 77.2 → **78.6** | +2% | 15 → 9 |
+| Session summary | 35.5 → **34.9** | -2% | 0 → 11 |
+| Today after a session | 12.6 → **26.0** | +107% | 0 → 7 |
+| Progress after a session | 20.6 → **22.3** | +8% | 0 → 21 |
+| Library after a session | 14.3 → **21.8** | +52% | 0 → 0 |
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | slowest screen, tap → visible | Progress 198.8 → **99.3 ms** | budget 300 ms; every screen within it on both commits |
+| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | Today, first frame of content | 72.4 → **44.3 ms** | from `pumpWidget`, after bootstrap |
+| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | Learn, first open | 38.1 → 56.7 ms | ranges overlap (35–47 vs 26–68 ms). Learn's code is identical in both commits. Not explained; likely startup work that now runs after Today's (earlier) first frame and overlaps the tap. Within budget: not worth code |
+| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | frames over 8.3 ms per step | 0–1 on both commits | worst build 15.4 ms (Today, first frame); raster ≤ 8.2 ms |
+| 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | slowest screen, tap → visible | Progress 109.5 → **65.8 ms** | |
+| 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | Today after a session | 12.6 → 26.0 ms | runs 9–24 vs 20–35 ms. Expected from W3: `7adb8dd` reloaded every tab while the summary was up, now Today reloads when it is shown. Not seen on the phone (10.4 → 9.0 ms); Library (+12 ms here, −11 ms on the phone) is noise |
+| 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | frames over 16.7 ms | 0–24 per step, both commits | all raster (build ≤ 6.6 ms), 0 or ~20 per step from run to run: the emulator's host GPU, not the app |

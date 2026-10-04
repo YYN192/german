@@ -125,6 +125,8 @@ Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
    start of a session and its summary, with a year of data, for the
    commit before the pass (`7adb8dd`) and the current one. Use the safe
    install path of `tool/perf_frames.py`; never `flutter drive` installs.
+   **Done 2026-10-04** (#11): `tool/perf_screens.py`, results in
+   PERF_LOG → Per-screen, raw runs in `docs/perf_data/`.
 3. **The final performance report** (Yavor wants graphs and per-screen
    before → after data): from `docs/PERF_LOG.md` plus step 2.
 4. Then features: Lesson 2 (needs his PDFs) or the accusative (HANDOFF).

@@ -12,8 +12,9 @@ task in `docs/WORKPLAN.md` (its last section says where to start);
 every measurement, before and after, is in `docs/PERF_LOG.md`, and every
 decision in `docs/DECISIONS.md`. As of 2026-10-01 Phases 0–5 are done
 and Phase 6's emulator checks are done; left are the hands-on phone
-checks (TTS voice, microphone, reminder, TalkBack), the per-screen
-benchmark on the phone and the final performance report.
+checks (TTS voice, microphone, reminder, TalkBack) and the final
+performance report. The per-screen benchmark on the phone is done
+(2026-10-04, PERF_LOG → Per-screen).
 
 **Pronunciation audio (2026-10-02).** The research pass from
 `docs/TTS_RESEARCH_PROMPT.md` is done: `docs/TTS_RESEARCH.md` (evidence)
@@ -134,10 +135,13 @@ apps" for that app when asked).
 `flutter drive` and `flutter test integration_test/... -d <phone>`
 **uninstall the app** when they finish, and if a normal install fails
 they uninstall and reinstall. Both delete the progress on the phone.
-Run integration tests on the emulator. For frames on the phone use
-`python3 tool/perf_frames.py <phone>`, which installs with plain
-`adb install -r` and attaches without installing or uninstalling; then
-reinstall the normal app with `adb install -r`.
+Run integration tests on the emulator. For benchmarks on the phone use
+`python3 tool/perf_frames.py <phone>` (frames) and
+`python3 tool/perf_screens.py <phone>` (tap → content per screen). They
+build the benchmark as a separate app, `dev.yyn192.stufe.perf`, install
+it with plain `adb install -r` and attach without installing or
+uninstalling, so Stufe itself is never replaced. Remove the benchmark app
+with `adb uninstall dev.yyn192.stufe.perf` (mind the `.perf`).
 
 ## What to test by hand on the phone
 
@@ -168,6 +172,7 @@ python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
 # Performance (docs/PERF_LOG.md has every result)
 flutter test --tags benchmark --run-skipped test/benchmark   # 1-year data paths
 python3 tool/perf_frames.py DEVICE_ID    # frames; safe on the phone
+python3 tool/perf_screens.py DEVICE_ID   # tap → content per screen; safe
 python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 ```
 

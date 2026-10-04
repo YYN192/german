@@ -301,7 +301,7 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Testing
 
-**About 400 tests** (399 pass, 2 benchmarks are skipped unless asked for)
+**About 420 tests** (418 pass, 3 benchmarks are skipped unless asked for)
 in these layers:
 
 | Kind | Where | Examples |
@@ -312,7 +312,7 @@ in these layers:
 | Widget / app flows | `test/app/` | Today → session → summary, Library, Settings, backup round trip with identical due dates |
 | Accessibility | `test/app/accessibility_test.dart` | every screen in light and dark at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
 | Layout with real fonts | `test/core/gender_badge_layout_test.dart` | article badges at 1.0–2.0× text with the real Noto Sans |
-| On device | `integration_test/` | fresh install → session → summary → Progress → backup |
+| On device | `integration_test/` | fresh install → session → summary → Progress → backup; frame and per-screen benchmarks |
 
 ```bash
 flutter test                                                   # everything except benchmarks
@@ -322,7 +322,9 @@ flutter test integration_test/app_smoke_test.dart -d EMULATOR  # on an emulator 
 
 > **Never run integration tests or `flutter drive` against a phone with
 > real progress:** Flutter's tooling uninstalls the app when the run
-> ends. `tool/perf_frames.py` is the safe way to benchmark on a phone.
+> ends. `tool/perf_frames.py` and `tool/perf_screens.py` are the safe way
+> to benchmark on a phone: they install the benchmark as a separate app,
+> `dev.yyn192.stufe.perf`, and never replace Stufe.
 
 Tests are named Given / When / Then and use `bloc_test` and `mocktail`.
 Helpers such as `setUpApp`, the fakes, `pumpUntil` and the session
@@ -341,6 +343,10 @@ flutter test --tags benchmark --run-skipped test/benchmark
 # Frames on a device, profile mode, with a year of data: 3 runs, medians
 python3 tool/perf_frames.py DEVICE_ID
 
+# Tap → content for every screen on a device, profile mode, a year of
+# data: 5 runs, medians (--source DIR measures another checkout)
+python3 tool/perf_screens.py DEVICE_ID
+
 # Cold start (time to first frame) on a device: release build, 5 runs
 flutter build apk --release --target-platform android-arm64
 python3 tool/perf_startup.py DEVICE_ID
@@ -357,8 +363,10 @@ Current state (the optimisation pass is complete, see
   from 17.7 to 6.5 ms and Today's from 7.9 to 6.2 ms (SQL aggregates);
   after a session only the visible tab reloads (4 reloads → 1).
 - **Size**: release APK 24.67 → 22.47 MB (obfuscation, font subsetting).
-- **Left**: a per-screen tap-to-content benchmark on the phone and a
-  final report with graphs.
+- **Tap → content** on the Xiaomi with a year of data: every screen is
+  visible within 100 ms of the tap (budget 300 ms). The slowest, Progress,
+  went from 199 to 99 ms; frames over 8.3 ms: 0–1 per screen.
+- **Left**: the final report with graphs (issue #12).
 
 ## Pronunciation audio
 
@@ -530,8 +538,8 @@ How work is tracked and checked is in
    held-back strings (`tool/tts/fallback.txt`; issue #7).
 2. **Phone checks by hand:** microphone and offline recognition,
    TalkBack through a session (the reminder check passed).
-3. **Per-screen benchmark on the phone** and the final performance report
-   with graphs.
+3. **The final performance report** with graphs (the per-screen benchmark
+   is done, see Performance).
 4. **Lesson 2** as JSON, once the next handouts are available.
 5. **The accusative** (den/einen) as a new facet; the error bank (E16)
    fits it.

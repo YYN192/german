@@ -610,3 +610,28 @@ police officers").
   `_kDartSnapshotText`, so it fails with "Cannot locate isolate
   instructions section". Recheck on the next Flutter upgrade (as with
   `flutter_tts`, #18) and go back to `flutter symbolize` once it works.
+
+## Per-screen benchmark (2026-10-04, #11)
+
+- **Benchmarks are their own app.** `-P stufe-perf=true` adds the
+  application ID suffix `.perf`, and `tool/perf_frames.py` and
+  `tool/perf_screens.py` always build with it. Since the phone moved to
+  the release key, a debug-signed profile build could no longer install
+  over Stufe. Before that, a benchmark replaced the app until it was
+  reinstalled. Now Stufe is never replaced, whatever key signs the
+  benchmark. HyperOS asks once on the phone before it installs a new
+  package over adb.
+- **One build number for every checkout** (`--build-number=999999`), so
+  the older commit installs over a newer benchmark build without a
+  downgrade or an uninstall.
+- **"Visible" comes from the engine, not from polling.** The test polls
+  between frames and never forces one (`benchmarkLive`), then takes the
+  raster end of the first frame that contained the content from
+  `FrameTiming`. `Timeline.now` and `FrameTiming` use the same monotonic
+  clock: in every run, each step found exactly the frame it expected.
+- **The old commit runs the same benchmark.** The scenario, seed, test and
+  driver compile unchanged at `7adb8dd`; only its Gradle file got the same
+  suffix switch, in a throwaway worktree.
+- **Content means ready, not just routed:** the screen's marker is built
+  and no indeterminate spinner is on screen. Mastery rings are
+  determinate and don't count.

@@ -42,6 +42,12 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // tool/perf_*.py pass -P stufe-perf=true: the benchmark is its own
+        // app (dev.yyn192.stufe.perf), so it never replaces the installed
+        // Stufe, whatever key signed it, and never touches its data.
+        if (project.hasProperty("stufe-perf")) {
+            applicationIdSuffix = ".perf"
+        }
     }
 
     signingConfigs {
