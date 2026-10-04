@@ -199,3 +199,10 @@ Research only; nothing in the app changed. Details in `docs/TTS_RESEARCH.md`.
 | 2026-10-03 | 8abd2f6+ | Mac build | release arm64, obfuscated | APK size | 22.54 → **27.59 MB** (+5.05 MB) | estimate was +6.7 MB; no INTERNET, 16 KB aligned; CI budget 24.0 → 28.5 MB |
 | 2026-10-03 | 8abd2f6+ | Pixel_9_API_36 emulator | release | Clip load → decoder ready | ~30 ms (ExoPlayer init → Opus decoder configured), output starts within ~50 ms | from logcat; Flutter → platform channel not included |
 | 2026-10-03 | 8abd2f6+ | Pixel_9_API_36 emulator | release | Players per session | 1 (was 1 per clip) | `pause()` instead of `stop()` before the next clip keeps ExoPlayer alive |
+
+## Release stripping (#20) (2026-10-04)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-04 | 6ef308d | Mac build | release arm64, obfuscated | gen_snapshot `app.so` → `libapp.so` in the APK | 11,854,608 → **7,734,152 B** | AGP `stripReleaseDebugSymbols` removes `.debug_*`, `.symtab`, `.strtab`; same build ID |
+| 2026-10-04 | 6ef308d+ | Mac build | release arm64, obfuscated | APK size with `--extra-gen-snapshot-options=--strip` | 27,590,235 → **27,590,235 B** (±0) | `libapp.so` and split debug info byte-identical; only the DWARF warning goes away |

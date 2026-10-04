@@ -584,3 +584,29 @@ police officers").
   for gender rules and sequences. The word page hides its speaker buttons
   for them, and a sequence intro no longer autoplays.
 
+
+## Release build: stripping and crash traces (2026-10-04, #20)
+
+- **The shipped Dart code never contained DWARF.** gen_snapshot writes
+  `app.so` (11.85 MB) with `.debug_*`, `.symtab` and readable names such as
+  `SessionBloc._record`, and warns about it. For Android, Flutter leaves
+  stripping to AGP: `stripReleaseDebugSymbols` (NDK `llvm-strip`) cuts it
+  to 7.73 MB before packaging. The `libapp.so` in v1.1.0's APK has none of
+  those sections and no readable app names, with the same build ID.
+- **`--extra-gen-snapshot-options=--strip` is adopted anyway.** The APK,
+  `libapp.so` and the split debug info are byte-identical with and without
+  it (27,590,235 B). It silences the misleading warning, which already
+  cost an issue, and still strips if AGP ever can't (no NDK on a machine).
+  It is in `tool/release.sh`, CI, README and HANDOFF.
+- **The real guard is a gate.** `tool/ci/check_release_apk.sh` reads the
+  section names of `libapp.so` and fails on `.debug_*`, `.symtab` or
+  `.strtab`. It was checked against an APK with the unstripped library.
+- **Crash traces still translate, but not with `flutter symbolize`.** A
+  throwaway probe app built with these flags crashed on the emulator. Its
+  trace translated to file and line with the split debug info, through
+  `native_stack_traces` 0.7.0 (`decode translate`). Flutter 3.47.5's
+  `flutter symbolize` bundles 0.6.1, which looks for
+  `_kDartIsolateSnapshotInstructions`. Dart now names the section
+  `_kDartSnapshotText`, so it fails with "Cannot locate isolate
+  instructions section". Recheck on the next Flutter upgrade (as with
+  `flutter_tts`, #18) and go back to `flutter symbolize` once it works.

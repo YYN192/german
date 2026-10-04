@@ -180,7 +180,8 @@ several years):
 
 ```bash
 flutter build apk --release --target-platform android-arm64 \
-  --obfuscate --split-debug-info=build/symbols
+  --obfuscate --split-debug-info=build/symbols \
+  --extra-gen-snapshot-options=--strip
 # → build/app/outputs/flutter-apk/app-release.apk  (~27.6 MB)
 ```
 
@@ -392,11 +393,31 @@ in the app. They work offline, and the release build still has no
 
 ```bash
 flutter build apk --release --target-platform android-arm64 \
-  --obfuscate --split-debug-info=build/symbols
+  --obfuscate --split-debug-info=build/symbols \
+  --extra-gen-snapshot-options=--strip
 BT=~/Library/Android/sdk/build-tools/<version>
 $BT/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk   # no INTERNET
 $BT/zipalign -c -P 16 -v 4 build/app/outputs/flutter-apk/app-release.apk   # 16 KB aligned
 $BT/apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
+```
+
+`bash tool/ci/check_release_apk.sh APK 28.5` runs the same checks as CI:
+no `INTERNET`, 16 KB alignment, size, and no DWARF or symbol table in
+`libapp.so`. Gradle's NDK strip removes those before packaging;
+`--extra-gen-snapshot-options=--strip` makes the Dart compiler drop them
+too, which only silences its "unobfuscated DWARF" warning (the APK is
+byte-identical, see `docs/DECISIONS.md`).
+
+**Crash traces.** An obfuscated build prints stack traces as addresses.
+Keep the build's `build/symbols/…/app.android-arm64.symbols` and
+translate a trace with it. `flutter symbolize` in Flutter 3.47.5 can't
+read these symbols ("Cannot locate isolate instructions section"), so
+use `native_stack_traces` 0.7.0 directly:
+
+```bash
+dart pub global activate native_stack_traces 0.7.0
+dart pub global run native_stack_traces:decode translate \
+  -d build/symbols/v1.1.0/app.android-arm64.symbols -i trace.txt
 ```
 
 `android/app/src/release/AndroidManifest.xml` removes `INTERNET`, even

@@ -64,11 +64,14 @@ flutter test integration_test/app_smoke_test.dart -d emulator-5554   # emulator 
 
 # Release: arm64 (the Xiaomi), obfuscated, debug symbols kept out of the APK
 flutter build apk --release --target-platform android-arm64 \
-  --obfuscate --split-debug-info=build/symbols
-# → build/app/outputs/flutter-apk/app-release.apk (~23.3 MB)
+  --obfuscate --split-debug-info=build/symbols \
+  --extra-gen-snapshot-options=--strip
+# → build/app/outputs/flutter-apk/app-release.apk (~27.6 MB)
 # → build/symbols/app.android-arm64.symbols: copy it next to the APK you
-#   ship (build/ is wiped by `flutter clean`); `flutter symbolize` needs it
-#   to read a crash stack trace from that exact build.
+#   ship (build/ is wiped by `flutter clean`); it is the only way to read
+#   a crash stack trace from that exact build (README → Crash traces).
+# --strip only silences gen_snapshot's DWARF warning: AGP already strips
+#   libapp.so, and check_release_apk.sh fails if debug info survives.
 
 # Checks on every release build (§13)
 BT=~/Library/Android/sdk/build-tools/37.0.0

@@ -31,7 +31,8 @@ if [[ "${2:-}" != "--no-push" ]]; then
 fi
 
 flutter build apk --release --target-platform android-arm64 \
-  --obfuscate --split-debug-info="build/symbols/v$new"
+  --obfuscate --split-debug-info="build/symbols/v$new" \
+  --extra-gen-snapshot-options=--strip
 bash tool/ci/check_release_apk.sh build/app/outputs/flutter-apk/app-release.apk 99
 asset="build/stufe-v$new-arm64.apk"
 cp build/app/outputs/flutter-apk/app-release.apk "$asset"
@@ -46,4 +47,5 @@ fi
 
 echo
 echo "Built v$new. Install with: adb install -r $asset"
-echo "Keep build/symbols/v$new: it de-obfuscates crash traces of this build."
+echo "Keep build/symbols/v$new: it de-obfuscates crash traces of this build"
+echo "(README → Release builds → Crash traces)."
