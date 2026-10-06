@@ -150,9 +150,10 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<void>> resetAll() => _inner.resetAll();
 
   @override
-  Future<Result<Map<DateTime, int>>> studiedDays() async => failStudiedDays
+  Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) async =>
+      failStudiedDays
       ? const Err(StorageFailure('disk on fire'))
-      : _inner.studiedDays();
+      : _inner.studiedDays(nowUtc);
 
   @override
   Future<
@@ -185,4 +186,35 @@ final class GatedStudyRepository implements StudyRepository {
   @override
   Future<Result<DateTime?>> nextDueAfter(DateTime utc) =>
       _inner.nextDueAfter(utc);
+
+  @override
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+        int monthFirstAttempts,
+        int monthWrong,
+        int dueWeek,
+        int dueTomorrow,
+        DateTime? nextDue,
+      })
+    >
+  >
+  todayCounts({
+    required DateTime nowUtc,
+    required DateTime dayStartUtc,
+    required DateTime monthAgoUtc,
+    required DateTime weekEndUtc,
+    required DateTime tomorrowEndUtc,
+  }) => _inner.todayCounts(
+    nowUtc: nowUtc,
+    dayStartUtc: dayStartUtc,
+    monthAgoUtc: monthAgoUtc,
+    weekEndUtc: weekEndUtc,
+    tomorrowEndUtc: tomorrowEndUtc,
+  );
 }

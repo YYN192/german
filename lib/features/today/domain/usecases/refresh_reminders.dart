@@ -40,7 +40,7 @@ final class RefreshReminders {
     final monthAgo = now.subtract(const Duration(days: 30));
     final (cardsR, studiedR, paceR, firstR, msR, introR, todayR) = await (
       _repo.allCards(),
-      _repo.studiedDays(),
+      _repo.studiedDays(now),
       _repo.sessionPace(monthAgo),
       _repo.firstAttemptsSince(monthAgo),
       _repo.medianResponseMsSince(monthAgo),

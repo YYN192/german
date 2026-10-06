@@ -191,24 +191,26 @@ class TodayCubit extends Cubit<TodayState>
     ).toUtc();
     // Independent reads, in parallel (all SQL aggregates but allCards).
     final (
-      (dueR, introR, todayIntroR, paceMsR, cardsR, studiedR, totalsR),
-      (paceR, firstR, soonR, tomorrowR, nextR, guidesR),
+      (dueR, introR, todayIntroR, paceMsR),
+      (cardsR, studiedR, countsR, paceR, guidesR),
     ) = await (
       (
         _repo.dueCards(now),
         _repo.introducedItemIds(),
         _repo.introducedSince(dayStart),
         _repo.medianResponseMsSince(monthAgo),
-        _repo.allCards(),
-        _repo.studiedDays(),
-        _repo.totalsSince(dayStart),
       ).wait,
       (
+        _repo.allCards(),
+        _repo.studiedDays(now),
+        _repo.todayCounts(
+          nowUtc: now,
+          dayStartUtc: dayStart,
+          monthAgoUtc: monthAgo,
+          weekEndUtc: now.add(const Duration(days: 7)),
+          tomorrowEndUtc: endOfTomorrow,
+        ),
         _repo.sessionPace(monthAgo),
-        _repo.firstAttemptsSince(monthAgo),
-        _repo.dueCountBetween(now, now.add(const Duration(days: 7))),
-        _repo.dueCountBetween(now, endOfTomorrow),
-        _repo.nextDueAfter(now),
         _repo.openedGuideTopicIds(),
       ).wait,
     ).wait;
@@ -222,12 +224,8 @@ class TodayCubit extends Cubit<TodayState>
       paceMsR,
       cardsR,
       studiedR,
-      totalsR,
+      countsR,
       paceR,
-      firstR,
-      soonR,
-      tomorrowR,
-      nextR,
       guidesR,
     ]) {
       if (r case Err(:final failure)) {
@@ -256,8 +254,7 @@ class TodayCubit extends Cubit<TodayState>
     final course = _courseStep(c, nextTopic, byItem, guides);
     final weak = _weakSpots(c, cards);
     final studied = studiedR.requireValue;
-    final totals = totalsR.requireValue;
-    final first = firstR.requireValue;
+    final counts = countsR.requireValue;
     final review = [
       for (final card in cards)
         if (!card.suspended &&
@@ -265,21 +262,13 @@ class TodayCubit extends Cubit<TodayState>
             c.contains(card.itemId))
           card,
     ];
-    // Mean recall is only shown in catch-up, which needs at least 40 due.
-    final meanRecall = due > 40 && review.isNotEmpty
-        ? review.fold<double>(
-                0,
-                (sum, card) => sum + _scheduler.retrievability(card, now),
-              ) /
-              review.length
-        : null;
     final guideTopic =
         nextTopic != null &&
             !guides.contains(nextTopic.id) &&
             c.guideFor(nextTopic.id) != null
         ? nextTopic
         : null;
-    final inputs = TodayInputs(
+    TodayInputs inputs(double? meanRecall) => TodayInputs(
       nowUtc: now,
       newItemsPerDay: settings.newItemsPerDay,
       maxReviewsPerSession: settings.maxReviewsPerSession,
@@ -296,23 +285,23 @@ class TodayCubit extends Cubit<TodayState>
       introducedToday: introducedToday,
       hasHistory: cards.isNotEmpty || studied.isNotEmpty,
       today: TodayTotals(
-        answers: totals.answers,
-        firstAttempts: totals.firstAttempts,
-        firstTryCorrect: totals.firstTryCorrect,
-        catchUpFirstAttempts: totals.catchUpFirstAttempts,
-        minutes: totals.minutes,
+        answers: counts.answers,
+        firstAttempts: counts.firstAttempts,
+        firstTryCorrect: counts.firstTryCorrect,
+        catchUpFirstAttempts: counts.catchUpFirstAttempts,
+        minutes: counts.minutes,
       ),
       studiedDays: studied,
       pace: [
         for (final p in paceR.requireValue)
           PaceSample(seconds: p.seconds, answers: p.answers, intros: p.intros),
       ],
-      firstAttempts30: first.total,
-      wrongFirstAttempts30: first.wrong,
+      firstAttempts30: counts.monthFirstAttempts,
+      wrongFirstAttempts30: counts.monthWrong,
       medianResponseMs: paceMsR.requireValue,
-      dueSoon7: soonR.requireValue,
-      tomorrowDue: tomorrowR.requireValue,
-      nextDue: nextR.requireValue,
+      dueSoon7: counts.dueWeek,
+      tomorrowDue: counts.dueTomorrow,
+      nextDue: counts.nextDue,
       leechItemIds: [for (final w in weak) w.itemId],
       nextGuideTopicId: guideTopic?.id,
       nextGuideTopicTitle: guideTopic?.title,
@@ -322,7 +311,18 @@ class TodayCubit extends Cubit<TodayState>
       meanRecall: meanRecall,
       reviewCards: review.length,
     );
-    final plan = planToday(inputs);
+    var plan = planToday(inputs(null));
+    // Mean recall is only shown when welcoming back after a break, so it
+    // is only computed then (1.4 ms over a year's Review cards).
+    if (plan.hero case CatchUpHero(welcome: true) when review.isNotEmpty) {
+      final recall =
+          review.fold<double>(
+            0,
+            (sum, card) => sum + _scheduler.retrievability(card, now),
+          ) /
+          review.length;
+      plan = planToday(inputs(recall));
+    }
     emit(
       TodayReady(
         plan: plan,

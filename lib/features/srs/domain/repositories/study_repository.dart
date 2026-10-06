@@ -42,10 +42,11 @@ abstract interface class StudyRepository {
 
   Future<Result<List<AttemptLog>>> attemptsForItem(String itemId);
 
-  /// Every local day that counts as studied (TODAY_DECISION.md): at least
-  /// 10 answers, or a finished session (not Sound lab) with at least one
-  /// answer ending that day. Value: the day's answers.
-  Future<Result<Map<DateTime, int>>> studiedDays();
+  /// Every local day up to [nowUtc]'s that counts as studied
+  /// (TODAY_DECISION.md): at least 10 answers, or a finished session (not
+  /// Sound lab) with at least one answer ending that day. Value: the day's
+  /// answers.
+  Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc);
 
   /// Practice since [utc]: answers (re-asks included), first attempts,
   /// first attempts not wrong, first attempts in catch-up sessions, and
@@ -73,6 +74,34 @@ abstract interface class StudyRepository {
 
   /// First attempts since [utc] and how many of them were wrong.
   Future<Result<({int total, int wrong})>> firstAttemptsSince(DateTime utc);
+
+  /// Today's single-row numbers in one round trip (the Today screen):
+  /// [totalsSince]'s practice since [dayStartUtc], first attempts and wrong
+  /// ones since [monthAgoUtc], unsuspended cards due in (now, [weekEndUtc]]
+  /// and in (now, [tomorrowEndUtc]], and the next due date after now.
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+        int monthFirstAttempts,
+        int monthWrong,
+        int dueWeek,
+        int dueTomorrow,
+        DateTime? nextDue,
+      })
+    >
+  >
+  todayCounts({
+    required DateTime nowUtc,
+    required DateTime dayStartUtc,
+    required DateTime monthAgoUtc,
+    required DateTime weekEndUtc,
+    required DateTime tomorrowEndUtc,
+  });
 
   /// Unsuspended cards with `fromUtc < due <= toUtc`.
   Future<Result<int>> dueCountBetween(DateTime fromUtc, DateTime toUtc);

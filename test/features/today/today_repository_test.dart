@@ -53,7 +53,7 @@ void main() {
         itemsDone: 4,
         correctFirstTry: 4,
       );
-      final days = (await repo.studiedDays()).requireValue;
+      final days = (await repo.studiedDays(_now)).requireValue;
       expect(days.keys.toSet(), {DateTime(2026, 10, 5), DateTime(2026, 10, 3)});
       expect(days[DateTime(2026, 10, 5)], 10);
     });
@@ -72,7 +72,7 @@ void main() {
           itemsDone: 6,
           correctFirstTry: 6,
         );
-        expect((await repo.studiedDays()).requireValue, isEmpty);
+        expect((await repo.studiedDays(_now)).requireValue, isEmpty);
       },
     );
 
@@ -85,7 +85,7 @@ void main() {
         await repo.logAttempt(_log(late.subtract(Duration(seconds: i))));
         await repo.logAttempt(_log(early.add(Duration(seconds: i))));
       }
-      final days = (await repo.studiedDays()).requireValue;
+      final days = (await repo.studiedDays(_now)).requireValue;
       expect(days, {DateTime(2026, 10, 4): 10, DateTime(2026, 10, 5): 10});
     });
 
@@ -198,6 +198,71 @@ void main() {
             .requireValue,
         isNull,
       );
+    });
+
+    test('Given practice and cards, then the one-round-trip todayCounts '
+        'agrees with the separate aggregates', () async {
+      final repo = await _repo();
+      final start = DateTime(2026, 10, 6, 18).toUtc();
+      await repo.startSession(
+        StudySession(id: 'cu', kind: SessionKind.catchup, startedAt: start),
+      );
+      await repo.logAttempt(_log(start, session: 'cu'));
+      await repo.logAttempt(_log(start, verdict: Verdict.wrong));
+      await repo.logAttempt(_log(DateTime(2026, 10, 1, 9).toUtc()));
+      await repo.finishSession(
+        'cu',
+        endedAt: start.add(const Duration(minutes: 7)),
+        itemsDone: 2,
+        correctFirstTry: 1,
+      );
+      await repo.saveCards([
+        StudyCard(
+          itemId: 'noun-a',
+          facet: const MeaningFacet(),
+          state: CardState.review,
+          due: _now.add(const Duration(hours: 10)),
+          createdAt: _now,
+          stability: 10,
+        ),
+      ]);
+      final day = DateTime(2026, 10, 6).toUtc();
+      final month = _now.subtract(const Duration(days: 30));
+      final week = _now.add(const Duration(days: 7));
+      final tomorrow = DateTime(2026, 10, 8).toUtc();
+      final c = (await repo.todayCounts(
+        nowUtc: _now,
+        dayStartUtc: day,
+        monthAgoUtc: month,
+        weekEndUtc: week,
+        tomorrowEndUtc: tomorrow,
+      )).requireValue;
+      final t = (await repo.totalsSince(day)).requireValue;
+      final f = (await repo.firstAttemptsSince(month)).requireValue;
+      expect(
+        (
+          c.answers,
+          c.firstAttempts,
+          c.firstTryCorrect,
+          c.catchUpFirstAttempts,
+          c.minutes,
+        ),
+        (
+          t.answers,
+          t.firstAttempts,
+          t.firstTryCorrect,
+          t.catchUpFirstAttempts,
+          t.minutes,
+        ),
+      );
+      expect((c.monthFirstAttempts, c.monthWrong), (f.total, f.wrong));
+      expect(c.dueWeek, (await repo.dueCountBetween(_now, week)).requireValue);
+      expect(
+        c.dueTomorrow,
+        (await repo.dueCountBetween(_now, tomorrow)).requireValue,
+      );
+      expect(c.nextDue, (await repo.nextDueAfter(_now)).requireValue);
+      expect(c.nextDue, _now.add(const Duration(hours: 10)));
     });
   });
 }

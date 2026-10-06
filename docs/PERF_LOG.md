@@ -368,3 +368,14 @@ Budget: no more than 10% slower than this baseline, measured the same way.
 | 2026-10-06 | 7836e45 | emulator (Pixel 9, API 36) | profile | Today (first frame) visible / settled | **62.8** / 351.9 ms | `tool/perf_screens.py emulator-5554 5 --label today-before`, median of 5; worst build 7.6 ms |
 | 2026-10-06 | 7836e45 | emulator | profile | Today (tab) visible | **21.4 ms** | same run |
 | 2026-10-06 | 7836e45 | emulator | profile | Today after a session visible | **28.3 ms** | same run; worst build 1.4 ms |
+
+### After the redesign: Today's load (Mac, test JIT, background SQL, one-year seed)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 9e3b0e1 | Mac | test (JIT) | TodayCubit.load wall / stall | 10.8 → **17.3 / 6.9 ms** | first build of the new page: median of 3; over budget (+60% wall) |
+| 2026-10-06 | 9e3b0e1 | Mac | test (JIT) | per part, wall / stall | studiedDays 8.7 / 2.4; allCards 9.3 / 6.7; mean recall 1.4 (Dart); mastery ×19 0.4; each small aggregate 0.2–0.4 | located: `date(reviewed_at, 'localtime')` over every attempt (36k rows, grows each year) |
+| 2026-10-06 | – | Mac | test (JIT) | studiedDays alternatives, wall | localtime GROUP BY 7.3; UTC-hour buckets (substr) 3.8; row-count fingerprint 0.1 | hour buckets rejected: still a growing scan, and wrong for half-hour zones |
+| 2026-10-06 | this | Mac | test (JIT) | TodayCubit.load wall / stall | 17.3 → 12.7 / 6.9 → 6.3 ms | past studied days cached in the repository (keyed by day and row counts before today); mean recall only computed when welcoming back |
+| 2026-10-06 | this | Mac | test (JIT) | TodayCubit.load wall / stall | 12.7 → 12.2 / 6.3 → 6.4 ms | five single-row aggregates merged into one query (`todayCounts`): drift runs queries one after another on its connection; median of 5 |
+| 2026-10-06 | 7836e45 vs this | Mac | test (JIT) | TodayCubit.load wall / stall, **interleaved** | **11.5 / 6.4 → 11.8 / 6.3 ms** (+2.6% / −1.6%) | the fair comparison: old and new benchmark run alternately, 5 each (old: 11.6 11.6 11.3 11.5 10.8; new: 12.4 15.2 11.8 11.8 11.5). Within budget |

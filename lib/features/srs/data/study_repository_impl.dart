@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'package:stufe/core/result/result.dart';
+import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
@@ -186,19 +187,34 @@ final class StudyRepositoryImpl implements StudyRepository {
         };
       });
 
-  @override
-  Future<Result<Map<DateTime, int>>> studiedDays() => _guard(() async {
+  /// Studied days before today never change unless the data is replaced
+  /// (import, reset), so they are computed once a day and kept; a load
+  /// then only queries today. The cache is keyed by the day and by the row
+  /// counts before today, which any replacement changes (PERF_LOG: Today
+  /// redesign).
+  ({DateTime day, int logs, int sessions, Map<DateTime, int> days})?
+  _pastStudied;
+
+  static const _studiedSql =
+      'WITH a AS (SELECT date(reviewed_at, \'localtime\') AS day, '
+      'COUNT(*) AS n FROM review_logs WHERE reviewed_at {cmp} ?1 '
+      'GROUP BY day), '
+      's AS (SELECT DISTINCT date(ended_at, \'localtime\') AS day '
+      'FROM sessions WHERE ended_at IS NOT NULL AND ended_at {cmp} ?1 '
+      "AND items_done >= 1 AND kind != 'soundlab') "
+      'SELECT a.day AS day, a.n AS n FROM a '
+      'WHERE a.n >= 10 OR a.day IN (SELECT day FROM s) '
+      'UNION SELECT s.day AS day, 0 AS n FROM s '
+      'WHERE s.day NOT IN (SELECT day FROM a)';
+
+  Future<Map<DateTime, int>> _studiedWhere(
+    String cmp,
+    DateTime todayUtc,
+  ) async {
     final rows = await _db
         .customSelect(
-          'WITH a AS (SELECT date(reviewed_at, \'localtime\') AS day, '
-          'COUNT(*) AS n FROM review_logs GROUP BY day), '
-          's AS (SELECT DISTINCT date(ended_at, \'localtime\') AS day '
-          'FROM sessions WHERE ended_at IS NOT NULL AND items_done >= 1 '
-          "AND kind != 'soundlab') "
-          'SELECT a.day AS day, a.n AS n FROM a '
-          'WHERE a.n >= 10 OR a.day IN (SELECT day FROM s) '
-          'UNION SELECT s.day AS day, 0 AS n FROM s '
-          'WHERE s.day NOT IN (SELECT day FROM a)',
+          _studiedSql.replaceAll('{cmp}', cmp),
+          variables: [Variable<DateTime>(todayUtc)],
           readsFrom: {_db.reviewLogs, _db.sessions},
         )
         .get();
@@ -206,7 +222,39 @@ final class StudyRepositoryImpl implements StudyRepository {
       for (final r in rows)
         _localMidnight(r.read<String>('day')): r.read<int>('n'),
     };
-  });
+  }
+
+  @override
+  Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) => _guard(
+    () async {
+      final today = localDay(nowUtc);
+      final todayUtc = today.toUtc();
+      final counts = await _db
+          .customSelect(
+            'SELECT (SELECT COUNT(*) FROM review_logs) - '
+            '(SELECT COUNT(*) FROM review_logs WHERE reviewed_at >= ?1) '
+            'AS logs, (SELECT COUNT(*) FROM sessions WHERE ended_at < ?1) '
+            'AS sessions',
+            variables: [Variable<DateTime>(todayUtc)],
+            readsFrom: {_db.reviewLogs, _db.sessions},
+          )
+          .getSingle();
+      final logs = counts.read<int>('logs');
+      final sessions = counts.read<int>('sessions');
+      final cached = _pastStudied;
+      final Map<DateTime, int> past;
+      if (cached != null &&
+          cached.day == today &&
+          cached.logs == logs &&
+          cached.sessions == sessions) {
+        past = cached.days;
+      } else {
+        past = await _studiedWhere('<', todayUtc);
+        _pastStudied = (day: today, logs: logs, sessions: sessions, days: past);
+      }
+      return {...past, ...await _studiedWhere('>=', todayUtc)};
+    },
+  );
 
   @override
   Future<
@@ -249,6 +297,81 @@ final class StudyRepositoryImpl implements StudyRepository {
       firstTryCorrect: logs.read<int>('ok'),
       catchUpFirstAttempts: logs.read<int>('cu'),
       minutes: (time.read<double>('secs') / 60).round(),
+    );
+  });
+
+  @override
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+        int monthFirstAttempts,
+        int monthWrong,
+        int dueWeek,
+        int dueTomorrow,
+        DateTime? nextDue,
+      })
+    >
+  >
+  todayCounts({
+    required DateTime nowUtc,
+    required DateTime dayStartUtc,
+    required DateTime monthAgoUtc,
+    required DateTime weekEndUtc,
+    required DateTime tomorrowEndUtc,
+  }) => _guard(() async {
+    // One round trip: drift runs queries one after another on its
+    // background connection, so separate small queries add up (PERF_LOG).
+    final r = await _db
+        .customSelect(
+          'SELECT '
+          '(SELECT COUNT(*) FROM review_logs WHERE reviewed_at >= ?1) AS a, '
+          '(SELECT COALESCE(SUM(first_attempt), 0) FROM review_logs '
+          'WHERE reviewed_at >= ?1) AS f, '
+          "(SELECT COALESCE(SUM(first_attempt AND evaluation != 'wrong'), 0) "
+          'FROM review_logs WHERE reviewed_at >= ?1) AS ok, '
+          '(SELECT COALESCE(SUM(first_attempt), 0) FROM review_logs '
+          'WHERE reviewed_at >= ?1 AND session_id IN '
+          "(SELECT id FROM sessions WHERE kind = 'catchup')) AS cu, "
+          '(SELECT COALESCE(SUM((julianday(ended_at) - '
+          'julianday(started_at)) * 86400), 0) FROM sessions '
+          "WHERE ended_at >= ?1 AND kind != 'soundlab') AS secs, "
+          '(SELECT COUNT(*) FROM review_logs WHERE first_attempt = 1 '
+          'AND reviewed_at >= ?2) AS mf, '
+          '(SELECT COUNT(*) FROM review_logs WHERE first_attempt = 1 '
+          "AND evaluation = 'wrong' AND reviewed_at >= ?2) AS mw, "
+          '(SELECT COUNT(*) FROM study_cards WHERE suspended = 0 '
+          'AND due > ?3 AND due <= ?4) AS dw, '
+          '(SELECT COUNT(*) FROM study_cards WHERE suspended = 0 '
+          'AND due > ?3 AND due <= ?5) AS dt, '
+          '(SELECT MIN(due) FROM study_cards WHERE suspended = 0 '
+          'AND due > ?3) AS nd',
+          variables: [
+            Variable<DateTime>(dayStartUtc.toUtc()),
+            Variable<DateTime>(monthAgoUtc.toUtc()),
+            Variable<DateTime>(nowUtc.toUtc()),
+            Variable<DateTime>(weekEndUtc.toUtc()),
+            Variable<DateTime>(tomorrowEndUtc.toUtc()),
+          ],
+          readsFrom: {_db.reviewLogs, _db.sessions, _db.studyCards},
+        )
+        .getSingle();
+    final next = r.readNullable<String>('nd');
+    return (
+      answers: r.read<int>('a'),
+      firstAttempts: r.read<int>('f'),
+      firstTryCorrect: r.read<int>('ok'),
+      catchUpFirstAttempts: r.read<int>('cu'),
+      minutes: (r.read<double>('secs') / 60).round(),
+      monthFirstAttempts: r.read<int>('mf'),
+      monthWrong: r.read<int>('mw'),
+      dueWeek: r.read<int>('dw'),
+      dueTomorrow: r.read<int>('dt'),
+      nextDue: next == null ? null : DateTime.parse(next).toUtc(),
     );
   });
 
