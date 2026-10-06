@@ -129,12 +129,17 @@ def compare(before_path: str, after_path: str) -> None:
           f"median of {len(before['runs'])} / {len(after['runs'])} runs\n")
     print("| Step | visible ms | change | frames over budget |")
     print("|---|---|---|---|")
+    def fmt(value: float | None, spec: str) -> str:
+        return "–" if value is None else format(value, spec)
+
     for name in a:
-        x, y = b.get(name, {}).get("visible_ms"), a[name]["visible_ms"]
+        old = b.get(name, {})  # a step the older checkout didn't have
+        x, y = old.get("visible_ms"), a[name]["visible_ms"]
         change = f"{(y - x) / x:+.0%}" if x and y else "–"
-        ob = (f"{b.get(name, {}).get('over_budget', 0):g} → "
-              f"{a[name]['over_budget']:g}")
-        print(f"| {name} | {x:.1f} → **{y:.1f}** | {change} | {ob} |")
+        ob = f"{fmt(old.get('over_budget'), 'g')} → " \
+             f"{fmt(a[name]['over_budget'], 'g')}"
+        print(f"| {name} | {fmt(x, '.1f')} → **{fmt(y, '.1f')}** | "
+              f"{change} | {ob} |")
 
 
 def main() -> None:
