@@ -2,7 +2,10 @@
 """Frame benchmark: runs integration_test/perf_session_test.dart in profile
 mode N times on a device and prints the median of each frame metric.
 
-    python3 tool/perf_frames.py DEVICE_ID [RUNS]    # RUNS defaults to 3
+    python3 tool/perf_frames.py DEVICE_ID [RUNS] [--target FILE]
+
+RUNS defaults to 3. --target picks another frame benchmark, e.g.
+integration_test/perf_grammar_test.dart (E28/E29 topic sessions).
 
 Safe on a phone with real progress. `flutter drive` must never install
 the app: if a normal install fails it uninstalls and reinstalls, and
@@ -27,7 +30,7 @@ import time
 PACKAGE = "dev.yyn192.stufe.perf"
 ACTIVITY = f"{PACKAGE}/dev.yyn192.stufe.MainActivity"
 APK = "build/app/outputs/flutter-apk/app-profile.apk"
-TARGET = "integration_test/perf_session_test.dart"
+DEFAULT_TARGET = "integration_test/perf_session_test.dart"
 SUMMARY = "build/session_timeline.timeline_summary.json"
 KEYS = [
     "frame_count",
@@ -55,9 +58,9 @@ def adb(device: str, *args: str) -> str:
     return run(["adb", "-s", device, *args]).stdout
 
 
-def build_and_install(device: str) -> None:
+def build_and_install(device: str, target: str) -> None:
     run(["flutter", "build", "apk", "--profile",
-         "--target-platform", "android-arm64", f"--target={TARGET}",
+         "--target-platform", "android-arm64", f"--target={target}",
          "--android-project-arg", "stufe-perf=true",
          # The same version code as tool/perf_screens.py (shared package).
          "--build-number=999999"])
@@ -85,25 +88,31 @@ def launch(device: str) -> str:
     sys.exit("the app did not report its VM service")
 
 
-def run_once(device: str) -> dict:
+def run_once(device: str, target: str) -> dict:
     url = launch(device)
     run(["flutter", "drive", "-d", device, "--no-dds",
          f"--use-existing-app={url}", "--keep-app-running",
-         "--driver=test_driver/perf_driver.dart", f"--target={TARGET}"])
+         "--driver=test_driver/perf_driver.dart", f"--target={target}"])
     adb(device, "forward", "--remove-all")
     with open(SUMMARY) as f:
         return json.load(f)
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    target = DEFAULT_TARGET
+    if "--target" in args:
+        i = args.index("--target")
+        target = args[i + 1]
+        del args[i:i + 2]
+    if not args:
         sys.exit(__doc__)
-    device = sys.argv[1]
-    runs = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    build_and_install(device)
+    device = args[0]
+    runs = int(args[1]) if len(args) > 1 else 3
+    build_and_install(device, target)
     results = []
     for i in range(runs):
-        summary = run_once(device)
+        summary = run_once(device, target)
         results.append(summary)
         print(f"run {i + 1}: " + ", ".join(
             f"{k.replace('_time_millis', '').replace('_frame', '')}="

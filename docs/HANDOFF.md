@@ -175,6 +175,13 @@ python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
 flutter test --tags benchmark --run-skipped test/benchmark   # 1-year data paths
 python3 tool/perf_frames.py DEVICE_ID    # frames; safe on the phone
 python3 tool/perf_screens.py DEVICE_ID   # tap → content per screen; safe
+python3 tool/perf_frames.py DEVICE_ID 3 --target integration_test/perf_grammar_test.dart
+
+# Screenshots of E28/E29 (light, dark, 1.6× text, answered) → build/screenshots/
+# Emulator only: flutter drive uninstalls the app it ran (here the .perf one).
+flutter drive -d emulator-5554 --android-project-arg stufe-perf=true \
+  --driver=test_driver/screenshot_driver.dart \
+  --target=integration_test/grammar_views_test.dart
 python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 ```
 

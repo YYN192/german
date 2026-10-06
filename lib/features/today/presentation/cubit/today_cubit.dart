@@ -115,6 +115,9 @@ class TodayCubit extends Cubit<TodayState>
       _repo.attemptsPerLocalDaySince(now.subtract(const Duration(days: 14))),
       _repo.allCards(),
     ).wait;
+    if (isClosed) {
+      return;
+    }
     for (final r in [dueR, introR, todayR, paceR, timesR, cardsR]) {
       if (r case Err(:final failure)) {
         emit(TodayFailed(failure.message));

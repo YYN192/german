@@ -100,6 +100,10 @@ class CourseCubit extends Cubit<CourseState>
     final cardsR = await _repo.allCards();
     final introR = await _repo.introducedItemIds();
     final guidesR = await _repo.openedGuideTopicIds();
+    // The topic page's cubit closes when the page is popped mid-load.
+    if (isClosed) {
+      return;
+    }
     for (final r in [cardsR, introR, guidesR]) {
       if (r case Err(:final failure)) {
         emit(CourseFailed(failure.message));

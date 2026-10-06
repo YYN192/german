@@ -290,3 +290,21 @@ into a worktree of `7adb8dd` and compiled there unchanged.
 | 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | slowest screen, tap → visible | Progress 109.5 → **65.8 ms** | |
 | 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | Today after a session | 12.6 → 26.0 ms | runs 9–24 vs 20–35 ms. Expected from W3: `7adb8dd` reloaded every tab while the summary was up, now Today reloads when it is shown. Not seen on the phone (10.4 → 9.0 ms); Library (+12 ms here, −11 ms on the phone) is noise |
 | 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | frames over 16.7 ms | 0–24 per step, both commits | all raster (build ≤ 6.6 ms), 0 or ~20 per step from run to run: the emulator's host GPU, not the app |
+
+## E28 and E29: frames (2026-10-06)
+
+`integration_test/perf_grammar_test.dart`: Learn → the accusative topic →
+its session, then the Perfekt topic → its session, 15 answers each, with
+the 1-year dataset (E28 and E29 come from due cards and the topic
+extras; the headless twin checks both are reached). Profile build,
+`tool/perf_frames.py … --target`, 3 runs, medians. The general session
+benchmark ran right after, same commit and emulator, as the reference.
+Emulator raster is its host GPU (see Phase 0); judge build times.
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | fa46822+ | emulator | profile | grammar sessions: frames | 831 | median of 3 (830 / 831 / 850) |
+| 2026-10-06 | fa46822+ | emulator | profile | grammar sessions: build 90th / 99th / worst | 2.6 / 6.4 / 16.1 ms | 1 frame over 16.7 ms in the median run (0 in run 3) |
+| 2026-10-06 | fa46822+ | emulator | profile | grammar sessions: raster 90th / 99th | 18.4 / 20.1 ms | bimodal by run (one run 6.0 / 17.8): emulator GPU |
+| 2026-10-06 | fa46822+ | emulator | profile | reference, general session: build 90th / 99th / worst | 3.7 / 14.9 / 32.3 ms | runs 1–2 noisy (8–13 frames over 16.7 ms), run 3 1.7 / 3.8 / 8.0 ms with none: host load on the Mac, not a regression (e961397: 1.96 / 3.89 / 6.57). Confirm on the phone |
+| 2026-10-06 | fa46822+ | – | – | E28 / E29 screenshots (light, dark, 1.6× text, answered) | no overflow, no clipping | `integration_test/grammar_views_test.dart` on the emulator |

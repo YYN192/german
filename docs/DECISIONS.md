@@ -739,3 +739,18 @@ police officers").
 - **Kept out:** separable verbs (*ich habe eingekauft*), -ieren verbs, the
   Präteritum (it is shown on the word page only), word order in longer
   sentences.
+
+## E28 and E29 on screen (2026-10-06)
+
+- **Checked with the real fonts and theme on the emulator:**
+  `integration_test/grammar_views_test.dart` screenshots both exercises
+  (choice and typed) in light and dark, at 1.6× text and answered. Nothing
+  overflowed or clipped. The widget harness's view resize stalls the first
+  frame on a device, so that test builds its own provider tree.
+- **Cubits no longer emit after close.** The grammar frame benchmark found
+  it: the Learn page reloads the course when a topic is left, and the
+  topic page's own `CourseCubit` closes when the page is popped. A load
+  that finished after that threw "Cannot emit new states after calling
+  close". Course, Today, Sound lab and My card now return early when
+  closed, as Library, Word page and Progress already did; the regression
+  test closes Course and Today mid-load.

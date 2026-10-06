@@ -348,6 +348,8 @@ flutter test --tags benchmark --run-skipped test/benchmark
 
 # Frames on a device, profile mode, with a year of data: 3 runs, medians
 python3 tool/perf_frames.py DEVICE_ID
+# … the same for the accusative and Perfekt topic sessions (E28, E29)
+python3 tool/perf_frames.py DEVICE_ID 3 --target integration_test/perf_grammar_test.dart
 
 # Tap → content for every screen on a device, profile mode, a year of
 # data: 5 runs, medians (--source DIR measures another checkout)

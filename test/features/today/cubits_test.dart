@@ -148,4 +148,21 @@ void main() {
       expect(s.typingStrictness, TypingStrictness.normal);
     });
   });
+
+  group('closed mid-load', () {
+    setUp(() async => setUpApp(now: _now));
+
+    test('Given a screen left while it loads (a topic page popped), then the '
+        'load ends quietly instead of emitting after close', () async {
+      for (final cubit in [sl<CourseCubit>(), today()]) {
+        final load = switch (cubit) {
+          final CourseCubit c => c.load(),
+          final TodayCubit c => c.load(),
+          _ => throw StateError('unexpected'),
+        };
+        await cubit.close();
+        await expectLater(load, completes);
+      }
+    });
+  });
 }

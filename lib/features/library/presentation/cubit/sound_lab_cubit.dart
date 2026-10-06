@@ -120,6 +120,9 @@ class SoundLabCubit extends Cubit<SoundLabState> {
         startedAt: _clock.nowUtc(),
       ),
     );
+    if (isClosed) {
+      return;
+    }
     emit(SoundLabTrial(index: 0, total: trials, exercise: _queue.first));
   }
 
@@ -144,6 +147,9 @@ class SoundLabCubit extends Cubit<SoundLabState> {
         sessionId: _sessionId,
       ),
     );
+    if (isClosed) {
+      return;
+    }
     emit(
       SoundLabTrial(
         index: s.index,
@@ -181,6 +187,9 @@ class SoundLabCubit extends Cubit<SoundLabState> {
         itemsDone: _results.length,
         correctFirstTry: _results.where((r) => r.$2).length,
       );
+    }
+    if (isClosed) {
+      return;
     }
     emit(SoundLabResults(scores));
   }

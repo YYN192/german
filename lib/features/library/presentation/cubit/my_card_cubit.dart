@@ -41,6 +41,9 @@ class MyCardCubit extends Cubit<MyCardState> {
     }
     emit(const MyCardState(saving: true));
     final r = await _save(draft, editingId: editingId);
+    if (isClosed) {
+      return;
+    }
     emit(MyCardState(errors: r.errors, saved: r.item, failure: r.failure));
   }
 }
