@@ -1,7 +1,7 @@
 # Today screen: decision (implementation contract)
 
-Status: **proposed, awaiting Yavor's choices** (see `Open questions for
-Yavor`). Written 2026-10-06 against commit `e3cd2c2`. The evidence is in
+Status: **approved by Yavor on 2026-10-06** (answers under `Open questions
+for Yavor`). Written 2026-10-06 against commit `e3cd2c2`. The evidence is in
 `docs/TODAY_RESEARCH.md` and the visual target is the "Recommended" part
 of `docs/today_concepts.html`. Where this file says "R10 variant", build
 **Variant K** (keep R10) unless Yavor has accepted **Variant W** (weekly
@@ -262,8 +262,10 @@ All numbers are computed in the pure domain function. Test each
 boundary.
 
 - **Daily budget B** = `clamp(round(U / (1 + w)), 20, min(80,
-  maxReviewsPerSession))`, where U = the median answers per studied day
-  over the last 30 local days (needs ≥ 3 studied days, else B = 40) and
+  maxReviewsPerSession))`, where U = the median answers over the last 30
+  **studied** days before today (needs ≥ 3 studied days, else B = 40;
+  studied days rather than calendar days, so a long break doesn't erase
+  the learner's usual day; changed during implementation) and
   w = `wrongShare` (below). This is how many reviews the learner
   normally gets through in a day, minus re-asks.
 - **Catch-up mode** when `dueCount > 2 × B`. Leave it as soon as a load
@@ -667,6 +669,12 @@ change unless Yavor says yes; iOS.
    without opening the app?
 5. **Default weekly target** (Variant W only): 5 days, or another
    number?
+
+**Answers (Yavor, 2026-10-06):** 1. The page and the step. 2. R10
+accepted: build **Variant W**. 3. Yes to `quick_actions`. 4 and 5 were
+left to the implementer's judgement: the reminder moves to one-shot
+reminders with the projected count, stopping after 7 days without
+opening the app; the default weekly target is 5.
 
 ---
 

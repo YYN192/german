@@ -44,6 +44,7 @@ abstract final class ContentParser {
       files.addAll(l.strList('files'));
       final topics = <Topic>[];
       for (final t in l.objects('topics')) {
+        final noun = t.has('newNoun') ? t.child('newNoun') : null;
         topics.add(
           Topic(
             id: t.str('id'),
@@ -51,6 +52,8 @@ abstract final class ContentParser {
             title: t.str('title'),
             subtitle: t.strOpt('subtitle') ?? '',
             order: order++,
+            newNounOne: noun?.str('one'),
+            newNounOther: noun?.str('other'),
           ),
         );
         files.addAll(t.strList('files'));
@@ -65,10 +68,45 @@ abstract final class ContentParser {
       );
     }
     final unique = <String>{};
-    return CourseManifest(Course(contentVersion: version, lessons: lessons), [
-      for (final f in files)
-        if (unique.add(f)) f,
-    ]);
+    final surface = r.has('todaySurface')
+        ? _todaySurface(r.child('todaySurface'))
+        : null;
+    return CourseManifest(
+      Course(contentVersion: version, lessons: lessons, todaySurface: surface),
+      [
+        for (final f in files)
+          if (unique.add(f)) f,
+      ],
+    );
+  }
+
+  static TodaySurface _todaySurface(JsonReader r) {
+    final weekdays = r.strList('weekdays', required: true);
+    final months = r.strList('months', required: true);
+    if (weekdays.length != 7 || months.length != 12) {
+      r.fail('needs 7 weekdays and 12 months');
+    }
+    int minute(JsonReader g, String key) {
+      final m = RegExp(r'^(\d\d):(\d\d)$').firstMatch(g.str(key));
+      if (m == null) {
+        g.fail('"$key" must be HH:MM');
+      }
+      return int.parse(m.group(1)!) * 60 + int.parse(m.group(2)!);
+    }
+
+    return TodaySurface(
+      weekdayItemIds: weekdays,
+      monthItemIds: months,
+      greetings: [
+        for (final g in r.objects('greetings'))
+          SurfaceGreeting(
+            fromMinute: minute(g, 'from'),
+            toMinute: minute(g, 'to'),
+            german: g.str('de'),
+            requires: g.strList('requires'),
+          ),
+      ],
+    );
   }
 
   static ContentFileData parseFile(String path, Object? json) {

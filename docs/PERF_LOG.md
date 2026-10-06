@@ -354,3 +354,17 @@ The Xiaomi's per-screen run showed Learn's first open at 38.1 → 56.7 ms
 |---|---|---|---|---|---|---|
 | 2026-10-06 | 7adb8dd / b98ad34 / cbbc7ed | Mac | test (JIT), background SQL | CourseCubit.load wall / stall | 10.3 / 6.1 · 10.5 / 6.3 · 11.0 / 6.7 ms | median of 10, same benchmark at each commit |
 | 2026-10-06 | 7adb8dd / b98ad34 / cbbc7ed | Mac | test (JIT), background SQL | repo.allCards wall | 8.4 · 8.5 · 8.8 ms | the bulk of the load |
+
+## Today redesign (2026-10-06, `docs/TODAY_DECISION.md`)
+
+Budget: no more than 10% slower than this baseline, measured the same way.
+
+### Baseline (before any change)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 7836e45 | Mac | test (JIT), background SQL | TodayCubit.load wall / stall | **10.8 / 6.0 ms** | `one_year_test.dart`, median of 3 runs (11.9 / 10.7 / 10.8 wall; 6.3 / 6.0 / 6.0 stall); same-isolate wall 11.6–11.8 ms |
+| 2026-10-06 | 7836e45 | Mac | test (JIT), background SQL | all four tabs reload wall / stall | 43.8 / 14.3 ms | same runs (median) |
+| 2026-10-06 | 7836e45 | emulator (Pixel 9, API 36) | profile | Today (first frame) visible / settled | **62.8** / 351.9 ms | `tool/perf_screens.py emulator-5554 5 --label today-before`, median of 5; worst build 7.6 ms |
+| 2026-10-06 | 7836e45 | emulator | profile | Today (tab) visible | **21.4 ms** | same run |
+| 2026-10-06 | 7836e45 | emulator | profile | Today after a session visible | **28.3 ms** | same run; worst build 1.4 ms |

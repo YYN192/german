@@ -201,3 +201,20 @@ switchable option, with the phone voice kept as the default.
 | Emulator: switch, preview, word page normal + slow, player reuse | done |
 | Listen to letters and the 18 held-back strings | needs Yavor (#7) |
 
+
+## Today redesign (2026-10-06, `docs/TODAY_DECISION.md`)
+
+The research and the approved decision are in `docs/TODAY_RESEARCH.md`,
+`docs/TODAY_DECISION.md` (Variant W: R10 amended) and
+`docs/today_concepts.html`. Before/after screenshots go to
+`build/today_redesign/{before,after}/`.
+
+| Task | Status |
+|---|---|
+| Phase 0: before screenshots, Today load baseline (Mac benchmark, emulator per-screen), list of tests and strings | done: 14 screenshots, PERF_LOG baseline; Today's tests find the button by the text "Start session" (app_flow, edge_to_edge, library_flow, accessibility, tab_reload, settings_flow, smoke/screen/perf/grammar scenarios), strings_test checks `todaySummary` |
+| Phase 1: domain (`features/today/domain`): plan, re-entry pacing, estimate, week and page count, surface German, table-driven tests | done: 62 tests; content `todaySurface` + `newNoun` (content 1.4.0) |
+| Phase 2: data: SQL aggregates, `catchup` and `weak` session kinds, settings `weeklyTarget` and `reminderOfferShown`, content `todaySurface` and `newNoun` | todo |
+| Phase 3: presentation: sealed states, the page, wide layout, motion, a11y | todo |
+| Phase 4: `quick_actions` shortcut; one-shot reminders with projected counts | todo |
+| Phase 5: tests at 1.0×/2.0×, light/dark, phone/wide; app flow; integration smoke on the emulator; after screenshots; perf after; release build checks | todo |
+| Phase 6: BRIEF §3.1 + R10, RESEARCH.md rows, DECISIONS, HANDOFF, CONTENT_GUIDE | todo |

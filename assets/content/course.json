@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.3.0",
+  "contentVersion": "1.4.0",
   "lessons": [
     {
       "id": "lesson01",
@@ -27,99 +27,227 @@
         {
           "id": "alphabet",
           "title": "The German alphabet",
-          "subtitle": "Letter names, umlauts and ß"
+          "subtitle": "Letter names, umlauts and ß",
+          "newNoun": {
+            "one": "letter",
+            "other": "letters"
+          }
         },
         {
           "id": "alphabet_words",
           "title": "A–Z words",
-          "subtitle": "A word for every letter"
+          "subtitle": "A word for every letter",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "sounds",
           "title": "Letters & sounds",
-          "subtitle": "How German spelling sounds"
+          "subtitle": "How German spelling sounds",
+          "newNoun": {
+            "one": "sound",
+            "other": "sounds"
+          }
         },
         {
           "id": "sound_words",
           "title": "Sound-rule words",
-          "subtitle": "Words that show the sound rules"
+          "subtitle": "Words that show the sound rules",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "nouns_basics",
           "title": "Nouns: capitals, gender, plural",
-          "subtitle": "der, die, das and the plural"
+          "subtitle": "der, die, das and the plural",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "gender_der",
           "title": "Which nouns are der",
-          "subtitle": "Rules and exceptions"
+          "subtitle": "Rules and exceptions",
+          "newNoun": {
+            "one": "noun",
+            "other": "nouns"
+          }
         },
         {
           "id": "gender_die",
           "title": "Which nouns are die",
-          "subtitle": "Rules and exceptions"
+          "subtitle": "Rules and exceptions",
+          "newNoun": {
+            "one": "noun",
+            "other": "nouns"
+          }
         },
         {
           "id": "gender_das",
           "title": "Which nouns are das",
-          "subtitle": "Rules and exceptions"
+          "subtitle": "Rules and exceptions",
+          "newNoun": {
+            "one": "noun",
+            "other": "nouns"
+          }
         },
         {
           "id": "calendar",
           "title": "Days, months, seasons, times of day",
-          "subtitle": "Time words and their order"
+          "subtitle": "Time words and their order",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "compass_weather",
           "title": "Directions & weather",
-          "subtitle": "The compass and the weather"
+          "subtitle": "The compass and the weather",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "countries",
           "title": "Countries & \"Ich komme aus…\"",
-          "subtitle": "Where are you from?"
+          "subtitle": "Where are you from?",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "pronouns",
           "title": "Personal pronouns",
-          "subtitle": "ich, du, er, sie, es …"
+          "subtitle": "ich, du, er, sie, es …",
+          "newNoun": {
+            "one": "pronoun",
+            "other": "pronouns"
+          }
         },
         {
           "id": "du_sie",
           "title": "du or Sie? Greetings & small talk",
-          "subtitle": "Informal and formal"
+          "subtitle": "Informal and formal",
+          "newNoun": {
+            "one": "phrase",
+            "other": "phrases"
+          }
         },
         {
           "id": "verbs_regular",
           "title": "Regular present tense",
-          "subtitle": "Endings -e, -st, -t, -en, -t, -en"
+          "subtitle": "Endings -e, -st, -t, -en, -t, -en",
+          "newNoun": {
+            "one": "verb",
+            "other": "verbs"
+          }
         },
         {
           "id": "verbs_special_stems",
           "title": "Stems in -s/-ß/-z, -t/-d, -eln",
-          "subtitle": "Rules that make verbs easier to say"
+          "subtitle": "Rules that make verbs easier to say",
+          "newNoun": {
+            "one": "verb",
+            "other": "verbs"
+          }
         },
         {
           "id": "verbs_vowel_change",
           "title": "Vowel-changing verbs",
-          "subtitle": "a → ä, e → i, e → ie"
+          "subtitle": "a → ä, e → i, e → ie",
+          "newNoun": {
+            "one": "verb",
+            "other": "verbs"
+          }
         },
         {
           "id": "verbs_irregular",
           "title": "sein, haben, wissen",
-          "subtitle": "The irregular three"
+          "subtitle": "The irregular three",
+          "newNoun": {
+            "one": "verb",
+            "other": "verbs"
+          }
         },
         {
           "id": "case_accusative",
           "title": "The accusative: den, einen",
-          "subtitle": "Only masculine changes"
+          "subtitle": "Only masculine changes",
+          "newNoun": {
+            "one": "word",
+            "other": "words"
+          }
         },
         {
           "id": "perfekt",
           "title": "Perfekt: habe gemacht, bin gekommen",
-          "subtitle": "The spoken past: haben or sein + Partizip II"
+          "subtitle": "The spoken past: haben or sein + Partizip II",
+          "newNoun": {
+            "one": "verb",
+            "other": "verbs"
+          }
         }
       ]
     }
-  ]
+  ],
+  "todaySurface": {
+    "weekdays": [
+      "noun-montag",
+      "noun-dienstag",
+      "noun-mittwoch",
+      "noun-donnerstag",
+      "noun-freitag",
+      "noun-samstag",
+      "noun-sonntag"
+    ],
+    "months": [
+      "noun-januar",
+      "noun-februar",
+      "noun-maerz",
+      "noun-april",
+      "noun-mai",
+      "noun-juni",
+      "noun-juli",
+      "noun-august",
+      "noun-september",
+      "noun-oktober",
+      "noun-november",
+      "noun-dezember"
+    ],
+    "greetings": [
+      {
+        "from": "05:00",
+        "to": "11:00",
+        "de": "Guten Morgen!",
+        "requires": [
+          "phrase-guten-morgen"
+        ]
+      },
+      {
+        "from": "11:00",
+        "to": "17:00",
+        "de": "Guten Tag!",
+        "requires": [
+          "phrase-guten-tag-herr-weber"
+        ]
+      },
+      {
+        "from": "17:00",
+        "to": "22:00",
+        "de": "Guten Abend!",
+        "requires": [
+          "noun-abend",
+          "phrase-guten-tag-herr-weber"
+        ]
+      }
+    ]
+  }
 }
