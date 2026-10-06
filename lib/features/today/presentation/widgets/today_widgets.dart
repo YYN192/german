@@ -218,6 +218,7 @@ class PlanLineView extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final duration = todayMotion(context, StufeTokens.normal);
     return Semantics(
+      container: true,
       label: '$_text, ${line.done ? S.planDone : S.planNotDone}',
       excludeSemantics: true,
       child: Container(
@@ -310,6 +311,7 @@ class WeekStrip extends StatelessWidget {
         ),
         const SizedBox(height: StufeTokens.sm),
         Semantics(
+          container: true,
           label: S.weekSemantics(studiedNames, week.studied, week.target),
           excludeSemantics: true,
           child: Row(
@@ -425,6 +427,7 @@ class CourseStepView extends StatelessWidget {
             ),
           ),
           Semantics(
+            container: true,
             button: true,
             label: S.courseSemantics(
               step.unit,
