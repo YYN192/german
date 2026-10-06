@@ -12,15 +12,20 @@ abstract final class Routes {
   static const debugGlyphs = '/settings/debug/glyphs';
   static const about = '/settings/about';
 
-  static String session({String kind = 'general', String? topic, int? limit}) =>
-      Uri(
-        path: '/session',
-        queryParameters: {
-          'kind': kind,
-          'topic': ?topic,
-          if (limit != null) 'limit': '$limit',
-        },
-      ).toString();
+  static String session({
+    String kind = 'general',
+    String? topic,
+    int? limit,
+    List<String> items = const [],
+  }) => Uri(
+    path: '/session',
+    queryParameters: {
+      'kind': kind,
+      'topic': ?topic,
+      if (limit != null) 'limit': '$limit',
+      if (items.isNotEmpty) 'items': items.join(','),
+    },
+  ).toString();
 
   static String topic(String id) => '/learn/topic/$id';
 

@@ -145,4 +145,39 @@ final class GatedStudyRepository implements StudyRepository {
       _inner.speechStats();
   @override
   Future<Result<void>> resetAll() => _inner.resetAll();
+
+  @override
+  Future<Result<Map<DateTime, int>>> studiedDays() => _inner.studiedDays();
+
+  @override
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+      })
+    >
+  >
+  totalsSince(DateTime utc) => _inner.totalsSince(utc);
+
+  @override
+  Future<Result<List<({int seconds, int answers, int intros})>>> sessionPace(
+    DateTime utc, {
+    int limit = 10,
+  }) => _inner.sessionPace(utc, limit: limit);
+
+  @override
+  Future<Result<({int total, int wrong})>> firstAttemptsSince(DateTime utc) =>
+      _inner.firstAttemptsSince(utc);
+
+  @override
+  Future<Result<int>> dueCountBetween(DateTime fromUtc, DateTime toUtc) =>
+      _inner.dueCountBetween(fromUtc, toUtc);
+
+  @override
+  Future<Result<DateTime?>> nextDueAfter(DateTime utc) =>
+      _inner.nextDueAfter(utc);
 }

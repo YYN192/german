@@ -79,7 +79,10 @@ final class AttemptLog extends Equatable {
   ];
 }
 
-enum SessionKind { general, topic, quick, soundlab }
+/// Stored by name in the database and in backups: add values, never
+/// rename. `catchup` is a paced review-only session after a break,
+/// highest retrievability first; `weak` practises chosen (leech) items.
+enum SessionKind { general, topic, quick, soundlab, catchup, weak }
 
 /// A finished or running study session.
 final class StudySession extends Equatable {

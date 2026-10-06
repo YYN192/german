@@ -15,17 +15,127 @@ abstract final class S {
   static const progress = 'Progress';
   static const settings = 'Settings';
 
-  // Today
+  // Old Today strings: removed with the new page (Phase 3).
   static const startSession = 'Start session';
   static const quick5 = 'Quick 5';
-  static const quick5Sub = 'Five minutes of due reviews';
   static const weakSpots = 'Weak spots';
   static const studyCalendar = 'Last 14 days';
   static String todaySummary(int due, int fresh, int minutes) =>
       '$due ${plural(due, 'review')} due · $fresh new available · '
       '~$minutes min';
-  static const nothingDue = 'Nothing is due. You can learn new items or rest.';
   static const allDone = 'All caught up for today.';
+
+  // Today (copy: docs/TODAY_DECISION.md → Copy)
+  static String todayPage(int n) => 'Page $n';
+  static const greetMorning = 'Good morning.';
+  static const greetDay = 'Hello.';
+  static const greetEvening = 'Good evening.';
+  static const greetLate = "It's late.";
+  static const welcomeBack = 'Welcome back.';
+  static const hearInGerman = 'Hear it in German';
+  static String planBoth(int r, int n) =>
+      '$r ${plural(r, 'review')} and $n new.';
+  static String planReviews(int r) => '$r ${plural(r, 'review')} today.';
+  static String planNew(int n) => '$n new today.';
+  static String minutes(int m) => 'About $m ${plural(m, 'minute')}.';
+  static String capReached(int cap) => "You've had today's $cap new.";
+  static const courseIntroduced = 'Everything in the course is introduced.';
+  static String newOnlySub(String topic) =>
+      'From $topic. Nothing to review yet.';
+  static String continuing(int done, int left) =>
+      "You've done $done today. $left to go.";
+  static String lineReviews(int r) => '$r ${plural(r, 'review')}';
+  static String lineNew(int n, String? topic) =>
+      topic == null ? '$n new' : '$n new · $topic';
+  static String lineCatchUp(int take, int due) =>
+      '$take of the $due waiting reviews';
+  static const catchUpNote =
+      "Starting with the ones you're most likely to still know.";
+  static String overloadedHero(int take, int due) =>
+      '$take of $due reviews today.';
+  static const overloadedSub =
+      "That's more than one sitting should hold, so today takes the ones "
+      "you're most likely to still know.";
+  static String paceLine(int days) =>
+      "At this pace you're caught up in about $days days. New material "
+      'waits until then.';
+  static const paceLong =
+      'This will take a while at your usual pace. New material waits until '
+      "you've caught up.";
+  static String recallHigh(int n) =>
+      "Most of it is still there: you'd likely recall about $n in 10 of "
+      'your words.';
+  static String recallLow(int n) =>
+      'About $n in 10 of your words are still within reach. The rest come '
+      'back faster the second time.';
+  static const firstRunHero = 'Your first page.';
+  static String firstRunSub(String topic, int n, String noun, int m) =>
+      'Start with the first step, $topic: $n new $noun. ${minutes(m)}';
+  static const firstRunExplainer =
+      "Each day, Stufe asks you to recall what you've learned just before "
+      "you'd forget it, and adds a few new things. This page tells you what "
+      'today holds.';
+  static const finishedHero = "Today's page is done.";
+  static String finishedStats(int answers, int correct, int min) =>
+      '$answers ${plural(answers, 'answer')}, $correct right the first '
+      'time. $min ${plural(min, 'minute')}.';
+  static String tomorrow(int r, int m) =>
+      'Tomorrow: about $r ${plural(r, 'review')}, $m ${plural(m, 'minute')}.';
+  static String catchUpTomorrow(int take, int waiting) =>
+      'Tomorrow: the next $take of the $waiting waiting reviews.';
+  static String nextOn(String weekday) => 'Next reviews: $weekday.';
+  static const nothingScheduled = 'Nothing is scheduled yet.';
+  static const nothingDueHero = 'Nothing is due today.';
+  static const ifYouWantMore = 'If you want more';
+  static String practiseSlipping(int n) =>
+      'Practise $n slipping ${plural(n, 'word')}';
+  static String readGuide(String topic) => 'Read the guide: $topic';
+  static String practiseStep(String topic) => 'Practise the step: $topic';
+  static const allForToday = "That's all for today.";
+  static const lateNote =
+      'Five minutes now and the rest tomorrow works well. Sleep between '
+      'sessions helps you keep what you practise.';
+  static const btnStart = 'Start';
+  static const btnContinue = 'Continue';
+  static const btnBegin = 'Begin';
+  static const btnCatchUp = 'Start catching up';
+  static const btnFive = 'Just 5 minutes';
+  static const btnRetry = 'Try again';
+  static const weekTitle = 'This week';
+  static String weekOfTarget(int d, int t) => 'This week · $d of $t days';
+  static String weekGoalReached(int d) => 'This week · $d days. Goal reached.';
+  static const weekFresh = 'A new week starts every Monday.';
+  static String weekSemantics(List<String> days, int d, int t) => days.isEmpty
+      ? 'This week: no days studied yet. $d of $t days.'
+      : 'This week: studied on ${days.join(', ')}. $d of $t days.';
+  static String courseStep(String unit, int step, int total) =>
+      '$unit · Step $step of $total';
+  static String courseAllStarted(String unit, int total) =>
+      '$unit · All $total steps started';
+  static String courseSecure(int p) => '$p% secure';
+  static const courseGuide = 'Guide';
+  static const courseOpen = 'Open';
+  static String courseSemantics(
+    String unit,
+    int step,
+    int total,
+    String topic,
+    int p,
+  ) => '$unit, step $step of $total, $topic, $p percent secure';
+  static const slippingTitle = 'Words that keep slipping';
+  static String practiseThese(int n) =>
+      n == 1 ? 'Practise this one' : 'Practise these $n';
+  static const loadFailed = "Today's page couldn't be loaded.";
+  static String reminderOffer(String time) =>
+      'Want a reminder at $time each day?';
+  static const reminderSet = 'Set reminder';
+  static const reminderNo = 'No thanks';
+  static const settingsWeeklyTarget = 'Days a week';
+  static const settingsWeeklyTargetSub =
+      'How many days a week you want to practise. Today shows your week '
+      'against it. Nothing happens if you miss it.';
+  static const planDone = 'done';
+  static const planNotDone = 'not done';
   static const ttsMissingTitle = 'German voice not installed';
   static const ttsMissingBody =
       'Open Settings → System → Languages → Text-to-speech → Google Speech '

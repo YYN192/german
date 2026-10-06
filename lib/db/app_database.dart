@@ -77,7 +77,7 @@ class Sessions extends Table {
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime().nullable()();
 
-  /// general / topic / quick / soundlab.
+  /// `SessionKind.name`: general / topic / quick / soundlab / catchup / weak.
   TextColumn get kind => text()();
   IntColumn get itemsDone => integer().withDefault(const Constant(0))();
   IntColumn get correctFirstTry => integer().withDefault(const Constant(0))();

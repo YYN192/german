@@ -186,6 +186,148 @@ final class StudyRepositoryImpl implements StudyRepository {
         };
       });
 
+  @override
+  Future<Result<Map<DateTime, int>>> studiedDays() => _guard(() async {
+    final rows = await _db
+        .customSelect(
+          'WITH a AS (SELECT date(reviewed_at, \'localtime\') AS day, '
+          'COUNT(*) AS n FROM review_logs GROUP BY day), '
+          's AS (SELECT DISTINCT date(ended_at, \'localtime\') AS day '
+          'FROM sessions WHERE ended_at IS NOT NULL AND items_done >= 1 '
+          "AND kind != 'soundlab') "
+          'SELECT a.day AS day, a.n AS n FROM a '
+          'WHERE a.n >= 10 OR a.day IN (SELECT day FROM s) '
+          'UNION SELECT s.day AS day, 0 AS n FROM s '
+          'WHERE s.day NOT IN (SELECT day FROM a)',
+          readsFrom: {_db.reviewLogs, _db.sessions},
+        )
+        .get();
+    return {
+      for (final r in rows)
+        _localMidnight(r.read<String>('day')): r.read<int>('n'),
+    };
+  });
+
+  @override
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+      })
+    >
+  >
+  totalsSince(DateTime utc) => _guard(() async {
+    final since = Variable<DateTime>(utc.toUtc());
+    final logs = await _db
+        .customSelect(
+          'SELECT COUNT(*) AS answers, '
+          'COALESCE(SUM(first_attempt), 0) AS firsts, '
+          "COALESCE(SUM(first_attempt AND evaluation != 'wrong'), 0) AS ok, "
+          'COALESCE(SUM(first_attempt AND session_id IN '
+          "(SELECT id FROM sessions WHERE kind = 'catchup')), 0) AS cu "
+          'FROM review_logs WHERE reviewed_at >= ?1',
+          variables: [since],
+          readsFrom: {_db.reviewLogs, _db.sessions},
+        )
+        .getSingle();
+    final time = await _db
+        .customSelect(
+          'SELECT COALESCE(SUM((julianday(ended_at) - '
+          'julianday(started_at)) * 86400), 0) AS secs FROM sessions '
+          "WHERE ended_at >= ?1 AND kind != 'soundlab'",
+          variables: [since],
+          readsFrom: {_db.sessions},
+        )
+        .getSingle();
+    return (
+      answers: logs.read<int>('answers'),
+      firstAttempts: logs.read<int>('firsts'),
+      firstTryCorrect: logs.read<int>('ok'),
+      catchUpFirstAttempts: logs.read<int>('cu'),
+      minutes: (time.read<double>('secs') / 60).round(),
+    );
+  });
+
+  @override
+  Future<Result<List<({int seconds, int answers, int intros})>>> sessionPace(
+    DateTime utc, {
+    int limit = 10,
+  }) => _guard(() async {
+    final rows = await _db
+        .customSelect(
+          'SELECT CAST(ROUND((julianday(s.ended_at) - '
+          'julianday(s.started_at)) * 86400) AS INTEGER) AS secs, '
+          's.items_done AS answers, (SELECT COUNT(*) FROM item_intros i '
+          'WHERE i.introduced_at >= s.started_at '
+          'AND i.introduced_at <= s.ended_at) AS intros '
+          'FROM sessions s WHERE s.ended_at IS NOT NULL '
+          "AND s.started_at >= ?1 AND s.kind != 'soundlab' "
+          'AND s.items_done >= 5 ORDER BY s.started_at DESC LIMIT ?2',
+          variables: [Variable<DateTime>(utc.toUtc()), Variable<int>(limit)],
+          readsFrom: {_db.sessions, _db.itemIntros},
+        )
+        .get();
+    return [
+      for (final r in rows)
+        (
+          seconds: r.read<int>('secs'),
+          answers: r.read<int>('answers'),
+          intros: r.read<int>('intros'),
+        ),
+    ];
+  });
+
+  @override
+  Future<Result<({int total, int wrong})>> firstAttemptsSince(DateTime utc) =>
+      _guard(() async {
+        final r = await _db
+            .customSelect(
+              'SELECT COUNT(*) AS total, '
+              "COALESCE(SUM(evaluation = 'wrong'), 0) AS wrong "
+              'FROM review_logs WHERE first_attempt = 1 AND reviewed_at >= ?1',
+              variables: [Variable<DateTime>(utc.toUtc())],
+              readsFrom: {_db.reviewLogs},
+            )
+            .getSingle();
+        return (total: r.read<int>('total'), wrong: r.read<int>('wrong'));
+      });
+
+  @override
+  Future<Result<int>> dueCountBetween(DateTime fromUtc, DateTime toUtc) =>
+      _guard(() async {
+        final t = _db.studyCards;
+        final n = t.id.count();
+        final row =
+            await (_db.selectOnly(t)
+                  ..addColumns([n])
+                  ..where(
+                    t.suspended.equals(false) &
+                        t.due.isBiggerThanValue(fromUtc.toUtc()) &
+                        t.due.isSmallerOrEqualValue(toUtc.toUtc()),
+                  ))
+                .getSingle();
+        return row.read(n) ?? 0;
+      });
+
+  @override
+  Future<Result<DateTime?>> nextDueAfter(DateTime utc) => _guard(() async {
+    final t = _db.studyCards;
+    final first = t.due.min();
+    final row =
+        await (_db.selectOnly(t)
+              ..addColumns([first])
+              ..where(
+                t.suspended.equals(false) &
+                    t.due.isBiggerThanValue(utc.toUtc()),
+              ))
+            .getSingle();
+    return row.read(first);
+  });
+
   static DateTime _localMidnight(String isoDay) {
     final d = DateTime.parse(isoDay);
     return DateTime(d.year, d.month, d.day);

@@ -243,7 +243,13 @@ Future<void> configureDependencies({
       () => ExerciseFactory(ExercisePicker(sl<CurriculumStore>().current)),
     )
     ..registerFactory(
-      () => BuildSession(repo: sl(), unlock: sl(), factory: sl(), clock: sl()),
+      () => BuildSession(
+        repo: sl(),
+        unlock: sl(),
+        factory: sl(),
+        clock: sl(),
+        scheduler: sl(),
+      ),
     )
     ..registerFactory(SubmitAnswer.new)
     ..registerFactory(

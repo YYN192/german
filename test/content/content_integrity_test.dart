@@ -26,6 +26,46 @@ void main() {
     expect(c.contains(id), isTrue, reason: '$where references unknown "$id"');
   }
 
+  group("Today's header (todaySurface) and topic nouns", () {
+    test('Given todaySurface, then 7 weekdays and 12 months, each a noun', () {
+      final surface = c.course.todaySurface!;
+      expect(surface.weekdayItemIds, hasLength(7));
+      expect(surface.monthItemIds, hasLength(12));
+      for (final id in [...surface.weekdayItemIds, ...surface.monthItemIds]) {
+        expect(c.item(id), isA<Noun>(), reason: 'todaySurface: $id');
+      }
+      expect(
+        [for (final id in surface.weekdayItemIds) (c.item(id)! as Noun).lemma],
+        [
+          'Montag',
+          'Dienstag',
+          'Mittwoch',
+          'Donnerstag',
+          'Freitag',
+          'Samstag',
+          'Sonntag',
+        ],
+      );
+    });
+
+    test('Given the greetings, then every required item exists and the '
+        'times are in order', () {
+      for (final g in c.course.todaySurface!.greetings) {
+        expect(g.fromMinute, lessThan(g.toMinute), reason: g.german);
+        for (final id in g.requires) {
+          expectExists(id, 'todaySurface greeting "${g.german}"');
+        }
+      }
+    });
+
+    test('Given every topic, then it names its new items (newNoun)', () {
+      for (final t in c.topics) {
+        expect(t.newNounOne, isNotNull, reason: t.id);
+        expect(t.newNounOther, isNotNull, reason: t.id);
+      }
+    });
+  });
+
   group('1. ids and references', () {
     test('Given the content, then every topic has at least one item', () {
       for (final topic in c.topics) {

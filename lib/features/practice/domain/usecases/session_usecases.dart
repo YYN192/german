@@ -16,6 +16,7 @@ import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/srs/domain/services/spaced_repetition_scheduler.dart';
 import 'package:stufe/features/srs/domain/usecases/srs_usecases.dart';
 
 /// A built session, ready to run.
@@ -56,6 +57,7 @@ final class BuildSession {
     required this._unlock,
     required this._factory,
     required this._clock,
+    required this._scheduler,
     this._builder = const SessionBuilder(),
     this._extras = const ExtrasBuilder(),
   });
@@ -64,6 +66,7 @@ final class BuildSession {
   final UnlockFacets _unlock;
   final ExerciseFactory _factory;
   final Clock _clock;
+  final SpacedRepetitionScheduler _scheduler;
   final SessionBuilder _builder;
   final ExtrasBuilder _extras;
 
@@ -75,6 +78,7 @@ final class BuildSession {
     required String sessionId,
     String? topicId,
     int? limit,
+    List<String> itemIds = const [],
   }) async {
     final now = _clock.nowUtc();
     final unlocked = await _unlock(curriculum, activeTopicId: topicId);
@@ -103,19 +107,46 @@ final class BuildSession {
     final topicItems = topicId == null
         ? null
         : curriculum.itemsInTopic(topicId).map((i) => i.id).toSet();
-    final due = [
+    var due = [
       for (final card in dueR.requireValue)
         if (curriculum.contains(card.itemId) &&
             (topicItems == null || topicItems.contains(card.itemId)))
           card,
     ];
+    if (kind == SessionKind.catchup) {
+      // After a break: the cards still most likely recalled first
+      // (TODAY_DECISION.md → Re-entry). Ties: earlier due, then id.
+      final r = {for (final c in due) c.id: _scheduler.retrievability(c, now)};
+      due.sort((a, b) {
+        final byR = r[b.id]!.compareTo(r[a.id]!);
+        if (byR != 0) {
+          return byR;
+        }
+        final byDue = a.due.compareTo(b.due);
+        return byDue != 0 ? byDue : a.id.compareTo(b.id);
+      });
+    } else if (kind == SessionKind.weak) {
+      // The chosen items' cards, due or not: practising what keeps slipping.
+      final allR = await _repo.allCards();
+      if (allR case Err(:final failure)) {
+        return Err(failure);
+      }
+      final wanted = itemIds.toSet();
+      due = [
+        for (final c in allR.requireValue)
+          if (!c.suspended &&
+              wanted.contains(c.itemId) &&
+              curriculum.contains(c.itemId))
+            c,
+      ];
+    }
     final entries = [
       for (final card in due) _entry(card, curriculum, ctx, topicId),
     ];
 
     var newItems = <ContentItem>[];
     var capReached = false;
-    if (kind != SessionKind.quick) {
+    if (kind == SessionKind.general || kind == SessionKind.topic) {
       final remaining = settings.newItemsPerDay - todayR.requireValue;
       final wanted = selectNewItems(
         curriculum,
@@ -134,7 +165,9 @@ final class BuildSession {
           ).isNotEmpty;
     }
 
-    final maxReviews = limit ?? settings.maxReviewsPerSession;
+    final maxReviews = kind == SessionKind.weak
+        ? due.length
+        : limit ?? settings.maxReviewsPerSession;
     var extras = const <SessionEntry>[];
     if (topicId != null) {
       final allCards = await _repo.allCards();

@@ -101,6 +101,17 @@ class SettingsPage extends StatelessWidget {
             onChanged: (v) => set((s) => s.copyWith(newItemsPerDay: v.round())),
           ),
           _SliderTile(
+            title: S.settingsWeeklyTarget,
+            subtitle: S.settingsWeeklyTargetSub,
+            value: settings.weeklyTarget.toDouble(),
+            min: Settings.weeklyTargetRange.min.toDouble(),
+            max: Settings.weeklyTargetRange.max.toDouble(),
+            divisions:
+                Settings.weeklyTargetRange.max - Settings.weeklyTargetRange.min,
+            label: '${settings.weeklyTarget}',
+            onChanged: (v) => set((s) => s.copyWith(weeklyTarget: v.round())),
+          ),
+          _SliderTile(
             title: 'Maximum reviews per session',
             value: settings.maxReviewsPerSession.toDouble(),
             min: 20,

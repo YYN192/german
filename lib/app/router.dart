@@ -131,6 +131,10 @@ GoRouter buildRouter() {
                   kind: kind,
                   topicId: q['topic'],
                   limit: int.tryParse(q['limit'] ?? ''),
+                  itemIds: [
+                    for (final id in (q['items'] ?? '').split(','))
+                      if (id.isNotEmpty) id,
+                  ],
                 ),
               ),
             child: Builder(

@@ -42,6 +42,44 @@ abstract interface class StudyRepository {
 
   Future<Result<List<AttemptLog>>> attemptsForItem(String itemId);
 
+  /// Every local day that counts as studied (TODAY_DECISION.md): at least
+  /// 10 answers, or a finished session (not Sound lab) with at least one
+  /// answer ending that day. Value: the day's answers.
+  Future<Result<Map<DateTime, int>>> studiedDays();
+
+  /// Practice since [utc]: answers (re-asks included), first attempts,
+  /// first attempts not wrong, first attempts in catch-up sessions, and
+  /// minutes in sessions that ended since then.
+  Future<
+    Result<
+      ({
+        int answers,
+        int firstAttempts,
+        int firstTryCorrect,
+        int catchUpFirstAttempts,
+        int minutes,
+      })
+    >
+  >
+  totalsSince(DateTime utc);
+
+  /// The last [limit] finished sessions since [utc] with at least 5
+  /// answers (Sound lab excluded), newest first: wall seconds, answers,
+  /// and items introduced during the session (intro cards).
+  Future<Result<List<({int seconds, int answers, int intros})>>> sessionPace(
+    DateTime utc, {
+    int limit = 10,
+  });
+
+  /// First attempts since [utc] and how many of them were wrong.
+  Future<Result<({int total, int wrong})>> firstAttemptsSince(DateTime utc);
+
+  /// Unsuspended cards with `fromUtc < due <= toUtc`.
+  Future<Result<int>> dueCountBetween(DateTime fromUtc, DateTime toUtc);
+
+  /// The earliest due date after [utc] of an unsuspended card, or null.
+  Future<Result<DateTime?>> nextDueAfter(DateTime utc);
+
   Future<Result<Set<String>>> introducedItemIds();
 
   /// How many items were introduced at or after [utc].

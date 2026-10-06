@@ -27,11 +27,30 @@ void main() {
     Finder last, {
     Finder? scrollable,
   }) async {
-    await tester.drag(
-      scrollable ?? find.byType(Scrollable).last,
-      const Offset(0, -20000),
-    );
-    await tester.pumpAndSettle();
+    // Lazy lists only know their real end once the last rows are built,
+    // so drag until the position stops changing.
+    final target = scrollable ?? find.byType(Scrollable).last;
+    double? before;
+    for (var i = 0; i < 5; i++) {
+      await tester.drag(target, const Offset(0, -20000));
+      await tester.pumpAndSettle();
+      final now = tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: target,
+                  matching: find.byType(Scrollable),
+                  matchRoot: true,
+                )
+                .first,
+          )
+          .position
+          .pixels;
+      if (now == before) {
+        break;
+      }
+      before = now;
+    }
     expect(
       tester.getRect(last).bottom,
       lessThanOrEqualTo(screen.height - navBar),

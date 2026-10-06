@@ -120,6 +120,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       sessionId: _sessionId,
       topicId: event.topicId,
       limit: event.limit ?? (event.kind == SessionKind.quick ? 38 : null),
+      itemIds: event.itemIds,
     );
     switch (r) {
       case Err(:final failure):

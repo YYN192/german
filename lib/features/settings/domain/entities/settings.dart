@@ -45,6 +45,8 @@ final class Settings extends Equatable {
     this.themeMode = AppThemeMode.system,
     this.ttsBannerDismissed = false,
     this.onlyOneVoiceNoticeShown = false,
+    this.weeklyTarget = 5,
+    this.reminderOfferShown = false,
   });
 
   static const newItemsRange = (min: 0, max: 30);
@@ -81,6 +83,16 @@ final class Settings extends Equatable {
   final bool ttsBannerDismissed;
   final bool onlyOneVoiceNoticeShown;
 
+  /// Days a week the learner wants to practise (R10 Variant W): Today
+  /// shows the week against it. Nothing happens when it is missed.
+  final int weeklyTarget;
+
+  /// Today offered the daily reminder once (after the first finished day).
+  final bool reminderOfferShown;
+
+  /// Settings → Days a week.
+  static const weeklyTargetRange = (min: 3, max: 7);
+
   Settings copyWith({
     int? newItemsPerDay,
     int? maxReviewsPerSession,
@@ -100,6 +112,8 @@ final class Settings extends Equatable {
     AppThemeMode? themeMode,
     bool? ttsBannerDismissed,
     bool? onlyOneVoiceNoticeShown,
+    int? weeklyTarget,
+    bool? reminderOfferShown,
   }) {
     return Settings(
       newItemsPerDay: newItemsPerDay ?? this.newItemsPerDay,
@@ -121,6 +135,8 @@ final class Settings extends Equatable {
       ttsBannerDismissed: ttsBannerDismissed ?? this.ttsBannerDismissed,
       onlyOneVoiceNoticeShown:
           onlyOneVoiceNoticeShown ?? this.onlyOneVoiceNoticeShown,
+      weeklyTarget: weeklyTarget ?? this.weeklyTarget,
+      reminderOfferShown: reminderOfferShown ?? this.reminderOfferShown,
     );
   }
 
@@ -144,6 +160,8 @@ final class Settings extends Equatable {
     'themeMode': themeMode.name,
     'ttsBannerDismissed': ttsBannerDismissed,
     'onlyOneVoiceNoticeShown': onlyOneVoiceNoticeShown,
+    'weeklyTarget': weeklyTarget,
+    'reminderOfferShown': reminderOfferShown,
   };
 
   /// Unknown keys are ignored; missing or malformed ones keep defaults.
@@ -208,6 +226,11 @@ final class Settings extends Equatable {
         'onlyOneVoiceNoticeShown',
         d.onlyOneVoiceNoticeShown,
       ),
+      weeklyTarget: pick(
+        'weeklyTarget',
+        d.weeklyTarget,
+      ).clamp(weeklyTargetRange.min, weeklyTargetRange.max),
+      reminderOfferShown: pick('reminderOfferShown', d.reminderOfferShown),
     );
   }
 

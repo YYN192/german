@@ -1,0 +1,203 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:stufe/app/di.dart';
+import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
+import 'package:stufe/features/srs/domain/entities/facet.dart';
+import 'package:stufe/features/srs/domain/entities/study_card.dart';
+import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+
+import '../../helpers/fakes.dart';
+
+/// 19:00 local on Tuesday 6 October 2026.
+final _now = DateTime(2026, 10, 6, 19).toUtc();
+
+AttemptLog _log(
+  DateTime at, {
+  bool first = true,
+  Verdict verdict = Verdict.correct,
+  String? session,
+}) => AttemptLog(
+  itemId: 'noun-kind',
+  exerciseType: 'E02',
+  verdict: verdict,
+  responseMs: 3000,
+  reviewedAt: at,
+  firstAttempt: first,
+  sessionId: session,
+);
+
+Future<StudyRepository> _repo() async {
+  await setUpApp(now: _now);
+  return sl<StudyRepository>();
+}
+
+void main() {
+  group('Today aggregates (SQL)', () {
+    test('Given 10 answers on one day, 9 on another and a finished session '
+        'on a third, then the first and third count as studied', () async {
+      final repo = await _repo();
+      final mon = DateTime(2026, 10, 5, 12).toUtc();
+      final sun = DateTime(2026, 10, 4, 12).toUtc();
+      for (var i = 0; i < 10; i++) {
+        await repo.logAttempt(_log(mon.add(Duration(minutes: i))));
+      }
+      for (var i = 0; i < 9; i++) {
+        await repo.logAttempt(_log(sun.add(Duration(minutes: i))));
+      }
+      final sat = DateTime(2026, 10, 3, 9).toUtc();
+      await repo.startSession(
+        StudySession(id: 's1', kind: SessionKind.quick, startedAt: sat),
+      );
+      await repo.finishSession(
+        's1',
+        endedAt: sat.add(const Duration(minutes: 3)),
+        itemsDone: 4,
+        correctFirstTry: 4,
+      );
+      final days = (await repo.studiedDays()).requireValue;
+      expect(days.keys.toSet(), {DateTime(2026, 10, 5), DateTime(2026, 10, 3)});
+      expect(days[DateTime(2026, 10, 5)], 10);
+    });
+
+    test(
+      'Given a Sound lab session only, then the day does not count',
+      () async {
+        final repo = await _repo();
+        final at = DateTime(2026, 10, 5, 9).toUtc();
+        await repo.startSession(
+          StudySession(id: 'lab', kind: SessionKind.soundlab, startedAt: at),
+        );
+        await repo.finishSession(
+          'lab',
+          endedAt: at.add(const Duration(minutes: 2)),
+          itemsDone: 6,
+          correctFirstTry: 6,
+        );
+        expect((await repo.studiedDays()).requireValue, isEmpty);
+      },
+    );
+
+    test('Given answers at 23:59 and 00:01, then each counts for its own '
+        'local day', () async {
+      final repo = await _repo();
+      final late = DateTime(2026, 10, 4, 23, 59).toUtc();
+      final early = DateTime(2026, 10, 5, 0, 1).toUtc();
+      for (var i = 0; i < 10; i++) {
+        await repo.logAttempt(_log(late.subtract(Duration(seconds: i))));
+        await repo.logAttempt(_log(early.add(Duration(seconds: i))));
+      }
+      final days = (await repo.studiedDays()).requireValue;
+      expect(days, {DateTime(2026, 10, 4): 10, DateTime(2026, 10, 5): 10});
+    });
+
+    test('Given practice today, then totals count answers, first attempts, '
+        'right first time, catch-up and minutes', () async {
+      final repo = await _repo();
+      final start = DateTime(2026, 10, 6, 18).toUtc();
+      await repo.startSession(
+        StudySession(id: 'cu', kind: SessionKind.catchup, startedAt: start),
+      );
+      await repo.logAttempt(_log(start, session: 'cu'));
+      await repo.logAttempt(_log(start, session: 'cu', verdict: Verdict.wrong));
+      await repo.logAttempt(_log(start, session: 'cu', first: false));
+      await repo.finishSession(
+        'cu',
+        endedAt: start.add(const Duration(minutes: 7)),
+        itemsDone: 3,
+        correctFirstTry: 1,
+      );
+      final yesterday = DateTime(2026, 10, 5, 18).toUtc();
+      await repo.logAttempt(_log(yesterday));
+      final t = (await repo.totalsSince(DateTime(2026, 10, 6).toUtc()))
+          .requireValue;
+      expect(
+        (
+          t.answers,
+          t.firstAttempts,
+          t.firstTryCorrect,
+          t.catchUpFirstAttempts,
+          t.minutes,
+        ),
+        (3, 2, 1, 2, 7),
+      );
+    });
+
+    test('Given finished sessions with intros, then the pace samples give '
+        'seconds, answers and intro cards, newest first', () async {
+      final repo = await _repo();
+      final s1 = DateTime(2026, 10, 4, 18).toUtc();
+      final s2 = DateTime(2026, 10, 5, 18).toUtc();
+      for (final (id, at, done) in [('a', s1, 20), ('b', s2, 4)]) {
+        await repo.startSession(
+          StudySession(id: id, kind: SessionKind.general, startedAt: at),
+        );
+        await repo.finishSession(
+          id,
+          endedAt: at.add(const Duration(minutes: 5)),
+          itemsDone: done,
+          correctFirstTry: done,
+        );
+      }
+      await repo.markIntroduced(
+        'noun-kind',
+        s1.add(const Duration(minutes: 1)),
+      );
+      await repo.markIntroduced(
+        'noun-hund',
+        s1.add(const Duration(minutes: 2)),
+      );
+      final pace = (await repo.sessionPace(DateTime(2026, 9, 6).toUtc()))
+          .requireValue;
+      // Session b has fewer than 5 answers and is left out.
+      expect(pace, [(seconds: 300, answers: 20, intros: 2)]);
+    });
+
+    test('Given first attempts, then the wrong ones are counted', () async {
+      final repo = await _repo();
+      final at = DateTime(2026, 10, 6, 9).toUtc();
+      await repo.logAttempt(_log(at));
+      await repo.logAttempt(_log(at, verdict: Verdict.wrong));
+      await repo.logAttempt(_log(at, verdict: Verdict.wrong, first: false));
+      await repo.logAttempt(_log(at, verdict: Verdict.override));
+      final r = (await repo.firstAttemptsSince(DateTime(2026, 10, 1).toUtc()))
+          .requireValue;
+      expect((r.total, r.wrong), (3, 1));
+    });
+
+    test('Given cards due at different times, then counts in a window and '
+        'the next due date', () async {
+      final repo = await _repo();
+      StudyCard c(String item, Duration inFuture, {bool suspended = false}) =>
+          StudyCard(
+            itemId: item,
+            facet: const MeaningFacet(),
+            state: CardState.review,
+            due: _now.add(inFuture),
+            createdAt: _now,
+            stability: 10,
+            suspended: suspended,
+          );
+      await repo.saveCards([
+        c('noun-a', const Duration(hours: -1)),
+        c('noun-b', const Duration(hours: 10)),
+        c('noun-c', const Duration(days: 3)),
+        c('noun-d', const Duration(days: 3), suspended: true),
+      ]);
+      expect(
+        (await repo.dueCountBetween(
+          _now,
+          _now.add(const Duration(days: 7)),
+        )).requireValue,
+        2,
+      );
+      expect(
+        (await repo.nextDueAfter(_now)).requireValue,
+        _now.add(const Duration(hours: 10)),
+      );
+      expect(
+        (await repo.nextDueAfter(_now.add(const Duration(days: 9))))
+            .requireValue,
+        isNull,
+      );
+    });
+  });
+}

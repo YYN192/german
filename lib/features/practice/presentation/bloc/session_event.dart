@@ -12,16 +12,21 @@ final class SessionStarted extends SessionEvent {
     this.kind = SessionKind.general,
     this.topicId,
     this.limit,
+    this.itemIds = const [],
   });
 
   final SessionKind kind;
   final String? topicId;
 
-  /// Review cap (Quick 5: about five minutes' worth).
+  /// Review cap ("Just 5 minutes": about five minutes' worth; catch-up:
+  /// today's budget).
   final int? limit;
 
+  /// The items a `weak` session practises.
+  final List<String> itemIds;
+
   @override
-  List<Object?> get props => [kind, topicId, limit];
+  List<Object?> get props => [kind, topicId, limit, itemIds];
 }
 
 /// The learner read an introduction card (optionally adding a mnemonic).

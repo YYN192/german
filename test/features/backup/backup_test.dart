@@ -84,6 +84,18 @@ Future<void> seed(AppDatabase db) async {
     itemsDone: 12,
     correctFirstTry: 10,
   );
+  // The Today redesign's session kinds (TODAY_DECISION.md).
+  for (final kind in [SessionKind.catchup, SessionKind.weak]) {
+    await repo.startSession(
+      StudySession(id: kind.name, kind: kind, startedAt: _now),
+    );
+    await repo.finishSession(
+      kind.name,
+      endedAt: _now.add(const Duration(minutes: 3)),
+      itemsDone: 5,
+      correctFirstTry: 4,
+    );
+  }
   await repo.logSpeechAttempt(
     itemId: 'noun-kind',
     transcript: 'das Kind',
@@ -94,6 +106,8 @@ Future<void> seed(AppDatabase db) async {
     const Settings(
       newItemsPerDay: 14,
       typingStrictness: TypingStrictness.strict,
+      weeklyTarget: 4,
+      reminderOfferShown: true,
     ),
   );
 }
@@ -156,6 +170,15 @@ void main() {
       final settings = await SettingsRepositoryImpl(target).load();
       expect(settings.requireValue.newItemsPerDay, 14);
       expect(settings.requireValue.typingStrictness, TypingStrictness.strict);
+      expect(settings.requireValue.weeklyTarget, 4);
+      expect(settings.requireValue.reminderOfferShown, isTrue);
+      final kinds = {
+        for (final s in (await StudyRepositoryImpl(
+          target,
+        ).sessions()).requireValue)
+          s.kind,
+      };
+      expect(kinds, containsAll([SessionKind.catchup, SessionKind.weak]));
       final notes = await StudyRepositoryImpl(target).mnemonics();
       expect(notes.requireValue, {'noun-kind': 'a KIND child'});
     },
