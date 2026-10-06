@@ -1,14 +1,16 @@
-import 'package:stufe/features/settings/domain/entities/settings.dart';
+/// One reminder at a fixed instant, with its text.
+typedef ScheduledReminder = ({DateTime atUtc, String body});
 
-/// The optional daily reminder (§3.6): one local notification, neutral
-/// wording, off by default.
+/// The optional daily reminder (§3.6, TODAY_DECISION.md → Beyond the
+/// screen): local one-shot notifications with honest content, off by
+/// default.
 abstract interface class ReminderScheduler {
   /// Asks for the notification permission where Android requires it;
   /// false when refused.
   Future<bool> requestPermission();
 
-  /// (Re)schedules the reminder every day at [minutesOfDay] local time.
-  Future<void> scheduleDaily({required int minutesOfDay});
+  /// Replaces every scheduled reminder with [reminders] (empty: none).
+  Future<void> schedule(List<ScheduledReminder> reminders);
 
   Future<void> cancel();
 }
@@ -21,15 +23,8 @@ final class NoReminders implements ReminderScheduler {
   Future<bool> requestPermission() async => true;
 
   @override
-  Future<void> scheduleDaily({required int minutesOfDay}) async {}
+  Future<void> schedule(List<ScheduledReminder> reminders) async {}
 
   @override
   Future<void> cancel() async {}
 }
-
-/// Makes the scheduled reminder match [settings]. Safe to call repeatedly
-/// (startup, after a settings change, after a backup import).
-Future<void> applyReminder(ReminderScheduler r, Settings settings) =>
-    settings.reminderEnabled
-    ? r.scheduleDaily(minutesOfDay: settings.reminderMinutes)
-    : r.cancel();

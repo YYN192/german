@@ -627,7 +627,7 @@ class ReminderTiles extends StatelessWidget {
       children: [
         SwitchListTile(
           title: const Text('Daily reminder'),
-          subtitle: const Text('One quiet notification a day. No streaks.'),
+          subtitle: const Text(S.reminderSubtitle),
           value: settings.reminderEnabled,
           onChanged: (v) => setEnabled(context, v),
         ),

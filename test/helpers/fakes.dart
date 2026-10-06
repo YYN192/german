@@ -9,6 +9,7 @@ import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart'
 import 'package:stufe/features/speech/domain/services/bundled_speech.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/domain/services/text_to_speech.dart';
+import 'package:stufe/features/today/domain/services/app_shortcuts.dart';
 
 import 'content_fixture.dart';
 
@@ -142,26 +143,44 @@ final class FakeBackupFiles implements BackupFiles {
 }
 
 /// Records the scheduled reminder.
+/// Captures the shortcut handler so a test can "long-press the icon".
+final class FakeShortcuts implements AppShortcuts {
+  void Function(String type)? handler;
+
+  @override
+  Future<void> install(void Function(String type) onAction) async =>
+      handler = onAction;
+}
+
 final class FakeReminders implements ReminderScheduler {
   bool granted = true;
 
-  /// Minutes of the day, or null when cancelled / never scheduled.
-  int? scheduledAt;
+  /// What is scheduled now (empty when cancelled or never scheduled).
+  List<ScheduledReminder> scheduled = const [];
   int calls = 0;
+
+  /// Local minutes of the day of the first reminder, or null.
+  int? get scheduledAt {
+    if (scheduled.isEmpty) {
+      return null;
+    }
+    final t = scheduled.first.atUtc.toLocal();
+    return t.hour * 60 + t.minute;
+  }
 
   @override
   Future<bool> requestPermission() async => granted;
 
   @override
-  Future<void> scheduleDaily({required int minutesOfDay}) async {
+  Future<void> schedule(List<ScheduledReminder> reminders) async {
     calls++;
-    scheduledAt = minutesOfDay;
+    scheduled = reminders;
   }
 
   @override
   Future<void> cancel() async {
     calls++;
-    scheduledAt = null;
+    scheduled = const [];
   }
 }
 
@@ -184,6 +203,7 @@ Future<TestApp> setUpApp({
   DateTime? now,
   AppDatabase? database,
   ContentDataSource? content,
+  AppShortcuts shortcuts = const NoShortcuts(),
 }) async {
   // One app per test: close the previous test's database first, so drift
   // never sees two open instances (and timing tests aren't skewed by
@@ -203,6 +223,7 @@ Future<TestApp> setUpApp({
     recognizer: r,
     backupFiles: files,
     reminders: reminders,
+    shortcuts: shortcuts,
     clock: clock,
     enableFuzzing: false,
   );

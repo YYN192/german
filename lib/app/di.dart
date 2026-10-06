@@ -1,5 +1,4 @@
 import 'package:get_it/get_it.dart';
-
 import 'package:stufe/app/bootstrap.dart';
 import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/random/rng.dart';
@@ -43,6 +42,9 @@ import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/srs/domain/services/facet_unlocker.dart';
 import 'package:stufe/features/srs/domain/services/spaced_repetition_scheduler.dart';
 import 'package:stufe/features/srs/domain/usecases/srs_usecases.dart';
+import 'package:stufe/features/today/domain/services/app_shortcuts.dart';
+import 'package:stufe/features/today/domain/usecases/quick_limit.dart';
+import 'package:stufe/features/today/domain/usecases/refresh_reminders.dart';
 import 'package:uuid/uuid.dart';
 
 final sl = GetIt.instance;
@@ -78,6 +80,7 @@ Future<void> configureDependencies({
   BundledSpeech bundledSpeech = const NoBundledSpeech(),
   required BackupFiles backupFiles,
   required ReminderScheduler reminders,
+  AppShortcuts shortcuts = const NoShortcuts(),
   Clock clock = const SystemClock(),
   bool enableFuzzing = true,
 }) async {
@@ -118,7 +121,8 @@ Future<void> configureDependencies({
     ..registerLazySingleton<SettingsCubit>(
       () => SettingsCubit(sl<SettingsRepository>()),
     )
-    ..registerSingleton<ReminderScheduler>(reminders);
+    ..registerSingleton<ReminderScheduler>(reminders)
+    ..registerSingleton<AppShortcuts>(shortcuts);
 
   // Backup
   sl
@@ -249,6 +253,22 @@ Future<void> configureDependencies({
         factory: sl(),
         clock: sl(),
         scheduler: sl(),
+      ),
+    )
+    ..registerFactory(
+      () => RefreshReminders(
+        repo: sl(),
+        curriculum: sl(),
+        settings: () => sl<SettingsCubit>().state,
+        clock: sl(),
+        reminders: sl(),
+      ),
+    )
+    ..registerFactory(
+      () => QuickLimit(
+        repo: sl(),
+        settings: () => sl<SettingsCubit>().state,
+        clock: sl(),
       ),
     )
     ..registerFactory(SubmitAnswer.new)

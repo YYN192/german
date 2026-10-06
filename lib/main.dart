@@ -10,6 +10,7 @@ import 'package:stufe/features/settings/data/local_notification_reminder.dart';
 import 'package:stufe/features/speech/data/flutter_tts_service.dart';
 import 'package:stufe/features/speech/data/just_audio_bundled_speech.dart';
 import 'package:stufe/features/speech/data/speech_to_text_service.dart';
+import 'package:stufe/features/today/data/quick_actions_shortcuts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,7 @@ Future<void> main() async {
     recognizer: SpeechToTextService(),
     backupFiles: const PlatformBackupFiles(),
     reminders: LocalNotificationReminder(),
+    shortcuts: QuickActionsShortcuts(),
   );
   final error = await bootstrap();
   runApp(error == null ? const StufeApp() : ContentErrorApp(message: error));

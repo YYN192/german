@@ -8,10 +8,10 @@ import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/usecases/user_card_usecases.dart';
-import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/domain/usecases/refresh_reminders.dart';
 
 /// Font licences show up under About → Licences.
 void registerFontLicenses() {
@@ -48,10 +48,12 @@ Future<String?> bootstrap() async {
   await _suspendOrphans();
   final settings = sl<SettingsCubit>().state;
   if (settings.reminderEnabled) {
-    // Re-register: keeps the reminder right after a time-zone change or an
-    // app update.
+    // Reschedule with today's numbers; also keeps the reminder right after
+    // a time-zone change or an app update.
     unawaited(_applyReminder());
   }
+  // After every session the reminders carry the new numbers.
+  sl<ProgressChanges>().stream.listen((_) => unawaited(_applyReminder()));
   final speech = sl<SpeechAvailabilityCubit>();
   unawaited(
     speech
@@ -74,7 +76,7 @@ Future<void> _suspendOrphans() async {
 
 Future<void> _applyReminder() async {
   try {
-    await applyReminder(sl<ReminderScheduler>(), sl<SettingsCubit>().state);
+    await sl<RefreshReminders>()();
   } on Exception catch (e) {
     // A reminder must never keep the app from working.
     debugPrint('Reminder not scheduled: $e');

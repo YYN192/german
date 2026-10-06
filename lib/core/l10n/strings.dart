@@ -124,6 +124,16 @@ abstract final class S {
   static String reminderOffer(String time) =>
       'Want a reminder at $time each day?';
   static const reminderSet = 'Set reminder';
+  static String reminderReviews(int n, int m) =>
+      '$n ${plural(n, 'review')} ready. About $m ${plural(m, 'minute')}.';
+  static String reminderBacklog(int n, int m) =>
+      "$n reviews are waiting. Today's part takes about $m "
+      '${plural(m, 'minute')}.';
+  static String reminderNew(int m) =>
+      'New material is ready. About $m ${plural(m, 'minute')}.';
+  static const reminderSubtitle =
+      "One quiet notification a day with what's due. It stops if you don't "
+      'open Stufe for a week.';
   static const reminderNo = 'No thanks';
   static const settingsWeeklyTarget = 'Days a week';
   static const settingsWeeklyTargetSub =

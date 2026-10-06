@@ -215,6 +215,6 @@ The research and the approved decision are in `docs/TODAY_RESEARCH.md`,
 | Phase 1: domain (`features/today/domain`): plan, re-entry pacing, estimate, week and page count, surface German, table-driven tests | done: 62 tests; content `todaySurface` + `newNoun` (content 1.4.0) |
 | Phase 2: data: SQL aggregates, `catchup` and `weak` session kinds, settings `weeklyTarget` and `reminderOfferShown`, content `todaySurface` and `newNoun` | done: 6 aggregates (7 tests), session kinds (3 tests), backup round trip with the new kinds and settings, integrity checks, Settings → Days a week |
 | Phase 3: presentation: sealed states, the page, wide layout, motion, a11y | done: new cubit (sealed states, 13 parallel reads), page + widgets, 7:5 wide layout, strike/ring/hero motion off with reduced motion; tests now find Today's button by `TodayPage.primaryKey` |
-| Phase 4: `quick_actions` shortcut; one-shot reminders with projected counts | todo |
+| Phase 4: `quick_actions` shortcut; one-shot reminders with projected counts | done: launcher "Just 5 minutes" (pace-based limit), 7 one-shot reminders with real counts, rescheduled at start, settings change, import and after every session; 10 tests |
 | Phase 5: tests at 1.0×/2.0×, light/dark, phone/wide; app flow; integration smoke on the emulator; after screenshots; perf after; release build checks | todo |
 | Phase 6: BRIEF §3.1 + R10, RESEARCH.md rows, DECISIONS, HANDOFF, CONTENT_GUIDE | todo |

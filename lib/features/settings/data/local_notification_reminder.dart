@@ -5,9 +5,9 @@ import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart'
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-/// The daily reminder through `flutter_local_notifications`. Inexact
-/// scheduling: no exact-alarm permission is needed, and a few minutes'
-/// drift does not matter for a study nudge.
+/// The reminders through `flutter_local_notifications`: one-shot,
+/// inexact (no exact-alarm permission; a few minutes' drift does not
+/// matter for a study nudge), rescheduled whenever the data changes.
 final class LocalNotificationReminder implements ReminderScheduler {
   LocalNotificationReminder([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
@@ -16,9 +16,9 @@ final class LocalNotificationReminder implements ReminderScheduler {
   static const _channel = MethodChannel('dev.yyn192.stufe/intents');
   static const _id = 1;
 
-  // Neutral wording: an invitation, never a streak or a guilt trip.
+  // The body says what is due (RefreshReminders); never a streak or a
+  // guilt trip.
   static const _title = 'Stufe';
-  static const _body = 'Your German practice is ready whenever you are.';
 
   tz.Location? _location;
 
@@ -57,31 +57,40 @@ final class LocalNotificationReminder implements ReminderScheduler {
     return await android?.requestNotificationsPermission() ?? true;
   }
 
+  /// The old daily repeating reminder (before 2026-10) and the one-shot
+  /// reminders, one id per planned day.
+  static const _ids = [_id, 100, 101, 102, 103, 104, 105, 106];
+
   @override
-  Future<void> scheduleDaily({required int minutesOfDay}) async {
+  Future<void> schedule(List<ScheduledReminder> reminders) async {
     final location = await _init();
-    await _plugin.cancel(id: _id);
-    await _plugin.zonedSchedule(
-      id: _id,
-      title: _title,
-      body: _body,
-      scheduledDate: nextInstance(tz.TZDateTime.now(location), minutesOfDay),
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'daily_reminder',
-          'Daily reminder',
-          channelDescription: 'One optional reminder a day to practise.',
+    for (final id in _ids) {
+      await _plugin.cancel(id: id);
+    }
+    for (final (i, r) in reminders.take(_ids.length - 1).indexed) {
+      await _plugin.zonedSchedule(
+        id: _ids[i + 1],
+        title: _title,
+        body: r.body,
+        scheduledDate: tz.TZDateTime.from(r.atUtc, location),
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'daily_reminder',
+            'Daily reminder',
+            channelDescription: 'One optional reminder a day to practise.',
+          ),
         ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
-    );
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    }
   }
 
   @override
   Future<void> cancel() async {
     await _init();
-    await _plugin.cancel(id: _id);
+    for (final id in _ids) {
+      await _plugin.cancel(id: id);
+    }
   }
 
   /// The next time the clock shows [minutesOfDay] (today or tomorrow).

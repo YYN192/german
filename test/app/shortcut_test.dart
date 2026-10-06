@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:stufe/app/app.dart';
+import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
+import 'package:stufe/features/practice/presentation/pages/session_page.dart';
+import 'package:stufe/features/today/domain/services/app_shortcuts.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
+
+import '../helpers/fakes.dart';
+import '../helpers/pump.dart';
+
+void main() {
+  testWidgets('Given the launcher shortcut "Just 5 minutes", when it is '
+      'used, then a quick session opens', (tester) async {
+    tester.view.physicalSize =
+        const Size(390, 844) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    final shortcuts = FakeShortcuts();
+    await tester.runAsync(() => setUpApp(shortcuts: shortcuts));
+    await tester.pumpWidget(const StufeApp());
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
+    expect(shortcuts.handler, isNotNull);
+
+    await tester.runAsync(() async => shortcuts.handler!(fiveMinutesShortcut));
+    await pumpUntil(tester, find.byType(SessionView));
+    final bloc = tester.element(find.byType(SessionView)).read<SessionBloc>();
+    await pumpUntilTrue(tester, () => bloc.state is! SessionLoading);
+    // A fresh install has nothing due: a quick session (reviews only) is
+    // empty, where a general one would introduce new items.
+    expect((bloc.state as SessionDone).emptyReason, contains('Nothing is due'));
+  });
+}

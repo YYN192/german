@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcut "Just 5 minutes": a stopwatch in Stufe's plum on
+     paper (StufeTokens.seed #6A4E8C, paper #FAF6EE). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FAF6EE"
+        android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path
+        android:fillColor="#6A4E8C"
+        android:pathData="M20,11h8v2.5h-8z M24,15a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z M24,17.5a9.5,9.5 0,1 0,0 19a9.5,9.5 0,1 0,0 -19z M22.75,20h2.5v8h-2.5z M30.4,14.9l1.8,-1.8l2.4,2.4l-1.8,1.8z"
+        android:fillType="evenOdd" />
+</vector>

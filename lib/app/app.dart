@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:stufe/app/di.dart';
 import 'package:stufe/app/router.dart';
+import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
@@ -11,6 +13,9 @@ import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
+import 'package:stufe/features/today/domain/services/app_shortcuts.dart';
+import 'package:stufe/features/today/domain/usecases/quick_limit.dart';
+import 'package:stufe/features/today/domain/usecases/refresh_reminders.dart';
 
 class StufeApp extends StatefulWidget {
   const StufeApp({super.key});
@@ -21,6 +26,24 @@ class StufeApp extends StatefulWidget {
 
 class _StufeAppState extends State<StufeApp> {
   late final GoRouter _router = buildRouter();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(sl<AppShortcuts>().install(_onShortcut));
+  }
+
+  /// "Just 5 minutes" from the launcher: about five minutes of due
+  /// reviews at the learner's pace.
+  Future<void> _onShortcut(String type) async {
+    if (type != fiveMinutesShortcut) {
+      return;
+    }
+    final limit = await sl<QuickLimit>()();
+    if (mounted) {
+      unawaited(_router.push(Routes.session(kind: 'quick', limit: limit)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +77,7 @@ class _StufeAppState extends State<StufeApp> {
                   a.reminderEnabled != b.reminderEnabled ||
                   a.reminderMinutes != b.reminderMinutes,
               listener: (context, settings) =>
-                  applyReminder(context.read<ReminderScheduler>(), settings),
+                  unawaited(sl<RefreshReminders>()()),
             ),
           ],
           child: BlocBuilder<SettingsCubit, Settings>(

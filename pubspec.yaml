@@ -33,6 +33,7 @@ dependencies:
   bloc_concurrency: ^0.3.0
   fl_chart: ^1.2.0
   just_audio: ^0.10.6
+  quick_actions: ^1.1.1
 
 dev_dependencies:
   flutter_test:
