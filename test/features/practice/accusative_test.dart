@@ -46,25 +46,25 @@ void main() {
 
   setUpAll(() async {
     c = await loadRealCurriculum();
-    unlocker = FacetUnlocker(accusativeNounIds: c.accusativeNounIds);
+    unlocker = FacetUnlocker(accusativeItemIds: c.accusativeItemIds);
   });
 
   GenContext ctx([int seed = 1]) => GenContext(curriculum: c, rng: Rng(seed));
   Noun noun(String id) => c.itemOf<Noun>(id)!;
 
-  CaseArticleExercise exercise(
+  AccusativeExercise exercise(
     String nounId, {
     bool choice = false,
     String? gap,
     int seed = 1,
   }) {
     for (var s = seed; s < seed + 50; s++) {
-      final e = grammar.caseArticle(
+      final e = grammar.accusative(
         _card(nounId, const AccusativeFacet()),
         noun(nounId),
         ctx(s),
         choice: choice,
-      ) as CaseArticleExercise?;
+      ) as AccusativeExercise?;
       if (e != null && (gap == null || e.answer == gap)) {
         return e;
       }
@@ -72,7 +72,7 @@ void main() {
     throw StateError('no "$gap" sentence for $nounId');
   }
 
-  Evaluation typed(CaseArticleExercise e, String text, {int hints = 0}) =>
+  Evaluation typed(AccusativeExercise e, String text, {int hints = 0}) =>
       evaluator.evaluate(e, TextAnswer(text, hintsUsed: hints), settings);
 
   group('article forms', () {
@@ -156,7 +156,7 @@ void main() {
     test('Given der Mond as a choice, then the gap is the article and the '
         'options are every definite form', () {
       final e = exercise('noun-mond', choice: true);
-      expect(e.type, ExerciseType.caseArticle);
+      expect(e.type, ExerciseType.accusative);
       expect(e.options, ['der', 'den', 'die', 'das']);
       expect(e.options[e.correctIndex], 'den');
       expect('${e.before}${e.answer}${e.after}', 'Ich sehe den Mond.');
@@ -176,7 +176,7 @@ void main() {
     });
 
     test('Given a noun without accusative sentences, then there is no E28', () {
-      expect(grammar.caseArticle(null, noun('noun-kind'), ctx()), isNull);
+      expect(grammar.accusative(null, noun('noun-kind'), ctx()), isNull);
     });
   });
 
@@ -252,7 +252,7 @@ void main() {
       final picker = ExercisePicker(c);
       final mond = noun('noun-mond');
       expect(picker.candidates(_card(mond.id, const AccusativeFacet()), mond), [
-        const ExercisePlan(ExerciseType.caseArticle, choice: true),
+        const ExercisePlan(ExerciseType.accusative, choice: true),
       ]);
       final young = _card(
         mond.id,
@@ -262,29 +262,125 @@ void main() {
         stability: 10,
       );
       expect(picker.candidates(young, mond).map((p) => p.type), [
-        ExerciseType.caseArticle,
+        ExerciseType.accusative,
         ExerciseType.spotError,
       ]);
     });
 
     test('Given the accusative topic, then the session adds four practice '
-        'sentences: three masculine, one trap, two of them as a choice', () {
+        'sentences: two masculine, one trap, one pronoun, two as a choice', () {
       for (var s = 0; s < 10; s++) {
-        final extras = const ExtrasBuilder().topicSpecific(
-          accusativeTopicId,
-          c,
-          ctx(s),
-        );
         final exercises = [
-          for (final e in extras) (e as PracticeEntry).exercise,
-        ].cast<CaseArticleExercise>();
+          for (final e in const ExtrasBuilder().topicSpecific(
+            accusativeTopicId,
+            c,
+            ctx(s),
+          ))
+            (e as PracticeEntry).exercise,
+        ];
         expect(exercises, hasLength(ExtrasBuilder.accusativeCount));
+        final nouns = exercises.whereType<AccusativeExercise>();
         expect(
-          exercises.where((e) => e.noun.gender != Gender.masculine),
-          hasLength(1),
+          nouns.where((e) => e.noun.gender == Gender.masculine),
+          hasLength(2),
         );
-        expect(exercises.where((e) => e.choice), hasLength(2));
+        expect(exercises.whereType<AccusativePronounExercise>(), hasLength(1));
+        expect(
+          exercises.where((e) => (e as AccusativeGap).choice),
+          hasLength(2),
+        );
       }
+    });
+  });
+
+  group('pronouns', () {
+    PronounItem pronoun(String id) => c.itemOf<PronounItem>(id)!;
+
+    AccusativePronounExercise pron(String id, {bool choice = false}) =>
+        grammar.accusative(
+              _card(id, const AccusativeFacet()),
+              pronoun(id),
+              ctx(),
+              choice: choice,
+            )!
+            as AccusativePronounExercise;
+
+    test('Given a pronoun, then its accusative card follows production: '
+        'after the guide, once production is in Review', () {
+      final ich = pronoun('pron-ich');
+      expect(unlocker.allFacets(ich), [
+        const ProduceFacet(),
+        const AccusativeFacet(),
+      ]);
+      final ctx0 = UnlockContext(
+        introducedItemIds: {ich.id},
+        openedGuideTopicIds: {accusativeTopicId},
+        cardStates: {
+          StudyCard.idFor(ich.id, const ProduceFacet()): CardState.review,
+        },
+      );
+      expect(
+        unlocker.unlockedFacets(ich, ctx0),
+        contains(const AccusativeFacet()),
+      );
+    });
+
+    test('Given ich as a choice, then the options hold mich and ich, in '
+        'alphabetical order, and the gap is the pronoun', () {
+      final e = pron('pron-ich', choice: true);
+      expect(e.answer, 'mich');
+      expect(e.options, containsAll(['mich', 'ich']));
+      expect(e.options, hasLength(3));
+      expect(
+        e.options,
+        [...e.options]
+          ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase())),
+      );
+      expect('${e.before}${e.answer}${e.after}', e.sentence.de);
+      expect(e.hint, 'ich');
+      expect(e.feedback.ruleText, 'Object pronoun: ich → mich.');
+    });
+
+    test('Given the subject form, then it is wrong with the pronoun rule; '
+        'sie and es stay the same', () {
+      final e = pron('pron-er');
+      expect(
+        evaluator.evaluate(e, const TextAnswer('er'), settings).reason,
+        'Object pronoun: er → ihn.',
+      );
+      expect(
+        evaluator.evaluate(e, const TextAnswer('Ihn'), settings),
+        isA<Correct>(),
+      );
+      expect(pron('pron-es').feedback.ruleText, 'Object pronoun: es stays es.');
+    });
+
+    test('Given formal Sie typed in lower case, then it is wrong and says '
+        'why', () {
+      final e = pron('pron-sie-formal');
+      final r = evaluator.evaluate(e, const TextAnswer('sie'), settings);
+      expect(r, isA<Wrong>());
+      expect(r.reason, 'Formal Sie keeps its capital: Sie.');
+      expect(
+        evaluator.evaluate(e, const TextAnswer('Sie'), settings),
+        isA<Correct>(),
+      );
+    });
+
+    test('Given capital Sie for she, then it is wrong: Sie is the formal '
+        'you', () {
+      final e = pron('pron-sie-she');
+      final r = evaluator.evaluate(e, const TextAnswer('Sie'), settings);
+      expect(r, isA<Wrong>());
+      expect(r.reason, 'Capital Sie is the formal you; here it is sie.');
+    });
+
+    test('Given a pronoun accusative card, then it starts as a choice', () {
+      final picker = ExercisePicker(c);
+      final du = pronoun('pron-du');
+      expect(picker.candidates(_card(du.id, const AccusativeFacet()), du), [
+        const ExercisePlan(ExerciseType.accusative, choice: true),
+      ]);
     });
   });
 }

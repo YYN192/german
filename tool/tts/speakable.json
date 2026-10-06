@@ -533,6 +533,16 @@
   "spelled": false
  },
  {
+  "text": "Das Auto? Er wäscht es.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Das Bier ist kalt.",
   "kinds": [
    "feedback"
@@ -548,6 +558,16 @@
    "example-sentence",
    "feedback",
    "prompt-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Das Buch? Ich lese es.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -819,7 +839,27 @@
   "spelled": false
  },
  {
+  "text": "Der Lehrer kennt uns.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Der Lehrer liest einen Text.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Der Lehrer? Ich kenne ihn.",
   "kinds": [
    "example-sentence",
    "feedback"
@@ -1027,6 +1067,26 @@
   "spelled": false
  },
  {
+  "text": "Die Katze? Wir sehen sie.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Die Kinder? Er sieht sie.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Die Königin lächelt.",
   "kinds": [
    "dictation-sentence",
@@ -1066,6 +1126,26 @@
    "example-sentence",
    "feedback",
    "prompt-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Die Lehrerin? Ich kenne sie.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Die Leute? Ich kenne sie.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -1769,6 +1849,16 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er sieht mich.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -2633,6 +2723,16 @@
   "spelled": false
  },
  {
+  "text": "Ich höre Sie.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Ich kenne Berlin.",
   "kinds": [
    "example-sentence"
@@ -2866,7 +2966,27 @@
   "spelled": false
  },
  {
+  "text": "Ich sehe dich.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Ich sehe die Katze.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich sehe euch.",
   "kinds": [
    "example-sentence",
    "feedback"
@@ -3278,7 +3398,27 @@
   "spelled": false
  },
  {
+  "text": "Kenne ich Sie?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Kennst du den Mann?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Kennst du mich?",
   "kinds": [
    "example-sentence",
    "feedback"
@@ -4850,6 +4990,26 @@
   "spelled": false
  },
  {
+  "text": "Siehst du ihn?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Siehst du uns?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Silbe",
   "kinds": [
    "dictation-word",
@@ -5749,6 +5909,26 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir hören dich.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir hören euch.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,

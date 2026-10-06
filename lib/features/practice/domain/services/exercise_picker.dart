@@ -130,6 +130,15 @@ final class ExercisePicker {
         ],
         _ => const [ExercisePlan(ExerciseType.genderRule)],
       },
+      PronounItem() when facet is AccusativeFacet => switch (stage) {
+        CardStage.first => const [
+          ExercisePlan(ExerciseType.accusative, choice: true),
+        ],
+        _ => const [
+          ExercisePlan(ExerciseType.accusative),
+          ExercisePlan(ExerciseType.accusative, choice: true),
+        ],
+      },
       PronounItem() =>
         stage == CardStage.first
             ? const [
@@ -223,14 +232,14 @@ final class ExercisePicker {
       case AccusativeFacet():
         return switch (stage) {
           CardStage.first => const [
-            ExercisePlan(ExerciseType.caseArticle, choice: true),
+            ExercisePlan(ExerciseType.accusative, choice: true),
           ],
           CardStage.learning => const [
-            ExercisePlan(ExerciseType.caseArticle),
-            ExercisePlan(ExerciseType.caseArticle, choice: true),
+            ExercisePlan(ExerciseType.accusative),
+            ExercisePlan(ExerciseType.accusative, choice: true),
           ],
           CardStage.young || CardStage.mature => const [
-            ExercisePlan(ExerciseType.caseArticle),
+            ExercisePlan(ExerciseType.accusative),
             ExercisePlan(ExerciseType.spotError),
           ],
         };

@@ -47,13 +47,13 @@ void main() {
     GenContext ctx() => GenContext(curriculum: c, rng: Rng(3));
     ContentItem item(String id) => c.item(id)!;
     final exercises = <String, Exercise>{
-      'e28_choice': grammar.caseArticle(
+      'e28_choice': grammar.accusative(
         null,
         item('noun-mond'),
         ctx(),
         choice: true,
       )!,
-      'e28_typed': grammar.caseArticle(null, item('noun-jacke'), ctx())!,
+      'e28_typed': grammar.accusative(null, item('noun-jacke'), ctx())!,
       'e29_choice': grammar.perfekt(
         null,
         item('verb-kommen'),

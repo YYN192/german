@@ -45,7 +45,7 @@ final class Curriculum {
       _guides[guide.topicId] = guide;
     }
     for (final s in caseSentences) {
-      (_caseByNoun[s.nounId] ??= []).add(s);
+      (_caseByItem[s.targetId] ??= []).add(s);
     }
   }
 
@@ -71,7 +71,7 @@ final class Curriculum {
   final Map<String, List<ContentItem>> _byTopic = {};
   final Map<String, Topic> _topics = {};
   final Map<String, Guide> _guides = {};
-  final Map<String, List<CaseSentence>> _caseByNoun = {};
+  final Map<String, List<CaseSentence>> _caseByItem = {};
 
   String get contentVersion => course.contentVersion;
 
@@ -128,11 +128,13 @@ final class Curriculum {
       if (s.nounIds.contains(nounId) && !s.clozeOnly) s,
   ];
 
-  List<CaseSentence> caseSentencesForNoun(String nounId) =>
-      _caseByNoun[nounId] ?? const [];
+  /// The accusative sentences whose object is [itemId] (a noun or pronoun).
+  List<CaseSentence> caseSentencesFor(String itemId) =>
+      _caseByItem[itemId] ?? const [];
 
-  /// Nouns that have an accusative sentence, so an accusative facet.
-  Set<String> get accusativeNounIds => _caseByNoun.keys.toSet();
+  /// Nouns and pronouns that have an accusative sentence, so an accusative
+  /// facet.
+  Set<String> get accusativeItemIds => _caseByItem.keys.toSet();
 
   List<ErrorEntry> errorsForItem(String itemId) => [
     for (final e in errors)

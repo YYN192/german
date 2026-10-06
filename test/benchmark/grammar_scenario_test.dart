@@ -27,6 +27,6 @@ void main() {
       trace: (body) => body(),
       curriculum: sl<CurriculumStore>().current,
     );
-    expect(seen, containsAll([ExerciseType.caseArticle, ExerciseType.perfekt]));
+    expect(seen, containsAll([ExerciseType.accusative, ExerciseType.perfekt]));
   });
 }

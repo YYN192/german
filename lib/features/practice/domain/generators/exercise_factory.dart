@@ -93,7 +93,7 @@ final class ExerciseFactory {
         ctx,
         choice: plan.choice,
       ),
-      ExerciseType.caseArticle => grammar.caseArticle(
+      ExerciseType.accusative => grammar.accusative(
         card,
         item,
         ctx,

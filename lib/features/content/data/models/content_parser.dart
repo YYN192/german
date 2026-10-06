@@ -89,7 +89,8 @@ abstract final class ContentParser {
           id: s.str('id'),
           de: s.str('de'),
           en: s.str('en'),
-          nounId: s.str('nounId'),
+          nounId: s.strOpt('nounId'),
+          pronounId: s.strOpt('pronounId'),
           gap: s.str('gap'),
           verbId: s.strOpt('verbId'),
           person: s.enumOpt('person', Person.values),
@@ -266,6 +267,7 @@ abstract final class ContentParser {
         englishAlternatives: alts,
         pronoun: r.str('pronoun'),
         person: r.enumValue('person', Person.values),
+        accusative: r.strOpt('accusative'),
       ),
       'freeCard' => FreeCard(
         id: id,

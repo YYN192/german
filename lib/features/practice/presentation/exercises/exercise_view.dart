@@ -187,7 +187,12 @@ class ExerciseView extends StatelessWidget {
         onSubmit: s,
         revealed: r,
       ),
-      final CaseArticleExercise e => CaseArticleView(
+      final AccusativePronounExercise e => AccusativeView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
+      final AccusativeExercise e => AccusativeView(
         exercise: e,
         onSubmit: s,
         revealed: r,

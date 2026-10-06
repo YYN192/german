@@ -175,8 +175,11 @@ Evaluation? evaluateGrammar(
         strictness: strictness,
       );
 
-    case (final CaseArticleExercise e, ChoiceAnswer(:final index)):
-      return gradeCaseArticle(e, e.options[index]);
+    case (final AccusativeExercise e, ChoiceAnswer(:final index)):
+      return gradeAccusative(e, e.options[index]);
+
+    case (final AccusativePronounExercise e, ChoiceAnswer(:final index)):
+      return gradeAccusativePronoun(e, e.options[index]);
 
     case (final PerfektExercise e, ChoiceAnswer(:final index)):
       return _pick(
@@ -196,7 +199,7 @@ Evaluation? evaluateGrammar(
 
 /// E28: the object's article. The reason names the case; an article of
 /// another gender also brings the noun's article card forward.
-Evaluation gradeCaseArticle(CaseArticleExercise e, String given) {
+Evaluation gradeAccusative(AccusativeExercise e, String given) {
   final noun = e.noun;
   final kind = e.kind;
   // "den Mond" is fine too: only the article is graded.
@@ -630,4 +633,21 @@ Evaluation gradePerfekt(
     diff: const [],
     parts: parts,
   );
+}
+
+/// E28 for a pronoun. A capital only matters for sie/Sie: Sie is the
+/// formal you, sie is she or they.
+Evaluation gradeAccusativePronoun(AccusativePronounExercise e, String given) {
+  final g = given.trim().replaceAll(RegExp(r'[.?!]+$'), '');
+  final expected = e.answer;
+  final sameLetters = g.toLowerCase() == expected.toLowerCase();
+  if (g == expected || (sameLetters && expected.toLowerCase() != 'sie')) {
+    return Correct(expected: expected, reason: e.feedback.ruleText);
+  }
+  final reason = !sameLetters
+      ? pronounAccusativeRule(e.pronoun)
+      : expected == 'Sie'
+      ? 'Formal Sie keeps its capital: Sie.'
+      : 'Capital Sie is the formal you; here it is sie.';
+  return Wrong(expected: expected, reason: reason, diff: const []);
 }

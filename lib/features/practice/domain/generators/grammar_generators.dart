@@ -716,40 +716,62 @@ Exercise? translate(
   );
 }
 
-/// E28: the article of [item] as a direct object, in one of its accusative
-/// sentences ([fixed] picks the sentence, for topic extras).
-Exercise? caseArticle(
+/// E28: [item] as a direct object in one of its accusative sentences: a
+/// noun's article, or the pronoun itself ([fixed] picks the sentence, for
+/// topic extras).
+Exercise? accusative(
   StudyCard? card,
   ContentItem item,
   GenContext ctx, {
   bool choice = false,
   CaseSentence? fixed,
 }) {
-  if (item is! Noun) {
+  if (item is! Noun && item is! PronounItem) {
     return null;
   }
-  final sentences = [
-    for (final s in ctx.curriculum.caseSentencesForNoun(item.id))
-      if (s.kind != null) s,
-  ];
+  final sentences = ctx.curriculum.caseSentencesFor(item.id);
   if (fixed == null && sentences.isEmpty) {
     return null;
   }
   final s = fixed ?? ctx.rng.pick<CaseSentence>(sentences);
   final base = _fb(item, ctx);
-  return CaseArticleExercise(
-    itemId: item.id,
+  FeedbackInfo feedback(String rule) => FeedbackInfo(
+    speak: s.de,
+    example: ExampleSentence(de: s.de, en: s.en),
+    ruleText: rule,
+    ruleTopicId: accusativeTopicId,
+    mnemonic: base.mnemonic,
+  );
+  if (item is PronounItem) {
+    // The object form, the subject form, and other object pronouns up to
+    // three, in alphabetical order so the position gives nothing away.
+    final others = ctx.rng.shuffled([
+      for (final p in ctx.curriculum.itemsOfType<PronounItem>())
+        if (p.accusative case final a? when a != s.gap && a != item.pronoun) a,
+    ]);
+    final options = {s.gap, item.pronoun, ...others}.take(3).toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return AccusativePronounExercise(
+      itemId: item.id,
+      card: card,
+      sentence: s,
+      pronoun: item,
+      choice: choice,
+      options: options,
+      feedback: feedback(pronounAccusativeRule(item)),
+    );
+  }
+  final noun = item as Noun;
+  if (s.kind == null) {
+    return null;
+  }
+  return AccusativeExercise(
+    itemId: noun.id,
     card: card,
     sentence: s,
-    noun: item,
+    noun: noun,
     choice: choice,
-    feedback: FeedbackInfo(
-      speak: s.de,
-      example: ExampleSentence(de: s.de, en: s.en),
-      ruleText: accusativeRule(item, s.kind!),
-      ruleTopicId: accusativeTopicId,
-      mnemonic: base.mnemonic,
-    ),
+    feedback: feedback(accusativeRule(noun, s.kind!)),
   );
 }
 

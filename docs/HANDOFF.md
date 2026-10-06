@@ -257,8 +257,9 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
    changes are needed for nouns, verbs, phrases and guides).
 2. **The accusative** (den/einen): **done 2026-10-06 (#14)**, see
-   DECISIONS → "The accusative". Left: Stufe-voice clips for its 42
-   sentences (`tool/tts/render.sh`), and the accusative pronouns. The
+   DECISIONS → "The accusative" and "Accusative pronouns" (mich, dich,
+   ihn …, done too). Left: Stufe-voice clips for the new sentences
+   (`tool/tts/pending.txt`, `tool/tts/render.sh`). The
    original plan, kept for reference:
    - *What to learn:* only masculine articles change (der → den,
      ein → einen, kein → keinen, mein → meinen); feminine, neuter and

@@ -805,21 +805,22 @@ class _RegisterViewState extends State<RegisterView> {
 }
 
 /// E28: the article of a direct object, picked or typed into the gap.
-class CaseArticleView extends ExerciseWidget {
-  const CaseArticleView({
+class AccusativeView extends ExerciseWidget {
+  const AccusativeView({
     required this.exercise,
     required super.onSubmit,
     required super.revealed,
     super.key,
   });
 
-  final CaseArticleExercise exercise;
+  /// Either E28 exercise: a noun's article or a pronoun.
+  final AccusativeGap exercise;
 
   @override
-  State<CaseArticleView> createState() => _CaseArticleViewState();
+  State<AccusativeView> createState() => _AccusativeViewState();
 }
 
-class _CaseArticleViewState extends State<CaseArticleView> {
+class _AccusativeViewState extends State<AccusativeView> {
   int? _picked;
 
   @override
@@ -856,7 +857,7 @@ class _CaseArticleViewState extends State<CaseArticleView> {
           Padding(
             padding: const EdgeInsets.only(top: StufeTokens.sm),
             child: GermanText(
-              '(${e.nominativePhrase})',
+              '(${e.hint})',
               textAlign: TextAlign.center,
               style: tt.bodyLarge?.copyWith(color: t.inkMuted),
             ),

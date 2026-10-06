@@ -38,7 +38,7 @@ final class FacetUnlocker {
   const FacetUnlocker({
     this.genderRuleTopicIds = const {},
     this.verbTopicIds = const {},
-    this.accusativeNounIds = const {},
+    this.accusativeItemIds = const {},
   });
 
   /// Topics that teach gender rules: studying one unlocks the gender facet
@@ -49,8 +49,9 @@ final class FacetUnlocker {
   /// facet of its verbs immediately (see DECISIONS.md).
   final Set<String> verbTopicIds;
 
-  /// Nouns that have an accusative sentence (they get an accusative facet).
-  final Set<String> accusativeNounIds;
+  /// Nouns and pronouns that have an accusative sentence (they get an
+  /// accusative facet).
+  final Set<String> accusativeItemIds;
 
   /// Items that enter study through an introduction card. The others
   /// (minimal pairs, gender rules) unlock on their own conditions.
@@ -72,7 +73,11 @@ final class FacetUnlocker {
       SoundRule() => const [SoundRuleFacet()],
       MinimalPair() => const [DiscriminateFacet()],
       GenderRule() => const [RuleApplyFacet()],
-      Phrase() || PronounItem() => const [ProduceFacet()],
+      PronounItem() => [
+        const ProduceFacet(),
+        if (accusativeItemIds.contains(item.id)) const AccusativeFacet(),
+      ],
+      Phrase() => const [ProduceFacet()],
       Chunk() => const [ProductionFacet()],
       SequenceSet() => const [OrderFacet()],
       FreeCard() => const [RecallFacet()],
@@ -85,7 +90,7 @@ final class FacetUnlocker {
     }
     return [
       ..._nounChain(noun),
-      if (accusativeNounIds.contains(noun.id)) const AccusativeFacet(),
+      if (accusativeItemIds.contains(noun.id)) const AccusativeFacet(),
     ];
   }
 
@@ -146,7 +151,13 @@ final class FacetUnlocker {
           eager: _eagerNounFacets(item, ctx),
         ),
         if (all.contains(const AccusativeFacet()) &&
-            _accusativeUnlocked(item, ctx))
+            _accusativeUnlocked(item, const GenderFacet(), ctx))
+          const AccusativeFacet(),
+      ],
+      PronounItem() => [
+        ..._chain(item, all.where((f) => f is! AccusativeFacet).toList(), ctx),
+        if (all.contains(const AccusativeFacet()) &&
+            _accusativeUnlocked(item, const ProduceFacet(), ctx))
           const AccusativeFacet(),
       ],
       Verb() => _verbUnlocked(item, all, ctx),
@@ -164,12 +175,13 @@ final class FacetUnlocker {
     return const {};
   }
 
-  /// After the accusative guide, once the noun's article is in Review; in
-  /// the accusative topic's own session, straight away.
-  bool _accusativeUnlocked(Noun noun, UnlockContext ctx) =>
+  /// After the accusative guide, once [known] (a noun's article, a
+  /// pronoun's production) is in Review; in the accusative topic's own
+  /// session, straight away.
+  bool _accusativeUnlocked(ContentItem item, Facet known, UnlockContext ctx) =>
       ctx.activeTopicId == accusativeTopicId ||
       (ctx.openedGuideTopicIds.contains(accusativeTopicId) &&
-          ctx.inReview(noun.id, const GenderFacet()));
+          ctx.inReview(item.id, known));
 
   List<Facet> _verbUnlocked(Verb verb, List<Facet> all, UnlockContext ctx) {
     final active = ctx.activeTopicId;

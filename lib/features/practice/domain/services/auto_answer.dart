@@ -16,7 +16,9 @@ Answer correctAnswerFor(Exercise exercise) {
       e.isChoice ? ChoiceAnswer(e.correctIndex) : TextAnswer(e.noun.plural!),
     final NumberCheckExercise e => ChoiceAnswer(e.correctIndex),
     ClozeExercise(:final answer) => TextAnswer(answer),
-    final CaseArticleExercise e =>
+    final AccusativeExercise e =>
+      e.choice ? ChoiceAnswer(e.correctIndex) : TextAnswer(e.answer),
+    final AccusativePronounExercise e =>
       e.choice ? ChoiceAnswer(e.correctIndex) : TextAnswer(e.answer),
     final PerfektExercise e =>
       e.choice
@@ -104,7 +106,11 @@ Answer wrongAnswerFor(Exercise exercise) {
           : const TextAnswer('xyz'),
     final NumberCheckExercise e => ChoiceAnswer((e.correctIndex + 1) % 3),
     ClozeExercise() => const TextAnswer('xyz'),
-    final CaseArticleExercise e =>
+    final AccusativeExercise e =>
+      e.choice
+          ? ChoiceAnswer((e.correctIndex + 1) % e.options.length)
+          : const TextAnswer('xyz'),
+    final AccusativePronounExercise e =>
       e.choice
           ? ChoiceAnswer((e.correctIndex + 1) % e.options.length)
           : const TextAnswer('xyz'),

@@ -63,14 +63,15 @@ final class SentenceEntry extends Equatable {
   List<Object?> get props => [id];
 }
 
-/// A sentence whose direct object is a lesson noun (E28): the article
-/// before the noun is the gap.
+/// A sentence whose direct object is a lesson noun or a personal pronoun
+/// (E28): the gap is the article before the noun, or the pronoun itself.
 final class CaseSentence extends Equatable {
   const CaseSentence({
     required this.id,
     required this.de,
     required this.en,
-    required this.nounId,
+    this.nounId,
+    this.pronounId,
     required this.gap,
     this.verbId,
     this.person,
@@ -80,16 +81,21 @@ final class CaseSentence extends Equatable {
   final String de;
   final String en;
 
-  /// The object noun.
-  final String nounId;
+  /// The object: a noun, or else a pronoun.
+  final String? nounId;
+  final String? pronounId;
 
-  /// The article in front of the noun, exactly as written (den, eine, …).
+  String get targetId => nounId ?? pronounId!;
+
+  /// The article in front of the noun (den, eine, …), or the object
+  /// pronoun (mich, ihn, …), exactly as written.
   final String gap;
   final String? verbId;
   final Person? person;
 
-  /// Null only for a malformed gap (the integrity test catches it).
-  ArticleKind? get kind => ArticleKind.ofForm(gap);
+  /// The article family of a noun object; null for a pronoun (and for a
+  /// malformed gap, which the integrity test catches).
+  ArticleKind? get kind => nounId == null ? null : ArticleKind.ofForm(gap);
 
   @override
   List<Object?> get props => [id];

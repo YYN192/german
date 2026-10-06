@@ -215,6 +215,7 @@ Everything below is marked `"added": true` in the JSON.
 | nouns.json | Das Öl ist sehr heiß. / Der König ist alt. | marked "(added)" in §9.2 itself |
 | verbs.json (`principalPartsAdded`) | principal parts of lernen, tanzen, reisen, bilden, zeichnen, sammeln, klingeln, lächeln, schlafen, waschen, gefallen, braten, laufen, sprechen, sehen, sein, wissen | the Perfekt (#15); the handouts gave parts for 24 verbs only |
 | perfekt.json (the whole file) | 10 error entries (*Ich habe nach Berlin gefahren.* → *bin*), the guide's examples | the Perfekt (#15) |
+| accusative.json (pronoun objects) | 18 sentences (*Kennst du mich?* … *Ich höre Sie.*), the object-pronoun table | the accusative pronouns; same lesson verbs and nouns |
 | accusative.json (the whole file) | 35 sentences (*Ich sehe den Mond.* … *Wir sehen ein Boot.*), 10 error entries, the guide's examples | the accusative (#14) has no handout yet; built only from lesson nouns and verbs, verb forms checked against verbs.json by the test |
 
 English-only additions: three E19a situations taken from the E19
@@ -754,3 +755,26 @@ police officers").
   close". Course, Today, Sound lab and My card now return early when
   closed, as Library, Word page and Progress already did; the regression
   test closes Course and Today mid-load.
+
+## Accusative pronouns (2026-10-06)
+
+- **The nine pronoun items get an accusative card too** (ich → mich,
+  er → ihn; sie, es and Sie stay), two sentences each, and join the
+  `case_accusative` topic. The guide gains an object-pronoun table. The
+  card unlocks like the nouns', keyed on the pronoun's production card
+  instead of an article.
+- **Still E28**, renamed from "Accusative article" to "Accusative (den,
+  einen, mich)"; the stored code is unchanged. A pronoun is its own
+  exercise class (`AccusativePronounExercise`) sharing the view through
+  `AccusativeGap`, so the noun path did not change.
+- **Choice options:** the object form, the subject form and other object
+  pronouns, three in alphabetical order, so the position gives nothing
+  away.
+- **Capitals count only for sie/Sie.** *Mich* for *mich* is fine, but *Sie*
+  for "she" is wrong ("Capital Sie is the formal you; here it is sie."),
+  and *sie* for the formal you is wrong too. The sweep test caught that a
+  case-blind check had accepted *Sie* for *sie*.
+- **The topic session** now adds two masculine nouns, one trap and one
+  pronoun.
+- **Kept out:** dative pronouns (*mir, dir*), *einen* as a pronoun, and
+  error-bank entries for pronouns.

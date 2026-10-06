@@ -29,3 +29,12 @@ Set<Gender?> gendersOfForm(String form, ArticleKind kind) {
       if (kind.nominative(g) == f || kind.accusative(g) == f) g,
   };
 }
+
+/// Why [pronoun] takes its object form, e.g. "Object pronoun: ich → mich."
+/// or "Object pronoun: sie stays sie."
+String pronounAccusativeRule(PronounItem pronoun) {
+  final acc = pronoun.accusative ?? pronoun.pronoun;
+  return acc == pronoun.pronoun
+      ? 'Object pronoun: ${pronoun.pronoun} stays $acc.'
+      : 'Object pronoun: ${pronoun.pronoun} → $acc.';
+}

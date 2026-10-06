@@ -170,7 +170,7 @@ Future<void> configureDependencies({
       return FacetUnlocker(
         genderRuleTopicIds: genderRuleTopics(c),
         verbTopicIds: verbTopics(c),
-        accusativeNounIds: c.accusativeNounIds,
+        accusativeItemIds: c.accusativeItemIds,
       );
     })
     ..registerFactory(() => GetDueCards(sl(), sl()))

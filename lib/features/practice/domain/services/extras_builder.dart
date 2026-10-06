@@ -59,8 +59,8 @@ final class ExtrasBuilder {
   /// - special-stem / vowel-change topics: transfer verbs → E15;
   /// - verbs_regular: E26 builders, each followed by E27 on the same
   ///   sentence;
-  /// - the accusative: E28 on three masculine objects and one trap, the
-  ///   first two as a choice;
+  /// - the accusative: E28 on two masculine objects, one trap and one
+  ///   pronoun, the first two as a choice;
   /// - the Perfekt: E29 on three haben verbs and one sein verb, the first
   ///   two as a choice.
   List<SessionEntry> topicSpecific(
@@ -140,18 +140,25 @@ final class ExtrasBuilder {
 
   List<SessionEntry> _accusativeTasters(Curriculum curriculum, GenContext ctx) {
     final sentences = ctx.rng.shuffled(curriculum.caseSentences);
-    bool masculine(CaseSentence s) =>
-        curriculum.itemOf<Noun>(s.nounId)?.gender == Gender.masculine;
+    Gender? gender(CaseSentence s) =>
+        curriculum.itemOf<Noun>(s.targetId)?.gender;
+    bool isNoun(CaseSentence s) => s.nounId != null;
+    // Two masculine objects, one trap that does not change, one pronoun.
     final picked = [
-      ...sentences.where(masculine).take(accusativeCount - 1),
-      ...sentences.where((s) => !masculine(s)).take(1),
+      ...sentences
+          .where((s) => isNoun(s) && gender(s) == Gender.masculine)
+          .take(accusativeCount - 2),
+      ...sentences
+          .where((s) => isNoun(s) && gender(s) != Gender.masculine)
+          .take(1),
+      ...sentences.where((s) => !isNoun(s)).take(1),
     ];
     final out = <SessionEntry>[];
     for (final (i, s) in ctx.rng.shuffled(picked).indexed) {
-      final noun = curriculum.itemOf<Noun>(s.nounId);
-      final e = noun == null
+      final item = curriculum.item(s.targetId);
+      final e = item == null
           ? null
-          : grammar.caseArticle(null, noun, ctx, choice: i < 2, fixed: s);
+          : grammar.accusative(null, item, ctx, choice: i < 2, fixed: s);
       if (e != null) {
         out.add(PracticeEntry(e));
       }

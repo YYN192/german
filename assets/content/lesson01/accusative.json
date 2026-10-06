@@ -314,6 +314,168 @@
       "gap": "ein",
       "verbId": "verb-sehen",
       "person": "wir"
+    },
+    {
+      "id": "acc-p01",
+      "de": "Kennst du mich?",
+      "en": "Do you know me?",
+      "pronounId": "pron-ich",
+      "gap": "mich",
+      "verbId": "verb-kennen",
+      "person": "du"
+    },
+    {
+      "id": "acc-p02",
+      "de": "Er sieht mich.",
+      "en": "He sees me.",
+      "pronounId": "pron-ich",
+      "gap": "mich",
+      "verbId": "verb-sehen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-p03",
+      "de": "Ich sehe dich.",
+      "en": "I see you.",
+      "pronounId": "pron-du",
+      "gap": "dich",
+      "verbId": "verb-sehen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p04",
+      "de": "Wir hören dich.",
+      "en": "We hear you.",
+      "pronounId": "pron-du",
+      "gap": "dich",
+      "verbId": "verb-hoeren",
+      "person": "wir"
+    },
+    {
+      "id": "acc-p05",
+      "de": "Der Lehrer? Ich kenne ihn.",
+      "en": "The teacher? I know him.",
+      "pronounId": "pron-er",
+      "gap": "ihn",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p06",
+      "de": "Siehst du ihn?",
+      "en": "Do you see him?",
+      "pronounId": "pron-er",
+      "gap": "ihn",
+      "verbId": "verb-sehen",
+      "person": "du"
+    },
+    {
+      "id": "acc-p07",
+      "de": "Die Lehrerin? Ich kenne sie.",
+      "en": "The (female) teacher? I know her.",
+      "pronounId": "pron-sie-she",
+      "gap": "sie",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p08",
+      "de": "Die Katze? Wir sehen sie.",
+      "en": "The cat? We see it.",
+      "pronounId": "pron-sie-she",
+      "gap": "sie",
+      "verbId": "verb-sehen",
+      "person": "wir"
+    },
+    {
+      "id": "acc-p09",
+      "de": "Das Buch? Ich lese es.",
+      "en": "The book? I'm reading it.",
+      "pronounId": "pron-es",
+      "gap": "es",
+      "verbId": "verb-lesen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p10",
+      "de": "Das Auto? Er wäscht es.",
+      "en": "The car? He is washing it.",
+      "pronounId": "pron-es",
+      "gap": "es",
+      "verbId": "verb-waschen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-p11",
+      "de": "Siehst du uns?",
+      "en": "Do you see us?",
+      "pronounId": "pron-wir",
+      "gap": "uns",
+      "verbId": "verb-sehen",
+      "person": "du"
+    },
+    {
+      "id": "acc-p12",
+      "de": "Der Lehrer kennt uns.",
+      "en": "The teacher knows us.",
+      "pronounId": "pron-wir",
+      "gap": "uns",
+      "verbId": "verb-kennen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-p13",
+      "de": "Ich sehe euch.",
+      "en": "I see you (all).",
+      "pronounId": "pron-ihr",
+      "gap": "euch",
+      "verbId": "verb-sehen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p14",
+      "de": "Wir hören euch.",
+      "en": "We hear you (all).",
+      "pronounId": "pron-ihr",
+      "gap": "euch",
+      "verbId": "verb-hoeren",
+      "person": "wir"
+    },
+    {
+      "id": "acc-p15",
+      "de": "Die Leute? Ich kenne sie.",
+      "en": "The people? I know them.",
+      "pronounId": "pron-sie-they",
+      "gap": "sie",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p16",
+      "de": "Die Kinder? Er sieht sie.",
+      "en": "The children? He sees them.",
+      "pronounId": "pron-sie-they",
+      "gap": "sie",
+      "verbId": "verb-sehen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-p17",
+      "de": "Kenne ich Sie?",
+      "en": "Do I know you? (formal)",
+      "pronounId": "pron-sie-formal",
+      "gap": "Sie",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-p18",
+      "de": "Ich höre Sie.",
+      "en": "I can hear you. (formal)",
+      "pronounId": "pron-sie-formal",
+      "gap": "Sie",
+      "verbId": "verb-hoeren",
+      "person": "ich"
     }
   ],
   "errors": [
@@ -508,6 +670,53 @@
               "en": "That is the teacher."
             }
           ]
+        },
+        {
+          "type": "table",
+          "title": "Object pronouns",
+          "columns": [
+            "Subject",
+            "Object"
+          ],
+          "rows": [
+            [
+              "ich",
+              "mich"
+            ],
+            [
+              "du",
+              "dich"
+            ],
+            [
+              "er",
+              "ihn"
+            ],
+            [
+              "sie (she)",
+              "sie"
+            ],
+            [
+              "es",
+              "es"
+            ],
+            [
+              "wir",
+              "uns"
+            ],
+            [
+              "ihr",
+              "euch"
+            ],
+            [
+              "sie (they)",
+              "sie"
+            ],
+            [
+              "Sie",
+              "Sie"
+            ]
+          ],
+          "note": "Like der → den, er gains an -n: er → ihn. sie, es and Sie do not change."
         },
         {
           "type": "practise",

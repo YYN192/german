@@ -444,10 +444,14 @@ final class PronounItem extends ContentItem {
     super.englishAlternatives,
     required this.pronoun,
     required this.person,
+    this.accusative,
   });
 
   final String pronoun;
   final Person person;
+
+  /// The object form (ich → mich, er → ihn, sie → sie).
+  final String? accusative;
 
   @override
   String get display => pronoun;

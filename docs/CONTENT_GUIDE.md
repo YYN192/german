@@ -245,6 +245,12 @@ entry's `person` and its Partizip II.
   they are the traps that stop "always add -n".
 - Leave out weak nouns (*der Junge → den Jungen*, *der Student*,
   *der Name*): the test rejects them.
+- A pronoun object uses `"pronounId"` instead of `"nounId"`, and `gap` is
+  the object pronoun, which must appear once in the sentence:
+  `{ "id": "acc-p01", "de": "Kennst du mich?", "en": "Do you know me?",
+  "pronounId": "pron-ich", "gap": "mich", … }`. The pronoun item carries its
+  object form, `"accusative": "mich"`, and the topic id `case_accusative`;
+  the test wants two sentences per pronoun.
 
 ### 3.3 Other banks
 

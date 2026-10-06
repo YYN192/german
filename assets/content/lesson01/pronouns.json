@@ -4,30 +4,35 @@
       "kind": "pronoun",
       "id": "pron-ich",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "ich",
       "person": "ich",
-      "english": "I"
+      "english": "I",
+      "accusative": "mich"
     },
     {
       "kind": "pronoun",
       "id": "pron-du",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "du",
       "person": "du",
       "english": "you (one person, informal)",
       "englishAlternatives": [
         "you"
-      ]
+      ],
+      "accusative": "dich"
     },
     {
       "kind": "pronoun",
       "id": "pron-er",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "er",
       "person": "erSieEs",
@@ -35,13 +40,15 @@
       "englishAlternatives": [
         "he",
         "it"
-      ]
+      ],
+      "accusative": "ihn"
     },
     {
       "kind": "pronoun",
       "id": "pron-sie-she",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "sie",
       "person": "erSieEs",
@@ -49,36 +56,42 @@
       "englishAlternatives": [
         "she",
         "it"
-      ]
+      ],
+      "accusative": "sie"
     },
     {
       "kind": "pronoun",
       "id": "pron-es",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "es",
       "person": "erSieEs",
       "english": "it (for das-words)",
       "englishAlternatives": [
         "it"
-      ]
+      ],
+      "accusative": "es"
     },
     {
       "kind": "pronoun",
       "id": "pron-wir",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "wir",
       "person": "wir",
-      "english": "we"
+      "english": "we",
+      "accusative": "uns"
     },
     {
       "kind": "pronoun",
       "id": "pron-ihr",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "ihr",
       "person": "ihr",
@@ -86,30 +99,35 @@
       "englishAlternatives": [
         "you all",
         "you"
-      ]
+      ],
+      "accusative": "euch"
     },
     {
       "kind": "pronoun",
       "id": "pron-sie-they",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "sie",
       "person": "sieSie",
-      "english": "they"
+      "english": "they",
+      "accusative": "sie"
     },
     {
       "kind": "pronoun",
       "id": "pron-sie-formal",
       "topicIds": [
-        "pronouns"
+        "pronouns",
+        "case_accusative"
       ],
       "pronoun": "Sie",
       "person": "sieSie",
       "english": "you (formal; one or several people)",
       "englishAlternatives": [
         "you"
-      ]
+      ],
+      "accusative": "Sie"
     }
   ],
   "pronounSwaps": [

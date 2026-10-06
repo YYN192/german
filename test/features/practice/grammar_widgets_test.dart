@@ -182,12 +182,19 @@ void main() {
       const ProductionFacet(),
     ),
     'E28 choice': () => gen(
-      (cd, item, x) => grammar.caseArticle(cd, item, x, choice: true),
+      (cd, item, x) => grammar.accusative(cd, item, x, choice: true),
       'noun-mond',
       const AccusativeFacet(),
     ),
     'E28 typed': () =>
-        gen(grammar.caseArticle, 'noun-jacke', const AccusativeFacet()),
+        gen(grammar.accusative, 'noun-jacke', const AccusativeFacet()),
+    'E28 pronoun choice': () => gen(
+      (cd, item, x) => grammar.accusative(cd, item, x, choice: true),
+      'pron-ich',
+      const AccusativeFacet(),
+    ),
+    'E28 pronoun typed': () =>
+        gen(grammar.accusative, 'pron-sie-formal', const AccusativeFacet()),
     'E29 choice': () => gen(
       (cd, item, x) => grammar.perfekt(cd, item, x, choice: true),
       'verb-kommen',

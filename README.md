@@ -123,7 +123,7 @@ review.
 | E10 | Sound-rule quiz | E25 | Country chunks |
 | E10b | Long or short? | E26 | Sentence builder |
 | E11 | Minimal pairs | E27 | Translate the sentence |
-| E12 | Say it (speech, practice only) | E28 | Accusative article (den, einen, keinen) |
+| E12 | Say it (speech, practice only) | E28 | Accusative (den, einen, mich) |
 | E13 | Conjugation grid | E29 | Perfekt (haben/sein + Partizip II) |
 
 The catalogue lives in
@@ -144,7 +144,7 @@ the brief's §5 describes each type.
   Vowel-changing verbs · sein, haben, wissen
 - The accusative: den, einen (35 sentences with lesson nouns, written for
   Stufe; a third of them are feminine, neuter or plural objects that do
-  not change)
+  not change) and the object pronouns mich, dich, ihn … (18 sentences)
 - Perfekt: haben or sein + Partizip II, for the 41 verbs with principal
   parts
 

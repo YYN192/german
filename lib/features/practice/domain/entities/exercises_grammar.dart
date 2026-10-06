@@ -681,10 +681,31 @@ final class TranslateSentenceExercise extends Exercise {
   List<Object?> get props => [...super.props, sentence.id];
 }
 
+/// What the E28 view needs from either accusative exercise: a sentence
+/// with one gap, a hint (the subject form) and the choice options.
+mixin AccusativeGap {
+  CaseSentence get sentence;
+
+  /// Pick from [options] (first sight) instead of typing.
+  bool get choice;
+
+  /// The gap, exactly as written.
+  String get answer => sentence.gap;
+
+  /// The sentence before and after the gap.
+  String get before;
+  String get after => sentence.de.substring(before.length + answer.length);
+
+  /// The subject form, shown as `(der Mond)` or `(ich)`.
+  String get hint;
+  List<String> get options;
+  int get correctIndex => options.indexOf(answer);
+}
+
 /// E28: the article of a direct object (den, einen, keinen …). Masculine
 /// changes; feminine, neuter and plural are the traps.
-final class CaseArticleExercise extends Exercise {
-  const CaseArticleExercise({
+final class AccusativeExercise extends Exercise with AccusativeGap {
+  const AccusativeExercise({
     required super.itemId,
     required super.card,
     super.feedback,
@@ -693,48 +714,109 @@ final class CaseArticleExercise extends Exercise {
     required this.choice,
   });
 
+  @override
   final CaseSentence sentence;
   final Noun noun;
 
-  /// Pick from [options] (first sight) instead of typing the article.
+  @override
   final bool choice;
 
   ArticleKind get kind => sentence.kind!;
 
-  /// The gap and the text around it.
-  String get answer => sentence.gap;
+  @override
   String get before =>
       sentence.de.substring(0, sentence.de.indexOf('$answer ${noun.lemma}'));
-  String get after => sentence.de.substring(before.length + answer.length);
 
-  /// The noun as a subject, shown as the hint: `(der Mond)`, `(ein Apfel)`.
+  /// The noun as a subject: `der Mond`, `ein Apfel`.
   String get nominativePhrase =>
       '${kind.nominative(noun.gender) ?? ''} ${noun.lemma}'.trim();
 
+  @override
+  String get hint => nominativePhrase;
+
   /// Every form of the article kind, so the options never give it away.
+  @override
   List<String> get options => kind.forms;
 
+  @override
   int get correctIndex => options.indexOf(answer.toLowerCase());
 
   @override
-  ExerciseType get type => ExerciseType.caseArticle;
+  ExerciseType get type => ExerciseType.accusative;
 
   @override
   bool get typedGerman => !choice;
 
   @override
-  CaseArticleExercise withFeedback(FeedbackInfo feedback) =>
-      CaseArticleExercise(
+  AccusativeExercise withFeedback(FeedbackInfo feedback) => AccusativeExercise(
+    itemId: itemId,
+    card: card,
+    feedback: feedback,
+    sentence: sentence,
+    noun: noun,
+    choice: choice,
+  );
+
+  @override
+  List<Object?> get props => [...super.props, sentence.id, choice];
+}
+
+/// E28 for a personal pronoun as the object: ich → mich, er → ihn; sie, es
+/// and Sie stay the same.
+final class AccusativePronounExercise extends Exercise with AccusativeGap {
+  const AccusativePronounExercise({
+    required super.itemId,
+    required super.card,
+    super.feedback,
+    required this.sentence,
+    required this.pronoun,
+    required this.choice,
+    required this.options,
+  });
+
+  @override
+  final CaseSentence sentence;
+  final PronounItem pronoun;
+
+  @override
+  final bool choice;
+
+  /// The object form, the subject form and a few other object pronouns.
+  @override
+  final List<String> options;
+
+  @override
+  String get before {
+    final m = RegExp(
+      '(?<!\\p{L})${RegExp.escape(answer)}(?!\\p{L})',
+      unicode: true,
+    ).firstMatch(sentence.de);
+    return sentence.de.substring(0, m!.start);
+  }
+
+  @override
+  String get hint => pronoun.pronoun;
+
+  @override
+  ExerciseType get type => ExerciseType.accusative;
+
+  @override
+  bool get typedGerman => !choice;
+
+  @override
+  AccusativePronounExercise withFeedback(FeedbackInfo feedback) =>
+      AccusativePronounExercise(
         itemId: itemId,
         card: card,
         feedback: feedback,
         sentence: sentence,
-        noun: noun,
+        pronoun: pronoun,
         choice: choice,
+        options: options,
       );
 
   @override
-  List<Object?> get props => [...super.props, sentence.id, choice];
+  List<Object?> get props => [...super.props, sentence.id, choice, options];
 }
 
 /// E29: a verb in the Perfekt for one person: the auxiliary (haben or sein,

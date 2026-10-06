@@ -1,10 +1,18 @@
 # Strings not rendered yet: they use the phone voice until
 # tool/tts/render.sh renders them. Rewritten on every run.
+Das Auto? Er wäscht es.
+Das Buch? Ich lese es.
 Das Kind hat keine Puppe.
 Das Kind sieht einen Igel.
 Das ist der Lehrer.
+Der Lehrer kennt uns.
 Der Lehrer liest einen Text.
+Der Lehrer? Ich kenne ihn.
 Der Mann hat einen Computer.
+Die Katze? Wir sehen sie.
+Die Kinder? Er sieht sie.
+Die Lehrerin? Ich kenne sie.
+Die Leute? Ich kenne sie.
 Du hast das Buch gelesen.
 Du hast gestern geschlafen.
 Du nimmst die Jacke.
@@ -17,6 +25,7 @@ Er isst keinen Käse.
 Er ist aus Sofia gekommen.
 Er liest das Buch.
 Er liest den Text.
+Er sieht mich.
 Er wäscht den Apfel.
 Gestern habe ich Deutsch gelernt.
 Ich bin nach Berlin gefahren.
@@ -26,6 +35,7 @@ Ich habe den Satz vergessen.
 Ich habe ein Auto.
 Ich habe einen Bruder.
 Ich habe keinen Computer.
+Ich höre Sie.
 Ich kenne den Lehrer.
 Ich kenne die Leute.
 Ich nehme das Wasser.
@@ -33,12 +43,16 @@ Ich nehme den Tee.
 Ich nehme die Suppe.
 Ich nehme einen Apfel.
 Ich sehe den Mond.
+Ich sehe dich.
 Ich sehe die Katze.
+Ich sehe euch.
 Ich zeichne den Baum.
 Ihr esst eine Banane.
 Ihr seid in Wien gewesen.
 Ihr trefft den Arzt.
+Kenne ich Sie?
 Kennst du den Mann?
+Kennst du mich?
 Möchtest du einen Tee?
 Sie hat eine Schwester.
 Sie hat einen Kuchen gebacken.
@@ -47,9 +61,13 @@ Sie möchte keinen Wein.
 Sie nimmt den Rucksack.
 Sie zeichnet das Pferd.
 Siehst du den Vogel?
+Siehst du ihn?
+Siehst du uns?
 Wir backen einen Kuchen.
 Wir essen den Kuchen.
 Wir haben Deutsch gelernt.
+Wir hören dich.
+Wir hören euch.
 Wir kochen den Fisch.
 Wir kochen keinen Fisch.
 Wir sehen ein Boot.
