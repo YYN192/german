@@ -1,0 +1,478 @@
+<title>Stufe Performance Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans:wght@400;600&family=Noto+Sans+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column (~46rem); each section is a heading, a short
+   finding, its chart and a table twin. The app's own paper, ink and plum. */
+:root {
+  --paper: #faf6ee;
+  --raised: #fffdf8;
+  --ink: #1e1c19;
+  --ink-2: #5f5a52;
+  --muted: #8a8378;
+  --rule: #e2dbcd;
+  --axis: #cfc6b4;
+  --plum: #6a4e8c;
+  --before: #b6a2d2;
+  --after: #5b3f80;
+  --good: #12695e;
+  --bad: #9a2a55;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Noto Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #181715; --raised: #22201d; --ink: #ede8df; --ink-2: #b3ac9f;
+    --muted: #8f887c; --rule: #3a3631; --axis: #4a453e; --plum: #c9b3ee;
+    --before: #6b5491; --after: #cdb8f0; --good: #7fd6c6; --bad: #f2a3c0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #181715; --raised: #22201d; --ink: #ede8df; --ink-2: #b3ac9f;
+  --muted: #8f887c; --rule: #3a3631; --axis: #4a453e; --plum: #c9b3ee;
+  --before: #6b5491; --after: #cdb8f0; --good: #7fd6c6; --bad: #f2a3c0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body);
+  font-size: 16px; line-height: 1.6; margin: 0;
+}
+.page { max-width: 48rem; margin: 0 auto; padding-inline: 20px; padding-block: 40px 72px; }
+header { display: grid; gap: 10px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--plum); }
+.lede { margin: 0; max-width: 40rem; color: var(--ink-2); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+h3 { font-size: 0.95rem; font-weight: 600; margin: 0; }
+p { margin: 0; max-width: 40rem; }
+section { display: grid; gap: 16px; padding-block: 36px; border-bottom: 1px solid var(--rule); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+.small { font-size: 0.875rem; color: var(--ink-2); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px; padding-block: 28px 4px; }
+.tile { background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.tile .num { font-family: var(--display); font-size: 2rem; font-weight: 500; line-height: 1.15; }
+.tile .num small { font-size: 0.55em; color: var(--ink-2); font-family: var(--body); font-weight: 400; margin-left: 2px; }
+.tile .was { font-size: 0.82rem; color: var(--ink-2); }
+.tile .what { font-size: 0.85rem; }
+
+.figure { background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 16px 10px; display: grid; gap: 10px; min-width: 0; }
+.fig-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.82rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chart { position: relative; width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--body); }
+
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; gap: 2px; }
+.seg button { font: inherit; font-size: 0.82rem; border: 0; background: transparent; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible, .row-hit:focus-visible, summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.8rem; line-height: 1.45; padding: 8px 10px; border-radius: 6px; max-width: 16rem; z-index: 2; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); }
+.tip b { font-weight: 600; }
+
+details { font-size: 0.875rem; }
+summary { cursor: pointer; color: var(--ink-2); width: fit-content; }
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 0.78rem; letter-spacing: 0.02em; }
+td.n, th.n { text-align: right; }
+.up { color: var(--bad); }
+.down { color: var(--good); }
+
+.notes { display: grid; gap: 10px; padding-left: 1.1rem; margin: 0; max-width: 40rem; }
+.notes li::marker { color: var(--plum); }
+.dropped td:first-child { font-weight: 600; }
+footer { padding-top: 28px; display: grid; gap: 10px; color: var(--ink-2); font-size: 0.875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .dot { transition: r 120ms ease; }
+}
+</style>
+
+<div class="page">
+<header>
+  <p class="eyebrow">Stufe · optimisation pass · 30 Sep – 4 Oct 2026</p>
+  <h1>Every screen opens in under <em>100 ms</em> on the phone</h1>
+  <p class="lede">What the optimisation pass changed, measured before and after it on a Xiaomi 25113PN0EG (Android 17, 120 Hz) and a Pixel 9 emulator. The dataset is a year of daily use: 1,674 cards and 35,924 review logs.</p>
+  <div class="tiles">
+    <div class="tile"><span class="what">Slowest screen, tap → content</span><span class="num">99<small>ms</small></span><span class="was">Progress, was 199 ms · budget 300 ms</span></div>
+    <div class="tile"><span class="what">Frames within 8.3 ms</span><span class="num">98.4<small>%</small></span><span class="was">1,254 of 1,274 · none over 16.7 ms</span></div>
+    <div class="tile"><span class="what">Cold start on the phone</span><span class="num">0.35<small>s</small></span><span class="was">budget 1.5 s · one launch</span></div>
+    <div class="tile"><span class="what">Release APK</span><span class="num">22.5<small>MB</small></span><span class="was">was 24.7 MB · 27.6 MB with the optional voices</span></div>
+  </div>
+</header>
+
+<section id="screens">
+  <h2>Tap → content, per screen</h2>
+  <p>From the moment of the tap to the end of the first frame that shows the screen's content, with no loading spinner. Each screen is opened once per launch, so these are first opens in a fresh process; the last three rows are the reloads after a session. Medians of 5 launches.</p>
+  <div class="figure">
+    <div class="fig-head">
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw" style="background:var(--before)"></i>Before · 7adb8dd</span>
+        <span><i class="sw" style="background:var(--after)"></i>After · b98ad34</span>
+      </div>
+      <div class="seg" role="group" aria-label="Device">
+        <button type="button" id="dev-phone" aria-pressed="true">Xiaomi, 120 Hz</button>
+        <button type="button" id="dev-emu" aria-pressed="false">Emulator, 60 Hz</button>
+      </div>
+    </div>
+    <div class="chart" id="chart-screens"></div>
+    <details><summary>Table: every screen, medians and ranges</summary><div class="table-wrap" id="table-screens"></div></details>
+  </div>
+  <ul class="notes">
+    <li><b>Progress halved</b> (199 → 99 ms on the phone). Its statistics are now SQL aggregates instead of 9,000 rows mapped in Dart.</li>
+    <li><b>Learn got slower</b> (38 → 57 ms), but its code is identical in both commits and the ranges overlap (35–47 vs 26–68 ms). The likely cause is startup work that now runs after Today's earlier first frame and overlaps the tap. It is well within budget, so no code changed.</li>
+    <li><b>On the emulator,</b> "Today after a session" doubled (13 → 26 ms). That is the price of reloading only the visible tab: before, every tab reloaded while the summary was up. The phone doesn't show it (10 → 9 ms).</li>
+    <li><b>Frames over budget</b> per screen: 0–1 on the phone for both commits. The emulator's 0–24 are all raster time on its host GPU (build never above 6.6 ms), and they come and go between runs of the same build.</li>
+  </ul>
+</section>
+
+<section id="data">
+  <h2>Data paths at a year of use</h2>
+  <p>How long each screen's load blocks the UI isolate, on a Mac in <span class="mono">flutter test</span> with SQL on a background isolate, like the app. A stall over 16 ms drops a frame at 60 Hz.</p>
+  <div class="figure">
+    <div class="fig-head"><h3>Longest UI stall</h3>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw" style="background:var(--before)"></i>Before</span>
+        <span><i class="sw" style="background:var(--after)"></i>After</span>
+      </div>
+    </div>
+    <div class="chart" id="chart-stall"></div>
+    <h3>Wall time of the load</h3>
+    <div class="chart" id="chart-wall"></div>
+    <details><summary>Table: data paths</summary><div class="table-wrap" id="table-data"></div></details>
+  </div>
+  <ul class="notes">
+    <li><b>After a session, 4 tabs reloaded at once;</b> now only the visible one does, and hidden tabs reload when they are next shown. The burst went from an 18.8 ms stall to one tab's 6.2 ms.</li>
+    <li><b>The startup orphan scan</b> reads distinct item ids instead of every card row: 30.2 → 4.4 ms (cloud host).</li>
+    <li><b>No read grows with time any more.</b> Every statistic is an aggregate, and the card list is bounded by the course (1,674 cards for Unit 1), not by how long you have used the app.</li>
+  </ul>
+</section>
+
+<section id="frames">
+  <h2>Frames on the phone</h2>
+  <p>The frame benchmark plays a 20-answer session, the summary, every tab and three Library flings with a year of data: 1,274 frames, medians of 3 runs. At 120 Hz a frame has 8.3 ms.</p>
+  <div class="figure">
+    <div class="fig-head"><h3>Frame time percentiles, Xiaomi, b98ad34</h3></div>
+    <div class="chart" id="chart-frames"></div>
+    <details><summary>Table: frame percentiles</summary><div class="table-wrap" id="table-frames"></div></details>
+  </div>
+  <p class="small">20 frames went over 8.3 ms, clustered once mid-session. The worst one was 6.7 ms of layout, 6.0 build, 2.2 for the first glyph atlas and 3.2 of semantics, which only the test harness turns on. No phone run exists from before the pass: the emulator's raster numbers (16.8 ms at the 90th percentile) turned out to be its GPU.</p>
+</section>
+
+<section id="startup">
+  <h2>Cold start</h2>
+  <p>Time to the first frame (<span class="mono">am start -W</span>), release builds, empty database. The startup changes (parallel reads, a cheaper orphan scan) matter with data, not on an empty database, so the emulator shows no change. The phone starts in about a third of a second.</p>
+  <div class="figure">
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:var(--before)"></i>Before · 7adb8dd</span>
+      <span><i class="sw" style="background:var(--after)"></i>After</span>
+    </div>
+    <div class="chart" id="chart-startup"></div>
+    <details><summary>Table: cold start</summary><div class="table-wrap" id="table-startup"></div></details>
+  </div>
+</section>
+
+<section id="size">
+  <h2>APK size</h2>
+  <p>Release APK for arm64. Obfuscation and subsetting Noto Sans (2,533 → 731 KB) cut 2.2 MB. The optional Stufe voices then added 5.05 MB of Ogg Opus clips. Stripping debug info changed nothing, because Gradle already stripped it.</p>
+  <div class="figure">
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:var(--after);border-radius:2px"></i>APK size</span>
+      <span><i class="sw" style="background:var(--before);border-radius:2px"></i>Change</span>
+    </div>
+    <div class="chart" id="chart-size"></div>
+    <details><summary>Table: APK size steps</summary><div class="table-wrap" id="table-size"></div></details>
+  </div>
+</section>
+
+<section id="dropped">
+  <h2>Tried and dropped</h2>
+  <p>Every change was measured. These didn't beat the noise or weren't worth their cost, so they were reverted or never made.</p>
+  <div class="table-wrap">
+    <table class="dropped">
+      <thead><tr><th>Idea</th><th>Result</th><th>Why not</th></tr></thead>
+      <tbody>
+        <tr><td>Parse content in <span class="mono">Isolate.run</span></td><td>stall 4.4 → 4.6 ms, no TTID change</td><td>Startup awaits the parse before the first frame, so a background isolate can't make it earlier.</td></tr>
+        <tr><td>Slimmer rows, parallel reads</td><td>Progress stall 17.7 → 21 ms, four tabs 18.8 → 42 ms</td><td>Drift's per-row cost dominates, and parallel reads map all rows back to back.</td></tr>
+        <tr><td>Index on <span class="mono">review_logs.item_id</span></td><td>3.1–15 ms wall, 2.2 ms stall, off the UI isolate</td><td>No production caller; tests only.</td></tr>
+        <tr><td>Debounce Library search</td><td>3.4–4.4 ms per keystroke at 692 entries</td><td>It would add lag and code to save a few milliseconds.</td></tr>
+        <tr><td>Smaller timezone database</td><td>about 190 KB less</td><td>Its transitions end around 2030; the reminder would then drift an hour at DST.</td></tr>
+        <tr><td>Replace the two <span class="mono">Opacity</span> widgets</td><td>raster 99th percentile 3.1 ms</td><td>Static, not animated, not in a list.</td></tr>
+        <tr><td>Backup export off the UI isolate</td><td>81 ms stall once at 1 year (11.4 MB)</td><td>A rare, explicit action. The snapshot and the encode would both have to move.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Every number comes from <span class="mono">docs/PERF_LOG.md</span> in the Stufe repository, with its date, commit, device and mode. The per-screen runs are in <span class="mono">docs/perf_data/</span>. Re-run with <span class="mono">tool/perf_screens.py</span>, <span class="mono">tool/perf_frames.py</span> and <span class="mono">tool/perf_startup.py</span>.</p>
+  <p>Profile builds measure frames and screens; release builds measure startup and size. Neither includes the touch screen's own input latency. Mac and cloud-host numbers compare only with rows from the same machine.</p>
+</footer>
+</div>
+
+<script>
+const SCREENS = {"phone":[{"step":"Today (first frame)","b":72.4,"bmin":62.4,"bmax":73.8,"a":44.3,"amin":32.9,"amax":47.5,"bo":1,"ao":1},{"step":"Learn","b":38.1,"bmin":35.1,"bmax":47.5,"a":56.7,"amin":26.4,"amax":67.7,"bo":0,"ao":0},{"step":"Topic","b":62.3,"bmin":59.8,"bmax":64.9,"a":59.1,"amin":53.3,"amax":68.4,"bo":0,"ao":0},{"step":"Topic → back","b":12.7,"bmin":9.6,"bmax":14.6,"a":11.5,"amin":10.8,"amax":16.0,"bo":0,"ao":0},{"step":"Library","b":71.5,"bmin":67.3,"bmax":76.2,"a":60.7,"amin":56.8,"amax":74.6,"bo":1,"ao":0},{"step":"Word page","b":40.9,"bmin":31.1,"bmax":50.5,"a":28.2,"amin":26.9,"amax":39.9,"bo":1,"ao":1},{"step":"Word page → back","b":12.6,"bmin":11.3,"bmax":13.8,"a":10.6,"amin":10.2,"amax":13.4,"bo":0,"ao":0},{"step":"Progress","b":198.8,"bmin":175.3,"bmax":218.8,"a":99.3,"amin":92.4,"amax":106.9,"bo":0,"ao":1},{"step":"Today","b":14.4,"bmin":13.8,"bmax":16.2,"a":11.3,"amin":10.6,"amax":13.3,"bo":0,"ao":0},{"step":"Settings","b":30.2,"bmin":25.7,"bmax":41.4,"a":22.6,"amin":20.9,"amax":28.4,"bo":1,"ao":1},{"step":"Settings → back","b":9.8,"bmin":5.1,"bmax":11.4,"a":8.2,"amin":6.2,"amax":9.0,"bo":0,"ao":0},{"step":"Session start","b":82.1,"bmin":75.0,"bmax":100.5,"a":81.0,"amin":61.3,"amax":89.6,"bo":0,"ao":0},{"step":"Session summary","b":27.9,"bmin":13.6,"bmax":32.6,"a":22.1,"amin":20.2,"amax":23.9,"bo":0,"ao":0},{"step":"Today after a session","b":10.4,"bmin":9.4,"bmax":16.6,"a":9.0,"amin":7.8,"amax":17.7,"bo":0,"ao":0},{"step":"Progress after a session","b":14.7,"bmin":12.9,"bmax":16.1,"a":13.1,"amin":10.5,"amax":13.3,"bo":0,"ao":0},{"step":"Library after a session","b":13.2,"bmin":11.5,"bmax":16.0,"a":11.7,"amin":9.8,"amax":12.9,"bo":0,"ao":0}],"emulator":[{"step":"Today (first frame)","b":82.3,"bmin":62.0,"bmax":211.2,"a":103.1,"amin":63.3,"amax":116.8,"bo":8,"ao":9},{"step":"Learn","b":73.4,"bmin":62.7,"bmax":84.6,"a":64.5,"amin":45.7,"amax":94.9,"bo":21,"ao":17},{"step":"Topic","b":66.6,"bmin":36.6,"bmax":69.6,"a":61.0,"amin":58.1,"amax":80.0,"bo":8,"ao":7},{"step":"Topic → back","b":26.8,"bmin":25.1,"bmax":33.6,"a":27.6,"amin":14.7,"amax":32.8,"bo":8,"ao":5},{"step":"Library","b":38.7,"bmin":37.6,"bmax":51.8,"a":50.7,"amin":41.5,"amax":64.0,"bo":17,"ao":18},{"step":"Word page","b":46.0,"bmin":36.8,"bmax":53.5,"a":40.6,"amin":32.3,"amax":54.7,"bo":8,"ao":8},{"step":"Word page → back","b":27.7,"bmin":20.2,"bmax":35.6,"a":23.9,"amin":13.4,"amax":37.4,"bo":7,"ao":8},{"step":"Progress","b":109.5,"bmin":89.1,"bmax":152.9,"a":65.8,"amin":61.4,"amax":71.9,"bo":22,"ao":22},{"step":"Today","b":24.6,"bmin":22.9,"bmax":28.8,"a":30.0,"amin":22.8,"amax":32.1,"bo":24,"ao":22},{"step":"Settings","b":34.7,"bmin":24.2,"bmax":37.4,"a":32.3,"amin":23.6,"amax":35.2,"bo":6,"ao":6},{"step":"Settings → back","b":30.0,"bmin":21.2,"bmax":30.6,"a":29.0,"amin":19.5,"amax":32.3,"bo":9,"ao":8},{"step":"Session start","b":77.2,"bmin":64.3,"bmax":82.1,"a":78.6,"amin":72.5,"amax":82.2,"bo":15,"ao":9},{"step":"Session summary","b":35.5,"bmin":33.1,"bmax":54.5,"a":34.9,"amin":33.3,"amax":41.6,"bo":0,"ao":11},{"step":"Today after a session","b":12.6,"bmin":9.2,"bmax":24.3,"a":26.0,"amin":19.8,"amax":35.0,"bo":0,"ao":7},{"step":"Progress after a session","b":20.6,"bmin":11.9,"bmax":20.8,"a":22.3,"amin":12.1,"amax":31.9,"bo":0,"ao":21},{"step":"Library after a session","b":14.3,"bmin":10.6,"bmax":19.5,"a":21.8,"amin":11.7,"amax":28.1,"bo":0,"ao":0}]};
+
+const STALL = [
+  {step: "Progress load", b: 17.7, a: 6.5, note: "SQL aggregates"},
+  {step: "Reload after a session", b: 18.8, a: 6.2, note: "4 tabs → only the visible one"},
+  {step: "Today load", b: 7.9, a: 6.2, note: "SQL aggregates"},
+];
+const WALL = [
+  {step: "Reload after a session", b: 82.8, a: 44, note: "all four tabs, before W3; now one tab reloads"},
+  {step: "Progress load", b: 51.3, a: 21, note: "SQL aggregates, parallel reads"},
+  {step: "Today load", b: 23.4, a: 13, note: "SQL aggregates"},
+];
+const FRAMES = [
+  {row: "Build (UI thread)", p90: 5.0, p99: 9.1, worst: 16.3},
+  {row: "Raster", p90: 1.5, p99: 3.1, worst: 16.4},
+];
+const STARTUP = [
+  {label: "Emulator, round 1", b: 1293, a: 1311},
+  {label: "Emulator, round 2", b: 1258, a: 1302},
+  {label: "Xiaomi (one launch)", b: null, a: 352},
+];
+const SIZE = [
+  {label: "Before the pass", kind: "total", v: 24.67, commit: "872bec7"},
+  {label: "Obfuscation", kind: "delta", v: -1.37, commit: "dce7b72", note: "libapp.so 8.7 → 7.3 MB"},
+  {label: "Font subsetting", kind: "delta", v: -0.83, commit: "c21b112", note: "Noto Sans 2,533 → 731 KB"},
+  {label: "End of the pass", kind: "total", v: 22.47, commit: "c21b112"},
+  {label: "Other changes", kind: "delta", v: 0.07, commit: "8abd2f6", note: "between the pass and the audio"},
+  {label: "Stufe voices", kind: "delta", v: 5.05, commit: "419797d", note: "1,712 Ogg Opus clips, optional"},
+  {label: "Debug-info strip", kind: "delta", v: 0, commit: "b98ad34", note: "byte-identical"},
+  {label: "Now (v1.1.0)", kind: "total", v: 27.59, commit: "b98ad34"},
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, s, attrs = {}) {
+  const t = el("text", {x, y, ...attrs}, parent);
+  t.textContent = s;
+  return t;
+}
+const fmt = (v, d = 1) => v.toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (b, a) => { const p = (a - b) / b; return (p > 0 ? "+" : "−") + Math.abs(Math.round(p * 100)) + "%"; };
+function niceTicks(max, step) { const t = []; for (let v = 0; v <= max + 1e-9; v += step) t.push(+v.toFixed(3)); return t; }
+
+function tooltip(container) {
+  let tip = container.querySelector(".tip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; container.appendChild(tip); }
+  return {
+    show(html, x, y) {
+      tip.innerHTML = html; tip.hidden = false;
+      const w = container.clientWidth, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(x + 12, w - tw)) + "px";
+      tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + "px";
+    },
+    hide() { tip.hidden = true; },
+  };
+}
+
+// Dumbbell: before → after per row, one axis, optional budget rule.
+function dumbbell(container, rows, {max, step, unit, budget, budgetLabel, tipExtra}) {
+  container.querySelectorAll("svg").forEach(s => s.remove());
+  const W = Math.max(300, container.clientWidth);
+  const narrow = W < 520;
+  const labelW = narrow ? 128 : 190, valueW = 46, rowH = 28, top = 8, axisH = 24;
+  const x0 = labelW, x1 = W - valueW;
+  const H = top + rows.length * rowH + axisH;
+  const sx = v => x0 + (Math.min(v, max) / max) * (x1 - x0);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": container.dataset.label || ""}, container);
+  const ticks = niceTicks(max, step);
+  for (const t of ticks) {
+    el("line", {x1: sx(t), x2: sx(t), y1: top - 4, y2: top + rows.length * rowH, stroke: css("--rule"), "stroke-width": 1}, svg);
+    text(svg, sx(t), H - 6, t + (t === ticks[ticks.length - 1] ? " " + unit : ""), {"text-anchor": t === 0 ? "start" : "middle", "font-size": 11, fill: css("--muted")});
+  }
+  if (budget != null && budget <= max) {
+    el("line", {x1: sx(budget), x2: sx(budget), y1: top - 6, y2: top + rows.length * rowH, stroke: css("--bad"), "stroke-width": 1.5}, svg);
+    text(svg, sx(budget) - 4, top + 4, budgetLabel, {"text-anchor": "end", "font-size": 11, fill: css("--bad")});
+  }
+  const tip = tooltip(container);
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const g = el("g", {class: "row-hit", tabindex: 0, role: "listitem", "aria-label": `${r.step}: ${fmt(r.b)} to ${fmt(r.a)} ${unit}`}, svg);
+    el("rect", {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent"}, g);
+    const label = narrow && r.step.length > 18 ? r.step.replace(" after a session", " (after)") : r.step;
+    text(g, 0, cy + 4, label, {"font-size": narrow ? 12 : 13, fill: css("--ink")});
+    el("line", {x1: sx(r.b), x2: sx(r.a), y1: cy, y2: cy, stroke: css("--axis"), "stroke-width": 2, "stroke-linecap": "round"}, g);
+    el("circle", {class: "dot", cx: sx(r.b), cy, r: 5, fill: css("--before"), stroke: css("--raised"), "stroke-width": 2}, g);
+    el("circle", {class: "dot", cx: sx(r.a), cy, r: 5.5, fill: css("--after"), stroke: css("--raised"), "stroke-width": 2}, g);
+    text(g, W, cy + 4, fmt(r.a), {"text-anchor": "end", "font-size": 12, fill: css("--ink-2"), "font-variant-numeric": "tabular-nums"});
+    const html = () => `<b>${r.step}</b><br>Before ${fmt(r.b)} ${unit}${r.bmin != null ? ` (${fmt(r.bmin)}–${fmt(r.bmax)})` : ""}<br>After ${fmt(r.a)} ${unit}${r.amin != null ? ` (${fmt(r.amin)}–${fmt(r.amax)})` : ""}<br>${pct(r.b, r.a)}${tipExtra ? tipExtra(r) : ""}`;
+    const show = () => { tip.show(html(), Math.max(sx(r.a), sx(r.b)), cy); g.querySelectorAll(".dot").forEach(d => d.setAttribute("r", 7)); };
+    const hide = () => { tip.hide(); g.querySelectorAll(".dot").forEach((d, k) => d.setAttribute("r", k ? 5.5 : 5)); };
+    g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", hide);
+    g.addEventListener("focus", show); g.addEventListener("blur", hide);
+  });
+}
+
+function table(container, head, rows) {
+  container.innerHTML = `<table><thead><tr>${head.map(h => `<th class="${h.n ? "n" : ""}">${h.t}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${r.map((c, i) => `<td class="${head[i].n ? "n" : ""}${c && c.cls ? " " + c.cls : ""}">${c && c.v != null ? c.v : c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const change = (b, a) => ({v: pct(b, a), cls: a > b ? "up" : "down"});
+
+let device = "phone";
+function drawScreens() {
+  const c = document.getElementById("chart-screens");
+  c.dataset.label = `Tap to content per screen, ${device === "phone" ? "Xiaomi" : "emulator"}, before and after`;
+  dumbbell(c, SCREENS[device], {max: 300, step: 50, unit: "ms", budget: 300, budgetLabel: "budget 300 ms",
+    tipExtra: r => `<br>Frames over budget ${r.bo} → ${r.ao}`});
+  table(document.getElementById("table-screens"),
+    [{t: "Screen"}, {t: "Before, ms", n: 1}, {t: "range", n: 1}, {t: "After, ms", n: 1}, {t: "range", n: 1}, {t: "Change", n: 1}, {t: "Frames over budget", n: 1}],
+    SCREENS[device].map(r => [r.step, fmt(r.b), `${fmt(r.bmin)}–${fmt(r.bmax)}`, fmt(r.a), `${fmt(r.amin)}–${fmt(r.amax)}`, change(r.b, r.a), `${r.bo} → ${r.ao}`]));
+}
+
+function drawData() {
+  const s = document.getElementById("chart-stall");
+  s.dataset.label = "Longest UI stall per load, before and after";
+  dumbbell(s, STALL, {max: 20, step: 4, unit: "ms", budget: 16, budgetLabel: "16 ms",
+    tipExtra: r => `<br>${r.note}`});
+  const w = document.getElementById("chart-wall");
+  w.dataset.label = "Wall time per load, before and after";
+  dumbbell(w, WALL, {max: 90, step: 15, unit: "ms", tipExtra: r => `<br>${r.note}`});
+  table(document.getElementById("table-data"),
+    [{t: "Path"}, {t: "Metric"}, {t: "Before, ms", n: 1}, {t: "After, ms", n: 1}, {t: "Change", n: 1}, {t: "What changed"}],
+    [...STALL.map(r => [r.step, "UI stall", fmt(r.b), fmt(r.a), change(r.b, r.a), r.note]),
+     ...WALL.map(r => [r.step, "wall", fmt(r.b), fmt(r.a), change(r.b, r.a), r.note]),
+     ["Startup orphan scan", "wall (cloud host)", fmt(30.2), fmt(4.4), change(30.2, 4.4), "distinct item ids, not every card"]]);
+}
+
+function drawFrames() {
+  const c = document.getElementById("chart-frames");
+  c.querySelectorAll("svg").forEach(s => s.remove());
+  const W = Math.max(300, c.clientWidth), narrow = W < 520;
+  const labelW = narrow ? 110 : 150, top = 22, rowH = 46, axisH = 24, max = 20;
+  const x0 = labelW, x1 = W - 12, H = top + FRAMES.length * rowH + axisH;
+  const sx = v => x0 + (v / max) * (x1 - x0);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Frame time percentiles on the Xiaomi"}, c);
+  for (const t of niceTicks(max, 4)) {
+    el("line", {x1: sx(t), x2: sx(t), y1: top - 6, y2: top + FRAMES.length * rowH, stroke: css("--rule")}, svg);
+    text(svg, sx(t), H - 6, t + (t === max ? " ms" : ""), {"text-anchor": t ? "middle" : "start", "font-size": 11, fill: css("--muted")});
+  }
+  for (const [v, lab] of [[8.33, "8.3 ms · 120 Hz"], [16.67, "16.7 ms · 60 Hz"]]) {
+    el("line", {x1: sx(v), x2: sx(v), y1: top - 6, y2: top + FRAMES.length * rowH, stroke: css("--bad"), "stroke-width": 1.5}, svg);
+    text(svg, sx(v) - 4, top - 10, lab, {"text-anchor": "end", "font-size": 11, fill: css("--bad")});
+  }
+  const tip = tooltip(c);
+  FRAMES.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    text(svg, 0, cy + 4, r.row, {"font-size": narrow ? 12 : 13, fill: css("--ink")});
+    el("line", {x1: sx(0), x2: sx(r.worst), y1: cy, y2: cy, stroke: css("--axis"), "stroke-width": 2, "stroke-linecap": "round"}, svg);
+    for (const [k, lab, rad] of [["p90", "p90", 5], ["p99", "p99", 5], ["worst", "worst", 5.5]]) {
+      const g = el("g", {class: "row-hit", tabindex: 0, "aria-label": `${r.row} ${lab} ${r[k]} ms`}, svg);
+      el("rect", {x: sx(r[k]) - 12, y: cy - 16, width: 24, height: 32, fill: "transparent"}, g);
+      el("circle", {class: "dot", cx: sx(r[k]), cy, r: rad, fill: k === "worst" ? css("--after") : css("--before"), stroke: css("--raised"), "stroke-width": 2}, g);
+      text(svg, sx(r[k]), cy - 11, lab, {"text-anchor": "middle", "font-size": 10.5, fill: css("--ink-2")});
+      const show = () => tip.show(`<b>${r.row}</b><br>${lab}: ${fmt(r[k])} ms`, sx(r[k]), cy);
+      g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", tip.hide);
+      g.addEventListener("focus", show); g.addEventListener("blur", tip.hide);
+    }
+  });
+  table(document.getElementById("table-frames"),
+    [{t: "Thread"}, {t: "90th, ms", n: 1}, {t: "99th, ms", n: 1}, {t: "Worst, ms", n: 1}],
+    FRAMES.map(r => [r.row, fmt(r.p90), fmt(r.p99), fmt(r.worst)]));
+}
+
+// Horizontal bars, before and after per row, with a budget rule.
+function drawStartup() {
+  const c = document.getElementById("chart-startup");
+  c.querySelectorAll("svg").forEach(s => s.remove());
+  const W = Math.max(300, c.clientWidth), narrow = W < 520;
+  const labelW = narrow ? 120 : 170, barH = 10, gap = 2, rowH = 40, top = 18, axisH = 24, max = 1600;
+  const x0 = labelW, x1 = W - 52, H = top + STARTUP.length * rowH + axisH;
+  const sx = v => x0 + (v / max) * (x1 - x0);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Cold start time to first frame"}, c);
+  for (const t of niceTicks(max, 400)) {
+    el("line", {x1: sx(t), x2: sx(t), y1: top - 6, y2: top + STARTUP.length * rowH, stroke: css("--rule")}, svg);
+    text(svg, sx(t), H - 6, t + (t === max ? " ms" : ""), {"text-anchor": t ? "middle" : "start", "font-size": 11, fill: css("--muted")});
+  }
+  el("line", {x1: sx(1500), x2: sx(1500), y1: top - 8, y2: top + STARTUP.length * rowH, stroke: css("--bad"), "stroke-width": 1.5}, svg);
+  text(svg, sx(1500) - 4, top - 8, "budget 1.5 s", {"text-anchor": "end", "font-size": 11, fill: css("--bad")});
+  STARTUP.forEach((r, i) => {
+    const y = top + i * rowH + 8;
+    text(svg, 0, y + barH + 4, r.label, {"font-size": narrow ? 12 : 13, fill: css("--ink")});
+    const bars = [["b", "--before"], ["a", "--after"]].filter(([k]) => r[k] != null);
+    bars.forEach(([k, col], j) => {
+      const by = y + j * (barH + gap) + (bars.length === 1 ? (barH + gap) / 2 : 0);
+      const w = sx(r[k]) - x0;
+      el("path", {d: `M${x0},${by} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`, fill: css(col)}, svg);
+      text(svg, sx(r[k]) + 6, by + barH - 1, r[k].toLocaleString("en-GB"), {"font-size": 11.5, fill: css("--ink-2")});
+    });
+  });
+  table(document.getElementById("table-startup"),
+    [{t: "Device"}, {t: "Before, ms", n: 1}, {t: "After, ms", n: 1}],
+    STARTUP.map(r => [r.label, r.b == null ? "–" : r.b.toLocaleString("en-GB"), r.a.toLocaleString("en-GB")]));
+}
+
+// Waterfall: totals as full bars, changes as floating bars.
+function drawSize() {
+  const c = document.getElementById("chart-size");
+  c.querySelectorAll("svg").forEach(s => s.remove());
+  const W = Math.max(300, c.clientWidth), narrow = W < 520;
+  const labelW = narrow ? 118 : 160, rowH = 30, barH = 14, top = 6, axisH = 24, max = 30;
+  const x0 = labelW, x1 = W - 58, H = top + SIZE.length * rowH + axisH;
+  const sx = v => x0 + (v / max) * (x1 - x0);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "APK size, step by step"}, c);
+  for (const t of niceTicks(max, 5)) {
+    el("line", {x1: sx(t), x2: sx(t), y1: top, y2: top + SIZE.length * rowH, stroke: css("--rule")}, svg);
+    text(svg, sx(t), H - 6, t + (t === max ? " MB" : ""), {"text-anchor": t ? "middle" : "start", "font-size": 11, fill: css("--muted")});
+  }
+  const tip = tooltip(c);
+  let run = 0;
+  SIZE.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2, y = cy - barH / 2;
+    let from, to, label;
+    if (r.kind === "total") { from = 0; to = r.v; run = r.v; label = fmt(r.v, 2) + " MB"; }
+    else { from = run; to = +(run + r.v).toFixed(2); run = to; label = r.v === 0 ? "±0" : (r.v > 0 ? "+" : "−") + fmt(Math.abs(r.v), 2); }
+    const g = el("g", {class: "row-hit", tabindex: 0, "aria-label": `${r.label}: ${label}`}, svg);
+    el("rect", {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent"}, g);
+    text(g, 0, cy + 4, r.label, {"font-size": narrow ? 12 : 13, fill: css("--ink"), "font-weight": r.kind === "total" ? 600 : 400});
+    const a = sx(Math.min(from, to)), b = sx(Math.max(from, to));
+    if (r.v === 0 && r.kind !== "total") {
+      el("line", {x1: a, x2: a, y1: y, y2: y + barH, stroke: css("--before"), "stroke-width": 2}, g);
+    } else {
+      el("rect", {x: a, y, width: Math.max(2, b - a), height: barH, rx: 3, fill: css(r.kind === "total" ? "--after" : "--before")}, g);
+    }
+    text(g, b + 6, cy + 4, label, {"font-size": 11.5, fill: css("--ink-2")});
+    const show = () => tip.show(`<b>${r.label}</b><br>${label}${r.kind === "delta" ? ` → ${fmt(run, 2)} MB` : ""}<br><span class="mono">${r.commit}</span>${r.note ? "<br>" + r.note : ""}`, b, cy);
+    g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", tip.hide);
+    g.addEventListener("focus", show); g.addEventListener("blur", tip.hide);
+  });
+  let total = 0;
+  table(document.getElementById("table-size"),
+    [{t: "Step"}, {t: "Change, MB", n: 1}, {t: "APK, MB", n: 1}, {t: "Commit"}, {t: "Note"}],
+    SIZE.map(r => { if (r.kind === "total") total = r.v; else total = +(total + r.v).toFixed(2);
+      return [r.label, r.kind === "total" ? "" : (r.v > 0 ? "+" : r.v < 0 ? "−" : "±") + fmt(Math.abs(r.v), 2), fmt(total, 2), `<span class="mono">${r.commit}</span>`, r.note || ""]; }));
+}
+
+function drawAll() { drawScreens(); drawData(); drawFrames(); drawStartup(); drawSize(); }
+for (const [id, dev] of [["dev-phone", "phone"], ["dev-emu", "emulator"]]) {
+  document.getElementById(id).addEventListener("click", () => {
+    device = dev;
+    document.getElementById("dev-phone").setAttribute("aria-pressed", dev === "phone");
+    document.getElementById("dev-emu").setAttribute("aria-pressed", dev === "emulator");
+    drawScreens();
+  });
+}
+let raf;
+new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawAll); }).observe(document.querySelector(".page"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+drawAll();
+</script>

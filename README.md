@@ -366,7 +366,8 @@ Current state (the optimisation pass is complete, see
 - **Tap → content** on the Xiaomi with a year of data: every screen is
   visible within 100 ms of the tap (budget 300 ms). The slowest, Progress,
   went from 199 to 99 ms; frames over 8.3 ms: 0–1 per screen.
-- **Left**: the final report with graphs (issue #12).
+- **Report with graphs:** [Stufe Performance Report](https://claude.ai/artifact/Vt37YvytxPh43y5ZTrbHFa)
+  (source `docs/perf_report.html`).
 
 ## Pronunciation audio
 
@@ -538,16 +539,15 @@ How work is tracked and checked is in
    held-back strings (`tool/tts/fallback.txt`; issue #7).
 2. **Phone checks by hand:** microphone and offline recognition,
    TalkBack through a session (the reminder check passed).
-3. **The final performance report** with graphs (the per-screen benchmark
-   is done, see Performance).
-4. **Lesson 2** as JSON, once the next handouts are available.
-5. **The accusative** (den/einen) as a new facet; the error bank (E16)
+3. **Lesson 2** as JSON, once the next handouts are available.
+4. **The accusative** (den/einen) as a new facet; the error bank (E16)
    fits it.
-6. **Perfekt** (haben/sein + Partizip II); principal parts are already in
+5. **Perfekt** (haben/sein + Partizip II); principal parts are already in
    the verb data.
 
-Done since the first README: the performance pass at scale (above) and
-the release signing key (the phone runs the release-key build).
+Done since the first README: the performance pass at scale with its
+report (above) and the release signing key (the phone runs the
+release-key build).
 
 ## Licences
 

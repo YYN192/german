@@ -129,6 +129,7 @@ Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
    PERF_LOG → Per-screen, raw runs in `docs/perf_data/`.
 3. **The final performance report** (Yavor wants graphs and per-screen
    before → after data): from `docs/PERF_LOG.md` plus step 2.
+   **Done 2026-10-06** (#12): https://claude.ai/artifact/Vt37YvytxPh43y5ZTrbHFa, source `docs/perf_report.html`.
 4. Then features: Lesson 2 (needs his PDFs) or the accusative (HANDOFF).
 
 **Pronunciation audio:** the research is done (section below); it waits

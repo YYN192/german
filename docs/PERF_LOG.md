@@ -3,6 +3,11 @@
 Every measurement: date, commit, device, mode, metric, value, note.
 Values are medians of 5 runs unless the note says otherwise.
 
+**Report with graphs** (#12): [Stufe Performance Report](https://claude.ai/artifact/Vt37YvytxPh43y5ZTrbHFa)
+(private artifact, share it from its Share menu). Its source is
+`docs/perf_report.html`; after new measurements, update the data at the
+bottom of that file and republish it to the same URL.
+
 **Host** = the cloud container (Linux VM, `flutter test`, JIT). Host
 numbers are for before/after comparison on the same machine only; they are
 not device numbers. In host benchmarks the in-memory database runs on the

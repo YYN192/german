@@ -12,9 +12,9 @@ task in `docs/WORKPLAN.md` (its last section says where to start);
 every measurement, before and after, is in `docs/PERF_LOG.md`, and every
 decision in `docs/DECISIONS.md`. As of 2026-10-01 Phases 0–5 are done
 and Phase 6's emulator checks are done; left are the hands-on phone
-checks (TTS voice, microphone, reminder, TalkBack) and the final
-performance report. The per-screen benchmark on the phone is done
-(2026-10-04, PERF_LOG → Per-screen).
+checks (TTS voice, microphone, reminder, TalkBack). The per-screen
+benchmark (2026-10-04) and the report with graphs (2026-10-06,
+`docs/perf_report.html`, link at the top of PERF_LOG) are done.
 
 **Pronunciation audio (2026-10-02).** The research pass from
 `docs/TTS_RESEARCH_PROMPT.md` is done: `docs/TTS_RESEARCH.md` (evidence)
