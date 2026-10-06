@@ -4,7 +4,9 @@ library;
 import 'package:stufe/core/text/tokens.dart';
 import 'package:stufe/features/content/domain/entities/banks.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/content/domain/services/case_rules.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
@@ -162,14 +164,20 @@ Exercise? verbGroupSort(StudyCard? card, ContentItem item, GenContext ctx) {
 }
 
 /// E16: an error-bank sentence about this verb (and person), noun or phrase.
+/// Accusative entries belong to the accusative card only.
 Exercise? spotError(StudyCard? card, ContentItem item, GenContext ctx) {
   final person = switch (card?.facet) {
     FormFacet(:final person) => person,
     _ => null,
   };
+  final grammar = card?.facet is AccusativeFacet
+      ? ErrorGrammar.accusative
+      : null;
   final entries = [
     for (final e in ctx.curriculum.errorsForItem(item.id))
-      if (person == null || e.person == null || e.person == person) e,
+      if ((person == null || e.person == null || e.person == person) &&
+          e.grammar == grammar)
+        e,
   ];
   if (entries.isEmpty) {
     return null;
@@ -701,6 +709,43 @@ Exercise? translate(
           : explainForm(verb, s.person!),
       ruleTopicId: verb == null ? null : ctx.curriculum.primaryTopic(verb)?.id,
       mnemonic: ctx.mnemonicFor(item.id),
+    ),
+  );
+}
+
+/// E28: the article of [item] as a direct object, in one of its accusative
+/// sentences ([fixed] picks the sentence, for topic extras).
+Exercise? caseArticle(
+  StudyCard? card,
+  ContentItem item,
+  GenContext ctx, {
+  bool choice = false,
+  CaseSentence? fixed,
+}) {
+  if (item is! Noun) {
+    return null;
+  }
+  final sentences = [
+    for (final s in ctx.curriculum.caseSentencesForNoun(item.id))
+      if (s.kind != null) s,
+  ];
+  if (fixed == null && sentences.isEmpty) {
+    return null;
+  }
+  final s = fixed ?? ctx.rng.pick<CaseSentence>(sentences);
+  final base = _fb(item, ctx);
+  return CaseArticleExercise(
+    itemId: item.id,
+    card: card,
+    sentence: s,
+    noun: item,
+    choice: choice,
+    feedback: FeedbackInfo(
+      speak: s.de,
+      example: ExampleSentence(de: s.de, en: s.en),
+      ruleText: accusativeRule(item, s.kind!),
+      ruleTopicId: accusativeTopicId,
+      mnemonic: base.mnemonic,
     ),
   );
 }

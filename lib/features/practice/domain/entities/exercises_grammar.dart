@@ -680,3 +680,59 @@ final class TranslateSentenceExercise extends Exercise {
   @override
   List<Object?> get props => [...super.props, sentence.id];
 }
+
+/// E28: the article of a direct object (den, einen, keinen …). Masculine
+/// changes; feminine, neuter and plural are the traps.
+final class CaseArticleExercise extends Exercise {
+  const CaseArticleExercise({
+    required super.itemId,
+    required super.card,
+    super.feedback,
+    required this.sentence,
+    required this.noun,
+    required this.choice,
+  });
+
+  final CaseSentence sentence;
+  final Noun noun;
+
+  /// Pick from [options] (first sight) instead of typing the article.
+  final bool choice;
+
+  ArticleKind get kind => sentence.kind!;
+
+  /// The gap and the text around it.
+  String get answer => sentence.gap;
+  String get before =>
+      sentence.de.substring(0, sentence.de.indexOf('$answer ${noun.lemma}'));
+  String get after => sentence.de.substring(before.length + answer.length);
+
+  /// The noun as a subject, shown as the hint: `(der Mond)`, `(ein Apfel)`.
+  String get nominativePhrase =>
+      '${kind.nominative(noun.gender) ?? ''} ${noun.lemma}'.trim();
+
+  /// Every form of the article kind, so the options never give it away.
+  List<String> get options => kind.forms;
+
+  int get correctIndex => options.indexOf(answer.toLowerCase());
+
+  @override
+  ExerciseType get type => ExerciseType.caseArticle;
+
+  @override
+  bool get typedGerman => !choice;
+
+  @override
+  CaseArticleExercise withFeedback(FeedbackInfo feedback) =>
+      CaseArticleExercise(
+        itemId: itemId,
+        card: card,
+        feedback: feedback,
+        sentence: sentence,
+        noun: noun,
+        choice: choice,
+      );
+
+  @override
+  List<Object?> get props => [...super.props, sentence.id, choice];
+}

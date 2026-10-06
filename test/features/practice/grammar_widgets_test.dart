@@ -181,6 +181,13 @@ void main() {
           .id,
       const ProductionFacet(),
     ),
+    'E28 choice': () => gen(
+      (cd, item, x) => grammar.caseArticle(cd, item, x, choice: true),
+      'noun-mond',
+      const AccusativeFacet(),
+    ),
+    'E28 typed': () =>
+        gen(grammar.caseArticle, 'noun-jacke', const AccusativeFacet()),
     'E20 order': () =>
         gen(grammar.sequenceOrder, 'seq-seasons', const OrderFacet()),
     'E20 next': () => gen(

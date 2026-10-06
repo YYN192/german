@@ -141,7 +141,8 @@ void main() {
     expect(c.itemsOfType<MinimalPair>().length, 23);
     expect(c.itemsOfType<GenderRule>().length, 24);
     expect(c.sentences.where((s) => !s.clozeOnly).length, 52);
-    expect(c.errors.length, 28);
+    // The brief's bank; grammar entries (the accusative) came later.
+    expect(c.errors.where((e) => e.grammar == null).length, 28);
     expect(c.pronounSwaps.length, greaterThanOrEqualTo(24));
     expect(c.itemsOfType<PronounItem>().length, 9);
     expect(c.itemsOfType<SequenceSet>().length, 6);

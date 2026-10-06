@@ -6,6 +6,10 @@ import 'package:stufe/features/content/domain/entities/guide.dart';
 /// Topic id for learner-made cards (§6.6).
 const myCardsTopicId = 'my_cards';
 
+/// The topic that teaches the accusative (den, einen, keinen); its guide
+/// unlocks the accusative facet.
+const accusativeTopicId = 'case_accusative';
+
 /// Everything loaded from the content files, indexed for lookup. Content is
 /// read-only and lives in memory (§6.4).
 final class Curriculum {
@@ -14,6 +18,7 @@ final class Curriculum {
     required List<ContentItem> items,
     this.guides = const [],
     this.sentences = const [],
+    this.caseSentences = const [],
     this.errors = const [],
     this.pronounSwaps = const [],
     this.situations = const [],
@@ -35,12 +40,18 @@ final class Curriculum {
     for (final guide in guides) {
       _guides[guide.topicId] = guide;
     }
+    for (final s in caseSentences) {
+      (_caseByNoun[s.nounId] ??= []).add(s);
+    }
   }
 
   final Course course;
   final List<ContentItem> _items;
   final List<Guide> guides;
   final List<SentenceEntry> sentences;
+
+  /// Accusative sentences (E28), one direct object each.
+  final List<CaseSentence> caseSentences;
   final List<ErrorEntry> errors;
   final List<PronounSwap> pronounSwaps;
   final List<Situation> situations;
@@ -56,6 +67,7 @@ final class Curriculum {
   final Map<String, List<ContentItem>> _byTopic = {};
   final Map<String, Topic> _topics = {};
   final Map<String, Guide> _guides = {};
+  final Map<String, List<CaseSentence>> _caseByNoun = {};
 
   String get contentVersion => course.contentVersion;
 
@@ -112,6 +124,12 @@ final class Curriculum {
       if (s.nounIds.contains(nounId) && !s.clozeOnly) s,
   ];
 
+  List<CaseSentence> caseSentencesForNoun(String nounId) =>
+      _caseByNoun[nounId] ?? const [];
+
+  /// Nouns that have an accusative sentence, so an accusative facet.
+  Set<String> get accusativeNounIds => _caseByNoun.keys.toSet();
+
   List<ErrorEntry> errorsForItem(String itemId) => [
     for (final e in errors)
       if (e.verbId == itemId || e.nounId == itemId || e.phraseId == itemId) e,
@@ -136,6 +154,7 @@ final class Curriculum {
       items: [..._items.where((i) => !_isUserItem(i)), ...extra],
       guides: guides,
       sentences: sentences,
+      caseSentences: caseSentences,
       errors: errors,
       pronounSwaps: pronounSwaps,
       situations: situations,

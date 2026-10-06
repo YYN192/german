@@ -213,6 +213,7 @@ Everything below is marked `"added": true` in the JSON.
 | transfer_nouns.json | das Reisen (travelling) | E23 lists *reisen* as a transfer verb; this is its nominalisation |
 | pronouns.json, subjectContexts | Sie kommt aus Österreich. / Sie wohnen in Berlin. / Wie heißen Sie? / Sie tanzen sehr gut. / Sie spielt im Park. / Sie sind sehr nett. | E18 "which sie?" variant needs several sentences; built only from unit vocabulary and sentences |
 | nouns.json | Das Öl ist sehr heiß. / Der König ist alt. | marked "(added)" in §9.2 itself |
+| accusative.json (the whole file) | 35 sentences (*Ich sehe den Mond.* … *Wir sehen ein Boot.*), 10 error entries, the guide's examples | the accusative (#14) has no handout yet; built only from lesson nouns and verbs, verb forms checked against verbs.json by the test |
 
 English-only additions: three E19a situations taken from the E19
 description ("You meet your friend's grandmother", "A classmate", "Two
@@ -665,3 +666,43 @@ police officers").
   Then run the speech tests and the phone-voice check (Settings → Voice
   preview) on the emulator. Drop the override once a release ships the
   migration.
+
+## The accusative (2026-10-06, #14)
+
+- **Every noun with an accusative sentence gets an accusative card,
+  masculine or not.** HANDOFF planned the facet for masculine nouns, with
+  feminine and neuter traps. Here the traps are cards of their own (*die
+  Jacke* stays *die Jacke*): each card practises its own noun, so a
+  wrong answer never lowers another noun's schedule. 31 nouns, 19 of them
+  masculine. Card ids are strings, so no schema change.
+- **A separate bank, `caseSentences`, not `sentences`.** The sentence bank
+  feeds translation and noun exercises that run before the learner has
+  met the accusative. The 35 case sentences reach only E28.
+- **The topic `case_accusative` holds its nouns** (they carry the topic id),
+  so the Learn tab, mastery rings and blocked topic sessions work
+  unchanged. It comes last in Unit 1.
+- **Unlock:** the accusative guide is opened and the noun's article card
+  is in Review. A topic session of the accusative unlocks it straight
+  away, as the gender-rule topics do. The session also adds four
+  ungraded E28 sentences (three masculine, one trap).
+- **A new type, E28 "Accusative article",** instead of bending E07 or E04:
+  the gap is the article in front of the object, and the hint shows the
+  subject form, *(der Mond)*. First sight is a choice between every form
+  of the article family (der/den/die/das, ein/einen/eine,
+  kein/keinen/keine), so the options never give the answer away. After
+  that it is typed, then mixed with spot-the-error.
+- **Feedback names the case.** The subject form on a masculine object:
+  "Masculine object: der → den." The masculine object form on a trap:
+  "Only masculine changes: die Jacke stays die Jacke." An article of
+  another gender also brings the noun's article card forward. A hint on
+  the typed article caps the rating at Hard.
+- **Error-bank entries carry `"grammar": "accusative"`.** E16 for a
+  noun's article card never shows them, and the accusative card shows
+  only them. The brief-coverage test still counts the brief's 28.
+- **Kept out:** weak nouns (*den Jungen, den Studenten, den Namen*), which
+  the integrity test rejects; possessives (*meinen*); the accusative
+  pronouns (*mich, dich, ihn*); prepositions that take the accusative.
+- **Audio:** the 42 new sentences have no Stufe-voice clips yet (the
+  render models are not on this Mac). They play with the phone voice and
+  are listed in `tool/tts/fallback.txt`, which the next
+  `tool/tts/render.sh` rewrites.

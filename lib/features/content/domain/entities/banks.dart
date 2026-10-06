@@ -63,6 +63,42 @@ final class SentenceEntry extends Equatable {
   List<Object?> get props => [id];
 }
 
+/// A sentence whose direct object is a lesson noun (E28): the article
+/// before the noun is the gap.
+final class CaseSentence extends Equatable {
+  const CaseSentence({
+    required this.id,
+    required this.de,
+    required this.en,
+    required this.nounId,
+    required this.gap,
+    this.verbId,
+    this.person,
+  });
+
+  final String id;
+  final String de;
+  final String en;
+
+  /// The object noun.
+  final String nounId;
+
+  /// The article in front of the noun, exactly as written (den, eine, …).
+  final String gap;
+  final String? verbId;
+  final Person? person;
+
+  /// Null only for a malformed gap (the integrity test catches it).
+  ArticleKind? get kind => ArticleKind.ofForm(gap);
+
+  @override
+  List<Object?> get props => [id];
+}
+
+/// What an error-bank entry practises, when it is more than its item's
+/// gender or verb form.
+enum ErrorGrammar { accusative }
+
 /// One entry of the "spot the error" bank (§9.7.7).
 final class ErrorEntry extends Equatable {
   const ErrorEntry({
@@ -76,6 +112,7 @@ final class ErrorEntry extends Equatable {
     this.person,
     this.nounId,
     this.phraseId,
+    this.grammar,
   });
 
   final String id;
@@ -90,6 +127,10 @@ final class ErrorEntry extends Equatable {
   final Person? person;
   final String? nounId;
   final String? phraseId;
+
+  /// Set for entries that belong to a grammar facet of their item (the
+  /// accusative): only that facet's cards use them.
+  final ErrorGrammar? grammar;
 
   /// The sentence with the wrong word replaced by the fix.
   String get corrected {

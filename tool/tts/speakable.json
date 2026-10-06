@@ -566,6 +566,16 @@
   "spelled": false
  },
  {
+  "text": "Das Kind hat keine Puppe.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Das Kind hilft.",
   "kinds": [
    "example-sentence",
@@ -582,6 +592,16 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Das Kind sieht einen Igel.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -660,6 +680,15 @@
   ],
   "varied": false,
   "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Das ist der Lehrer.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
   "spelled": false
  },
  {
@@ -784,6 +813,25 @@
    "example-sentence",
    "feedback",
    "prompt-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Der Lehrer liest einen Text.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Der Mann hat einen Computer.",
+  "kinds": [
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -1223,6 +1271,16 @@
   "spelled": false
  },
  {
+  "text": "Du nimmst die Jacke.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Du reist nach Berlin.",
   "kinds": [
    "feedback"
@@ -1237,6 +1295,16 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Du vergisst den Satz.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -1510,6 +1578,45 @@
   "spelled": false
  },
  {
+  "text": "Er hat einen Computer.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er hat kein Haus.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er hat keinen Bruder.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er isst keinen Käse.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Er ist groß.",
   "kinds": [
    "feedback"
@@ -1543,6 +1650,26 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er liest das Buch.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er liest den Text.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -1649,6 +1776,16 @@
  {
   "text": "Er wohnt in Berlin.",
   "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er wäscht den Apfel.",
+  "kinds": [
+   "example-sentence",
    "feedback"
   ],
   "varied": false,
@@ -2364,6 +2501,36 @@
   "spelled": false
  },
  {
+  "text": "Ich habe ein Auto.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich habe einen Bruder.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich habe keinen Computer.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Ich heiße Maria und komme aus Sofia.",
   "kinds": [
    "example-sentence"
@@ -2389,6 +2556,26 @@
   ],
   "varied": false,
   "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich kenne den Lehrer.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich kenne die Leute.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
   "spelled": false
  },
  {
@@ -2528,6 +2715,43 @@
   "spelled": false
  },
  {
+  "text": "Ich nehme das Wasser.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich nehme den Tee.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich nehme die Suppe.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich nehme einen Apfel.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Ich packe meine Bücher in den Rucksack.",
   "kinds": [
    "example-sentence"
@@ -2542,6 +2766,27 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich sehe den Mond.",
+  "kinds": [
+   "example-sentence",
+   "feedback",
+   "guide-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich sehe die Katze.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -2589,6 +2834,16 @@
   "spelled": false
  },
  {
+  "text": "Ich zeichne den Baum.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Igel",
   "kinds": [
    "dictation-word",
@@ -2615,6 +2870,16 @@
   "kinds": [
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ihr esst eine Banane.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -2672,6 +2937,16 @@
  {
   "text": "Ihr tanzt gut.",
   "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ihr trefft den Arzt.",
+  "kinds": [
+   "example-sentence",
    "feedback"
   ],
   "varied": false,
@@ -2905,6 +3180,16 @@
    "dictation-word",
    "feedback",
    "prompt-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Kennst du den Mann?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -3476,6 +3761,16 @@
    "dictation-word",
    "feedback",
    "prompt-audio"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Möchtest du einen Tee?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -4189,6 +4484,26 @@
   "spelled": false
  },
  {
+  "text": "Sie hat eine Schwester.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Sie isst einen Pfirsich.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Sie ist einfach.",
   "kinds": [
    "feedback"
@@ -4247,6 +4562,26 @@
  {
   "text": "Sie leuchtet.",
   "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Sie möchte keinen Wein.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Sie nimmt den Rucksack.",
+  "kinds": [
+   "example-sentence",
    "feedback"
   ],
   "varied": false,
@@ -4361,6 +4696,16 @@
   "spelled": false
  },
  {
+  "text": "Sie zeichnet das Pferd.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Sie zeichnet ein Quadrat.",
   "kinds": [
    "example-sentence",
@@ -4388,6 +4733,16 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Siehst du den Vogel?",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -5248,11 +5603,31 @@
   "spelled": false
  },
  {
+  "text": "Wir backen einen Kuchen.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Wir bummeln durch die Stadt.",
   "kinds": [
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir essen den Kuchen.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -5270,8 +5645,47 @@
   "spelled": false
  },
  {
+  "text": "Wir kochen den Fisch.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir kochen keinen Fisch.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Wir lernen Deutsch.",
   "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir sehen ein Boot.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir sehen keinen Vogel.",
+  "kinds": [
+   "example-sentence",
    "feedback"
   ],
   "varied": false,

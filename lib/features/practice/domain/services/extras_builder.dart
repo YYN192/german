@@ -1,5 +1,7 @@
+import 'package:stufe/features/content/domain/entities/banks.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/entities/session_entry.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
@@ -56,7 +58,9 @@ final class ExtrasBuilder {
   /// - gender-rule topics: unseen transfer nouns → E06;
   /// - special-stem / vowel-change topics: transfer verbs → E15;
   /// - verbs_regular: E26 builders, each followed by E27 on the same
-  ///   sentence.
+  ///   sentence;
+  /// - the accusative: E28 on three masculine objects and one trap, the
+  ///   first two as a choice.
   List<SessionEntry> topicSpecific(
     String topicId,
     Curriculum curriculum,
@@ -96,6 +100,33 @@ final class ExtrasBuilder {
     }
     if (topicId == 'verbs_regular') {
       out.addAll(_builderPairs(curriculum, ctx));
+    }
+    if (topicId == accusativeTopicId) {
+      out.addAll(_accusativeTasters(curriculum, ctx));
+    }
+    return out;
+  }
+
+  /// How many accusative sentences a topic session adds.
+  static const accusativeCount = 4;
+
+  List<SessionEntry> _accusativeTasters(Curriculum curriculum, GenContext ctx) {
+    final sentences = ctx.rng.shuffled(curriculum.caseSentences);
+    bool masculine(CaseSentence s) =>
+        curriculum.itemOf<Noun>(s.nounId)?.gender == Gender.masculine;
+    final picked = [
+      ...sentences.where(masculine).take(accusativeCount - 1),
+      ...sentences.where((s) => !masculine(s)).take(1),
+    ];
+    final out = <SessionEntry>[];
+    for (final (i, s) in ctx.rng.shuffled(picked).indexed) {
+      final noun = curriculum.itemOf<Noun>(s.nounId);
+      final e = noun == null
+          ? null
+          : grammar.caseArticle(null, noun, ctx, choice: i < 2, fixed: s);
+      if (e != null) {
+        out.add(PracticeEntry(e));
+      }
     }
     return out;
   }

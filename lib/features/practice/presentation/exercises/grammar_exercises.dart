@@ -803,3 +803,100 @@ class _RegisterViewState extends State<RegisterView> {
     );
   }
 }
+
+/// E28: the article of a direct object, picked or typed into the gap.
+class CaseArticleView extends ExerciseWidget {
+  const CaseArticleView({
+    required this.exercise,
+    required super.onSubmit,
+    required super.revealed,
+    super.key,
+  });
+
+  final CaseArticleExercise exercise;
+
+  @override
+  State<CaseArticleView> createState() => _CaseArticleViewState();
+}
+
+class _CaseArticleViewState extends State<CaseArticleView> {
+  int? _picked;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.exercise;
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    return ExerciseLayout(
+      prompt: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Instruction(e.choice ? S.pickObjectArticle : S.typeObjectArticle),
+          Semantics(
+            label: '${e.before} blank ${e.after}',
+            child: Text.rich(
+              TextSpan(
+                style: tt.headlineSmall,
+                children: [
+                  TextSpan(text: e.before),
+                  TextSpan(
+                    text: widget.revealed ? e.answer : '_____',
+                    style: TextStyle(
+                      color: widget.revealed ? t.correct : t.ending,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  TextSpan(text: e.after),
+                ],
+              ),
+              locale: const Locale('de'),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: StufeTokens.sm),
+            child: GermanText(
+              '(${e.nominativePhrase})',
+              textAlign: TextAlign.center,
+              style: tt.bodyLarge?.copyWith(color: t.inkMuted),
+            ),
+          ),
+          const SizedBox(height: StufeTokens.md),
+          Text(
+            e.sentence.en,
+            textAlign: TextAlign.center,
+            style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+          ),
+        ],
+      ),
+      bottom: e.choice
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, o) in e.options.indexed)
+                  ChoiceButton(
+                    state: choiceStateFor(
+                      i,
+                      picked: _picked,
+                      correct: e.correctIndex,
+                      revealed: widget.revealed,
+                    ),
+                    onTap: widget.revealed
+                        ? null
+                        : () {
+                            setState(() => _picked = i);
+                            widget.onSubmit(ChoiceAnswer(i));
+                          },
+                    child: GermanText(o, style: tt.titleLarge),
+                  ),
+              ],
+            )
+          : widget.revealed
+          ? null
+          : TypedAnswerBar(
+              onCheck: (text, hints) =>
+                  widget.onSubmit(TextAnswer(text, hintsUsed: hints)),
+            ),
+    );
+  }
+}

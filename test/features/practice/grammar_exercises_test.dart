@@ -57,7 +57,7 @@ void main() {
   group('every generated exercise', () {
     test('Given every card, stage and ladder plan, then the right answer is '
         'Correct and a wrong one is not; every M5 type occurs', () {
-      const unlocker = FacetUnlocker();
+      final unlocker = FacetUnlocker(accusativeNounIds: c.accusativeNounIds);
       final picker = ExercisePicker(c);
       final stages = [
         (reps: 0, stability: null),
@@ -116,6 +116,7 @@ void main() {
           ExerciseType.animalFamily,
           ExerciseType.countryChunk,
           ExerciseType.translate,
+          ExerciseType.caseArticle,
         ]),
       );
     });

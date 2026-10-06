@@ -220,6 +220,20 @@ final class ExercisePicker {
             : const [ExercisePlan(ExerciseType.plural)];
       case NumberCheckFacet():
         return const [ExercisePlan(ExerciseType.numberCheck)];
+      case AccusativeFacet():
+        return switch (stage) {
+          CardStage.first => const [
+            ExercisePlan(ExerciseType.caseArticle, choice: true),
+          ],
+          CardStage.learning => const [
+            ExercisePlan(ExerciseType.caseArticle),
+            ExercisePlan(ExerciseType.caseArticle, choice: true),
+          ],
+          CardStage.young || CardStage.mature => const [
+            ExercisePlan(ExerciseType.caseArticle),
+            ExercisePlan(ExerciseType.spotError),
+          ],
+        };
       case DictationFacet():
         return stage == CardStage.mature
             ? const [

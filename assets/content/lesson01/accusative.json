@@ -1,0 +1,522 @@
+{
+  "caseSentences": [
+    {
+      "id": "acc-01",
+      "de": "Ich sehe den Mond.",
+      "en": "I see the moon.",
+      "nounId": "noun-mond",
+      "gap": "den",
+      "verbId": "verb-sehen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-02",
+      "de": "Er liest den Text.",
+      "en": "He is reading the text.",
+      "nounId": "noun-text",
+      "gap": "den",
+      "verbId": "verb-lesen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-03",
+      "de": "Wir essen den Kuchen.",
+      "en": "We are eating the cake.",
+      "nounId": "noun-kuchen",
+      "gap": "den",
+      "verbId": "verb-essen",
+      "person": "wir"
+    },
+    {
+      "id": "acc-04",
+      "de": "Siehst du den Vogel?",
+      "en": "Do you see the bird?",
+      "nounId": "noun-vogel",
+      "gap": "den",
+      "verbId": "verb-sehen",
+      "person": "du"
+    },
+    {
+      "id": "acc-05",
+      "de": "Ich kenne den Lehrer.",
+      "en": "I know the teacher.",
+      "nounId": "noun-lehrer",
+      "gap": "den",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-06",
+      "de": "Sie nimmt den Rucksack.",
+      "en": "She takes the backpack.",
+      "nounId": "noun-rucksack",
+      "gap": "den",
+      "verbId": "verb-nehmen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-07",
+      "de": "Ihr trefft den Arzt.",
+      "en": "You (all) are meeting the doctor.",
+      "nounId": "noun-arzt",
+      "gap": "den",
+      "verbId": "verb-treffen",
+      "person": "ihr"
+    },
+    {
+      "id": "acc-08",
+      "de": "Wir kochen den Fisch.",
+      "en": "We are cooking the fish.",
+      "nounId": "noun-fisch",
+      "gap": "den",
+      "verbId": "verb-kochen",
+      "person": "wir"
+    },
+    {
+      "id": "acc-09",
+      "de": "Du vergisst den Satz.",
+      "en": "You forget the sentence.",
+      "nounId": "noun-satz",
+      "gap": "den",
+      "verbId": "verb-vergessen",
+      "person": "du"
+    },
+    {
+      "id": "acc-10",
+      "de": "Er wäscht den Apfel.",
+      "en": "He is washing the apple.",
+      "nounId": "noun-apfel",
+      "gap": "den",
+      "verbId": "verb-waschen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-11",
+      "de": "Ich zeichne den Baum.",
+      "en": "I am drawing the tree.",
+      "nounId": "noun-baum",
+      "gap": "den",
+      "verbId": "verb-zeichnen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-12",
+      "de": "Kennst du den Mann?",
+      "en": "Do you know the man?",
+      "nounId": "noun-mann",
+      "gap": "den",
+      "verbId": "verb-kennen",
+      "person": "du"
+    },
+    {
+      "id": "acc-13",
+      "de": "Ich habe einen Bruder.",
+      "en": "I have a brother.",
+      "nounId": "noun-bruder",
+      "gap": "einen",
+      "verbId": "verb-haben",
+      "person": "ich"
+    },
+    {
+      "id": "acc-14",
+      "de": "Er hat einen Computer.",
+      "en": "He has a computer.",
+      "nounId": "noun-computer",
+      "gap": "einen",
+      "verbId": "verb-haben",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-15",
+      "de": "Sie isst einen Pfirsich.",
+      "en": "She is eating a peach.",
+      "nounId": "noun-pfirsich",
+      "gap": "einen",
+      "verbId": "verb-essen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-16",
+      "de": "Wir backen einen Kuchen.",
+      "en": "We are baking a cake.",
+      "nounId": "noun-kuchen",
+      "gap": "einen",
+      "verbId": "verb-backen",
+      "person": "wir"
+    },
+    {
+      "id": "acc-17",
+      "de": "Möchtest du einen Tee?",
+      "en": "Would you like a tea?",
+      "nounId": "noun-tee",
+      "gap": "einen",
+      "verbId": "verb-moechten",
+      "person": "du"
+    },
+    {
+      "id": "acc-18",
+      "de": "Das Kind sieht einen Igel.",
+      "en": "The child sees a hedgehog.",
+      "nounId": "noun-igel",
+      "gap": "einen",
+      "verbId": "verb-sehen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-19",
+      "de": "Ich nehme einen Apfel.",
+      "en": "I'll take an apple.",
+      "nounId": "noun-apfel",
+      "gap": "einen",
+      "verbId": "verb-nehmen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-20",
+      "de": "Der Lehrer liest einen Text.",
+      "en": "The teacher is reading a text.",
+      "nounId": "noun-text",
+      "gap": "einen",
+      "verbId": "verb-lesen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-21",
+      "de": "Ich habe keinen Computer.",
+      "en": "I don't have a computer.",
+      "nounId": "noun-computer",
+      "gap": "keinen",
+      "verbId": "verb-haben",
+      "person": "ich"
+    },
+    {
+      "id": "acc-22",
+      "de": "Er isst keinen Käse.",
+      "en": "He doesn't eat cheese.",
+      "nounId": "noun-kaese",
+      "gap": "keinen",
+      "verbId": "verb-essen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-23",
+      "de": "Wir sehen keinen Vogel.",
+      "en": "We don't see a bird.",
+      "nounId": "noun-vogel",
+      "gap": "keinen",
+      "verbId": "verb-sehen",
+      "person": "wir"
+    },
+    {
+      "id": "acc-24",
+      "de": "Sie möchte keinen Wein.",
+      "en": "She doesn't want any wine.",
+      "nounId": "noun-wein",
+      "gap": "keinen",
+      "verbId": "verb-moechten",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-25",
+      "de": "Ich sehe die Katze.",
+      "en": "I see the cat.",
+      "nounId": "noun-katze",
+      "gap": "die",
+      "verbId": "verb-sehen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-26",
+      "de": "Er liest das Buch.",
+      "en": "He is reading the book.",
+      "nounId": "noun-buch",
+      "gap": "das",
+      "verbId": "verb-lesen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-27",
+      "de": "Sie hat eine Schwester.",
+      "en": "She has a sister.",
+      "nounId": "noun-schwester",
+      "gap": "eine",
+      "verbId": "verb-haben",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-28",
+      "de": "Ich habe ein Auto.",
+      "en": "I have a car.",
+      "nounId": "noun-auto",
+      "gap": "ein",
+      "verbId": "verb-haben",
+      "person": "ich"
+    },
+    {
+      "id": "acc-29",
+      "de": "Du nimmst die Jacke.",
+      "en": "You take the jacket.",
+      "nounId": "noun-jacke",
+      "gap": "die",
+      "verbId": "verb-nehmen",
+      "person": "du"
+    },
+    {
+      "id": "acc-30",
+      "de": "Ihr esst eine Banane.",
+      "en": "You (all) are eating a banana.",
+      "nounId": "noun-banane",
+      "gap": "eine",
+      "verbId": "verb-essen",
+      "person": "ihr"
+    },
+    {
+      "id": "acc-31",
+      "de": "Er hat kein Haus.",
+      "en": "He doesn't have a house.",
+      "nounId": "noun-haus",
+      "gap": "kein",
+      "verbId": "verb-haben",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-32",
+      "de": "Ich kenne die Leute.",
+      "en": "I know the people.",
+      "nounId": "noun-leute",
+      "gap": "die",
+      "verbId": "verb-kennen",
+      "person": "ich"
+    },
+    {
+      "id": "acc-33",
+      "de": "Das Kind hat keine Puppe.",
+      "en": "The child doesn't have a doll.",
+      "nounId": "noun-puppe",
+      "gap": "keine",
+      "verbId": "verb-haben",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-34",
+      "de": "Sie zeichnet das Pferd.",
+      "en": "She is drawing the horse.",
+      "nounId": "noun-pferd",
+      "gap": "das",
+      "verbId": "verb-zeichnen",
+      "person": "erSieEs"
+    },
+    {
+      "id": "acc-35",
+      "de": "Wir sehen ein Boot.",
+      "en": "We see a boat.",
+      "nounId": "noun-boot",
+      "gap": "ein",
+      "verbId": "verb-sehen",
+      "person": "wir"
+    }
+  ],
+  "errors": [
+    {
+      "id": "err-acc-01",
+      "sentence": "Ich sehe der Mond.",
+      "correct": false,
+      "reason": "Masculine object: der → den.",
+      "wrongToken": "der",
+      "fix": "den",
+      "nounId": "noun-mond",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-02",
+      "sentence": "Er hat ein Computer.",
+      "correct": false,
+      "reason": "Masculine object: ein → einen.",
+      "wrongToken": "ein",
+      "fix": "einen",
+      "nounId": "noun-computer",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-03",
+      "sentence": "Er hat kein Bruder.",
+      "correct": false,
+      "reason": "Masculine object: kein → keinen.",
+      "wrongToken": "kein",
+      "fix": "keinen",
+      "nounId": "noun-bruder",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-04",
+      "sentence": "Du nimmst den Jacke.",
+      "correct": false,
+      "reason": "Only masculine changes: die Jacke stays die Jacke.",
+      "wrongToken": "den",
+      "fix": "die",
+      "nounId": "noun-jacke",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-05",
+      "sentence": "Er liest einen Buch.",
+      "correct": false,
+      "reason": "Only masculine changes: ein Buch stays ein Buch.",
+      "wrongToken": "einen",
+      "fix": "ein",
+      "nounId": "noun-buch",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-06",
+      "sentence": "Sie hat einen Schwester.",
+      "correct": false,
+      "reason": "Only masculine changes: eine Schwester stays eine Schwester.",
+      "wrongToken": "einen",
+      "fix": "eine",
+      "nounId": "noun-schwester",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-07",
+      "sentence": "Den Mann hat einen Computer.",
+      "correct": false,
+      "reason": "The subject stays nominative: der Mann.",
+      "wrongToken": "Den",
+      "fix": "Der",
+      "nounId": "noun-mann",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-08",
+      "sentence": "Wir essen den Kuchen.",
+      "correct": true,
+      "reason": "Masculine object: den. Correct.",
+      "nounId": "noun-kuchen",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-09",
+      "sentence": "Ich kenne die Leute.",
+      "correct": true,
+      "reason": "The plural stays die. Correct.",
+      "nounId": "noun-leute",
+      "grammar": "accusative"
+    },
+    {
+      "id": "err-acc-10",
+      "sentence": "Wir kochen keinen Fisch.",
+      "correct": true,
+      "reason": "Masculine object: keinen. Correct.",
+      "nounId": "noun-fisch",
+      "grammar": "accusative"
+    }
+  ],
+  "guides": [
+    {
+      "topicId": "case_accusative",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Ich sehe ___ Mond. (der Mond) Which word fits?",
+          "options": [
+            "der",
+            "den",
+            "die"
+          ],
+          "answer": 1,
+          "explanation": "den. The moon is what I see: the **object**. A masculine object changes der to den.",
+          "revealAudio": "Ich sehe den Mond."
+        },
+        {
+          "type": "text",
+          "title": "Subject and object",
+          "body": "The **subject** does something; the **object** is what it is done to. German marks the object with the **accusative** case. *Der Mann sieht den Mond*: the man (subject) sees the moon (object).",
+          "examples": [
+            {
+              "de": "Der Lehrer liest einen Text.",
+              "en": "The teacher is reading a text."
+            },
+            {
+              "de": "Ich habe einen Bruder.",
+              "en": "I have a brother."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Only masculine changes",
+          "columns": [
+            "Gender",
+            "Subject (nominative)",
+            "Object (accusative)"
+          ],
+          "rows": [
+            [
+              "masculine",
+              "der · ein · kein",
+              "den · einen · keinen"
+            ],
+            [
+              "feminine",
+              "die · eine · keine",
+              "die · eine · keine"
+            ],
+            [
+              "neuter",
+              "das · ein · kein",
+              "das · ein · kein"
+            ],
+            [
+              "plural",
+              "die · – · keine",
+              "die · – · keine"
+            ]
+          ],
+          "note": "Feminine, neuter and plural look the same as subject and as object."
+        },
+        {
+          "type": "text",
+          "title": "Memory hook",
+          "body": "Only the **der** words change, and they all gain an **-n**: der → de**n**, ein → ein**en**, kein → kein**en**. *die*, *das* and the plural never change.",
+          "examples": [
+            {
+              "de": "Ich nehme den Tee.",
+              "en": "I'll take the tea."
+            },
+            {
+              "de": "Ich nehme die Suppe.",
+              "en": "I'll take the soup."
+            },
+            {
+              "de": "Ich nehme das Wasser.",
+              "en": "I'll take the water."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Which verbs take an object?",
+          "body": "*haben, sehen, lesen, essen, nehmen, kennen, kochen, treffen* … are followed by an object in the accusative. *sein* is different: after *sein* there is no object, so *der* stays *der*.",
+          "examples": [
+            {
+              "de": "Er hat einen Computer.",
+              "en": "He has a computer."
+            },
+            {
+              "de": "Das ist der Lehrer.",
+              "en": "That is the teacher."
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E28",
+            "E16"
+          ]
+        }
+      ]
+    }
+  ]
+}

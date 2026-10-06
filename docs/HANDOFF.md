@@ -247,8 +247,10 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
    session runs `docs/TTS_IMPLEMENTATION_PROMPT.md`.
 1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
    changes are needed for nouns, verbs, phrases and guides).
-2. **The accusative** (den/einen). Recommendation, from the code as it
-   is now:
+2. **The accusative** (den/einen): **done 2026-10-06 (#14)**, see
+   DECISIONS → "The accusative". Left: Stufe-voice clips for its 42
+   sentences (`tool/tts/render.sh`), and the accusative pronouns. The
+   original plan, kept for reference:
    - *What to learn:* only masculine articles change (der → den,
      ein → einen, kein → keinen, mein → meinen); feminine, neuter and
      plural stay. So the facet belongs on masculine nouns, with a few

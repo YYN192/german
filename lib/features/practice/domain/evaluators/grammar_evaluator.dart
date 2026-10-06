@@ -5,6 +5,7 @@ import 'package:stufe/core/text/normalize.dart';
 import 'package:stufe/core/text/tokens.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/content/domain/services/case_rules.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
@@ -173,9 +174,50 @@ Evaluation? evaluateGrammar(
         strictness: strictness,
       );
 
+    case (final CaseArticleExercise e, ChoiceAnswer(:final index)):
+      return gradeCaseArticle(e, e.options[index]);
+
     default:
       return null;
   }
+}
+
+/// E28: the object's article. The reason names the case; an article of
+/// another gender also brings the noun's article card forward.
+Evaluation gradeCaseArticle(CaseArticleExercise e, String given) {
+  final noun = e.noun;
+  final kind = e.kind;
+  // "den Mond" is fine too: only the article is graded.
+  var g = looseForm(given);
+  final lemma = noun.lemma.toLowerCase();
+  if (g.endsWith(' $lemma')) {
+    g = g.substring(0, g.length - lemma.length - 1).trim();
+  }
+  final expected = '${e.answer} ${noun.lemma}';
+  if (g == e.answer.toLowerCase()) {
+    return Correct(expected: expected, reason: e.feedback.ruleText);
+  }
+  final rule = accusativeRule(noun, kind);
+  final masculineObject = kind.accusative(Gender.masculine);
+  final String reason;
+  var genderSlip = false;
+  if (noun.gender == Gender.masculine && g == kind.nominative(noun.gender)) {
+    reason = rule;
+  } else if (noun.gender != Gender.masculine && g == masculineObject) {
+    reason = onlyMasculineChanges(noun, kind);
+  } else if (ArticleKind.ofForm(g) == kind &&
+      !gendersOfForm(g, kind).contains(noun.gender)) {
+    genderSlip = true;
+    reason = '${noun.withArticle}. $rule';
+  } else {
+    reason = rule;
+  }
+  return Wrong(
+    expected: expected,
+    reason: reason,
+    diff: const [],
+    bringForward: genderSlip ? const [GenderFacet()] : const [],
+  );
 }
 
 /// E13: every cell graded; the card is rated by the worst cell. Wrong cells

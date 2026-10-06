@@ -442,4 +442,83 @@ void main() {
       }
     });
   });
+
+  group('8. accusative', () {
+    test('Given every accusative sentence, then its gap is the object form '
+        'of its noun, right before the noun, and its verb form is right', () {
+      expect(c.caseSentences, hasLength(greaterThanOrEqualTo(30)));
+      for (final s in c.caseSentences) {
+        final noun = c.itemOf<Noun>(s.nounId);
+        expect(noun, isNotNull, reason: '${s.id} → ${s.nounId}');
+        expect(noun!.isTransferOnly || noun.genderOnly, isFalse, reason: s.id);
+        final kind = s.kind;
+        expect(kind, isNotNull, reason: '${s.id}: "${s.gap}" is no article');
+        expect(s.gap, kind!.accusative(noun.gender), reason: s.id);
+        expect(s.de, contains('${s.gap} ${noun.lemma}'), reason: s.id);
+        if (s.verbId != null) {
+          final verb = c.itemOf<Verb>(s.verbId!);
+          expect(verb, isNotNull, reason: '${s.id} → ${s.verbId}');
+          final words = {
+            for (final t in tokenSpans(s.de)) t.text.toLowerCase(),
+          };
+          expect(
+            verb!.accepted(s.person!).any((f) => words.contains(f)),
+            isTrue,
+            reason: '${s.id}: no ${s.person!.name} form of ${verb.infinitive}',
+          );
+        }
+      }
+    });
+
+    test(
+      'Given the accusative nouns, then they are exactly the topic\'s '
+      'nouns, and no weak noun (den Jungen, den Studenten) is among them',
+      () {
+        final inTopic = {
+          for (final i in c.itemsInTopic(accusativeTopicId)) i.id,
+        };
+        expect(inTopic, c.accusativeNounIds);
+        final weakEnding = RegExp(r'(e|ant|ent|ist|at|oge)$');
+        for (final id in c.accusativeNounIds) {
+          final n = c.itemOf<Noun>(id)!;
+          if (n.gender == Gender.masculine) {
+            // Weak nouns end like this and add -(e)n in the plural too:
+            // der Junge → die Jungen. Der Tee (Tees), der Käse are fine.
+            final weak =
+                weakEnding.hasMatch(n.lemma) &&
+                {'${n.lemma}n', '${n.lemma}en'}.contains(n.plural);
+            expect(weak, isFalse, reason: id);
+            expect([
+              'Herr',
+              'Nachbar',
+              'Mensch',
+              'Bär',
+            ], isNot(contains(n.lemma)));
+          }
+        }
+      },
+    );
+
+    test('Given the accusative sentences, then most objects are masculine '
+        'and at least a quarter are traps that do not change', () {
+      final masculine = c.caseSentences
+          .where((s) => c.itemOf<Noun>(s.nounId)!.gender == Gender.masculine)
+          .length;
+      final traps = c.caseSentences.length - masculine;
+      expect(masculine, greaterThan(c.caseSentences.length ~/ 2));
+      expect(traps * 4, greaterThanOrEqualTo(c.caseSentences.length));
+    });
+
+    test('Given an accusative error entry, then it belongs to an accusative '
+        'noun and its fix is an article', () {
+      final entries = c.errors.where((e) => e.grammar != null).toList();
+      expect(entries, hasLength(greaterThanOrEqualTo(8)));
+      for (final e in entries) {
+        expect(c.accusativeNounIds, contains(e.nounId), reason: e.id);
+        if (!e.correct) {
+          expect(ArticleKind.ofForm(e.fix!), isNotNull, reason: e.id);
+        }
+      }
+    });
+  });
 }

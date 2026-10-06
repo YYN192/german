@@ -27,6 +27,54 @@ enum Gender {
       };
 }
 
+/// The article family of a noun phrase: der/den, ein/einen, kein/keinen.
+/// With [Gender], these forms are the domain's only German literals (§8.1).
+enum ArticleKind {
+  definite,
+  indefinite,
+  negative;
+
+  /// The subject form; [gender] null means plural. Null when the kind has
+  /// no plural form (indefinite).
+  String? nominative(Gender? gender) => switch ((this, gender)) {
+    (ArticleKind.definite, final Gender g) => g.article,
+    (ArticleKind.definite, null) => 'die',
+    (ArticleKind.indefinite, Gender.feminine) => 'eine',
+    (ArticleKind.indefinite, null) => null,
+    (ArticleKind.indefinite, _) => 'ein',
+    (ArticleKind.negative, Gender.feminine || null) => 'keine',
+    (ArticleKind.negative, _) => 'kein',
+  };
+
+  /// The direct-object form: only the masculine changes (der → den,
+  /// ein → einen, kein → keinen).
+  String? accusative(Gender? gender) => gender != Gender.masculine
+      ? nominative(gender)
+      : switch (this) {
+          ArticleKind.definite => 'den',
+          ArticleKind.indefinite => 'einen',
+          ArticleKind.negative => 'keinen',
+        };
+
+  /// Every form of this kind, nominative masculine first, then accusative
+  /// masculine: the options of an article choice.
+  List<String> get forms => switch (this) {
+    ArticleKind.definite => const ['der', 'den', 'die', 'das'],
+    ArticleKind.indefinite => const ['ein', 'einen', 'eine'],
+    ArticleKind.negative => const ['kein', 'keinen', 'keine'],
+  };
+
+  static ArticleKind? ofForm(String form) {
+    final f = form.trim().toLowerCase();
+    for (final k in values) {
+      if (k.forms.contains(f)) {
+        return k;
+      }
+    }
+    return null;
+  }
+}
+
 enum NounNumber { both, singularOnly, pluralOnly }
 
 enum PluralPattern {

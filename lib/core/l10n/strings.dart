@@ -71,6 +71,8 @@ abstract final class S {
   static const pickPlural = 'Pick the plural';
   static const hasPlural = 'Does it have a plural?';
   static const fillGap = 'Fill the gap';
+  static const pickObjectArticle = 'Pick the article: the noun is the object';
+  static const typeObjectArticle = 'Type the article: the noun is the object';
   static const endSessionTitle = 'Finish this session?';
   static const endSessionBody = 'Everything you answered so far is saved.';
   static const keepGoing = 'Keep going';

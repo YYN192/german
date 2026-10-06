@@ -127,6 +127,14 @@ final class AnswerEvaluator {
         return hintsUsed >= 2 ? capAtHard(r) : r;
 
       case (
+        final CaseArticleExercise e,
+        TextAnswer(:final text, :final hintsUsed),
+      ):
+        // A hint on a three-letter article nearly gives it away.
+        final r = gradeCaseArticle(e, text);
+        return hintsUsed > 0 ? capAtHard(r) : r;
+
+      case (
         final DictationExercise e,
         TextAnswer(:final text, :final hintsUsed),
       ):

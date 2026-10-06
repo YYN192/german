@@ -48,7 +48,8 @@
       "id": "noun-computer",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Computer",
       "gender": "masculine",
@@ -135,7 +136,8 @@
       "id": "noun-fisch",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Fisch",
       "gender": "masculine",
@@ -208,7 +210,8 @@
       "id": "noun-igel",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Igel",
       "gender": "masculine",
@@ -228,7 +231,8 @@
       "id": "noun-jacke",
       "topicIds": [
         "alphabet_words",
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Jacke",
       "gender": "feminine",
@@ -330,7 +334,8 @@
       "id": "noun-mond",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Mond",
       "gender": "masculine",
@@ -415,7 +420,8 @@
       "id": "noun-pferd",
       "topicIds": [
         "alphabet_words",
-        "gender_das"
+        "gender_das",
+        "case_accusative"
       ],
       "lemma": "Pferd",
       "gender": "neuter",
@@ -473,7 +479,8 @@
       "id": "noun-rucksack",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Rucksack",
       "gender": "masculine",
@@ -583,7 +590,8 @@
       "id": "noun-vogel",
       "topicIds": [
         "alphabet_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Vogel",
       "gender": "masculine",
@@ -929,7 +937,8 @@
       "kind": "noun",
       "id": "noun-buch",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Buch",
       "gender": "neuter",
@@ -1037,7 +1046,8 @@
       "kind": "noun",
       "id": "noun-tee",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Tee",
       "gender": "masculine",
@@ -1097,7 +1107,8 @@
       "kind": "noun",
       "id": "noun-haus",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Haus",
       "gender": "neuter",
@@ -1144,7 +1155,8 @@
       "kind": "noun",
       "id": "noun-kuchen",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Kuchen",
       "gender": "masculine",
@@ -1175,7 +1187,8 @@
       "kind": "noun",
       "id": "noun-boot",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Boot",
       "gender": "neuter",
@@ -1207,7 +1220,8 @@
       "id": "noun-puppe",
       "topicIds": [
         "sound_words",
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Puppe",
       "gender": "feminine",
@@ -1467,7 +1481,8 @@
       "kind": "noun",
       "id": "noun-text",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Text",
       "gender": "masculine",
@@ -1481,7 +1496,8 @@
       "id": "noun-kaese",
       "topicIds": [
         "sound_words",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Käse",
       "gender": "masculine",
@@ -1497,7 +1513,8 @@
       "kind": "noun",
       "id": "noun-satz",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Satz",
       "gender": "masculine",
@@ -1599,7 +1616,8 @@
       "kind": "noun",
       "id": "noun-leute",
       "topicIds": [
-        "sound_words"
+        "sound_words",
+        "case_accusative"
       ],
       "lemma": "Leute",
       "number": "pluralOnly",
@@ -1673,7 +1691,8 @@
       "id": "noun-mann",
       "topicIds": [
         "nouns_basics",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Mann",
       "gender": "masculine",
@@ -1711,7 +1730,8 @@
       "kind": "noun",
       "id": "noun-baum",
       "topicIds": [
-        "nouns_basics"
+        "nouns_basics",
+        "case_accusative"
       ],
       "lemma": "Baum",
       "gender": "masculine",
@@ -1725,7 +1745,8 @@
       "id": "noun-lehrer",
       "topicIds": [
         "nouns_basics",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Lehrer",
       "gender": "masculine",
@@ -1841,7 +1862,8 @@
       "kind": "noun",
       "id": "noun-bruder",
       "topicIds": [
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Bruder",
       "gender": "masculine",
@@ -1953,7 +1975,8 @@
       "kind": "noun",
       "id": "noun-arzt",
       "topicIds": [
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Arzt",
       "gender": "masculine",
@@ -2067,7 +2090,8 @@
       "id": "noun-pfirsich",
       "topicIds": [
         "gender_der",
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Pfirsich",
       "gender": "masculine",
@@ -2433,7 +2457,8 @@
       "kind": "noun",
       "id": "noun-wein",
       "topicIds": [
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Wein",
       "gender": "masculine",
@@ -2554,7 +2579,8 @@
       "kind": "noun",
       "id": "noun-schwester",
       "topicIds": [
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Schwester",
       "gender": "feminine",
@@ -2800,7 +2826,8 @@
       "kind": "noun",
       "id": "noun-katze",
       "topicIds": [
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Katze",
       "gender": "feminine",
@@ -2978,7 +3005,8 @@
       "kind": "noun",
       "id": "noun-banane",
       "topicIds": [
-        "gender_die"
+        "gender_die",
+        "case_accusative"
       ],
       "lemma": "Banane",
       "gender": "feminine",
@@ -3043,7 +3071,8 @@
       "id": "noun-apfel",
       "topicIds": [
         "gender_die",
-        "gender_der"
+        "gender_der",
+        "case_accusative"
       ],
       "lemma": "Apfel",
       "gender": "masculine",
@@ -4535,7 +4564,8 @@
       "kind": "noun",
       "id": "noun-auto",
       "topicIds": [
-        "gender_das"
+        "gender_das",
+        "case_accusative"
       ],
       "lemma": "Auto",
       "gender": "neuter",

@@ -3,10 +3,11 @@
 *die Stufe*: step, level.
 
 Stufe is an offline German course for Android. It combines spaced
-repetition (FSRS) with 27 short, targeted exercise types. They take you
+repetition (FSRS) with 28 short, targeted exercise types. They take you
 from recognising a word to typing it, conjugating it and using it in a
 sentence. It covers **Unit 1**: the alphabet, letter sounds, der/die/das
-with plurals, personal pronouns, du/Sie and the present tense.
+with plurals, personal pronouns, du/Sie, the present tense and the
+accusative (den, einen).
 
 There is no account, no ads, no analytics and no gamification. The
 release build does not even request the `INTERNET` permission.
@@ -25,7 +26,7 @@ release build does not even request the `INTERNET` permission.
 
 - [What it does](#what-it-does)
 - [How learning works](#how-learning-works)
-- [The 27 exercise types](#the-27-exercise-types)
+- [The 28 exercise types](#the-28-exercise-types)
 - [Course content](#course-content)
 - [Getting started](#getting-started)
 - [Installing on a phone](#installing-on-a-phone)
@@ -104,7 +105,7 @@ Answers are saved when you tap **Continue**, not on Check. That is what
 lets "I knew it" turn a wrong answer into a correct one without undoing a
 review.
 
-## The 27 exercise types
+## The 28 exercise types
 
 | Code | Exercise | Code | Exercise |
 |---|---|---|---|
@@ -122,7 +123,7 @@ review.
 | E10 | Sound-rule quiz | E25 | Country chunks |
 | E10b | Long or short? | E26 | Sentence builder |
 | E11 | Minimal pairs | E27 | Translate the sentence |
-| E12 | Say it (speech, practice only) | | |
+| E12 | Say it (speech, practice only) | E28 | Accusative article (den, einen, keinen) |
 | E13 | Conjugation grid | | |
 
 The catalogue lives in
@@ -131,7 +132,7 @@ the brief's §5 describes each type.
 
 ## Course content
 
-**Unit 1: First Steps.** 638 content items in 14 JSON files under
+**Unit 1: First Steps.** 638 content items in 15 JSON files under
 [`assets/content/lesson01/`](assets/content/lesson01/):
 
 - The German alphabet · A–Z words · Letters & sounds · Sound-rule words
@@ -141,6 +142,9 @@ the brief's §5 describes each type.
 - du or Sie? Greetings & small talk
 - Regular present tense · Stems in -s/-ß/-z, -t/-d, -eln ·
   Vowel-changing verbs · sein, haben, wissen
+- The accusative: den, einen (35 sentences with lesson nouns, written for
+  Stufe; a third of them are feminine, neuter or plural objects that do
+  not change)
 
 The content was built from Bulgarian course handouts, with the errors in
 them corrected. Every correction is listed in
@@ -540,14 +544,12 @@ How work is tracked and checked is in
 2. **Phone checks by hand:** microphone and offline recognition,
    TalkBack through a session (the reminder check passed).
 3. **Lesson 2** as JSON, once the next handouts are available.
-4. **The accusative** (den/einen) as a new facet; the error bank (E16)
-   fits it.
-5. **Perfekt** (haben/sein + Partizip II); principal parts are already in
+4. **Perfekt** (haben/sein + Partizip II); principal parts are already in
    the verb data.
 
 Done since the first README: the performance pass at scale with its
-report (above) and the release signing key (the phone runs the
-release-key build).
+report (above), the release signing key (the phone runs the
+release-key build) and the accusative (E28).
 
 ## Licences
 

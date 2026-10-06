@@ -1,4 +1,5 @@
 import 'package:stufe/features/content/domain/entities/content_item.dart';
+import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
@@ -37,6 +38,7 @@ final class FacetUnlocker {
   const FacetUnlocker({
     this.genderRuleTopicIds = const {},
     this.verbTopicIds = const {},
+    this.accusativeNounIds = const {},
   });
 
   /// Topics that teach gender rules: studying one unlocks the gender facet
@@ -46,6 +48,9 @@ final class FacetUnlocker {
   /// Topics that teach conjugation: studying one unlocks the conjugation
   /// facet of its verbs immediately (see DECISIONS.md).
   final Set<String> verbTopicIds;
+
+  /// Nouns that have an accusative sentence (they get an accusative facet).
+  final Set<String> accusativeNounIds;
 
   /// Items that enter study through an introduction card. The others
   /// (minimal pairs, gender rules) unlock on their own conditions.
@@ -78,6 +83,14 @@ final class FacetUnlocker {
     if (noun.genderOnly) {
       return const [GenderFacet()];
     }
+    return [
+      ..._nounChain(noun),
+      if (accusativeNounIds.contains(noun.id)) const AccusativeFacet(),
+    ];
+  }
+
+  /// The facets that unlock one after another.
+  List<Facet> _nounChain(Noun noun) {
     return [
       const MeaningFacet(),
       const ProductionFacet(),
@@ -124,7 +137,17 @@ final class FacetUnlocker {
       return const [];
     }
     return switch (item) {
-      Noun() => _chain(item, all, ctx, eager: _eagerNounFacets(item, ctx)),
+      Noun() => [
+        ..._chain(
+          item,
+          all.where((f) => f is! AccusativeFacet).toList(),
+          ctx,
+          eager: _eagerNounFacets(item, ctx),
+        ),
+        if (all.contains(const AccusativeFacet()) &&
+            _accusativeUnlocked(item, ctx))
+          const AccusativeFacet(),
+      ],
       Verb() => _verbUnlocked(item, all, ctx),
       _ => _chain(item, all, ctx),
     };
@@ -139,6 +162,13 @@ final class FacetUnlocker {
     }
     return const {};
   }
+
+  /// After the accusative guide, once the noun's article is in Review; in
+  /// the accusative topic's own session, straight away.
+  bool _accusativeUnlocked(Noun noun, UnlockContext ctx) =>
+      ctx.activeTopicId == accusativeTopicId ||
+      (ctx.openedGuideTopicIds.contains(accusativeTopicId) &&
+          ctx.inReview(noun.id, const GenderFacet()));
 
   List<Facet> _verbUnlocked(Verb verb, List<Facet> all, UnlockContext ctx) {
     final active = ctx.activeTopicId;

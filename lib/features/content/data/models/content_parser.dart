@@ -11,6 +11,7 @@ final class ContentFileData {
   final items = <ContentItem>[];
   final guides = <Guide>[];
   final sentences = <SentenceEntry>[];
+  final caseSentences = <CaseSentence>[];
   final errors = <ErrorEntry>[];
   final pronounSwaps = <PronounSwap>[];
   final situations = <Situation>[];
@@ -81,6 +82,19 @@ abstract final class ContentParser {
     }
     for (final s in r.objects('sentences')) {
       data.sentences.add(_sentence(s));
+    }
+    for (final s in r.objects('caseSentences')) {
+      data.caseSentences.add(
+        CaseSentence(
+          id: s.str('id'),
+          de: s.str('de'),
+          en: s.str('en'),
+          nounId: s.str('nounId'),
+          gap: s.str('gap'),
+          verbId: s.strOpt('verbId'),
+          person: s.enumOpt('person', Person.values),
+        ),
+      );
     }
     for (final e in r.objects('errors')) {
       data.errors.add(_error(e));
@@ -403,6 +417,7 @@ abstract final class ContentParser {
     person: e.enumOpt('person', Person.values),
     nounId: e.strOpt('nounId'),
     phraseId: e.strOpt('phraseId'),
+    grammar: e.enumOpt('grammar', ErrorGrammar.values),
   );
 
   static Guide _guide(JsonReader g) {

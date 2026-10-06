@@ -184,7 +184,7 @@ void main() {
     // ---- Dynamic walk: every generator, every facet, many seeds. ----
     final now = DateTime(2026, 10);
     final picker = ExercisePicker(cur);
-    const unlocker = FacetUnlocker();
+    final unlocker = FacetUnlocker(accusativeNounIds: cur.accusativeNounIds);
     var built = 0;
     for (final item in cur.items) {
       final facets = unlocker.allFacets(item);

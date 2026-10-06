@@ -64,6 +64,7 @@ final class ContentRepositoryImpl implements ContentRepository {
       final items = <ContentItem>[];
       final guides = <Guide>[];
       final sentences = <SentenceEntry>[];
+      final caseSentences = <CaseSentence>[];
       final errors = <ErrorEntry>[];
       final swaps = <PronounSwap>[];
       final situations = <Situation>[];
@@ -77,6 +78,7 @@ final class ContentRepositoryImpl implements ContentRepository {
         items.addAll(data.items);
         guides.addAll(data.guides);
         sentences.addAll(data.sentences);
+        caseSentences.addAll(data.caseSentences);
         errors.addAll(data.errors);
         swaps.addAll(data.pronounSwaps);
         situations.addAll(data.situations);
@@ -98,6 +100,7 @@ final class ContentRepositoryImpl implements ContentRepository {
           items: items,
           guides: guides,
           sentences: sentences,
+          caseSentences: caseSentences,
           errors: errors,
           pronounSwaps: swaps,
           situations: situations,

@@ -38,6 +38,7 @@ sealed class Facet extends Equatable {
       'produce' => const ProduceFacet(),
       'order' => const OrderFacet(),
       'recall' => const RecallFacet(),
+      'acc' => const AccusativeFacet(),
       _ => throw FormatException('Unknown facet "$key"'),
     };
   }
@@ -164,6 +165,16 @@ final class OrderFacet extends Facet {
   String get key => 'order';
   @override
   String get label => 'Order';
+}
+
+/// A noun as a direct object: den/einen for masculine nouns, unchanged for
+/// the others (the traps).
+final class AccusativeFacet extends Facet {
+  const AccusativeFacet();
+  @override
+  String get key => 'acc';
+  @override
+  String get label => 'Accusative';
 }
 
 /// Learner-made free cards: self-graded recall only.

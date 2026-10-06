@@ -29,7 +29,8 @@ enum ExerciseType {
   animalFamily('E24', 'Animal families'),
   countryChunk('E25', 'Country chunks'),
   sentenceBuilder('E26', 'Sentence builder'),
-  translate('E27', 'Translate the sentence');
+  translate('E27', 'Translate the sentence'),
+  caseArticle('E28', 'Accusative article');
 
   const ExerciseType(this.code, this.title);
 

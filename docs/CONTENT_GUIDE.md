@@ -54,6 +54,7 @@ loader merges them all:
 | `items` | Content items (nouns, verbs, …; see §2) |
 | `guides` | Guide cards per topic (§4) |
 | `sentences` | Sentence bank for cloze, the sentence builder and translation (§3.1) |
+| `caseSentences` | Accusative sentences for E28 (§3.4) |
 | `errors` | "Spot the error" bank (§3.2) |
 | `pronounSwaps` | E17 sentences (§3.3) |
 | `situations` | E19 du/ihr/Sie situations |
@@ -215,6 +216,26 @@ order is the point. `clozeOnly: true` limits a sentence to verb cloze.
 ```
 
 Link each entry to a `verbId` + `person`, a `nounId` or a `phraseId`.
+An entry about the accusative also gets `"grammar": "accusative"`: only
+the noun's accusative card uses it, never its article card.
+
+### 3.4 caseSentences (E28, the accusative)
+
+```json
+{ "id": "acc-13", "de": "Ich habe einen Bruder.", "en": "I have a brother.",
+  "nounId": "noun-bruder", "gap": "einen", "verbId": "verb-haben", "person": "ich" }
+```
+
+- `gap` is the article right before the object noun, exactly as written:
+  `den`/`die`/`das`, `einen`/`eine`/`ein` or `keinen`/`keine`/`kein`. The
+  test checks it is the accusative of the noun's gender and that the
+  sentence contains `"<gap> <lemma>"`.
+- Every noun with a case sentence gets an accusative card, and must carry
+  the topic id `case_accusative` (the test checks both directions).
+- Keep at least a quarter of the sentences feminine, neuter or plural:
+  they are the traps that stop "always add -n".
+- Leave out weak nouns (*der Junge → den Jungen*, *der Student*,
+  *der Name*): the test rejects them.
 
 ### 3.3 Other banks
 

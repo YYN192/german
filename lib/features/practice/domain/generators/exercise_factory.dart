@@ -87,6 +87,12 @@ final class ExerciseFactory {
       ExerciseType.animalFamily => grammar.animalFamily(card, item, ctx),
       ExerciseType.countryChunk => grammar.countryChunk(card, item, ctx),
       ExerciseType.translate => grammar.translate(card, item, ctx),
+      ExerciseType.caseArticle => grammar.caseArticle(
+        card,
+        item,
+        ctx,
+        choice: plan.choice,
+      ),
       // Practice-only scaffold: built from a sentence by the extras builder.
       ExerciseType.sentenceBuilder => null,
     };
