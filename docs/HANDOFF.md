@@ -9,8 +9,10 @@ add content (Lesson 2 and later) is in `docs/CONTENT_GUIDE.md`.
 
 The optimise-and-finish pass in `docs/OPUS_PROMPT.md` is tracked task by
 task in `docs/WORKPLAN.md` (its last section says where to start);
-every measurement, before and after, is in `docs/PERF_LOG.md`, and every
-decision in `docs/DECISIONS.md`. As of 2026-10-01 Phases 0–5 are done
+every measurement, before and after, is in `docs/PERF_LOG.md`, every
+release's size, tests and commits in `docs/VERSIONS.md` (written by
+`tool/release.sh`), and every decision in `docs/DECISIONS.md`. The report
+with graphs is built only for the final version of the app. As of 2026-10-01 Phases 0–5 are done
 and Phase 6's emulator checks are done; left are the hands-on phone
 checks (TTS voice, microphone, reminder, TalkBack). The per-screen
 benchmark (2026-10-04) and the report with graphs (2026-10-06,

@@ -152,7 +152,11 @@ gates, commits `Release 1.1.0`, tags `v1.1.0`, pushes, builds the signed
 APK on the Mac (keys never leave it) and attaches it to the release as
 `stufe-v1.1.0-arm64.apk` with its SHA-256. The tag publishes the release
 notes. Every APK installed on the phone should come from a tag;
-keep `build/symbols/v1.1.0` to de-obfuscate its crash traces.
+keep `build/symbols/v1.1.0` to de-obfuscate its crash traces. Last, it
+appends the release to `docs/VERSIONS.md` (APK and `libapp.so` size,
+audio, content version, test count, the commits since the previous tag)
+and commits that as `Release: log 1.1.0`: the record the final
+performance report is built from.
 
 ## Dependencies
 

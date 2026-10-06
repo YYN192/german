@@ -22,7 +22,9 @@ sed -i '' "s/^version: .*/version: $next/" pubspec.yaml
 
 dart format --output=none --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze --fatal-infos
-flutter test
+summary="$(flutter test 2>&1 | tee /dev/stderr | tail -1)"
+passed="$(sed -nE 's/.*\+([0-9]+).*/\1/p' <<<"$summary")"
+skipped="$(sed -nE 's/.*~([0-9]+).*/\1/p' <<<"$summary")"
 
 git commit -am "Release: $new ($old → $next)"
 git tag -a "v$new" -m "Stufe $new"
@@ -43,6 +45,14 @@ if [[ "${2:-}" != "--no-push" ]]; then
   for _ in $(seq 1 36); do gh release view "v$new" >/dev/null 2>&1 && break; sleep 5; done
   gh release upload "v$new" "$asset" "$asset.sha256" --clobber
   echo "Attached $asset to $(gh release view "v$new" --json url --jq .url)"
+fi
+
+# Per-version record for the final performance report (docs/VERSIONS.md).
+python3 tool/release_log.py "$new" "$asset" "${passed:-0}" "${skipped:-0}"
+git add docs/VERSIONS.md
+git commit -m "Release: log $new (size, tests, commits)"
+if [[ "${2:-}" != "--no-push" ]]; then
+  git push origin main
 fi
 
 echo
