@@ -635,3 +635,33 @@ police officers").
 - **Content means ready, not just routed:** the screen's marker is built
   and no indeterminate spinner is on screen. Mastery rings are
   determinate and don't count.
+
+## flutter_tts and built-in Kotlin (2026-10-06, #18)
+
+- **Keep `flutter_tts` 4.2.5 for now.** It is still the latest release
+  (2026-01-05) and still applies `kotlin-android`. Flutter 3.47.5 only
+  warns about it, and the migration guide gives no version that will
+  reject it. Flutter 3.47.6 is a patch release, and a patch won't remove
+  the support. The phone voice is the default, so the package stays
+  (`docs/TTS_DECISION.md`).
+- **Upstream has the fix but hasn't merged it.** Issues #636, #644–#647
+  and PRs #643, #656 and #658 are open on `dlutton/flutter_tts`.
+  [#656](https://github.com/dlutton/flutter_tts/pull/656) is the smallest
+  (heyteacher, commit `fbf16e8e09`, mergeable): it drops
+  `apply plugin: 'kotlin-android'` and moves `jvmTarget` into
+  `kotlin { compilerOptions { … } }`. Nothing else changes.
+- **When a Flutter upgrade rejects the plugin**, first check for a new
+  `flutter_tts` release. If there is none, pin the PR commit (a SHA, not a
+  branch) and record it here:
+
+  ```yaml
+  dependency_overrides:
+    flutter_tts:
+      git:
+        url: https://github.com/heyteacher/flutter_tts.git
+        ref: fbf16e8e09   # full SHA when applied; PR dlutton/flutter_tts#656
+  ```
+
+  Then run the speech tests and the phone-voice check (Settings → Voice
+  preview) on the emulator. Drop the override once a release ships the
+  migration.

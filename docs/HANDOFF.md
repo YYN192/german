@@ -215,12 +215,9 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 - Tab screens reload on `ProgressChanges` only while shown; hidden ones
   reload when they come back (`ReloadWhenShown`). A new tab page needs the
   wrapper in `router.dart`.
-- `flutter_tts` applies the Kotlin Gradle Plugin, which a future Flutter
-  will reject; check for a plugin update before upgrading Flutter.
-- `GenderRule` and `SequenceSet` return their **English** title from
-  `spoken`, so the word page's speaker (and a SequenceSet intro) speaks
-  English with the German voice. Known bug, to fix with the audio work
-  (`docs/TTS_DECISION.md`).
+- `flutter_tts` 4.2.5 applies the Kotlin Gradle Plugin, which a future
+  Flutter will reject. If a Flutter upgrade fails on it, use the override
+  in DECISIONS → "flutter_tts and built-in Kotlin" (#18).
 - **GitHub setup** (2026-10-02): read `CONTRIBUTING.md`.
   - Issues use the forms and the labels in `.github/labels.yml`.
   - `CI result` is the gate.
