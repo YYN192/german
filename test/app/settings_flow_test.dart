@@ -7,6 +7,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
@@ -17,7 +18,7 @@ Future<TestApp> openSettings(WidgetTester tester) async {
   addTearDown(tester.view.resetPhysicalSize);
   final app = (await tester.runAsync(setUpApp))!;
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session').last);
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
   await tester.tap(find.byTooltip('Settings'));
   await pumpUntil(tester, find.text('New items per day'));
   return app;

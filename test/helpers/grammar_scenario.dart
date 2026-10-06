@@ -8,6 +8,7 @@ import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import 'pump.dart';
 
@@ -24,7 +25,7 @@ Future<Set<ExerciseType>> runGrammarScenario(
   int answers = 15,
 }) async {
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session'));
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
   final seen = <ExerciseType>{};
   await trace(() async {

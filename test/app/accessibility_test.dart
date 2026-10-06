@@ -9,6 +9,7 @@ import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
@@ -50,7 +51,7 @@ void main() {
         ),
       );
       await tester.pumpWidget(const StufeApp());
-      await pumpUntil(tester, find.text('Start session').last);
+      await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
       await tester.pumpAndSettle();
       await checkGuidelines(tester, 'Today');
 
@@ -91,7 +92,7 @@ void main() {
         ),
       );
       await tester.pumpWidget(const StufeApp());
-      await pumpUntil(tester, find.text('Start session').last);
+      await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
       Future<void> open(Finder f, Finder until, String screen) async {
         await tester.ensureVisible(f);
@@ -147,9 +148,9 @@ void main() {
       await back();
 
       await tester.tap(find.byIcon(Icons.wb_sunny_outlined).last);
-      await pumpUntil(tester, find.text('Start session').last);
+      await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
       await open(
-        find.widgetWithText(FilledButton, 'Start session'),
+        find.byKey(TodayPage.primaryKey),
         find.text('Continue'),
         'Intro card',
       );

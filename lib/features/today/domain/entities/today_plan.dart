@@ -137,7 +137,7 @@ final class ReviewsTomorrow extends NextReviews {
   List<Object?> get props => [count, minutes];
 }
 
-/// Catch-up continues tomorrow: the next [take] of [waiting].
+/// Tomorrow is a catch-up: the next [take] of [waiting].
 final class CatchUpTomorrow extends NextReviews {
   const CatchUpTomorrow(this.take, this.waiting);
   final int take;
@@ -197,6 +197,7 @@ final class PlanHero extends TodayHero {
     required this.newItems,
     required this.minutes,
     required this.note,
+    this.cap = 0,
   });
 
   final int reviews;
@@ -204,8 +205,11 @@ final class PlanHero extends TodayHero {
   final int minutes;
   final PlanNote note;
 
+  /// New items per day ("You've had today's {cap} new.").
+  final int cap;
+
   @override
-  List<Object?> get props => [reviews, newItems, minutes, note];
+  List<Object?> get props => [reviews, newItems, minutes, note, cap];
 }
 
 /// Something done today and more still planned.

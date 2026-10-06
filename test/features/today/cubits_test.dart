@@ -9,9 +9,11 @@ import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/domain/entities/today_plan.dart';
 import 'package:stufe/features/today/presentation/cubit/today_cubit.dart';
 
 import '../../helpers/fakes.dart';
+import '../../helpers/gated_repository.dart';
 import '../../helpers/widget_harness.dart';
 
 final _now = DateTime.utc(2026, 10, 1, 8);
@@ -33,6 +35,8 @@ TodayCubit today() => TodayCubit(
   curriculum: sl(),
   settings: () => sl<SettingsCubit>().state,
   clock: sl(),
+  unlocker: sl(),
+  scheduler: sl(),
   changes: sl<ProgressChanges>().stream,
 );
 
@@ -40,21 +44,30 @@ void main() {
   group('TodayCubit', () {
     setUp(() async => setUpApp(now: _now));
 
-    test('Given a fresh install, then nothing is due and 10 new items are '
-        'available', () async {
-      final c = today();
-      await c.load();
-      final s = c.state as TodayReady;
-      expect(s.dueCount, 0);
-      expect(s.newAvailable, 10);
-      expect(s.newCapReached, isFalse);
-      expect(s.weakSpots, isEmpty);
-      expect(s.calendar, hasLength(14));
-      await c.close();
-    });
+    blocTest<TodayCubit, TodayState>(
+      'Given a fresh install, when Today loads, then it is the first run: '
+      'page 1, the alphabet first, no week yet',
+      build: today,
+      act: (c) => c.load(),
+      expect: () => [
+        isA<TodayReady>()
+            .having((s) => s.page, 'page', 1)
+            .having((s) => s.week, 'week', isNull)
+            .having((s) => s.weakSpots, 'weak spots', isEmpty)
+            .having(
+              (s) => s.plan.hero,
+              'hero',
+              isA<FirstRunHero>()
+                  .having((h) => h.newItems.count, 'new', 10)
+                  .having((h) => h.newItems.topicId, 'topic', 'alphabet')
+                  .having((h) => h.newItems.nounOther, 'noun', 'letters'),
+            )
+            .having((s) => s.course?.step, 'step', 1),
+      ],
+    );
 
-    test('Given due cards and a leech, then they are counted and the leech '
-        'is a weak spot', () async {
+    test('Given due cards and a leech, then a plan with both lines and the '
+        'leech as a slipping word with its badge', () async {
       await sl<StudyRepository>().saveCards([
         due('noun-kind'),
         due('noun-tag', lapses: leechThreshold),
@@ -62,24 +75,28 @@ void main() {
       final c = today();
       await c.load();
       final s = c.state as TodayReady;
-      expect(s.dueCount, 2);
-      expect(s.estimatedMinutes, greaterThanOrEqualTo(1));
-      expect(s.weakSpots.map((w) => w.display), contains('der Tag'));
+      final hero = s.plan.hero as PlanHero;
+      expect(hero.reviews, 2);
+      expect(hero.minutes, greaterThanOrEqualTo(1));
+      expect(s.plan.primary, const StartGeneral());
+      final tag = s.weakSpots.single;
+      expect((tag.display, tag.lemma), ('der Tag', 'Tag'));
+      expect(tag.gender, isNotNull);
       await c.close();
     });
 
-    test('Given 10 items introduced today, then the new-item cap is '
-        'reached', () async {
+    test("Given 10 items introduced today, then today's cap is reached and "
+        'the plan is reviews only', () async {
       final repo = sl<StudyRepository>();
       final items = sl<CurriculumStore>().current.schedulableItems.take(10);
       for (final i in items) {
         await repo.markIntroduced(i.id, _now);
       }
+      await repo.saveCards([due('noun-kind')]);
       final c = today();
       await c.load();
       final s = c.state as TodayReady;
-      expect(s.newAvailable, 0);
-      expect(s.newCapReached, isTrue);
+      expect((s.plan.hero as PlanHero).note, PlanNote.capReached);
       await c.close();
     });
 
@@ -88,7 +105,23 @@ void main() {
       await c.load();
       await sl<StudyRepository>().saveCards([due('noun-kind')]);
       sl<ProgressChanges>().notify();
-      await c.stream.firstWhere((s) => s is TodayReady && s.dueCount == 1);
+      await c.stream.firstWhere(
+        (s) => s is TodayReady && s.plan.hero is PlanHero,
+      );
+      await c.close();
+    });
+
+    test('Given a storage error, then Today fails with the message', () async {
+      final c = TodayCubit(
+        repo: GatedStudyRepository(sl())..failStudiedDays = true,
+        curriculum: sl(),
+        settings: () => sl<SettingsCubit>().state,
+        clock: sl(),
+        unlocker: sl(),
+        scheduler: sl(),
+      );
+      await c.load();
+      expect(c.state, const TodayFailed('disk on fire'));
       await c.close();
     });
   });

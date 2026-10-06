@@ -581,7 +581,9 @@ class ReminderTiles extends StatelessWidget {
   static String formatMinutes(BuildContext context, int minutes) =>
       TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context);
 
-  Future<void> _toggle(BuildContext context, bool on) async {
+  /// Turns the reminder on (asking for the notification permission) or
+  /// off. Also used by Today's one-time offer.
+  static Future<void> setEnabled(BuildContext context, bool on) async {
     final cubit = context.read<SettingsCubit>();
     if (!on) {
       await cubit.update((s) => s.copyWith(reminderEnabled: false));
@@ -627,7 +629,7 @@ class ReminderTiles extends StatelessWidget {
           title: const Text('Daily reminder'),
           subtitle: const Text('One quiet notification a day. No streaks.'),
           value: settings.reminderEnabled,
-          onChanged: (v) => _toggle(context, v),
+          onChanged: (v) => setEnabled(context, v),
         ),
         ListTile(
           title: const Text('Reminder time'),

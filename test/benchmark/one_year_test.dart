@@ -108,6 +108,8 @@ void main() {
         curriculum: store,
         settings: () => sl<SettingsCubit>().state,
         clock: sl(),
+        unlocker: sl(),
+        scheduler: sl(),
       );
       final t = today();
       results['TodayCubit.load'] = await median(t.load);
@@ -194,6 +196,8 @@ void main() {
       curriculum: store,
       settings: () => sl<SettingsCubit>().state,
       clock: sl(),
+      unlocker: sl(),
+      scheduler: sl(),
     );
     final progress = sl<ProgressCubit>();
     final course = sl<CourseCubit>();

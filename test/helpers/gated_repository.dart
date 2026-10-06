@@ -14,6 +14,9 @@ final class GatedStudyRepository implements StudyRepository {
 
   final StudyRepository _inner;
   int retentionReads = 0;
+
+  /// Makes [studiedDays] fail, to test Today's load-failure state.
+  bool failStudiedDays = false;
   Completer<void>? _gate;
   Completer<void> _reached = Completer<void>();
 
@@ -147,7 +150,9 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<void>> resetAll() => _inner.resetAll();
 
   @override
-  Future<Result<Map<DateTime, int>>> studiedDays() => _inner.studiedDays();
+  Future<Result<Map<DateTime, int>>> studiedDays() async => failStudiedDays
+      ? const Err(StorageFailure('disk on fire'))
+      : _inner.studiedDays();
 
   @override
   Future<

@@ -46,6 +46,8 @@ GoRouter buildRouter() {
                     curriculum: sl(),
                     settings: () => sl<SettingsCubit>().state,
                     clock: sl(),
+                    unlocker: sl(),
+                    scheduler: sl(),
                     changes: sl<ProgressChanges>().stream,
                   )..load(),
                   child: const ReloadWhenShown<TodayCubit>(child: TodayPage()),

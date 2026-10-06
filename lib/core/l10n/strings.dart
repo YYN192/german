@@ -15,16 +15,6 @@ abstract final class S {
   static const progress = 'Progress';
   static const settings = 'Settings';
 
-  // Old Today strings: removed with the new page (Phase 3).
-  static const startSession = 'Start session';
-  static const quick5 = 'Quick 5';
-  static const weakSpots = 'Weak spots';
-  static const studyCalendar = 'Last 14 days';
-  static String todaySummary(int due, int fresh, int minutes) =>
-      '$due ${plural(due, 'review')} due · $fresh new available · '
-      '~$minutes min';
-  static const allDone = 'All caught up for today.';
-
   // Today (copy: docs/TODAY_DECISION.md → Copy)
   static String todayPage(int n) => 'Page $n';
   static const greetMorning = 'Good morning.';
@@ -62,6 +52,9 @@ abstract final class S {
   static const paceLong =
       'This will take a while at your usual pace. New material waits until '
       "you've caught up.";
+  static const recallAll =
+      "Almost all of it is still there: you'd likely recall nearly every "
+      'word.';
   static String recallHigh(int n) =>
       "Most of it is still there: you'd likely recall about $n in 10 of "
       'your words.';
@@ -76,13 +69,15 @@ abstract final class S {
       "you'd forget it, and adds a few new things. This page tells you what "
       'today holds.';
   static const finishedHero = "Today's page is done.";
+
+  /// Under a minute of practice shows no time rather than rounding up.
   static String finishedStats(int answers, int correct, int min) =>
       '$answers ${plural(answers, 'answer')}, $correct right the first '
-      'time. $min ${plural(min, 'minute')}.';
+      'time.${min == 0 ? '' : ' $min ${plural(min, 'minute')}.'}';
   static String tomorrow(int r, int m) =>
       'Tomorrow: about $r ${plural(r, 'review')}, $m ${plural(m, 'minute')}.';
   static String catchUpTomorrow(int take, int waiting) =>
-      'Tomorrow: the next $take of the $waiting waiting reviews.';
+      'Tomorrow: $take of the $waiting reviews due by then.';
   static String nextOn(String weekday) => 'Next reviews: $weekday.';
   static const nothingScheduled = 'Nothing is scheduled yet.';
   static const nothingDueHero = 'Nothing is due today.';

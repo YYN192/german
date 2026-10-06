@@ -4,6 +4,7 @@ import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
@@ -19,7 +20,7 @@ Future<TestApp> openLibrary(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final app = (await tester.runAsync(setUpApp))!;
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session').last);
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
   await tester.tap(find.byIcon(Icons.menu_book_outlined).last);
   await pumpUntil(tester, find.textContaining('entries'));
   return app;

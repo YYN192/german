@@ -142,7 +142,13 @@ bool isLate(DateTime nowUtc) {
   return h >= 22 || h < 5;
 }
 
-NextReviews nextReviews(TodayInputs i, Pace pace) {
+/// When the next reviews come. A load tomorrow that will be a catch-up
+/// (more than twice the budget) is described as tomorrow's budget, so the
+/// minutes never describe a session that won't happen.
+NextReviews nextReviews(TodayInputs i, Pace pace, int budget) {
+  if (i.tomorrowDue > 2 * budget) {
+    return CatchUpTomorrow(budget, i.tomorrowDue);
+  }
   if (i.tomorrowDue > 0) {
     final r = math.min(i.tomorrowDue, i.maxReviewsPerSession);
     return ReviewsTomorrow(i.tomorrowDue, pace.minutes(r, 0));
@@ -233,7 +239,7 @@ TodayPlan planToday(TodayInputs i) {
   final r = math.min(i.dueCount, i.maxReviewsPerSession);
   final n = i.newToday.count;
   if (r == 0 && n == 0) {
-    final next = nextReviews(i, pace);
+    final next = nextReviews(i, pace, budget);
     if (i.today.answers > 0) {
       final reviewed = i.today.firstAttempts - i.introducedToday;
       return TodayPlan(
@@ -295,6 +301,7 @@ TodayPlan planToday(TodayInputs i) {
       newItems: i.newToday,
       minutes: minutes,
       note: note,
+      cap: i.newItemsPerDay,
     ),
     lines: lines,
     primary: const StartGeneral(),

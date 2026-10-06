@@ -5,6 +5,7 @@ import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/gated_repository.dart';
@@ -79,7 +80,7 @@ void main() {
         ..registerSingleton<StudyRepository>(repo);
     });
     await tester.pumpWidget(const StufeApp());
-    await pumpUntil(tester, find.text('Start session').last);
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
     Future<void> openTab(String label) async {
       await tester.tap(

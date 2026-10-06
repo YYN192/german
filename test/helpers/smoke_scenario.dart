@@ -7,6 +7,7 @@ import 'package:stufe/app/app.dart';
 import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import 'fakes.dart';
 import 'pump.dart';
@@ -18,10 +19,10 @@ import 'pump.dart';
 /// `debugAutoAnswer`); every other step is a real tap.
 Future<void> runSmokeScenario(WidgetTester tester, TestApp app) async {
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session').last);
-  expect(find.textContaining('10 new available'), findsOneWidget);
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
+  expect(find.textContaining('10 new letters'), findsOneWidget);
 
-  await tester.tap(find.widgetWithText(FilledButton, 'Start session'));
+  await tester.tap(find.byKey(TodayPage.primaryKey));
   await pumpUntil(tester, find.byType(SessionView));
   final bloc = tester.element(find.byType(SessionView)).read<SessionBloc>();
 
@@ -85,7 +86,7 @@ Future<void> runSmokeScenario(WidgetTester tester, TestApp app) async {
   );
 
   await tester.tap(find.text('Back to Today'));
-  await pumpUntil(tester, find.text('Start session').last);
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
   await tester.tap(find.byIcon(Icons.insights_outlined).last);
   await pumpUntil(tester, find.text('Last 30 days: 5 answers'));

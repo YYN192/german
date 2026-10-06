@@ -5,6 +5,7 @@ import 'package:stufe/app/app.dart';
 import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import 'pump.dart';
 
@@ -18,10 +19,10 @@ Future<void> runPerfScenario(
   int answers = 20,
 }) async {
   await tester.pumpWidget(const StufeApp());
-  await pumpUntil(tester, find.text('Start session'));
+  await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
   await trace(() async {
-    await tester.tap(find.widgetWithText(FilledButton, 'Start session'));
+    await tester.tap(find.byKey(TodayPage.primaryKey));
     await pumpUntil(tester, find.byType(SessionView));
     final bloc = tester.element(find.byType(SessionView)).read<SessionBloc>();
 
@@ -64,7 +65,7 @@ Future<void> runPerfScenario(
     await pumpUntil(tester, find.text('Session summary'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Back to Today'));
-    await pumpUntil(tester, find.text('Start session'));
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
     for (final icon in [
       Icons.stairs_outlined,

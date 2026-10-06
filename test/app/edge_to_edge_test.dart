@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
@@ -19,7 +20,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.runAsync(setUpApp);
     await tester.pumpWidget(const StufeApp());
-    await pumpUntil(tester, find.text('Start session').last);
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
   }
 
   Future<void> expectAboveNavBar(

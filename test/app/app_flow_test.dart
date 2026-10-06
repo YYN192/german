@@ -7,6 +7,7 @@ import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
@@ -21,10 +22,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     await tester.runAsync(setUpApp);
     await tester.pumpWidget(const StufeApp());
-    await pumpUntil(tester, find.text('Start session').last);
-    expect(find.textContaining('10 new available'), findsOneWidget);
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
+    expect(find.textContaining('10 new letters'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Start session'));
+    await tester.tap(find.byKey(TodayPage.primaryKey));
     await pumpUntil(tester, find.text('Continue'));
     // Three intro cards, then the first retrieval.
     for (var i = 0; i < 3; i++) {

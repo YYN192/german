@@ -9,6 +9,7 @@ import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/settings/presentation/pages/settings_pages.dart';
+import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import 'pump.dart';
 
@@ -42,7 +43,7 @@ Future<void> runScreenScenario(
   Future<void> tap(Finder f) => tester.tap(f.last);
   Future<void> tab(IconData icon) => tap(find.byIcon(icon));
   final back = find.byTooltip('Back');
-  final startSession = find.widgetWithText(FilledButton, 'Start session');
+  final startSession = find.byKey(TodayPage.primaryKey);
   final entries = find.textContaining('entries');
   final retention = find.text('True retention');
 
