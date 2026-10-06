@@ -778,3 +778,19 @@ police officers").
   pronoun.
 - **Kept out:** dative pronouns (*mir, dir*), *einen* as a pronoun, and
   error-bank entries for pronouns.
+
+## Backup off the UI isolate (2026-10-06)
+
+- **Export:** `BackupRepository.exportText` reads every table and encodes
+  the JSON inside `computeWithDatabase`, a short-lived isolate with its own
+  handle on the same database. Only the finished text comes back
+  (`Isolate.exit` hands it over without a copy).
+- **Import:** `ReadBackup` decodes with `Isolate.run` for the preview.
+  `RestoreBackup` now takes the file's text, not the parsed document, and
+  decodes, validates and inserts inside `computeWithDatabase`. Sending the
+  parsed rows back would have meant copying ~40k maps on the UI isolate,
+  while a string copies cheaply. The cubit keeps the previewed text until
+  the learner confirms.
+- Same behaviour as before: a damaged row still changes nothing, and due
+  dates come back exactly (backup tests, plus the emulator round trip with
+  the app's `driftDatabase`).

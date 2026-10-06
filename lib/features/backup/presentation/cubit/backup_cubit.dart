@@ -42,6 +42,10 @@ class BackupCubit extends Cubit<BackupState> {
   final ExportBackup _export;
   final ReadBackup _read;
   final RestoreBackup _restore;
+
+  /// The previewed file's text, restored on confirm (it is decoded again
+  /// off the UI isolate rather than sending the parsed rows back).
+  String? _pendingText;
   final BackupFiles _files;
   final String Function() _contentVersion;
   final Future<Result<void>> Function() _resetProgress;
@@ -110,24 +114,29 @@ class BackupCubit extends Cubit<BackupState> {
       emit(const BackupState());
       return;
     }
-    switch (_read(text)) {
+    switch (await _read(text)) {
       case Err(:final failure):
         _fail(failure.message);
       case Ok(:final value):
+        _pendingText = text;
         emit(BackupState(status: BackupStatus.preview, preview: value));
     }
   }
 
-  void cancelImport() => emit(const BackupState());
+  void cancelImport() {
+    _pendingText = null;
+    emit(const BackupState());
+  }
 
   /// Replaces all progress with the previewed backup.
   Future<void> confirmImport() async {
-    final doc = state.preview;
-    if (doc == null) {
+    final text = _pendingText;
+    if (state.preview == null || text == null) {
       return;
     }
+    _pendingText = null;
     emit(const BackupState(status: BackupStatus.working));
-    switch (await _restore(doc)) {
+    switch (await _restore(text)) {
       case Err(:final failure):
         _fail(failure.message);
       case Ok():

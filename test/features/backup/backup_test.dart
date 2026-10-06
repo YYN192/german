@@ -124,8 +124,8 @@ void main() {
   }
 
   Future<Result<void>> import(AppDatabase db, String json) async {
-    final doc = const ReadBackup()(json).requireValue;
-    return RestoreBackup(BackupRepositoryImpl(db))(doc);
+    expect(await const ReadBackup()(json), isA<Ok<BackupDocument>>());
+    return RestoreBackup(BackupRepositoryImpl(db))(json);
   }
 
   test(
@@ -177,26 +177,30 @@ void main() {
   });
 
   test('Given a summary, then it counts cards and reviews', () async {
-    final doc = const ReadBackup()(await export(source)).requireValue;
+    final doc = (await const ReadBackup()(await export(source))).requireValue;
     expect(doc.summary.cards, 2);
     expect(doc.summary.reviews, 2);
     expect(doc.summary.contentVersion, '1.0.0');
   });
 
   group('validation', () {
-    Result<BackupDocument> read(Object json) =>
-        const ReadBackup()(json is String ? json : jsonEncode(json));
+    String text(Object json) => json is String ? json : jsonEncode(json);
+    Future<Result<BackupDocument>> read(Object json) =>
+        const ReadBackup()(text(json));
 
-    test('Given something that is not JSON, then it is rejected', () {
-      expect(read('hello'), isA<Err<BackupDocument>>());
+    test('Given something that is not JSON, then it is rejected', () async {
+      expect(await read('hello'), isA<Err<BackupDocument>>());
     });
 
     test(
       'Given another format or a newer version, then it is rejected',
       () async {
         final ok = jsonDecode(await export(source)) as Map<String, Object?>;
-        expect(read({...ok, 'format': 'anki'}), isA<Err<BackupDocument>>());
-        final newer = read({...ok, 'version': 2});
+        expect(
+          await read({...ok, 'format': 'anki'}),
+          isA<Err<BackupDocument>>(),
+        );
+        final newer = await read({...ok, 'version': 2});
         expect(newer, isA<Err<BackupDocument>>());
         expect((newer as Err).failure.message, contains('newer version'));
       },
@@ -204,7 +208,7 @@ void main() {
 
     test('Given a missing table, then it is rejected', () async {
       final ok = jsonDecode(await export(source)) as Map<String, Object?>;
-      expect(read({...ok}..remove('cards')), isA<Err<BackupDocument>>());
+      expect(await read({...ok}..remove('cards')), isA<Err<BackupDocument>>());
     });
 
     test('Given a damaged row, then nothing is replaced', () async {
@@ -212,8 +216,9 @@ void main() {
       final ok = jsonDecode(await export(source)) as Map<String, Object?>;
       final cards = [...(ok['cards']! as List)];
       cards[0] = {...(cards[0] as Map<String, Object?>), 'due': 42.5};
-      final doc = read({...ok, 'cards': cards}).requireValue;
-      final r = await RestoreBackup(BackupRepositoryImpl(target))(doc);
+      final damaged = text({...ok, 'cards': cards});
+      expect(await read(damaged), isA<Ok<BackupDocument>>());
+      final r = await RestoreBackup(BackupRepositoryImpl(target))(damaged);
       expect(r, isA<Err<void>>());
       final notes = await StudyRepositoryImpl(target).mnemonics();
       expect(notes.requireValue, {'noun-tag': 'keep'});

@@ -134,7 +134,7 @@ Budget: < 16 ms.
 | 2026-09-30 | phase 3.2 | Mac | test (JIT) | after a session (W3): tabs that reload | 4 → **1** (the visible one) | hidden tabs are marked stale and reload once when opened; UI stall of the burst ≈ 15 ms → one tab's ≈ 6 ms (Today) |
 | 2026-09-30 | 840115b | Mac | test (JIT) | `attemptsForItem` (W2 index candidate) | 3.1 / 9.8 / 15 ms wall at 1 / 2 / 3 years, UI stall ≈ 2.2 ms | **false alarm for the app**: no production caller (tests only); `SCAN review_logs` confirmed, but the scan runs on the background isolate. No index, no schema v2 |
 | 2026-09-30 | 840115b | Mac | test (JIT) | reads that grow with time, on any screen | **none left** | statistics are aggregates; `attemptsSince` and `sessions()` have no production callers; `allCards` is bounded by course size (1,674 cards for Unit 1), not by time |
-| 2026-09-30 | 840115b | Mac | test (JIT) | backup export at 1 year | 243 ms wall, **81 ms UI stall**, 11.4 MB | a rare, explicit action: ~5 dropped frames once. Not fixed: needs the snapshot and the JSON encode off the UI isolate together (copying the document to `Isolate.run` would stall too). Import decode: 55 ms stall |
+| 2026-09-30 | 840115b | Mac | test (JIT) | backup export at 1 year | 243 ms wall, **81 ms UI stall**, 11.4 MB | a rare, explicit action: ~5 dropped frames once. Import decode: 55 ms stall. **Fixed 2026-10-06** (see "Backup off the UI isolate") |
 
 ## Phase 4: frames on the phone
 
@@ -308,3 +308,20 @@ Emulator raster is its host GPU (see Phase 0); judge build times.
 | 2026-10-06 | fa46822+ | emulator | profile | grammar sessions: raster 90th / 99th | 18.4 / 20.1 ms | bimodal by run (one run 6.0 / 17.8): emulator GPU |
 | 2026-10-06 | fa46822+ | emulator | profile | reference, general session: build 90th / 99th / worst | 3.7 / 14.9 / 32.3 ms | runs 1–2 noisy (8–13 frames over 16.7 ms), run 3 1.7 / 3.8 / 8.0 ms with none: host load on the Mac, not a regression (e961397: 1.96 / 3.89 / 6.57). Confirm on the phone |
 | 2026-10-06 | fa46822+ | – | – | E28 / E29 screenshots (light, dark, 1.6× text, answered) | no overflow, no clipping | `integration_test/grammar_views_test.dart` on the emulator |
+
+## Backup off the UI isolate (2026-10-06)
+
+The Phase 3 row "backup export at 1 year: 81 ms UI stall, not fixed" is
+fixed. Export reads and encodes in a short-lived isolate
+(`computeWithDatabase`); the file is decoded with `Isolate.run`; restore
+works from the file's text, so decoding, row parsing and the inserts run
+in the background too (only the string crosses isolates). Measured with
+`test/benchmark/one_year_test.dart` (background SQL, 1-year data, median
+of 5); the round trip with the app's own `driftDatabase` setup passed on
+the emulator (`integration_test/backup_isolate_test.dart`).
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup export: wall / longest UI stall | 247.9 / 78.7 → **239.3 / 4.2 ms** | same work, now off the UI isolate |
+| 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup import, read the file: wall / stall | 54.5 / 58.0 → **56.2 / 5.0 ms** | `Isolate.run(decode)` |
+| 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup import, restore: wall / stall | 327.1 / 126.8 → **315.8 / 5.8 ms** | before: decode + restore on the UI isolate; now from the text in the background |

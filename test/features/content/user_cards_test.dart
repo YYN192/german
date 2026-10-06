@@ -207,7 +207,7 @@ void main() {
           .json;
       await setUpApp();
       expect(sl<CurriculumStore>().current.item(item.id), isNull);
-      await sl<RestoreBackup>()(const ReadBackup()(json).requireValue);
+      await sl<RestoreBackup>()(json);
       await reloadAfterDataChange();
       expect(sl<CurriculumStore>().current.item(item.id), isNotNull);
     });

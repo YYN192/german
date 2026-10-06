@@ -6,11 +6,12 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/native.dart';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/random/rng.dart';
+import 'package:stufe/core/result/result.dart';
 import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/backup/domain/usecases/backup_usecases.dart';
 import 'package:stufe/features/content/data/repositories/content_repository_impl.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
@@ -201,6 +202,20 @@ void main() {
     loads['ProgressCubit.load'] = progress.load;
     loads['CourseCubit.load'] = course.load;
     loads['LibraryCubit.load'] = library.load;
+    // The export as Settings runs it: snapshot every table, encode JSON.
+    loads['backup export (snapshot + JSON)'] = () async {
+      final r = await sl<ExportBackup>()(contentVersion: '1.3.0');
+      expect(r.requireValue.json.length, greaterThan(1000000));
+    };
+    final exported = (await sl<ExportBackup>()(contentVersion: '1.3.0'))
+        .requireValue
+        .json;
+    loads['backup import: read the file'] = () async {
+      expect(await sl<ReadBackup>()(exported), isA<Ok<Object?>>());
+    };
+    loads['backup import: restore'] = () async {
+      expect(await sl<RestoreBackup>()(exported), isA<Ok<void>>());
+    };
     loads['all four tabs reload together'] = () => Future.wait([
       today.load(),
       progress.load(),

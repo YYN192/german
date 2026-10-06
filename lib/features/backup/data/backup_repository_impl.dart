@@ -40,28 +40,56 @@ final class BackupRepositoryImpl implements BackupRepository {
     required String contentVersion,
   }) async {
     try {
-      List<BackupRow> rows<D extends DataClass>(List<D> list) => [
-        for (final r in list) r.toJson(serializer: _serializer),
-      ];
-      final settings = await _db.select(_db.settingsEntries).get();
+      return Ok(await _read(_db, exportedAt, contentVersion));
+    } on Exception catch (e) {
+      return Err(BackupFailure('Could not read your progress: $e'));
+    }
+  }
+
+  @override
+  Future<Result<String>> exportText({
+    required DateTime exportedAt,
+    required String contentVersion,
+    required String Function(BackupDocument) encode,
+  }) async {
+    try {
+      // A short-lived isolate with its own handle on the same database:
+      // mapping ~40k rows and encoding them never touches the UI isolate,
+      // only the finished text comes back.
       return Ok(
-        BackupDocument(
-          exportedAt: exportedAt.toUtc(),
-          contentVersion: contentVersion,
-          cards: rows(await _db.select(_db.studyCards).get()),
-          reviewLogs: rows(await _db.select(_db.reviewLogs).get()),
-          notes: rows(await _db.select(_db.itemNotes).get()),
-          sessions: rows(await _db.select(_db.sessions).get()),
-          topicProgress: rows(await _db.select(_db.topicProgress).get()),
-          introductions: rows(await _db.select(_db.itemIntros).get()),
-          speechAttempts: rows(await _db.select(_db.speechAttempts).get()),
-          userItems: rows(await _db.select(_db.userItems).get()),
-          settings: {for (final s in settings) s.key: _decode(s.value)},
+        await _db.computeWithDatabase(
+          computation: (AppDatabase db) async =>
+              encode(await _read(db, exportedAt, contentVersion)),
+          connect: AppDatabase.new,
         ),
       );
     } on Exception catch (e) {
       return Err(BackupFailure('Could not read your progress: $e'));
     }
+  }
+
+  static Future<BackupDocument> _read(
+    AppDatabase db,
+    DateTime exportedAt,
+    String contentVersion,
+  ) async {
+    List<BackupRow> rows<D extends DataClass>(List<D> list) => [
+      for (final r in list) r.toJson(serializer: _serializer),
+    ];
+    final settings = await db.select(db.settingsEntries).get();
+    return BackupDocument(
+      exportedAt: exportedAt.toUtc(),
+      contentVersion: contentVersion,
+      cards: rows(await db.select(db.studyCards).get()),
+      reviewLogs: rows(await db.select(db.reviewLogs).get()),
+      notes: rows(await db.select(db.itemNotes).get()),
+      sessions: rows(await db.select(db.sessions).get()),
+      topicProgress: rows(await db.select(db.topicProgress).get()),
+      introductions: rows(await db.select(db.itemIntros).get()),
+      speechAttempts: rows(await db.select(db.speechAttempts).get()),
+      userItems: rows(await db.select(db.userItems).get()),
+      settings: {for (final s in settings) s.key: _decode(s.value)},
+    );
   }
 
   static Object? _decode(String value) {
@@ -73,7 +101,27 @@ final class BackupRepositoryImpl implements BackupRepository {
   }
 
   @override
-  Future<Result<void>> restore(BackupDocument d) async {
+  Future<Result<void>> restore(BackupDocument d) => _restore(_db, d);
+
+  @override
+  Future<Result<void>> restoreText(
+    String text, {
+    required Result<BackupDocument> Function(String) decode,
+  }) async {
+    try {
+      return await _db.computeWithDatabase(
+        computation: (AppDatabase db) async => switch (decode(text)) {
+          Err(:final failure) => Err(failure),
+          Ok(:final value) => await _restore(db, value),
+        },
+        connect: AppDatabase.new,
+      );
+    } on Exception catch (e) {
+      return Err(BackupFailure('Could not restore the backup: $e'));
+    }
+  }
+
+  static Future<Result<void>> _restore(AppDatabase db, BackupDocument d) async {
     // Parse everything first: a damaged row must not leave a half-empty
     // database behind.
     final List<StudyCardRow> cards;
@@ -117,21 +165,21 @@ final class BackupRepositoryImpl implements BackupRepository {
       );
     }
     try {
-      await _db.transaction(() async {
-        for (final table in _db.allTables) {
-          await _db.delete(table).go();
+      await db.transaction(() async {
+        for (final table in db.allTables) {
+          await db.delete(table).go();
         }
-        await _db.batch((b) {
+        await db.batch((b) {
           b
-            ..insertAll(_db.studyCards, cards)
-            ..insertAll(_db.reviewLogs, logs)
-            ..insertAll(_db.itemNotes, notes)
-            ..insertAll(_db.sessions, sessions)
-            ..insertAll(_db.topicProgress, progress)
-            ..insertAll(_db.itemIntros, intros)
-            ..insertAll(_db.speechAttempts, speech)
-            ..insertAll(_db.userItems, userItems)
-            ..insertAll(_db.settingsEntries, [
+            ..insertAll(db.studyCards, cards)
+            ..insertAll(db.reviewLogs, logs)
+            ..insertAll(db.itemNotes, notes)
+            ..insertAll(db.sessions, sessions)
+            ..insertAll(db.topicProgress, progress)
+            ..insertAll(db.itemIntros, intros)
+            ..insertAll(db.speechAttempts, speech)
+            ..insertAll(db.userItems, userItems)
+            ..insertAll(db.settingsEntries, [
               for (final e in d.settings.entries)
                 SettingsRow(key: e.key, value: jsonEncode(e.value)),
             ]);
