@@ -285,7 +285,7 @@ into a worktree of `7adb8dd` and compiled there unchanged.
 |---|---|---|---|---|---|---|
 | 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | slowest screen, tap → visible | Progress 198.8 → **99.3 ms** | budget 300 ms; every screen within it on both commits |
 | 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | Today, first frame of content | 72.4 → **44.3 ms** | from `pumpWidget`, after bootstrap |
-| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | Learn, first open | 38.1 → 56.7 ms | ranges overlap (35–47 vs 26–68 ms). Learn's code is identical in both commits. Not explained; likely startup work that now runs after Today's (earlier) first frame and overlaps the tap. Within budget: not worth code |
+| 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | Learn, first open | 38.1 → 56.7 ms | ranges overlap (35–47 vs 26–68 ms). Learn's code is identical in both commits. Traced 2026-10-06 ("Learn, first open: traced"): not a measurable regression |
 | 2026-10-04 | 7adb8dd → b98ad34 | Xiaomi | profile | frames over 8.3 ms per step | 0–1 on both commits | worst build 15.4 ms (Today, first frame); raster ≤ 8.2 ms |
 | 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | slowest screen, tap → visible | Progress 109.5 → **65.8 ms** | |
 | 2026-10-04 | 7adb8dd → b98ad34 | emulator | profile | Today after a session | 12.6 → 26.0 ms | runs 9–24 vs 20–35 ms. Expected from W3: `7adb8dd` reloaded every tab while the summary was up, now Today reloads when it is shown. Not seen on the phone (10.4 → 9.0 ms); Library (+12 ms here, −11 ms on the phone) is noise |
@@ -325,3 +325,32 @@ the emulator (`integration_test/backup_isolate_test.dart`).
 | 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup export: wall / longest UI stall | 247.9 / 78.7 → **239.3 / 4.2 ms** | same work, now off the UI isolate |
 | 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup import, read the file: wall / stall | 54.5 / 58.0 → **56.2 / 5.0 ms** | `Isolate.run(decode)` |
 | 2026-10-06 | 421b2ed → this | Mac | test (JIT) | backup import, restore: wall / stall | 327.1 / 126.8 → **315.8 / 5.8 ms** | before: decode + restore on the UI isolate; now from the text in the background |
+
+## Learn, first open: traced (2026-10-06)
+
+The Xiaomi's per-screen run showed Learn's first open at 38.1 → 56.7 ms
+(7adb8dd → b98ad34). Traced without the phone:
+
+- **The code and its data path did not change.** Learn's code is identical
+  in both commits. `CourseCubit.load` with a year of data, background
+  SQL, median of 10 (Mac), measured with one benchmark compiled at each
+  commit: 10.3 ms wall / 6.1 ms UI stall at 7adb8dd, 10.5 / 6.3 at
+  b98ad34, 11.0 / 6.7 now (31 accusative and 41 Perfekt cards more). Most
+  of it is `repo.allCards` (8.4–8.8 ms), the same at every commit.
+- **The phone's frames were cheap in every run:** worst build 2.7–4.4 ms
+  (one run 14 ms), raster ≤ 10 ms. The tap → content time is mostly waiting
+  for the course reads, so it moves with whatever else the device is
+  doing at that moment, not with Learn's own code.
+- **The difference is within the noise.** Per-run values: before 35.1 /
+  37.6 / 38.1 / 43.6 / 47.5 ms, after 26.4 / 45.9 / 56.7 / 58.6 / 67.7 ms.
+  The fastest run of all is an "after" run. Mann–Whitney U = 6 for n = 5 +
+  5: p ≈ 0.15, so not significant. The emulator went the other way
+  (73.4 → 64.5 ms).
+- **Verdict:** no regression shown; within budget (300 ms) either way. No
+  code change. A 10-run per-screen pass on the phone would settle it if it
+  ever matters (`tool/perf_screens.py PHONE 10`).
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 7adb8dd / b98ad34 / cbbc7ed | Mac | test (JIT), background SQL | CourseCubit.load wall / stall | 10.3 / 6.1 · 10.5 / 6.3 · 11.0 / 6.7 ms | median of 10, same benchmark at each commit |
+| 2026-10-06 | 7adb8dd / b98ad34 / cbbc7ed | Mac | test (JIT), background SQL | repo.allCards wall | 8.4 · 8.5 · 8.8 ms | the bulk of the load |
