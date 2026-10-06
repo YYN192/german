@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/text/damerau_levenshtein.dart';
 import 'package:stufe/core/text/normalize.dart';
 import 'package:stufe/core/text/tokens.dart';
+import 'package:stufe/features/content/domain/entities/banks.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
@@ -511,13 +512,60 @@ void main() {
 
     test('Given an accusative error entry, then it belongs to an accusative '
         'noun and its fix is an article', () {
-      final entries = c.errors.where((e) => e.grammar != null).toList();
+      final entries = c.errors
+          .where((e) => e.grammar == ErrorGrammar.accusative)
+          .toList();
       expect(entries, hasLength(greaterThanOrEqualTo(8)));
       for (final e in entries) {
         expect(c.accusativeNounIds, contains(e.nounId), reason: e.id);
         if (!e.correct) {
           expect(ArticleKind.ofForm(e.fix!), isNotNull, reason: e.id);
         }
+      }
+    });
+  });
+
+  group('9. Perfekt', () {
+    test(
+      'Given the Perfekt topic, then it holds exactly the verbs with '
+      'principal parts, each with haben or sein and a one-word Partizip II',
+      () {
+        final withParts = {
+          for (final v in c.itemsOfType<Verb>())
+            if (v.principalParts != null && !v.isTransferOnly && !v.meaningOnly)
+              v.id,
+        };
+        final inTopic = {for (final i in c.itemsInTopic(perfektTopicId)) i.id};
+        expect(inTopic, withParts);
+        for (final id in withParts) {
+          final p = c.itemOf<Verb>(id)!.principalParts!;
+          expect(['haben', 'sein'], contains(p.auxiliary), reason: id);
+          expect(
+            p.partizip2,
+            matches(RegExp(r'^[a-zäöüß]+(t|en)$')),
+            reason: id,
+          );
+        }
+      },
+    );
+
+    test('Given a Perfekt error entry, then the corrected sentence has its '
+        'verb\'s auxiliary for its person and its Partizip II', () {
+      final haben = c.itemOf<Verb>('verb-haben')!;
+      final sein = c.itemOf<Verb>('verb-sein')!;
+      final entries = c.errors
+          .where((e) => e.grammar == ErrorGrammar.perfekt)
+          .toList();
+      expect(entries, hasLength(greaterThanOrEqualTo(8)));
+      for (final e in entries) {
+        final verb = c.itemOf<Verb>(e.verbId!)!;
+        final parts = verb.principalParts!;
+        final aux = (parts.auxiliary == 'sein' ? sein : haben).form(e.person!);
+        final words = {
+          for (final t in tokenSpans(e.corrected)) t.text.toLowerCase(),
+        };
+        expect(words, contains(aux), reason: e.id);
+        expect(words, contains(parts.partizip2), reason: e.id);
       }
     });
   });

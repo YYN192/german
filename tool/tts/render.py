@@ -316,6 +316,13 @@ def main() -> None:
     cache = {k: e for k, e in cache.items() if e["file"] in used or e.get("fallback")}
     cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
     (TOOL / "report.txt").write_text("\n".join(report) + ("\n" if report else ""))
+    # 4. Strings with no clip yet (a --limit run): they use the phone voice.
+    pending = sorted({key_of(it["text"]) for it in items}
+                     - set(manifest_clips) - set(fallback))
+    (TOOL / "pending.txt").write_text(
+        "# Strings not rendered yet: they use the phone voice until\n"
+        "# tool/tts/render.sh renders them. Rewritten on every run.\n"
+        + "".join(f"{k}\n" for k in pending))
     size = sum(f.stat().st_size for f in ASSETS.glob("*/*.ogg"))
     print(f"manifest: {len(manifest_clips)} strings, {len(used)} clips, {size / 1e6:.2f} MB; "
           f"{len(fallback)} strings held back for the phone voice (tool/tts/fallback.txt)")

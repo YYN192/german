@@ -274,6 +274,20 @@ final class ExercisePicker {
             ExercisePlan(ExerciseType.translate),
           ],
         };
+      case PerfektFacet():
+        return switch (stage) {
+          CardStage.first => const [
+            ExercisePlan(ExerciseType.perfekt, choice: true),
+          ],
+          CardStage.learning => const [
+            ExercisePlan(ExerciseType.perfekt),
+            ExercisePlan(ExerciseType.perfekt, choice: true),
+          ],
+          CardStage.young || CardStage.mature => const [
+            ExercisePlan(ExerciseType.perfekt),
+            ExercisePlan(ExerciseType.spotError),
+          ],
+        };
       case FormFacet():
         return switch (stage) {
           CardStage.first || CardStage.learning => const [

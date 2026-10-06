@@ -73,6 +73,8 @@ abstract final class S {
   static const fillGap = 'Fill the gap';
   static const pickObjectArticle = 'Pick the article: the noun is the object';
   static const typeObjectArticle = 'Type the article: the noun is the object';
+  static const pickAuxiliary = 'Perfekt: haben or sein?';
+  static const typePerfekt = 'Put it in the Perfekt';
   static const endSessionTitle = 'Finish this session?';
   static const endSessionBody = 'Everything you answered so far is saved.';
   static const keepGoing = 'Keep going';

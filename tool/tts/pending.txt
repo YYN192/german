@@ -1,0 +1,303 @@
+# Strings not rendered yet: they use the phone voice until
+# tool/tts/render.sh renders them. Rewritten on every run.
+Das Kind hat keine Puppe.
+Das Kind sieht einen Igel.
+Das ist der Lehrer.
+Der Lehrer liest einen Text.
+Der Mann hat einen Computer.
+Du hast das Buch gelesen.
+Du hast gestern geschlafen.
+Du nimmst die Jacke.
+Du vergisst den Satz.
+Er hat Deutsch gesprochen.
+Er hat einen Computer.
+Er hat kein Haus.
+Er hat keinen Bruder.
+Er isst keinen Käse.
+Er ist aus Sofia gekommen.
+Er liest das Buch.
+Er liest den Text.
+Er wäscht den Apfel.
+Gestern habe ich Deutsch gelernt.
+Ich bin nach Berlin gefahren.
+Ich habe Deutsch gelernt.
+Ich habe das gemacht.
+Ich habe den Satz vergessen.
+Ich habe ein Auto.
+Ich habe einen Bruder.
+Ich habe keinen Computer.
+Ich kenne den Lehrer.
+Ich kenne die Leute.
+Ich nehme das Wasser.
+Ich nehme den Tee.
+Ich nehme die Suppe.
+Ich nehme einen Apfel.
+Ich sehe den Mond.
+Ich sehe die Katze.
+Ich zeichne den Baum.
+Ihr esst eine Banane.
+Ihr seid in Wien gewesen.
+Ihr trefft den Arzt.
+Kennst du den Mann?
+Möchtest du einen Tee?
+Sie hat eine Schwester.
+Sie hat einen Kuchen gebacken.
+Sie isst einen Pfirsich.
+Sie möchte keinen Wein.
+Sie nimmt den Rucksack.
+Sie zeichnet das Pferd.
+Siehst du den Vogel?
+Wir backen einen Kuchen.
+Wir essen den Kuchen.
+Wir haben Deutsch gelernt.
+Wir kochen den Fisch.
+Wir kochen keinen Fisch.
+Wir sehen ein Boot.
+Wir sehen keinen Vogel.
+Wir sind nach Wien gereist.
+du bist gefahren
+du bist gekommen
+du bist gelaufen
+du bist gereist
+du bist gewesen
+du hast erzählt
+du hast gebacken
+du hast gebildet
+du hast gebraten
+du hast gefallen
+du hast gegeben
+du hast gegessen
+du hast gehabt
+du hast geheißen
+du hast geholfen
+du hast gehört
+du hast gekannt
+du hast geklingelt
+du hast gekocht
+du hast gelebt
+du hast gelernt
+du hast gelesen
+du hast gelächelt
+du hast gemacht
+du hast genommen
+du hast gesagt
+du hast gesammelt
+du hast geschlafen
+du hast gesehen
+du hast gespielt
+du hast gesprochen
+du hast gesungen
+du hast getanzt
+du hast getroffen
+du hast gewaschen
+du hast gewohnt
+du hast gewusst
+du hast gezahlt
+du hast gezeichnet
+du hast gezählt
+du hast vergessen
+er hat erzählt
+er hat gebacken
+er hat gebildet
+er hat gebraten
+er hat gefallen
+er hat gegeben
+er hat gegessen
+er hat gehabt
+er hat geheißen
+er hat geholfen
+er hat gehört
+er hat gekannt
+er hat geklingelt
+er hat gekocht
+er hat gelebt
+er hat gelernt
+er hat gelesen
+er hat gelächelt
+er hat gemacht
+er hat genommen
+er hat gesagt
+er hat gesammelt
+er hat geschlafen
+er hat gesehen
+er hat gespielt
+er hat gesprochen
+er hat gesungen
+er hat getanzt
+er hat getroffen
+er hat gewaschen
+er hat gewohnt
+er hat gewusst
+er hat gezahlt
+er hat gezeichnet
+er hat gezählt
+er hat vergessen
+er ist gefahren
+er ist gekommen
+er ist gelaufen
+er ist gereist
+er ist gewesen
+ich bin gefahren
+ich bin gekommen
+ich bin gelaufen
+ich bin gereist
+ich bin gewesen
+ich habe erzählt
+ich habe gebacken
+ich habe gebildet
+ich habe gebraten
+ich habe gefallen
+ich habe gegeben
+ich habe gegessen
+ich habe gehabt
+ich habe geheißen
+ich habe geholfen
+ich habe gehört
+ich habe gekannt
+ich habe geklingelt
+ich habe gekocht
+ich habe gelebt
+ich habe gelernt
+ich habe gelesen
+ich habe gelächelt
+ich habe gemacht
+ich habe genommen
+ich habe gesagt
+ich habe gesammelt
+ich habe geschlafen
+ich habe gesehen
+ich habe gespielt
+ich habe gesprochen
+ich habe gesungen
+ich habe getanzt
+ich habe getroffen
+ich habe gewaschen
+ich habe gewohnt
+ich habe gewusst
+ich habe gezahlt
+ich habe gezeichnet
+ich habe gezählt
+ich habe vergessen
+ihr habt erzählt
+ihr habt gebacken
+ihr habt gebildet
+ihr habt gebraten
+ihr habt gefallen
+ihr habt gegeben
+ihr habt gegessen
+ihr habt gehabt
+ihr habt geheißen
+ihr habt geholfen
+ihr habt gehört
+ihr habt gekannt
+ihr habt geklingelt
+ihr habt gekocht
+ihr habt gelebt
+ihr habt gelernt
+ihr habt gelesen
+ihr habt gelächelt
+ihr habt gemacht
+ihr habt genommen
+ihr habt gesagt
+ihr habt gesammelt
+ihr habt geschlafen
+ihr habt gesehen
+ihr habt gespielt
+ihr habt gesprochen
+ihr habt gesungen
+ihr habt getanzt
+ihr habt getroffen
+ihr habt gewaschen
+ihr habt gewohnt
+ihr habt gewusst
+ihr habt gezahlt
+ihr habt gezeichnet
+ihr habt gezählt
+ihr habt vergessen
+ihr seid gefahren
+ihr seid gekommen
+ihr seid gelaufen
+ihr seid gereist
+ihr seid gewesen
+sie haben erzählt
+sie haben gebacken
+sie haben gebildet
+sie haben gebraten
+sie haben gefallen
+sie haben gegeben
+sie haben gegessen
+sie haben gehabt
+sie haben geheißen
+sie haben geholfen
+sie haben gehört
+sie haben gekannt
+sie haben geklingelt
+sie haben gekocht
+sie haben gelebt
+sie haben gelernt
+sie haben gelesen
+sie haben gelächelt
+sie haben gemacht
+sie haben genommen
+sie haben gesagt
+sie haben gesammelt
+sie haben geschlafen
+sie haben gesehen
+sie haben gespielt
+sie haben gesprochen
+sie haben gesungen
+sie haben getanzt
+sie haben getroffen
+sie haben gewaschen
+sie haben gewohnt
+sie haben gewusst
+sie haben gezahlt
+sie haben gezeichnet
+sie haben gezählt
+sie haben vergessen
+sie sind gefahren
+sie sind gekommen
+sie sind gelaufen
+sie sind gereist
+sie sind gewesen
+wir haben erzählt
+wir haben gebacken
+wir haben gebildet
+wir haben gebraten
+wir haben gefallen
+wir haben gegeben
+wir haben gegessen
+wir haben gehabt
+wir haben geheißen
+wir haben geholfen
+wir haben gehört
+wir haben gekannt
+wir haben geklingelt
+wir haben gekocht
+wir haben gelebt
+wir haben gelernt
+wir haben gelesen
+wir haben gelächelt
+wir haben gemacht
+wir haben genommen
+wir haben gesagt
+wir haben gesammelt
+wir haben geschlafen
+wir haben gesehen
+wir haben gespielt
+wir haben gesprochen
+wir haben gesungen
+wir haben getanzt
+wir haben getroffen
+wir haben gewaschen
+wir haben gewohnt
+wir haben gewusst
+wir haben gezahlt
+wir haben gezeichnet
+wir haben gezählt
+wir haben vergessen
+wir sind gefahren
+wir sind gekommen
+wir sind gelaufen
+wir sind gereist
+wir sind gewesen

@@ -97,7 +97,7 @@ final class CaseSentence extends Equatable {
 
 /// What an error-bank entry practises, when it is more than its item's
 /// gender or verb form.
-enum ErrorGrammar { accusative }
+enum ErrorGrammar { accusative, perfekt }
 
 /// One entry of the "spot the error" bank (§9.7.7).
 final class ErrorEntry extends Equatable {
@@ -129,7 +129,7 @@ final class ErrorEntry extends Equatable {
   final String? phraseId;
 
   /// Set for entries that belong to a grammar facet of their item (the
-  /// accusative): only that facet's cards use them.
+  /// accusative, the Perfekt): only that facet's cards use them.
   final ErrorGrammar? grammar;
 
   /// The sentence with the wrong word replaced by the fix.

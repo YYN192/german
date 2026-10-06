@@ -1220,6 +1220,24 @@
   "spelled": false
  },
  {
+  "text": "Du hast das Buch gelesen.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Du hast gestern geschlafen.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Du heißt Anna.",
   "kinds": [
    "feedback"
@@ -1578,6 +1596,16 @@
   "spelled": false
  },
  {
+  "text": "Er hat Deutsch gesprochen.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Er hat einen Computer.",
   "kinds": [
    "example-sentence",
@@ -1610,6 +1638,15 @@
   "text": "Er isst keinen Käse.",
   "kinds": [
    "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Er ist aus Sofia gekommen.",
+  "kinds": [
    "feedback"
   ],
   "varied": false,
@@ -2137,6 +2174,15 @@
   "spelled": true
  },
  {
+  "text": "Gestern habe ich Deutsch gelernt.",
+  "kinds": [
+   "guide-audio"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
   "text": "Gesundheit",
   "kinds": [
    "dictation-word",
@@ -2495,6 +2541,43 @@
    "example-sentence",
    "feedback",
    "sentence-bank"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich bin nach Berlin gefahren.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ich habe Deutsch gelernt.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich habe das gemacht.",
+  "kinds": [
+   "example-sentence"
+  ],
+  "varied": false,
+  "slow": false,
+  "spelled": false
+ },
+ {
+  "text": "Ich habe den Satz vergessen.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
   ],
   "varied": false,
   "slow": true,
@@ -2916,6 +2999,15 @@
  },
  {
   "text": "Ihr schlaft lange.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Ihr seid in Wien gewesen.",
   "kinds": [
    "feedback"
   ],
@@ -4494,6 +4586,15 @@
   "spelled": false
  },
  {
+  "text": "Sie hat einen Kuchen gebacken.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Sie isst einen Pfirsich.",
   "kinds": [
    "example-sentence",
@@ -5634,6 +5735,15 @@
   "spelled": false
  },
  {
+  "text": "Wir haben Deutsch gelernt.",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "Wir haben Ferien.",
   "kinds": [
    "example-sentence",
@@ -5684,6 +5794,16 @@
  },
  {
   "text": "Wir sehen keinen Vogel.",
+  "kinds": [
+   "example-sentence",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "Wir sind nach Wien gereist.",
   "kinds": [
    "example-sentence",
    "feedback"
@@ -6118,6 +6238,7 @@
   "text": "bin",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -6128,6 +6249,7 @@
   "text": "bist",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -12326,6 +12448,51 @@
   "spelled": false
  },
  {
+  "text": "du bist gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du bist gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du bist gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du bist gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du bist gewesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "du brätst",
   "kinds": [
    "conjugation-cell",
@@ -12421,6 +12588,330 @@
   "text": "du hast",
   "kinds": [
    "conjugation-cell",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "du hast vergessen",
+  "kinds": [
    "feedback"
   ],
   "varied": false,
@@ -13040,6 +13531,330 @@
   "spelled": false
  },
  {
+  "text": "er hat erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er hat vergessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "er heißt",
   "kinds": [
    "conjugation-cell",
@@ -13083,6 +13898,51 @@
   "text": "er ist",
   "kinds": [
    "conjugation-cell",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er ist gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er ist gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er ist gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er ist gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "er ist gewesen",
+  "kinds": [
    "feedback"
   ],
   "varied": false,
@@ -13760,6 +14620,7 @@
  {
   "text": "habe",
   "kinds": [
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -13770,6 +14631,7 @@
   "text": "haben",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "intro/word-page",
    "prompt-audio",
    "say-it-model",
@@ -13784,6 +14646,7 @@
  {
   "text": "habt",
   "kinds": [
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -13793,6 +14656,7 @@
  {
   "text": "hast",
   "kinds": [
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -13802,6 +14666,7 @@
  {
   "text": "hat",
   "kinds": [
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -14025,6 +14890,51 @@
   "spelled": false
  },
  {
+  "text": "ich bin gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich bin gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich bin gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich bin gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich bin gewesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "ich brate",
   "kinds": [
    "conjugation-cell",
@@ -14116,6 +15026,330 @@
   "text": "ich habe",
   "kinds": [
    "conjugation-cell",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ich habe vergessen",
+  "kinds": [
    "feedback"
   ],
   "varied": false,
@@ -14681,6 +15915,330 @@
   "spelled": false
  },
  {
+  "text": "ihr habt erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr habt vergessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "ihr heißt",
   "kinds": [
    "conjugation-cell",
@@ -14912,6 +16470,51 @@
   "spelled": false
  },
  {
+  "text": "ihr seid gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr seid gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr seid gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr seid gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "ihr seid gewesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "ihr singt",
   "kinds": [
    "conjugation-cell",
@@ -15123,6 +16726,7 @@
   "text": "ist",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -16203,6 +17807,7 @@
   "text": "seid",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -16355,6 +17960,330 @@
   "text": "sie haben",
   "kinds": [
    "conjugation-cell",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie haben vergessen",
+  "kinds": [
    "feedback"
   ],
   "varied": false,
@@ -16600,6 +18529,51 @@
   "spelled": false
  },
  {
+  "text": "sie sind gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie sind gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie sind gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie sind gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "sie sind gewesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "sie singen",
   "kinds": [
    "conjugation-cell",
@@ -16822,6 +18796,7 @@
   "text": "sind",
   "kinds": [
    "feedback",
+   "guide-table-cell",
    "verb-form-bare"
   ],
   "varied": false,
@@ -17430,6 +19405,330 @@
   "spelled": false
  },
  {
+  "text": "wir haben erzählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gebacken",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gebildet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gebraten",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gefallen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gegeben",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gegessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gehabt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben geheißen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben geholfen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gehört",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gekannt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben geklingelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gekocht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gelebt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gelernt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gelesen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gelächelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gemacht",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben genommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gesagt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gesammelt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben geschlafen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gesehen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gespielt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gesprochen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gesungen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben getanzt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben getroffen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gewaschen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gewohnt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gewusst",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gezahlt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gezeichnet",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben gezählt",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir haben vergessen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
   "text": "wir heißen",
   "kinds": [
    "conjugation-cell",
@@ -17653,6 +19952,51 @@
   "text": "wir sind",
   "kinds": [
    "conjugation-cell",
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir sind gefahren",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir sind gekommen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir sind gelaufen",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir sind gereist",
+  "kinds": [
+   "feedback"
+  ],
+  "varied": false,
+  "slow": true,
+  "spelled": false
+ },
+ {
+  "text": "wir sind gewesen",
+  "kinds": [
    "feedback"
   ],
   "varied": false,

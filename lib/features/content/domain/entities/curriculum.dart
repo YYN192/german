@@ -10,6 +10,10 @@ const myCardsTopicId = 'my_cards';
 /// unlocks the accusative facet.
 const accusativeTopicId = 'case_accusative';
 
+/// The topic that teaches the Perfekt (habe gemacht, bin gekommen); its
+/// guide unlocks the Perfekt facet.
+const perfektTopicId = 'perfekt';
+
 /// Everything loaded from the content files, indexed for lookup. Content is
 /// read-only and lives in memory (§6.4).
 final class Curriculum {

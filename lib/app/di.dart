@@ -53,10 +53,11 @@ Set<String> genderRuleTopics(Curriculum c) => {
     if (r.gender != null) ...r.topicIds,
 };
 
-/// Topics that are (almost) all verbs: blocked conjugation practice.
+/// Topics that are (almost) all verbs: blocked conjugation practice. The
+/// Perfekt topic is all verbs too, but practises the Perfekt, not the table.
 Set<String> verbTopics(Curriculum c) => {
   for (final t in c.topics)
-    if (_mostlyVerbs(c.itemsInTopic(t.id))) t.id,
+    if (t.id != perfektTopicId && _mostlyVerbs(c.itemsInTopic(t.id))) t.id,
 };
 
 bool _mostlyVerbs(List<ContentItem> items) {

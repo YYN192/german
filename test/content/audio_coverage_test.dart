@@ -25,6 +25,12 @@ void main() {
     for (final line in File('tool/tts/fallback.txt').readAsLinesSync())
       if (line.trim().isNotEmpty && !line.startsWith('#')) line.trim(),
   };
+  // Strings not rendered yet (tool/tts/render.sh rewrites the list); they
+  // use the phone voice, like the fallback, but are not render failures.
+  final pending = {
+    for (final line in File('tool/tts/pending.txt').readAsLinesSync())
+      if (line.trim().isNotEmpty && !line.startsWith('#')) line.trim(),
+  };
   final primary = manifest.voices.firstWhere((v) => v.primary).id;
   final allVoices = {for (final v in manifest.voices) v.id};
 
@@ -34,7 +40,8 @@ void main() {
     final missing = <String>[];
     for (final e in speakable) {
       final text = e['text']! as String;
-      if (fallback.contains(bundledKey(text))) {
+      if (fallback.contains(bundledKey(text)) ||
+          pending.contains(bundledKey(text))) {
         continue;
       }
       final kinds = (e['kinds']! as List<Object?>).cast<String>();
@@ -58,6 +65,16 @@ void main() {
       'clip', () {
     expect(fallback.length, lessThan(speakable.length ~/ 20));
     expect(fallback.where(manifest.clips.containsKey), isEmpty);
+  });
+
+  test('Strings not rendered yet are current speakable strings, have no '
+      'clip and are not render failures', () {
+    final listed = {
+      for (final e in speakable) bundledKey(e['text']! as String),
+    };
+    expect(pending.difference(listed), isEmpty, reason: 'stale lines');
+    expect(pending.where(manifest.clips.containsKey), isEmpty);
+    expect(pending.intersection(fallback), isEmpty);
   });
 
   test('Every clip in the manifest exists as Ogg audio and no audio file is '

@@ -8,6 +8,7 @@ import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/content/domain/services/case_rules.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
+import 'package:stufe/features/content/domain/services/perfekt_rules.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
@@ -164,15 +165,17 @@ Exercise? verbGroupSort(StudyCard? card, ContentItem item, GenContext ctx) {
 }
 
 /// E16: an error-bank sentence about this verb (and person), noun or phrase.
-/// Accusative entries belong to the accusative card only.
+/// Accusative and Perfekt entries belong to those cards only.
 Exercise? spotError(StudyCard? card, ContentItem item, GenContext ctx) {
   final person = switch (card?.facet) {
     FormFacet(:final person) => person,
     _ => null,
   };
-  final grammar = card?.facet is AccusativeFacet
-      ? ErrorGrammar.accusative
-      : null;
+  final grammar = switch (card?.facet) {
+    AccusativeFacet() => ErrorGrammar.accusative,
+    PerfektFacet() => ErrorGrammar.perfekt,
+    _ => null,
+  };
   final entries = [
     for (final e in ctx.curriculum.errorsForItem(item.id))
       if ((person == null || e.person == null || e.person == person) &&
@@ -745,6 +748,46 @@ Exercise? caseArticle(
       example: ExampleSentence(de: s.de, en: s.en),
       ruleText: accusativeRule(item, s.kind!),
       ruleTopicId: accusativeTopicId,
+      mnemonic: base.mnemonic,
+    ),
+  );
+}
+
+/// E29: [item] in the Perfekt for a random person ([person] fixes it).
+/// The auxiliaries come from the course's own haben and sein tables.
+Exercise? perfekt(
+  StudyCard? card,
+  ContentItem item,
+  GenContext ctx, {
+  bool choice = false,
+  Person? person,
+}) {
+  if (item is! Verb || item.principalParts == null) {
+    return null;
+  }
+  final haben = ctx.curriculum.itemOf<Verb>('verb-haben');
+  final sein = ctx.curriculum.itemOf<Verb>('verb-sein');
+  if (haben == null || sein == null) {
+    return null;
+  }
+  final p = person ?? ctx.rng.pick<Person>(Person.values);
+  final e = PerfektExercise(
+    itemId: item.id,
+    card: card,
+    verb: item,
+    person: p,
+    haben: haben.form(p),
+    sein: sein.form(p),
+    choice: choice,
+  );
+  final base = _fb(item, ctx);
+  return e.withFeedback(
+    FeedbackInfo(
+      speak: e.answerPhrase,
+      ruleText: choice
+          ? auxiliaryRule(item)
+          : '${auxiliaryRule(item)} ${participleRule(item)}',
+      ruleTopicId: perfektTopicId,
       mnemonic: base.mnemonic,
     ),
   );

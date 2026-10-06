@@ -18,6 +18,10 @@ Answer correctAnswerFor(Exercise exercise) {
     ClozeExercise(:final answer) => TextAnswer(answer),
     final CaseArticleExercise e =>
       e.choice ? ChoiceAnswer(e.correctIndex) : TextAnswer(e.answer),
+    final PerfektExercise e =>
+      e.choice
+          ? ChoiceAnswer(e.correctIndex)
+          : GridAnswer([e.auxiliary, e.participle]),
     DictationExercise(:final text) => TextAnswer(text),
     SpellingDictationExercise(:final word) => TextAnswer(word),
     final LetterNameExercise e =>
@@ -104,6 +108,10 @@ Answer wrongAnswerFor(Exercise exercise) {
       e.choice
           ? ChoiceAnswer((e.correctIndex + 1) % e.options.length)
           : const TextAnswer('xyz'),
+    final PerfektExercise e =>
+      e.choice
+          ? ChoiceAnswer(1 - e.correctIndex)
+          : const GridAnswer(['xyz', 'xyz']),
     DictationExercise() => const TextAnswer('xyz'),
     SpellingDictationExercise() => const TextAnswer('xyz'),
     final LetterNameExercise e =>

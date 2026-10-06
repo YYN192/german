@@ -736,3 +736,63 @@ final class CaseArticleExercise extends Exercise {
   @override
   List<Object?> get props => [...super.props, sentence.id, choice];
 }
+
+/// E29: a verb in the Perfekt for one person: the auxiliary (haben or sein,
+/// conjugated) and the Partizip II. First sight picks the auxiliary only.
+final class PerfektExercise extends Exercise {
+  const PerfektExercise({
+    required super.itemId,
+    required super.card,
+    super.feedback,
+    required this.verb,
+    required this.person,
+    required this.haben,
+    required this.sein,
+    required this.choice,
+  });
+
+  final Verb verb;
+  final Person person;
+
+  /// The two auxiliaries, conjugated for [person] (habe / bin).
+  final String haben;
+  final String sein;
+
+  /// Pick haben or sein instead of typing both parts.
+  final bool choice;
+
+  String get participle => verb.principalParts!.partizip2;
+
+  bool get takesSein => verb.principalParts!.auxiliary == 'sein';
+
+  String get auxiliary => takesSein ? sein : haben;
+
+  /// The choice options, haben first.
+  List<String> get options => [haben, sein];
+
+  int get correctIndex => takesSein ? 1 : 0;
+
+  /// `ich habe gelernt`
+  String get answerPhrase => '${person.shortPronoun} $auxiliary $participle';
+
+  @override
+  ExerciseType get type => ExerciseType.perfekt;
+
+  @override
+  bool get typedGerman => !choice;
+
+  @override
+  PerfektExercise withFeedback(FeedbackInfo feedback) => PerfektExercise(
+    itemId: itemId,
+    card: card,
+    feedback: feedback,
+    verb: verb,
+    person: person,
+    haben: haben,
+    sein: sein,
+    choice: choice,
+  );
+
+  @override
+  List<Object?> get props => [...super.props, person, choice];
+}

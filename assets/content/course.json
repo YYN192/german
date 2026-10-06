@@ -1,5 +1,5 @@
 {
-  "contentVersion": "1.1.0",
+  "contentVersion": "1.2.0",
   "lessons": [
     {
       "id": "lesson01",
@@ -20,6 +20,7 @@
         "lesson01/sentences.json",
         "lesson01/error_bank.json",
         "lesson01/accusative.json",
+        "lesson01/perfekt.json",
         "lesson01/guides.json"
       ],
       "topics": [
@@ -112,6 +113,11 @@
           "id": "case_accusative",
           "title": "The accusative: den, einen",
           "subtitle": "Only masculine changes"
+        },
+        {
+          "id": "perfekt",
+          "title": "Perfekt: habe gemacht, bin gekommen",
+          "subtitle": "The spoken past: haben or sein + Partizip II"
         }
       ]
     }

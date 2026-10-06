@@ -213,6 +213,8 @@ Everything below is marked `"added": true` in the JSON.
 | transfer_nouns.json | das Reisen (travelling) | E23 lists *reisen* as a transfer verb; this is its nominalisation |
 | pronouns.json, subjectContexts | Sie kommt aus Österreich. / Sie wohnen in Berlin. / Wie heißen Sie? / Sie tanzen sehr gut. / Sie spielt im Park. / Sie sind sehr nett. | E18 "which sie?" variant needs several sentences; built only from unit vocabulary and sentences |
 | nouns.json | Das Öl ist sehr heiß. / Der König ist alt. | marked "(added)" in §9.2 itself |
+| verbs.json (`principalPartsAdded`) | principal parts of lernen, tanzen, reisen, bilden, zeichnen, sammeln, klingeln, lächeln, schlafen, waschen, gefallen, braten, laufen, sprechen, sehen, sein, wissen | the Perfekt (#15); the handouts gave parts for 24 verbs only |
+| perfekt.json (the whole file) | 10 error entries (*Ich habe nach Berlin gefahren.* → *bin*), the guide's examples | the Perfekt (#15) |
 | accusative.json (the whole file) | 35 sentences (*Ich sehe den Mond.* … *Wir sehen ein Boot.*), 10 error entries, the guide's examples | the accusative (#14) has no handout yet; built only from lesson nouns and verbs, verb forms checked against verbs.json by the test |
 
 English-only additions: three E19a situations taken from the E19
@@ -704,5 +706,36 @@ police officers").
   pronouns (*mich, dich, ihn*); prepositions that take the accusative.
 - **Audio:** the 42 new sentences have no Stufe-voice clips yet (the
   render models are not on this Mac). They play with the phone voice and
-  are listed in `tool/tts/fallback.txt`, which the next
+  are listed in `tool/tts/pending.txt` (not rendered yet), which the next
   `tool/tts/render.sh` rewrites.
+
+## The Perfekt (2026-10-06, #15)
+
+- **A Perfekt card for every verb with principal parts:** the 24 from the
+  handouts, plus 17 whose parts are unambiguous (lernen → gelernt,
+  laufen → ist gelaufen, sein → ist gewesen …). 41 verbs in all.
+  *stehen*, *schwimmen* and *bummeln* stay out: their auxiliary depends on
+  region (*ist gestanden* in the south) or meaning (*ist gebummelt*,
+  *hat gebummelt*). The meaning-only verbs (möchten, müssen) and transfer
+  verbs have none.
+- **E29 asks for one person and one verb:** *ich · lernen* → *habe* +
+  *gelernt*, in the two-field answer of E13/E24. No sentences, so no new
+  German beyond the error bank; the auxiliary forms come from the
+  course's own haben and sein tables. First sight is a choice between the
+  two auxiliaries for that person (*hast / bist*), with the participle
+  shown.
+- **Grading:** the auxiliary must be exact; the Partizip II may have a
+  typo (Almost). Each part has its own reason. Auxiliary: "fahren takes
+  sein: movement to a place." Participle, worked out from the infinitive:
+  regular ge-…-t / ge-…-et, no ge- after an unstressed prefix, mixed
+  (*gekannt*), strong (-en).
+- **Unlock and topic:** like the accusative. The `perfekt` topic's guide
+  plus the present table in Review, or the topic's own session. The topic
+  holds its verbs but is not a "verb topic": its session does not
+  eagerly unlock the present table. It adds four ungraded E29s, one of
+  them a sein verb.
+- **Error entries** carry `"grammar": "perfekt"` and appear only on the
+  Perfekt card. The present-tense E16 never shows them.
+- **Kept out:** separable verbs (*ich habe eingekauft*), -ieren verbs, the
+  Präteritum (it is shown on the word page only), word order in longer
+  sentences.

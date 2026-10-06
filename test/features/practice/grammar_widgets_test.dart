@@ -188,6 +188,12 @@ void main() {
     ),
     'E28 typed': () =>
         gen(grammar.caseArticle, 'noun-jacke', const AccusativeFacet()),
+    'E29 choice': () => gen(
+      (cd, item, x) => grammar.perfekt(cd, item, x, choice: true),
+      'verb-kommen',
+      const PerfektFacet(),
+    ),
+    'E29 typed': () => gen(grammar.perfekt, 'verb-lesen', const PerfektFacet()),
     'E20 order': () =>
         gen(grammar.sequenceOrder, 'seq-seasons', const OrderFacet()),
     'E20 next': () => gen(

@@ -114,6 +114,7 @@ final class FacetUnlocker {
       const ProductionFacet(),
       const ConjugationFacet(),
       for (final p in forms) FormFacet(p),
+      if (verb.principalParts != null) const PerfektFacet(),
     ];
   }
 
@@ -180,15 +181,23 @@ final class FacetUnlocker {
         : const <Facet>{};
     final base = _chain(
       verb,
-      all.where((f) => f is! FormFacet).toList(),
+      all.where((f) => f is! FormFacet && f is! PerfektFacet).toList(),
       ctx,
       eager: eager,
     );
-    // Form facets unlock together once the table is in Review.
-    if (ctx.inReview(verb.id, const ConjugationFacet())) {
-      return [...base, ...all.whereType<FormFacet>()];
-    }
-    return base;
+    final tableKnown = ctx.inReview(verb.id, const ConjugationFacet());
+    // The Perfekt: after its guide, once the present table is in Review;
+    // in the Perfekt topic's own session, straight away.
+    final perfekt =
+        all.contains(const PerfektFacet()) &&
+        (ctx.activeTopicId == perfektTopicId ||
+            (tableKnown && ctx.openedGuideTopicIds.contains(perfektTopicId)));
+    return [
+      ...base,
+      // Form facets unlock together once the table is in Review.
+      if (tableKnown) ...all.whereType<FormFacet>(),
+      if (perfekt) const PerfektFacet(),
+    ];
   }
 
   /// First facet always; each next one when the previous is in Review.

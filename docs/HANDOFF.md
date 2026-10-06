@@ -274,5 +274,6 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
      handout or a careful check), weak nouns (der Herr → den Herrn,
      already flagged in DECISIONS) must be left out or handled, and the
      accusative pronouns (mich, dich, ihn …) are a separate step.
-3. **Perfekt** (haben/sein + Partizip II): principal parts are already in
-   the verb data (`principalParts`), so a new E14-style form facet is small.
+3. **Perfekt** (haben/sein + Partizip II): **done 2026-10-06 (#15)**, see
+   DECISIONS → "The Perfekt". Left: Stufe-voice clips for its new
+   strings, separable verbs.

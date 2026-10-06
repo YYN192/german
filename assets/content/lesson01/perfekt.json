@@ -1,0 +1,216 @@
+{
+  "errors": [
+    {
+      "id": "err-perf-01",
+      "sentence": "Ich habe nach Berlin gefahren.",
+      "correct": false,
+      "reason": "Movement to a place → sein: ich bin gefahren.",
+      "wrongToken": "habe",
+      "fix": "bin",
+      "verbId": "verb-fahren",
+      "person": "ich",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-02",
+      "sentence": "Er hat aus Sofia gekommen.",
+      "correct": false,
+      "reason": "kommen takes sein: er ist gekommen.",
+      "wrongToken": "hat",
+      "fix": "ist",
+      "verbId": "verb-kommen",
+      "person": "erSieEs",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-03",
+      "sentence": "Wir haben Deutsch gelernen.",
+      "correct": false,
+      "reason": "Regular verb: ge- + stem + -t: gelernt.",
+      "wrongToken": "gelernen",
+      "fix": "gelernt",
+      "verbId": "verb-lernen",
+      "person": "wir",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-04",
+      "sentence": "Du hast das Buch gelest.",
+      "correct": false,
+      "reason": "lesen is a strong verb: gelesen.",
+      "wrongToken": "gelest",
+      "fix": "gelesen",
+      "verbId": "verb-lesen",
+      "person": "du",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-05",
+      "sentence": "Sie hat einen Kuchen gebackt.",
+      "correct": false,
+      "reason": "backen: gebacken.",
+      "wrongToken": "gebackt",
+      "fix": "gebacken",
+      "verbId": "verb-backen",
+      "person": "erSieEs",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-06",
+      "sentence": "Ihr habt in Wien gewesen.",
+      "correct": false,
+      "reason": "sein takes sein: ihr seid gewesen.",
+      "wrongToken": "habt",
+      "fix": "seid",
+      "verbId": "verb-sein",
+      "person": "ihr",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-07",
+      "sentence": "Er hat Deutsch gesprecht.",
+      "correct": false,
+      "reason": "sprechen is a strong verb: gesprochen.",
+      "wrongToken": "gesprecht",
+      "fix": "gesprochen",
+      "verbId": "verb-sprechen",
+      "person": "erSieEs",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-08",
+      "sentence": "Du bist gestern geschlafen.",
+      "correct": false,
+      "reason": "Sleeping is no movement: du hast geschlafen.",
+      "wrongToken": "bist",
+      "fix": "hast",
+      "verbId": "verb-schlafen",
+      "person": "du",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-09",
+      "sentence": "Ich habe den Satz vergessen.",
+      "correct": true,
+      "reason": "No ge- after ver-: vergessen. Correct.",
+      "verbId": "verb-vergessen",
+      "person": "ich",
+      "grammar": "perfekt"
+    },
+    {
+      "id": "err-perf-10",
+      "sentence": "Wir sind nach Wien gereist.",
+      "correct": true,
+      "reason": "Travelling → sein: wir sind gereist. Correct.",
+      "verbId": "verb-reisen",
+      "person": "wir",
+      "grammar": "perfekt"
+    }
+  ],
+  "guides": [
+    {
+      "topicId": "perfekt",
+      "cards": [
+        {
+          "type": "tryFirst",
+          "prompt": "Gestern ___ ich Deutsch gelernt. Which word fits?",
+          "options": [
+            "bin",
+            "habe",
+            "hat"
+          ],
+          "answer": 1,
+          "explanation": "habe. The Perfekt is **haben** (or **sein**) plus the **Partizip II** at the end.",
+          "revealAudio": "Gestern habe ich Deutsch gelernt."
+        },
+        {
+          "type": "text",
+          "title": "Two parts",
+          "body": "The Perfekt is the past tense of spoken German. **haben** or **sein** takes the verb's place (element #2) and is conjugated; the **Partizip II** goes to the end and never changes.",
+          "examples": [
+            {
+              "de": "Ich habe Deutsch gelernt.",
+              "en": "I learned German."
+            },
+            {
+              "de": "Wir sind nach Wien gereist.",
+              "en": "We travelled to Vienna."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "haben or sein",
+          "columns": [
+            "Person",
+            "haben",
+            "sein"
+          ],
+          "rows": [
+            [
+              "ich",
+              "habe",
+              "bin"
+            ],
+            [
+              "du",
+              "hast",
+              "bist"
+            ],
+            [
+              "er / sie / es",
+              "hat",
+              "ist"
+            ],
+            [
+              "wir",
+              "haben",
+              "sind"
+            ],
+            [
+              "ihr",
+              "habt",
+              "seid"
+            ],
+            [
+              "sie / Sie",
+              "haben",
+              "sind"
+            ]
+          ],
+          "audioColumns": [
+            1,
+            2
+          ],
+          "note": "Most verbs take haben. Movement to a place takes sein: kommen, fahren, laufen, reisen. And sein itself: ich bin gewesen."
+        },
+        {
+          "type": "text",
+          "title": "The Partizip II",
+          "body": "Regular verbs: **ge-** + stem + **-t**: *gemacht, gelernt*; after -d or -t: *gebildet*. Strong verbs end in **-en** and often change the vowel: *gelesen, gesprochen, getroffen*. No ge- after an unstressed prefix: *vergessen, erzählt*.",
+          "examples": [
+            {
+              "de": "Ich habe das gemacht.",
+              "en": "I did that."
+            },
+            {
+              "de": "Er hat Deutsch gesprochen.",
+              "en": "He spoke German."
+            },
+            {
+              "de": "Ich habe den Satz vergessen.",
+              "en": "I forgot the sentence."
+            }
+          ]
+        },
+        {
+          "type": "practise",
+          "exercises": [
+            "E29",
+            "E16"
+          ]
+        }
+      ]
+    }
+  ]
+}

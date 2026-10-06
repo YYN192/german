@@ -39,6 +39,7 @@ sealed class Facet extends Equatable {
       'order' => const OrderFacet(),
       'recall' => const RecallFacet(),
       'acc' => const AccusativeFacet(),
+      'perfekt' => const PerfektFacet(),
       _ => throw FormatException('Unknown facet "$key"'),
     };
   }
@@ -175,6 +176,15 @@ final class AccusativeFacet extends Facet {
   String get key => 'acc';
   @override
   String get label => 'Accusative';
+}
+
+/// A verb in the Perfekt: haben or sein, and the Partizip II.
+final class PerfektFacet extends Facet {
+  const PerfektFacet();
+  @override
+  String get key => 'perfekt';
+  @override
+  String get label => 'Perfekt';
 }
 
 /// Learner-made free cards: self-graded recall only.

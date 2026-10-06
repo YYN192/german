@@ -3,11 +3,11 @@
 *die Stufe*: step, level.
 
 Stufe is an offline German course for Android. It combines spaced
-repetition (FSRS) with 28 short, targeted exercise types. They take you
+repetition (FSRS) with 29 short, targeted exercise types. They take you
 from recognising a word to typing it, conjugating it and using it in a
 sentence. It covers **Unit 1**: the alphabet, letter sounds, der/die/das
-with plurals, personal pronouns, du/Sie, the present tense and the
-accusative (den, einen).
+with plurals, personal pronouns, du/Sie, the present tense, the
+accusative (den, einen) and the Perfekt (habe gemacht, bin gekommen).
 
 There is no account, no ads, no analytics and no gamification. The
 release build does not even request the `INTERNET` permission.
@@ -26,7 +26,7 @@ release build does not even request the `INTERNET` permission.
 
 - [What it does](#what-it-does)
 - [How learning works](#how-learning-works)
-- [The 28 exercise types](#the-28-exercise-types)
+- [The 29 exercise types](#the-29-exercise-types)
 - [Course content](#course-content)
 - [Getting started](#getting-started)
 - [Installing on a phone](#installing-on-a-phone)
@@ -105,7 +105,7 @@ Answers are saved when you tap **Continue**, not on Check. That is what
 lets "I knew it" turn a wrong answer into a correct one without undoing a
 review.
 
-## The 28 exercise types
+## The 29 exercise types
 
 | Code | Exercise | Code | Exercise |
 |---|---|---|---|
@@ -124,7 +124,7 @@ review.
 | E10b | Long or short? | E26 | Sentence builder |
 | E11 | Minimal pairs | E27 | Translate the sentence |
 | E12 | Say it (speech, practice only) | E28 | Accusative article (den, einen, keinen) |
-| E13 | Conjugation grid | | |
+| E13 | Conjugation grid | E29 | Perfekt (haben/sein + Partizip II) |
 
 The catalogue lives in
 [`exercise_type.dart`](lib/features/practice/domain/entities/exercise_type.dart);
@@ -132,7 +132,7 @@ the brief's §5 describes each type.
 
 ## Course content
 
-**Unit 1: First Steps.** 638 content items in 15 JSON files under
+**Unit 1: First Steps.** 638 content items in 16 JSON files under
 [`assets/content/lesson01/`](assets/content/lesson01/):
 
 - The German alphabet · A–Z words · Letters & sounds · Sound-rule words
@@ -145,6 +145,8 @@ the brief's §5 describes each type.
 - The accusative: den, einen (35 sentences with lesson nouns, written for
   Stufe; a third of them are feminine, neuter or plural objects that do
   not change)
+- Perfekt: haben or sein + Partizip II, for the 41 verbs with principal
+  parts
 
 The content was built from Bulgarian course handouts, with the errors in
 them corrected. Every correction is listed in
@@ -544,12 +546,10 @@ How work is tracked and checked is in
 2. **Phone checks by hand:** microphone and offline recognition,
    TalkBack through a session (the reminder check passed).
 3. **Lesson 2** as JSON, once the next handouts are available.
-4. **Perfekt** (haben/sein + Partizip II); principal parts are already in
-   the verb data.
 
 Done since the first README: the performance pass at scale with its
 report (above), the release signing key (the phone runs the
-release-key build) and the accusative (E28).
+release-key build), the accusative (E28) and the Perfekt (E29).
 
 ## Licences
 

@@ -117,6 +117,7 @@ void main() {
           ExerciseType.countryChunk,
           ExerciseType.translate,
           ExerciseType.caseArticle,
+          ExerciseType.perfekt,
         ]),
       );
     });

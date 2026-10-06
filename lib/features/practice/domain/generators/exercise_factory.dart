@@ -87,6 +87,12 @@ final class ExerciseFactory {
       ExerciseType.animalFamily => grammar.animalFamily(card, item, ctx),
       ExerciseType.countryChunk => grammar.countryChunk(card, item, ctx),
       ExerciseType.translate => grammar.translate(card, item, ctx),
+      ExerciseType.perfekt => grammar.perfekt(
+        card,
+        item,
+        ctx,
+        choice: plan.choice,
+      ),
       ExerciseType.caseArticle => grammar.caseArticle(
         card,
         item,

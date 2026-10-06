@@ -60,7 +60,9 @@ final class ExtrasBuilder {
   /// - verbs_regular: E26 builders, each followed by E27 on the same
   ///   sentence;
   /// - the accusative: E28 on three masculine objects and one trap, the
-  ///   first two as a choice.
+  ///   first two as a choice;
+  /// - the Perfekt: E29 on three haben verbs and one sein verb, the first
+  ///   two as a choice.
   List<SessionEntry> topicSpecific(
     String topicId,
     Curriculum curriculum,
@@ -103,6 +105,32 @@ final class ExtrasBuilder {
     }
     if (topicId == accusativeTopicId) {
       out.addAll(_accusativeTasters(curriculum, ctx));
+    }
+    if (topicId == perfektTopicId) {
+      out.addAll(_perfektTasters(curriculum, ctx));
+    }
+    return out;
+  }
+
+  /// How many Perfekt verbs a topic session adds.
+  static const perfektCount = 4;
+
+  List<SessionEntry> _perfektTasters(Curriculum curriculum, GenContext ctx) {
+    final verbs = ctx.rng.shuffled([
+      for (final v in curriculum.itemsInTopic(perfektTopicId))
+        if (v is Verb && v.principalParts != null) v,
+    ]);
+    bool sein(Verb v) => v.principalParts!.auxiliary == 'sein';
+    final picked = [
+      ...verbs.where((v) => !sein(v)).take(perfektCount - 1),
+      ...verbs.where(sein).take(1),
+    ];
+    final out = <SessionEntry>[];
+    for (final (i, v) in ctx.rng.shuffled(picked).indexed) {
+      final e = grammar.perfekt(null, v, ctx, choice: i < 2);
+      if (e != null) {
+        out.add(PracticeEntry(e));
+      }
     }
     return out;
   }

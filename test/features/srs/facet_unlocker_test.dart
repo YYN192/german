@@ -122,7 +122,7 @@ void main() {
 
   group('verbs', () {
     test('Given a vowel-change verb, then facets are meaning → production → '
-        'conjugation → form:du, form:erSieEs', () {
+        'conjugation → form:du, form:erSieEs → Perfekt', () {
       final v = c.itemOf<Verb>('verb-lesen')!;
       expect(unlocker.allFacets(v), [
         const MeaningFacet(),
@@ -130,6 +130,7 @@ void main() {
         const ConjugationFacet(),
         const FormFacet(Person.du),
         const FormFacet(Person.erSieEs),
+        const PerfektFacet(),
       ]);
     });
 

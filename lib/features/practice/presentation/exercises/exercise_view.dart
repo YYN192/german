@@ -182,6 +182,11 @@ class ExerciseView extends StatelessWidget {
         onSubmit: s,
         revealed: r,
       ),
+      final PerfektExercise e => PerfektView(
+        exercise: e,
+        onSubmit: s,
+        revealed: r,
+      ),
       final CaseArticleExercise e => CaseArticleView(
         exercise: e,
         onSubmit: s,

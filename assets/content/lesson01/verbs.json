@@ -5,7 +5,8 @@
       "id": "verb-heissen",
       "topicIds": [
         "alphabet_words",
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "heißen",
       "english": "to be called; to mean",
@@ -50,7 +51,8 @@
       "kind": "verb",
       "id": "verb-lernen",
       "topicIds": [
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "lernen",
       "english": "to learn",
@@ -74,14 +76,21 @@
         "sieSie": [
           "lernen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "lernte",
+        "partizip2": "gelernt",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-wohnen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "wohnen",
       "english": "to live (reside)",
@@ -121,7 +130,8 @@
       "id": "verb-kommen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "kommen",
       "english": "to come",
@@ -157,7 +167,8 @@
       "id": "verb-leben",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "leben",
       "english": "to live (be alive)",
@@ -197,7 +208,8 @@
       "id": "verb-hoeren",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "hören",
       "english": "to hear; to listen",
@@ -237,7 +249,8 @@
       "id": "verb-spielen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "spielen",
       "english": "to play",
@@ -273,7 +286,8 @@
       "id": "verb-singen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "singen",
       "english": "to sing",
@@ -309,7 +323,8 @@
       "id": "verb-machen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "machen",
       "english": "to do, to make",
@@ -349,7 +364,8 @@
       "id": "verb-kochen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "kochen",
       "english": "to cook",
@@ -385,7 +401,8 @@
       "id": "verb-sagen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "sagen",
       "english": "to say",
@@ -421,7 +438,8 @@
       "id": "verb-zahlen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "zahlen",
       "english": "to pay",
@@ -457,7 +475,8 @@
       "id": "verb-zaehlen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "zählen",
       "english": "to count",
@@ -493,7 +512,8 @@
       "id": "verb-kennen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "kennen",
       "english": "to know (a person or place)",
@@ -533,7 +553,8 @@
       "id": "verb-erzaehlen",
       "topicIds": [
         "sound_words",
-        "verbs_regular"
+        "verbs_regular",
+        "perfekt"
       ],
       "infinitive": "erzählen",
       "english": "to tell, to narrate",
@@ -634,7 +655,8 @@
       "kind": "verb",
       "id": "verb-tanzen",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "tanzen",
       "english": "to dance",
@@ -658,13 +680,20 @@
         "sieSie": [
           "tanzen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "tanzte",
+        "partizip2": "getanzt",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-reisen",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "reisen",
       "english": "to travel",
@@ -688,13 +717,20 @@
         "sieSie": [
           "reisen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "reiste",
+        "partizip2": "gereist",
+        "auxiliary": "sein"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-bilden",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "bilden",
       "english": "to form, to build",
@@ -722,14 +758,21 @@
         "sieSie": [
           "bilden"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "bildete",
+        "partizip2": "gebildet",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-zeichnen",
       "topicIds": [
         "sound_words",
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "zeichnen",
       "english": "to draw",
@@ -753,7 +796,13 @@
         "sieSie": [
           "zeichnen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "zeichnete",
+        "partizip2": "gezeichnet",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
@@ -789,7 +838,8 @@
       "kind": "verb",
       "id": "verb-sammeln",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "sammeln",
       "english": "to collect",
@@ -813,13 +863,20 @@
         "sieSie": [
           "sammeln"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "sammelte",
+        "partizip2": "gesammelt",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-klingeln",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "klingeln",
       "english": "to ring (a bell)",
@@ -846,13 +903,20 @@
         "sieSie": [
           "klingeln"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "klingelte",
+        "partizip2": "geklingelt",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-laecheln",
       "topicIds": [
-        "verbs_special_stems"
+        "verbs_special_stems",
+        "perfekt"
       ],
       "infinitive": "lächeln",
       "english": "to smile",
@@ -876,13 +940,20 @@
         "sieSie": [
           "lächeln"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "lächelte",
+        "partizip2": "gelächelt",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-schlafen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "schlafen",
       "english": "to sleep",
@@ -906,14 +977,21 @@
         "sieSie": [
           "schlafen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "schlief",
+        "partizip2": "geschlafen",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-fahren",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "fahren",
       "english": "to drive; to travel, go (by vehicle)",
@@ -953,7 +1031,8 @@
       "kind": "verb",
       "id": "verb-waschen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "waschen",
       "english": "to wash",
@@ -977,13 +1056,20 @@
         "sieSie": [
           "waschen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "wusch",
+        "partizip2": "gewaschen",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-gefallen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "gefallen",
       "english": "to please (\"to be liked\")",
@@ -1012,13 +1098,20 @@
           "gefallen"
         ]
       },
-      "notes": "Used as \"Das gefällt mir.\" (I like that.) Learn it as a chunk; mir comes later."
+      "notes": "Used as \"Das gefällt mir.\" (I like that.) Learn it as a chunk; mir comes later.",
+      "principalParts": {
+        "praeteritum": "gefiel",
+        "partizip2": "gefallen",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-braten",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "braten",
       "english": "to fry, to roast",
@@ -1046,14 +1139,21 @@
         "sieSie": [
           "braten"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "briet",
+        "partizip2": "gebraten",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-backen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "backen",
       "english": "to bake",
@@ -1090,7 +1190,8 @@
       "kind": "verb",
       "id": "verb-laufen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "laufen",
       "english": "to run; to walk",
@@ -1118,14 +1219,21 @@
         "sieSie": [
           "laufen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "lief",
+        "partizip2": "gelaufen",
+        "auxiliary": "sein"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-sprechen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "sprechen",
       "english": "to speak",
@@ -1149,13 +1257,20 @@
         "sieSie": [
           "sprechen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "sprach",
+        "partizip2": "gesprochen",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-helfen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "helfen",
       "english": "to help",
@@ -1190,7 +1305,8 @@
       "kind": "verb",
       "id": "verb-nehmen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "nehmen",
       "english": "to take",
@@ -1229,7 +1345,8 @@
       "kind": "verb",
       "id": "verb-geben",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "geben",
       "english": "to give",
@@ -1265,7 +1382,8 @@
       "id": "verb-essen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "essen",
       "english": "to eat",
@@ -1300,7 +1418,8 @@
       "kind": "verb",
       "id": "verb-vergessen",
       "topicIds": [
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "vergessen",
       "english": "to forget",
@@ -1336,7 +1455,8 @@
       "id": "verb-treffen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "treffen",
       "english": "to meet",
@@ -1372,7 +1492,8 @@
       "id": "verb-lesen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "lesen",
       "english": "to read",
@@ -1408,7 +1529,8 @@
       "id": "verb-sehen",
       "topicIds": [
         "sound_words",
-        "verbs_vowel_change"
+        "verbs_vowel_change",
+        "perfekt"
       ],
       "infinitive": "sehen",
       "english": "to see",
@@ -1432,13 +1554,20 @@
         "sieSie": [
           "sehen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "sah",
+        "partizip2": "gesehen",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-sein",
       "topicIds": [
-        "verbs_irregular"
+        "verbs_irregular",
+        "perfekt"
       ],
       "infinitive": "sein",
       "english": "to be",
@@ -1462,14 +1591,21 @@
         "sieSie": [
           "sind"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "war",
+        "partizip2": "gewesen",
+        "auxiliary": "sein"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",
       "id": "verb-haben",
       "topicIds": [
         "sound_words",
-        "verbs_irregular"
+        "verbs_irregular",
+        "perfekt"
       ],
       "infinitive": "haben",
       "english": "to have",
@@ -1504,7 +1640,8 @@
       "kind": "verb",
       "id": "verb-wissen",
       "topicIds": [
-        "verbs_irregular"
+        "verbs_irregular",
+        "perfekt"
       ],
       "infinitive": "wissen",
       "english": "to know (a fact)",
@@ -1531,7 +1668,13 @@
         "sieSie": [
           "wissen"
         ]
-      }
+      },
+      "principalParts": {
+        "praeteritum": "wusste",
+        "partizip2": "gewusst",
+        "auxiliary": "haben"
+      },
+      "principalPartsAdded": true
     },
     {
       "kind": "verb",

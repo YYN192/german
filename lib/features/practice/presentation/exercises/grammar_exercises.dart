@@ -900,3 +900,92 @@ class _CaseArticleViewState extends State<CaseArticleView> {
     );
   }
 }
+
+/// E29: `ich + lernen` → habe … gelernt. First sight picks the auxiliary.
+class PerfektView extends ExerciseWidget {
+  const PerfektView({
+    required this.exercise,
+    required super.onSubmit,
+    required super.revealed,
+    super.key,
+  });
+
+  final PerfektExercise exercise;
+
+  @override
+  State<PerfektView> createState() => _PerfektViewState();
+}
+
+class _PerfektViewState extends State<PerfektView> {
+  int? _picked;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.exercise;
+    final tt = Theme.of(context).textTheme;
+    final t = context.tokens;
+    return ExerciseLayout(
+      prompt: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Instruction(e.choice ? S.pickAuxiliary : S.typePerfekt),
+          GermanText(
+            '${e.person.shortPronoun} · ${e.verb.infinitive}',
+            textAlign: TextAlign.center,
+            style: tt.headlineMedium,
+          ),
+          _Muted(e.verb.english),
+          if (e.choice) ...[
+            const SizedBox(height: StufeTokens.md),
+            Semantics(
+              label: '${e.person.shortPronoun} blank ${e.participle}',
+              child: GermanText(
+                '${e.person.shortPronoun} '
+                '${widget.revealed ? e.auxiliary : '_____'} ${e.participle}',
+                textAlign: TextAlign.center,
+                style: tt.headlineSmall?.copyWith(
+                  color: widget.revealed ? t.correct : null,
+                ),
+              ),
+            ),
+          ] else ...[
+            const SizedBox(height: StufeTokens.lg),
+            MultiFieldAnswer(
+              labels: const ['haben / sein', 'Partizip II'],
+              labelWidth: 120,
+              revealed: widget.revealed,
+              onCheck: (cells) => widget.onSubmit(GridAnswer(cells)),
+            ),
+          ],
+        ],
+      ),
+      bottom: e.choice
+          ? Row(
+              children: [
+                for (final (i, o) in e.options.indexed)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: ChoiceButton(
+                        state: choiceStateFor(
+                          i,
+                          picked: _picked,
+                          correct: e.correctIndex,
+                          revealed: widget.revealed,
+                        ),
+                        onTap: widget.revealed
+                            ? null
+                            : () {
+                                setState(() => _picked = i);
+                                widget.onSubmit(ChoiceAnswer(i));
+                              },
+                        child: GermanText(o, style: tt.titleLarge),
+                      ),
+                    ),
+                  ),
+              ],
+            )
+          : null,
+    );
+  }
+}

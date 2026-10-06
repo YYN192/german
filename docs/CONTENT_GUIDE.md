@@ -131,7 +131,13 @@ Every item has:
   If a verb has a cell the rules cannot produce, list it in `overrides`
   (`"overrides": { "du": "nimmst", "erSieEs": "nimmt" }`).
 - `meaningOnly: true` → only meaning/production are practised.
-- `principalParts` is shown in the word detail only.
+- `principalParts` (Präteritum, Partizip II, auxiliary `haben`/`sein`)
+  gives the verb a Perfekt card (E29) and puts it in the topic `perfekt`:
+  every verb with principal parts must carry that topic id, and the test
+  checks both directions. Leave the parts out when the auxiliary depends
+  on region or meaning (*stehen*, *schwimmen*, *bummeln*).
+  `"principalPartsAdded": true` marks parts written for Stufe rather than
+  taken from the course material.
 
 ### word, phrase, chunk, pronoun
 
@@ -216,8 +222,11 @@ order is the point. `clozeOnly: true` limits a sentence to verb cloze.
 ```
 
 Link each entry to a `verbId` + `person`, a `nounId` or a `phraseId`.
-An entry about the accusative also gets `"grammar": "accusative"`: only
-the noun's accusative card uses it, never its article card.
+An entry about the accusative also gets `"grammar": "accusative"`, one
+about the Perfekt `"grammar": "perfekt"`: only that card of the item uses
+it, never its article or present-tense cards. For a Perfekt entry the
+test checks that the corrected sentence has the verb's auxiliary for the
+entry's `person` and its Partizip II.
 
 ### 3.4 caseSentences (E28, the accusative)
 

@@ -7,6 +7,7 @@ import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/content/domain/services/case_rules.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
+import 'package:stufe/features/content/domain/services/perfekt_rules.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
@@ -176,6 +177,17 @@ Evaluation? evaluateGrammar(
 
     case (final CaseArticleExercise e, ChoiceAnswer(:final index)):
       return gradeCaseArticle(e, e.options[index]);
+
+    case (final PerfektExercise e, ChoiceAnswer(:final index)):
+      return _pick(
+        index,
+        e.correctIndex,
+        e.answerPhrase,
+        reason: e.feedback.ruleText,
+      );
+
+    case (final PerfektExercise e, GridAnswer(:final cells)):
+      return gradePerfekt(e, cells, strictness);
 
     default:
       return null;
@@ -565,4 +577,57 @@ bool _sameList(List<String> a, List<String> b) {
     }
   }
   return true;
+}
+
+/// E29: the auxiliary must be exact; the Partizip II may have a typo
+/// (Almost). Each part carries its own rule.
+Evaluation gradePerfekt(
+  PerfektExercise e,
+  List<String> cells,
+  TypingStrictness strictness,
+) {
+  final givenAux = cells.isEmpty ? '' : cells[0].trim();
+  final givenPart = cells.length < 2 ? '' : cells[1];
+  final auxOk = givenAux.toLowerCase() == e.auxiliary.toLowerCase();
+  final aux = PartResult(
+    label: 'haben / sein',
+    given: givenAux,
+    expected: e.auxiliary,
+    verdict: auxOk ? PartVerdict.correct : PartVerdict.wrong,
+    reason: auxOk ? null : auxiliaryRule(e.verb),
+  );
+  final r = evaluateWord(
+    givenPart,
+    [e.participle],
+    strictness: strictness,
+    wrongReason: participleRule(e.verb),
+  );
+  final participle = PartResult(
+    label: 'Partizip II',
+    given: givenPart.trim(),
+    expected: e.participle,
+    verdict: _verdictOf(r),
+    reason: switch (r) {
+      Correct() => null,
+      Almost(:final reason) || Wrong(:final reason) => reason,
+    },
+  );
+  final parts = [aux, participle];
+  if (auxOk && r is Correct) {
+    return Correct(expected: e.answerPhrase, parts: parts);
+  }
+  if (auxOk && r is Almost) {
+    return Almost(
+      expected: e.answerPhrase,
+      reason: participle.reason,
+      diff: const [],
+      parts: parts,
+    );
+  }
+  return Wrong(
+    expected: e.answerPhrase,
+    reason: auxOk ? participle.reason : aux.reason,
+    diff: const [],
+    parts: parts,
+  );
 }
