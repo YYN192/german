@@ -45,6 +45,37 @@ more. It names the file and item when something is wrong.
 - Also add the new folder to `pubspec.yaml` under `flutter: assets:`
   (e.g. `- assets/content/lesson02/`). That is a one-line asset listing, not
   code.
+- **`newNoun`** (optional, per topic): what Today calls the topic's new
+  items, e.g. `"newNoun": { "one": "letter", "other": "letters" }`, so the
+  first page says "10 new letters". Without it Today says "items". The
+  integrity test expects it on every topic.
+
+### Today's header (`todaySurface`, optional)
+
+Today shows the date and a greeting in German once the learner has been
+introduced to their words, and in English before that (never mixed). The
+words come from items, not from code:
+
+```json
+"todaySurface": {
+  "weekdays": ["noun-montag", "…", "noun-sonntag"],
+  "months": ["noun-januar", "…", "noun-dezember"],
+  "greetings": [
+    { "from": "05:00", "to": "11:00", "de": "Guten Morgen!",
+      "requires": ["phrase-guten-morgen"] }
+  ]
+}
+```
+
+- `weekdays` (Monday first, 7) and `months` (January first, 12) are noun
+  ids; Today uses their `lemma`. The date is German only when both the
+  weekday's and the month's item are introduced.
+- A greeting shows from `from` (inclusive) to `to` (exclusive), local
+  time, in German once every id in `requires` is introduced. 22:00–04:59
+  is always the English "It's late."
+- The integrity test checks the counts, that the weekdays and months are
+  nouns, and that every required id exists. A course without the block
+  shows English only.
 
 Each content file is a JSON object. It may contain any of these keys; the
 loader merges them all:
@@ -342,7 +373,8 @@ Say Lesson 2 adds the topic "Family" with two nouns and one verb.
    ```json
    { "id": "lesson02", "title": "Unit 2 — Family", "subtitle": "…",
      "files": ["lesson02/family.json"],
-     "topics": [ { "id": "family", "title": "Family", "subtitle": "…" } ] }
+     "topics": [ { "id": "family", "title": "Family", "subtitle": "…",
+                   "newNoun": { "one": "word", "other": "words" } } ] }
    ```
 
 4. Add `- assets/content/lesson02/` to `pubspec.yaml`, bump

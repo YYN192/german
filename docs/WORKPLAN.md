@@ -216,5 +216,7 @@ The research and the approved decision are in `docs/TODAY_RESEARCH.md`,
 | Phase 2: data: SQL aggregates, `catchup` and `weak` session kinds, settings `weeklyTarget` and `reminderOfferShown`, content `todaySurface` and `newNoun` | done: 6 aggregates (7 tests), session kinds (3 tests), backup round trip with the new kinds and settings, integrity checks, Settings → Days a week |
 | Phase 3: presentation: sealed states, the page, wide layout, motion, a11y | done: new cubit (sealed states, 13 parallel reads), page + widgets, 7:5 wide layout, strike/ring/hero motion off with reduced motion; tests now find Today's button by `TodayPage.primaryKey` |
 | Phase 4: `quick_actions` shortcut; one-shot reminders with projected counts | done: launcher "Just 5 minutes" (pace-based limit), 7 one-shot reminders with real counts, rescheduled at start, settings change, import and after every session; 10 tests |
-| Phase 5: tests at 1.0×/2.0×, light/dark, phone/wide; app flow; integration smoke on the emulator; after screenshots; perf after; release build checks | todo |
-| Phase 6: BRIEF §3.1 + R10, RESEARCH.md rows, DECISIONS, HANDOFF, CONTENT_GUIDE | todo |
+| Phase 5: tests at 1.0×/2.0×, light/dark, phone/wide; app flow; integration smoke on the emulator; after screenshots; perf after; release build checks | done: 643 tests; integration smoke passes on the emulator; Today load 11.5/6.4 → 11.8/6.3 ms (interleaved); emulator first frame 62.8 → 52.5 ms; APK +80 KB, no INTERNET, 16 KB aligned, release key; TalkBack order and the shortcut checked on the emulator; `build/today_redesign/compare.html` |
+| Phase 6: BRIEF §3.1 + R10, RESEARCH.md rows, DECISIONS, HANDOFF, CONTENT_GUIDE | done |
+| Phone install (needs a fresh backup from Yavor first) | waiting for Yavor |
+| Release (`tool/release.sh`, pushes and publishes) | waiting for Yavor |

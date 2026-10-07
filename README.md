@@ -13,7 +13,7 @@ There is no account, no ads, no analytics and no gamification. The
 release build does not even request the `INTERNET` permission.
 
 <p align="center">
-  <img src="docs/screenshots/today.png" width="19%" alt="Today: start a session, reviews due, the last 14 days">
+  <img src="docs/screenshots/today.png" width="19%" alt="Today: a dated page with today's plan, one Start button, this week and the course step">
   <img src="docs/screenshots/learn.png" width="19%" alt="Learn: the Unit 1 topics with progress">
   <img src="docs/screenshots/session.png" width="19%" alt="A session: multiple choice for der Name">
   <img src="docs/screenshots/library.png" width="19%" alt="Library: every word with its article badge">

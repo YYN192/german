@@ -794,3 +794,81 @@ police officers").
 - Same behaviour as before: a damaged row still changes nothing, and due
   dates come back exactly (backup tests, plus the emulator round trip with
   the app's `driftDatabase`).
+
+## Today redesign (2026-10-06, `docs/TODAY_DECISION.md`)
+
+Yavor approved the concept "the page and the step", the amended R10
+(Variant W: a weekly rhythm against chosen days, and a page count that
+only grows) and `quick_actions`, and left the reminder and the default
+weekly target to judgement. Calls made while building it:
+
+- **The budget uses the last 30 studied days, not calendar days.** The
+  decision said "the last 30 local days"; after a 30-day break that
+  would have fallen back to the default 40 and forgotten the learner's
+  usual day. Changed in the decision too.
+- **Pace is per screen, not per answer.** `sessions.items_done` counts
+  answers (re-asks included) but not intro cards, so a session's wall
+  time is divided by answers plus the items introduced during it (from
+  `item_intros`). A new item is two screens (intro + first retrieval,
+  verified in `SessionBuilder.introSet`); wrong answers come back once.
+  The estimate is within 25% of a real session in
+  `today_acceptance_test.dart`.
+- **"Finished" needs practice today**; a day with nothing due and no
+  answers is "Nothing is due today", never "done".
+- **Tomorrow's line is a catch-up when tomorrow will be one.** If more
+  than twice the budget falls due by the end of tomorrow, the finished
+  state says "Tomorrow: 80 of the 1754 reviews due by then." instead of
+  minutes for a session that won't happen. The renderer caught it.
+- **"Almost all of it is still there"** for a recall of 10 in 10: "about
+  10 in 10" read oddly.
+- **No time when practice was under a minute** in the finished stats,
+  rather than rounding up to "1 minute".
+- **Primary button by key** (`TodayPage.primaryKey`): every app test and
+  scenario found Today's button by its old text; they now use the key,
+  so copy changes don't break them.
+- **The plan lines, the week and the course step are TalkBack nodes of
+  their own** (`Semantics(container: true)`); without it their labels
+  merged into the parent and TalkBack read them run together.
+- **Past studied days are cached** in `StudyRepositoryImpl`, keyed by
+  the local day and the row counts before today (a 0.1 ms query that
+  any import or reset changes). The uncached query converted every
+  attempt to local time: 8.7 ms and growing every year. Today's five
+  single-row numbers are one query (`todayCounts`). See PERF_LOG →
+  Today redesign.
+- **Mean recall only when welcoming back** (1.4 ms over a year's Review
+  cards otherwise spent on every load).
+- **New session kinds** `catchup` and `weak` (names are stored: added,
+  never renamed). An older app that imports a newer backup containing
+  them would fail in `SessionKind.values.byName`; not handled, since
+  backups only move forward.
+- **`quick_actions` 1.1.1** (flutter.dev, BSD-3-Clause; platform
+  packages `quick_actions_android` 1.0.33, `quick_actions_ios` 1.2.5,
+  `quick_actions_platform_interface` 1.1.0): one launcher shortcut, "Just
+  5 minutes", sized to five minutes at the learner's pace
+  (`QuickLimit`). No permission; the release manifest still has no
+  INTERNET (checked). APK size in PERF_LOG. The icon is a vector drawable
+  (`ic_shortcut_five.xml`) in the token colours.
+- **Reminders are one-shots with real numbers.** Up to seven, at the
+  learner's time, each saying what will be due ("18 reviews ready. About
+  4 minutes.", or the catch-up share, or "New material is ready"), none
+  on a day with nothing to do or already studied. Rescheduled at start,
+  on a settings change or import, and after every session
+  (`ProgressChanges`), by `RefreshReminders`. A week without the app
+  means no more reminders. The old daily repeating alarm (id 1) is
+  cancelled with the rest.
+- **The reminder offer** uses the Settings toggle
+  (`ReminderTiles.setEnabled`), so the permission prompt and its refusal
+  message are the same as in Settings.
+- **Settings → Days a week** (3–7, default 5) sits under "New items per
+  day".
+- **Content 1.4.0:** `todaySurface` (weekday, month and greeting ids) and
+  a `newNoun` per topic in `course.json`; see CONTENT_GUIDE.
+- **Not built** (the decision rejected or deferred them): a sentence of
+  the day, answering on Today, a home-screen widget, vacation mode,
+  streaks of any kind.
+- **The shortcut icon needs a keep rule.** On the emulator the release
+  build registered the shortcut without its icon: resource shrinking
+  removed `ic_shortcut_five`, which only Dart names.
+  `res/raw/keep.xml` keeps it (as the `quick_actions` docs advise).
+  Checked with `dumpsys shortcut` (flags gain `Ic-r`) and a cold start
+  through the shortcut's intent, which opens a quick session.

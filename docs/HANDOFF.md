@@ -27,6 +27,20 @@ run `docs/TTS_IMPLEMENTATION_PROMPT.md`. Scripts and scores are in
 `tool/tts_research/`; models (~19 GB) and renders stay in the gitignored
 `build/tts_research/`.
 
+**Today redesign (2026-10-06/07).** Today is a dated notebook page with
+one action, a catch-up plan after breaks, the week from Monday, the
+course step and the slipping words (`docs/TODAY_DECISION.md`, approved
+by Yavor; R10 amended to Variant W). Pure logic is in
+`lib/features/today/domain/` (`planToday`, `reminder_plan.dart`,
+`study_week.dart`, `today_surface.dart`); the page in
+`lib/features/today/presentation/`. Also new: session kinds `catchup`
+and `weak`, Settings → Days a week, the `quick_actions` launcher shortcut
+"Just 5 minutes", and one-shot reminders with real counts
+(`RefreshReminders`, rescheduled after every session). Tests find
+Today's button by `TodayPage.primaryKey`, never by its text. Progress is
+tracked in WORKPLAN → "Today redesign"; numbers in PERF_LOG → "Today
+redesign"; judgement calls in DECISIONS → "Today redesign".
+
 ## Status
 
 All milestones M0–M7 are implemented and running on Yavor's Xiaomi
@@ -159,7 +173,12 @@ with `adb uninstall dev.yyn192.stufe.perf` (mind the `.perf`).
    summary; then Progress, a word in the Library, and Settings → Export
    backup → Import it again.
 4. **Reminder:** Settings → Daily reminder (asks for the notification
-   permission on Android 13+).
+   permission on Android 13+). It now says what is due ("18 reviews
+   ready. About 4 minutes."); check it arrives on HyperOS and stops after
+   a week without opening the app.
+5. **Today:** the launcher shortcut (long-press the icon → "Just 5
+   minutes"), and TalkBack on Today (header, hero, plan, Start, week,
+   course step in that order).
 
 ## How to work on the project
 

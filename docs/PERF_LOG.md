@@ -379,3 +379,19 @@ Budget: no more than 10% slower than this baseline, measured the same way.
 | 2026-10-06 | this | Mac | test (JIT) | TodayCubit.load wall / stall | 17.3 → 12.7 / 6.9 → 6.3 ms | past studied days cached in the repository (keyed by day and row counts before today); mean recall only computed when welcoming back |
 | 2026-10-06 | this | Mac | test (JIT) | TodayCubit.load wall / stall | 12.7 → 12.2 / 6.3 → 6.4 ms | five single-row aggregates merged into one query (`todayCounts`): drift runs queries one after another on its connection; median of 5 |
 | 2026-10-06 | 7836e45 vs this | Mac | test (JIT) | TodayCubit.load wall / stall, **interleaved** | **11.5 / 6.4 → 11.8 / 6.3 ms** (+2.6% / −1.6%) | the fair comparison: old and new benchmark run alternately, 5 each (old: 11.6 11.6 11.3 11.5 10.8; new: 12.4 15.2 11.8 11.8 11.5). Within budget |
+
+### After the redesign: per screen on the emulator (profile, median of 5)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 7836e45 → dc1afb1 | emulator | profile | Today (first frame) visible | **62.8 → 52.5 ms** (−16%) | runs before 64.7 66.2 45.6 62.8 55.8; after 157.7 58.5 39.9 52.5 36.1 (run 1 was the fresh install's first launch); worst build 7.6 → 5.5 ms |
+| 2026-10-06 | 7836e45 → dc1afb1 | emulator | profile | Today (tab) visible | 21.4 → 23.9 ms (+12%) | **noise**: before 21.4 10.9 26.9 15.5 32.6, after 23.9 28.4 20.9 23.8 24.4; ranges overlap, worst build 3.2 → 3.0 ms |
+| 2026-10-06 | 7836e45 → dc1afb1 | emulator | profile | Today after a session visible | **28.3 → 25.5 ms** (−10%) | frames over budget 5 → 0; worst build 1.4 → 4.1 ms (the plan's strike-through and the hero cross-fade, 200 ms) |
+| 2026-10-06 | 7836e45 → dc1afb1 | emulator | profile | Today settled (first frame / after a session) | 352 → 518 / 315 → 564 ms | longer on purpose: the 150 ms content fade and the 200 ms strike-through and hero cross-fade (§10 motion). Off with reduced motion |
+
+### After the redesign: release APK (arm64, obfuscated, stripped, release key)
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-06 | 7836e45 → dc1afb1 | Mac | release build | APK size | 27,726,786 → **27,808,898 B** (+80 KB, +0.3%) | `quick_actions` (Java plugin + shortcut drawable) and the new Today code; libapp.so 7.93 MB |
+| 2026-10-06 | dc1afb1 | Mac | release build | permissions / 16 KB / signer | no INTERNET; aligned; release key `4746e20e…` | ACCESS_NETWORK_STATE comes from `androidx.media3` (just_audio, since 2026-10-03), not from this change; `quick_actions_android` declares no permission |

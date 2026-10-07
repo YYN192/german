@@ -48,7 +48,7 @@ This section is short on purpose. It explains *why* the exercise catalogue in §
 | R7 | **High-Variability Phonetic Training** (identifying minimal pairs spoken by *many different voices*) improves L2 sound perception (g ≈ 0.92 pre/post, 79 studies). The gains last and generalise. **The number of talkers** is one of the key factors. | Uchihara, Karas & Thomson 2025, *SSLA* 47(3) | Minimal-pair training rotates across **all installed German TTS voices** and several speech rates (§7). |
 | R8 | **Interleaving helps conjugation, but only after some blocked practice and across multiple sessions.** In Pan et al.'s experiments, interleaving beat blocking once training spanned two sessions. The authors recommend a hybrid: block first, then interleave. | Pan, Tajran, Lovelett, Osuna & Rickard 2019, *J. Educ. Psych.* | New verb patterns are first practised **blocked** in a topic lesson. Scheduled reviews then **interleave** across verb groups, pronouns and nouns (§4.5). |
 | R9 | **Rules plus lots of practice leads to automatic use.** Explicit declarative knowledge becomes proceduralised through practice that stays meaningful, and speeds up with repetition. | DeKeyser, Skill Acquisition Theory (DeKeyser & Criado 2013) | Each grammar topic has a short **explicit guide**, then many fast, varied production items. Response time is logged so you can show the move from "correct but slow" to "fast". |
-| R10 | **Gamified apps mostly measure recognition.** Streaks, XP and leagues increase use but encourage shallow, speed-running behaviour. Studies of such apps rarely test productive or communicative skill. | Shortt et al. 2023, *CALL* (Duolingo research review); Bjork & Bjork 2011 (desirable difficulties) | **No XP, leagues, lives/hearts, gems, timers-as-pressure or guilt notifications.** Allowed: a quiet "days studied" calendar and honest stats. Friction that aids learning (typing, recall) is kept on purpose. |
+| R10 | **Gamified apps mostly measure recognition, and streaks reward showing up over learning.** Streaks, XP and leagues increase use but encourage shallow speed-running; engagement falls when a streak breaks; engagement-contingent rewards undermine intrinsic motivation. Monitoring progress toward a chosen goal helps, and goals with built-in slack keep people going after a miss. One missed day doesn't harm habit formation. *(Amended 2026-10-06, `docs/TODAY_DECISION.md`.)* | Shortt et al. 2023, *CALL*; Bjork & Bjork 2011; Silverman & Barasch 2023, *JCR* 49(6); Deci, Koestner & Ryan 1999, *Psych. Bull.* 125(6); Harkin et al. 2016, *Psych. Bull.* 142(2); Sharif & Shu 2017, *JMR*, and 2021, *OBHDP* 163; Lally et al. 2010, *EJSP* 40(6) | **No XP, leagues, lives/hearts, gems, timers-as-pressure, consecutive-day streak counters, flames, streak freezes or repairs, or guilt wording anywhere, notifications included.** Allowed: (a) a weekly rhythm, the days studied this week against a number of days the learner chooses (3–7), restarting every Monday, never carried over and never shown as lost or broken; (b) a count of days studied that only grows; (c) honest stats. A day counts only for real practice (a finished session or at least 10 answers), never for opening the app. Nothing is taken away for a missed day. Friction that aids learning (typing, recall) is kept on purpose. |
 | R11 | **Guessing before instruction helps**, even if the guess is wrong, as long as feedback follows. | Pretesting / errorful generation literature (Kornell, Hays & Bjork 2009; Richland et al. 2009) | Each grammar guide opens with **1–2 "try first" questions** before the rule is explained. |
 
 ### Anti-patterns: MUST NOT build these
@@ -70,11 +70,37 @@ This section is short on purpose. It explains *why* the exercise catalogue in §
 Bottom navigation has 4 tabs: **Today · Learn · Library · Progress**. Settings lives in the Today app bar.
 
 ### 3.1 Today (home)
-- A large primary card: **"Start session"**, showing `N reviews due · M new available · ~X min`. The time estimate uses the median time per item from the learner's history (default 8 s per item).
-- A secondary action, **"Quick 5"**: a 5-minute session of due items only.
-- A **"Weak spots"** strip with up to 5 leech items (§4.7), each linking to its detail page.
-- A quiet 14-day **study calendar** (dots). No streak counter, no flame.
-- If German TTS isn't installed, a dismissible banner explains how to install it (§7.1).
+A dated page in a notebook that says what today holds and starts it in
+one tap. The contract is `docs/TODAY_DECISION.md`; the research is
+`docs/TODAY_RESEARCH.md`.
+- **Header:** "Page N" (days studied, which only grows), the date and a
+  greeting. Each switches to German once its words have been introduced
+  (from `course.json` → `todaySurface`), with tap-to-hear.
+- **One sentence and one button:** e.g. "12 reviews and 5 new. About 6
+  minutes." → **Start**. The estimate uses the learner's own wall-clock
+  seconds per screen (default 12 s) and their wrong-first-try share. A
+  secondary **Just 5 minutes** runs about five minutes of due reviews.
+- **The plan** as ruled lines (reviews; new + topic), crossed off when
+  done.
+- **Finished:** what was done, when the next reviews come, and optional
+  extras that are still practice (slipping words, the next guide). Never
+  a disabled button.
+- **After a break or when overloaded:** a catch-up plan with a daily
+  budget from the learner's usual day (20–80 reviews), highest
+  retrievability first, new material paused, and an estimate of the days
+  to catch up. No backlog total without a plan.
+- **This week:** Monday to Sunday, studied days marked, missed days
+  blank, against a weekly target the learner chooses (Settings → Days a
+  week, 3–7, default 5). No streak counter, no flame.
+- **Course step:** "Unit 1 · Step 7 of 19", mastery per topic as a
+  staircase, a link to the topic and its guide.
+- **Words that keep slipping:** up to 5 leeches, with an action that
+  practises them (a `weak` session).
+- If German TTS isn't installed, a dismissible banner explains how to
+  install it (§7.1).
+- On wide screens (≥ 840 dp): two columns, today's page on the left and
+  the week, course and slipping words on the right.
+- A launcher shortcut (long-press the icon) offers **Just 5 minutes**.
 
 ### 3.2 Learn (the course)
 - A list of **Lessons**. Each lesson → **Topics**. Each topic card shows a mastery ring. Mastery = the share of the topic's facets in FSRS `Review` state with stability ≥ 7 days.
@@ -136,7 +162,8 @@ Bottom navigation has 4 tabs: **Today · Learn · Library · Progress**. Setting
 - Speaking exercises (on/off; off if no recognizer is available)
 - Typing strictness: *strict* / *normal* (default) / *lenient*, see §4.6
 - Gender colours (on/off; the badges always remain)
-- Daily reminder (off by default; one local notification, neutral wording, no guilt)
+- Daily reminder (off by default; one local notification a day saying what is due, no guilt; it stops after a week without the app)
+- Days a week (3–7, default 5): the weekly rhythm Today shows (R10)
 - **Export backup** (JSON file through the share sheet / save dialog), **Import backup**, **Reset progress** (double confirmation)
 - About / licences
 
