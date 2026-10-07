@@ -39,7 +39,10 @@ and `weak`, Settings → Days a week, the `quick_actions` launcher shortcut
 (`RefreshReminders`, rescheduled after every session). Tests find
 Today's button by `TodayPage.primaryKey`, never by its text. Progress is
 tracked in WORKPLAN → "Today redesign"; numbers in PERF_LOG → "Today
-redesign"; judgement calls in DECISIONS → "Today redesign".
+redesign"; judgement calls in DECISIONS → "Today redesign". To see whether
+it helped, after about six weeks: export a backup and run
+`python3 tool/today_compare.py <backup.json> 2026-10-07` (raw numbers,
+no graphs).
 
 ## Status
 
