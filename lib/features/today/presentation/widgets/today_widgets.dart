@@ -87,60 +87,63 @@ class TodayHeader extends StatelessWidget {
     );
     final german = surface.germanDate;
     final date = german ?? DateFormat('EEEE, d MMMM').format(today);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: StufeTokens.tapTarget,
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  S.todayPage(page),
-                  style: tt.labelLarge?.copyWith(
-                    color: t.inkMuted,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+    return Semantics(
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: StufeTokens.tapTarget,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    S.todayPage(page),
+                    style: tt.labelLarge?.copyWith(
+                      color: t.inkMuted,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ),
+                if (showGear)
+                  IconButton(
+                    tooltip: S.settings,
+                    icon: const Icon(Icons.settings_outlined),
+                    onPressed: onSettings,
+                  ),
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              Flexible(
+                child: german != null
+                    ? GermanText(german, style: dateStyle)
+                    : Text(date, style: dateStyle),
               ),
-              if (showGear)
+              if (surface.anyGerman && canSpeak)
                 IconButton(
-                  tooltip: S.settings,
-                  icon: const Icon(Icons.settings_outlined),
-                  onPressed: onSettings,
+                  tooltip: S.hearInGerman,
+                  icon: Icon(Icons.volume_up_outlined, color: t.inkMuted),
+                  onPressed: onSpeak,
                 ),
             ],
           ),
-        ),
-        Row(
-          children: [
-            Flexible(
-              child: german != null
-                  ? GermanText(german, style: dateStyle)
-                  : Text(date, style: dateStyle),
+          if (!large)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: _greetingIsGerman
+                  ? GermanText(
+                      _greeting,
+                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                    )
+                  : Text(
+                      _greeting,
+                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                    ),
             ),
-            if (surface.anyGerman && canSpeak)
-              IconButton(
-                tooltip: S.hearInGerman,
-                icon: Icon(Icons.volume_up_outlined, color: t.inkMuted),
-                onPressed: onSpeak,
-              ),
-          ],
-        ),
-        if (!large)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: _greetingIsGerman
-                ? GermanText(
-                    _greeting,
-                    style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                  )
-                : Text(
-                    _greeting,
-                    style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                  ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

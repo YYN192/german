@@ -307,6 +307,24 @@ void main() {
     });
   }
 
+  testWidgets('Given the first run, then TalkBack reads the page in order: '
+      'header, settings, hero, Begin, explainer, course', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpState(tester, _states[0].$2);
+    final labels = [
+      for (final n in tester.semantics.simulatedAccessibilityTraversal())
+        if (n.label.isNotEmpty || n.tooltip.isNotEmpty)
+          '${n.label}${n.tooltip}',
+    ];
+    int at(String part) => labels.indexWhere((l) => l.contains(part));
+    expect(at('Page 1'), lessThan(at(S.settings)));
+    expect(at(S.settings), lessThan(at(S.firstRunHero)));
+    expect(at(S.firstRunHero), lessThan(at(S.btnBegin)));
+    expect(at(S.btnBegin), lessThan(at('Each day, Stufe')));
+    expect(at('Each day, Stufe'), lessThan(at('Unit 1, step 1')));
+    handle.dispose();
+  });
+
   testWidgets('Given German on the header, then it is marked German for '
       'TalkBack and can be heard', (tester) async {
     await pumpState(tester, _states[1].$2);

@@ -169,6 +169,8 @@ class _PageColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Own TalkBack nodes, so the header, the hero and the explainer are
+        // read in page order instead of as one block.
         TodayHeader(
           page: state.page,
           today: state.today,
@@ -197,7 +199,10 @@ class _PageColumn extends StatelessWidget {
           ),
           child: KeyedSubtree(
             key: ValueKey(plan.hero),
-            child: _HeroView(hero: plan.hero, wide: wide),
+            child: Semantics(
+              container: true,
+              child: _HeroView(hero: plan.hero, wide: wide),
+            ),
           ),
         ),
         if (!large) ?lines,
@@ -423,10 +428,15 @@ class _Extras extends StatelessWidget {
           if (extras.isEmpty)
             const _Muted(S.allForToday)
           else ...[
-            Text(
-              S.ifYouWantMore,
-              style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            Semantics(
+              container: true,
+              header: true,
+              child: Text(
+                S.ifYouWantMore,
+                style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              ),
             ),
+            const SizedBox(height: StufeTokens.sm),
             for (final e in extras)
               TodayLinkRow(
                 label: switch (e) {
@@ -494,17 +504,23 @@ class _Record extends StatelessWidget {
   }
 }
 
+/// A loose line of muted text. Every loose line is its own TalkBack node,
+/// so the page reads in order instead of collecting stray text into the
+/// column's node.
 class _Muted extends StatelessWidget {
   const _Muted(this.text);
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: StufeTokens.sm),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.bodyMedium
-          ?.copyWith(color: context.tokens.inkMuted),
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    child: Padding(
+      padding: const EdgeInsets.only(top: StufeTokens.sm),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: context.tokens.inkMuted),
+      ),
     ),
   );
 }
@@ -514,9 +530,12 @@ class _Ink extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: StufeTokens.md),
-    child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    child: Padding(
+      padding: const EdgeInsets.only(top: StufeTokens.md),
+      child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+    ),
   );
 }
 
@@ -542,9 +561,12 @@ class _ReminderOffer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            S.reminderOffer(ReminderTiles.formatMinutes(context, minutes)),
-            style: Theme.of(context).textTheme.bodyLarge,
+          Semantics(
+            container: true,
+            child: Text(
+              S.reminderOffer(ReminderTiles.formatMinutes(context, minutes)),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
           ),
           Wrap(
             spacing: StufeTokens.sm,
