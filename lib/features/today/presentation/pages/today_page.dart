@@ -28,6 +28,17 @@ class TodayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // The same bar as the other tabs: the tab's name, its actions right.
+      appBar: AppBar(
+        title: const Text(S.today),
+        actions: [
+          IconButton(
+            tooltip: S.settings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push(Routes.settings),
+          ),
+        ],
+      ),
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(
@@ -187,7 +198,6 @@ class _PageColumn extends StatelessWidget {
               ].nonNulls.join('. '),
             ),
           ),
-          onSettings: () => context.push(Routes.settings),
         ),
         const RuleLine(),
         AnimatedSwitcher(

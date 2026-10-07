@@ -872,3 +872,12 @@ weekly target to judgement. Calls made while building it:
   `res/raw/keep.xml` keeps it (as the `quick_actions` docs advise).
   Checked with `dumpsys shortcut` (flags gain `Ic-r`) and a cold start
   through the shortcut's intent, which opens a quick session.
+
+## Today: the same app bar as every tab (2026-10-07)
+
+- The redesigned Today put a small muted "Page 1" where every other tab
+  shows its name, which read as a stray label. Today now has the tabs'
+  app bar ("Today", the settings gear on the right), and the page number
+  moved under the date: "Page 1 · Hello." (the number alone at large
+  text). The notebook idea and the count stay; `docs/TODAY_DECISION.md`
+  is updated. TalkBack reads the app bar first, as on the other tabs.

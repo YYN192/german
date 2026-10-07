@@ -29,8 +29,8 @@ class RuleLine extends StatelessWidget {
   );
 }
 
-/// "Page 41", the gear, the date (German once its words are known, with
-/// tap-to-hear) and the greeting.
+/// The date (German once its words are known, with tap-to-hear), then
+/// "Page 41 · " and the greeting. The gear is in the app bar.
 class TodayHeader extends StatelessWidget {
   const TodayHeader({
     required this.page,
@@ -39,8 +39,6 @@ class TodayHeader extends StatelessWidget {
     required this.welcomeBack,
     required this.canSpeak,
     required this.onSpeak,
-    required this.onSettings,
-    this.showGear = true,
     super.key,
   });
 
@@ -50,8 +48,6 @@ class TodayHeader extends StatelessWidget {
   final bool welcomeBack;
   final bool canSpeak;
   final VoidCallback onSpeak;
-  final VoidCallback onSettings;
-  final bool showGear;
 
   String get _greeting {
     if (surface.slot == GreetingSlot.late) {
@@ -85,6 +81,7 @@ class TodayHeader extends StatelessWidget {
       height: 1.2,
       color: t.ink,
     );
+    final muted = tt.bodyMedium?.copyWith(color: t.inkMuted);
     final german = surface.germanDate;
     final date = german ?? DateFormat('EEEE, d MMMM').format(today);
     return Semantics(
@@ -92,28 +89,7 @@ class TodayHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            height: StufeTokens.tapTarget,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    S.todayPage(page),
-                    style: tt.labelLarge?.copyWith(
-                      color: t.inkMuted,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ),
-                if (showGear)
-                  IconButton(
-                    tooltip: S.settings,
-                    icon: const Icon(Icons.settings_outlined),
-                    onPressed: onSettings,
-                  ),
-              ],
-            ),
-          ),
+          const SizedBox(height: StufeTokens.sm),
           Row(
             children: [
               Flexible(
@@ -129,19 +105,26 @@ class TodayHeader extends StatelessWidget {
                 ),
             ],
           ),
-          if (!large)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: _greetingIsGerman
-                  ? GermanText(
-                      _greeting,
-                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                    )
-                  : Text(
-                      _greeting,
-                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                    ),
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Row(
+              children: [
+                Text(
+                  // At large text the greeting goes; the page stays.
+                  large ? S.todayPage(page) : '${S.todayPage(page)} · ',
+                  style: muted?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                if (!large)
+                  Flexible(
+                    child: _greetingIsGerman
+                        ? GermanText(_greeting, style: muted)
+                        : Text(_greeting, style: muted),
+                  ),
+              ],
             ),
+          ),
         ],
       ),
     );

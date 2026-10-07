@@ -59,9 +59,11 @@ Ranked. On a **360 × 800 dp** phone at 1.0× text, items 1–6 are above
 the fold (verified in the mockup: the week strip ends at about 560 dp of
 the 688 dp between the status bar and the navigation bar).
 
-1. **Page header**: "Page 41" (small, muted) with the settings gear on
-   the same row; the date (Fraunces, about 23 sp) with a speaker button
-   when it's German; the greeting (muted, one line).
+1. **Page header**: the app bar reads "Today" with the settings gear,
+   like every other tab (changed 2026-10-07: a lone "Page 41" in the
+   title's place read as a stray label). Under it the date (Fraunces,
+   about 23 sp) with a speaker button when it's German, then one muted
+   line: "Page 41 · " and the greeting (at large text, "Page 41" alone).
 2. **Hero sentence** (Fraunces 600, 30 sp): what today holds.
 3. **Minutes line** (body, muted): "About 6 minutes." plus at most one
    short qualifier.
@@ -453,9 +455,9 @@ use it.
   the header, plan lines, sections and extras rows. No cards, no
   coloured edges, no shadows on Today. The page *is* the paper
   (`tokens.paper`). Chips keep their existing `paperRaised` surface.
-- **Typography.** Page number: `labelLarge`, `inkMuted`, tabular
-  figures. Date: Fraunces 400, 23 sp, height 1.2. Greeting:
-  `bodyMedium`, `inkMuted`. Hero: Fraunces 600, 30 sp (40 sp wide),
+- **Typography.** App bar: the theme's, as on every tab. Date: Fraunces
+  400, 23 sp, height 1.2. Page number and greeting: `bodyMedium`,
+  `inkMuted`, the number in tabular figures. Hero: Fraunces 600, 30 sp (40 sp wide),
   height 1.12, letter spacing −0.3. Minutes and sub: `bodyLarge`,
   `inkMuted` (`ink` for the recall line). Plan lines: `bodyLarge`,
   `ink`, min height 44 dp, the box an 18 dp rounded square (radius 4).
@@ -584,7 +586,8 @@ same modes.
 
 ## Accessibility
 
-- Semantics order: page header (page number, date, greeting) → hero
+- Semantics order: app bar (Today, settings) → date → page number and
+  greeting → hero
   and minutes → plan (a list; each line "12 reviews, not done" / "12
   reviews, done") → primary → secondary → late note → week → course →
   slipping → banner. Check it with the semantics tree in a widget test.
