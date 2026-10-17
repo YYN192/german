@@ -220,3 +220,41 @@ The research and the approved decision are in `docs/TODAY_RESEARCH.md`,
 | Phase 6: BRIEF §3.1 + R10, RESEARCH.md rows, DECISIONS, HANDOFF, CONTENT_GUIDE | done |
 | Phone install (needs a fresh backup from Yavor first) | waiting for Yavor |
 | Release (`tool/release.sh`, pushes and publishes) | waiting for Yavor |
+
+## НОИТ 2026/27 timeline (2026-10-17)
+
+Stufe is Yavor's НОИТ 2026/27 project: група VIII–X, направление „Софтуерни
+приложения“ (up to two students per project). The NASA Space Apps Challenge
+is a separate event and has nothing to do with Stufe.
+
+The НОИТ dates come from МОН order РД09-3344/31.08.2026. The 2026/27 НОИТ
+regulation is not out yet (2025/26's came on 04.11.2025); dates marked *est.*
+follow last year's pattern and must be confirmed once it is published.
+
+| Date | НОИТ stage |
+|---|---|
+| ~09.12.2026 *est.* | Register the idea project on edusoft.fmi.uni-sofia.bg (name, supervisor, annotation, group) |
+| by 12.12.2026 | Municipal round: defend the idea before the school commission |
+| ~24.02.2027 *est.* | Signed declarations (annexes 2–4) on paper to the school commission |
+| ~28.02.2027 *est.* | Upload source and executable, documentation (annex 1), presentation, install/uninstall guide |
+| by 06.03.2027 | Regional round: public defence and demo |
+| ~mid-April 2027 *est.* | Finalists published |
+| 07–10.05.2027 | National round: 1-hour individual test + 20-minute defence |
+
+The regulation calls publishing a mobile app in its official store good
+practice, so a Google Play listing is part of the submission milestone.
+
+GitHub milestones carry the due dates. `~/school-tasks/stufe_sync.py` copies
+them into Yavor's main Google Calendar as Lavender all-day events and every
+open issue into the "Stufe" task list each evening, so set dates on
+milestones, not in the calendar.
+
+| Milestone | Due | Contents |
+|---|---|---|
+| Pronunciation audio | 30.11.2026 | #7 |
+| NOIT: idea project | 06.12.2026 | annotation, registration, school defence |
+| Phone checks | 20.12.2026 | #9, #10 |
+| Lesson 2 | 31.01.2027 | #13 |
+| Feature freeze | 14.02.2027 | only fixes after this date |
+| NOIT: submission | 21.02.2027 | documentation, presentation, install guide, Play listing, declarations |
+| NOIT: national version | 01.05.2027 | regional jury feedback, final upload |
