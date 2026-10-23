@@ -114,7 +114,13 @@ screenshots, CI (`.github/workflows/ci.yml`), `main` as the only branch.
 ## Next session: start here
 
 Read this file, `docs/PERF_LOG.md`, `docs/HANDOFF.md` and
-`git log --oneline -20`, then run the gates. Left, in order:
+`git log --oneline -20`, then run the gates.
+
+**Since 2026-10-23 the main line of work is the cloud plan** (Accounts,
+sync and Stufe Studio, below; `docs/CLOUD_DECISION.md`): start at the
+first phase that is not `done`. The list below is the earlier plan.
+
+Left, in order:
 
 1. **Hands-on phone checks with Yavor** (Phase 6): a German TTS voice and
    how it sounds, the microphone permission and offline recognition, the
@@ -258,3 +264,47 @@ milestones, not in the calendar.
 | Feature freeze | 14.02.2027 | only fixes after this date |
 | NOIT: submission | 21.02.2027 | documentation, presentation, install guide, Play listing, declarations |
 | NOIT: national version | 01.05.2027 | regional jury feedback, final upload |
+
+## Accounts, sync and Stufe Studio (2026-10-23, `docs/CLOUD_DECISION.md`)
+
+Yavor approved optional accounts with sync on Supabase Cloud, the
+ZimaBlade for backups, and Stufe Studio as the content management system.
+The design, the content-change rules and the sources are in
+`docs/CLOUD_DECISION.md`; the brief change is in `docs/DECISIONS.md`.
+
+Hours assume Claude Code writes most of the code and Yavor reviews and
+tests on the phone. They are estimates, not measurements; log the real
+hours per phase here as each one closes.
+
+| Phase | Dates | Hours | Contents | Status |
+|---|---|---|---|---|
+| C0 Decision and docs | 23.10 | – | `CLOUD_DECISION.md`; BRIEF §1 amended; DECISIONS; CONTENT_GUIDE §7; this plan | done |
+| C1 Local groundwork | 26.10–15.11 | 10–15 | Drift schema v2: UUIDs for append-only rows, `userId`, `updatedAt`, `deletedAt`, migration tests; item `rev`, `retired`, pack `redirects` in the parser; the answer fields of each kind and bank; the validator compares a version with the last one | todo |
+| C2 Supabase and accounts | 16.11–06.12 | 20–30 | EU project; tables mirroring Drift; row-level security and its tests; email and Google sign-in; Settings → Account, delete account, age band and consent; privacy page; `INTERNET` and every no-INTERNET gate updated together (DECISIONS lists them); daily keep-alive; ZimaBlade nightly backup and a first restore test | todo |
+| C3 Sync | 07.12–10.01 | 40–60 | Offline queue, push and pull, the per-table rules, per-device settings list; tests that sync two simulated devices offline and back; phone and emulator on one account | todo |
+| C4 Content packs | 11.01–24.01 | 25–35 | Packs in Supabase, download, SHA-256, apply in one transaction, rollback; the card rules of §7; bundled content stays the floor; Lesson 2 ships as the first pack | todo |
+| C5 Stufe Studio v1 | 11.01–07.02 | 35–50 | Flutter web, admin and reviewer sign-in; parser and validator in a shared package; nouns, verbs, words, phrases, sentences; exercise preview; draft → approval → publish | todo |
+| C6 Web version | 25.01–07.02 | 20–30 | The app on the web for iPhones and laptops: Drift on the web, audio, speaking degrades as with no recognizer; tablet layouts | todo |
+| Feature freeze | 14.02 | – | Only fixes after this date | – |
+| C7 Pilot and hardening | 01.02–21.02 | 15–25 | Pilot with the classes (Android from 01.02, web from 08.02); school approves the privacy text first; security pass, sign-in rate limits; test accounts for the three roles; НОИТ documentation of the architecture; real usage numbers for the documentation | todo |
+| C8 After the upload | 01.03–01.05 | 40–60 | AI lesson drafts with reviewer approval; the audio queue to the Mac; Windows, macOS and iPad builds; uptime check through the НОИТ window | todo |
+
+**Budget.** C1–C6 is 150–220 hours in the 16 weeks to the freeze, about
+**9–14 hours a week**, on top of Lesson 2, the audio checks (#7) and the
+phone checks (#9, #10). Yavor's weekly hours are not known yet; if they
+are below about 9, cut in this order: the web version (C6) to after the
+upload, then Studio v1 down to nouns only.
+
+**Proposed milestones** (not created on GitHub yet; `stufe_sync.py`
+copies milestone dates into the calendar once they exist):
+
+| Milestone | Due | Contents |
+|---|---|---|
+| Accounts | 06.12.2026 | C1, C2 |
+| Sync | 10.01.2027 | C3 |
+| Content packs and Studio | 07.02.2027 | C4, C5, C6 |
+| Pilot | 21.02.2027 | C7 |
+
+The НОИТ idea annotation (due 06.12) describes accounts, sync, the three
+roles and Studio. The server must stay reachable from about 27.02 to
+10.06.2027, with working test accounts (`docs/CLOUD_DECISION.md` → НОИТ).

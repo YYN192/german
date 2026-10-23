@@ -6,7 +6,7 @@
 
 ## 0. Mission in one paragraph
 
-Build **Stufe** (German *die Stufe* = "step, level", a word from Lesson 3). It's an Android-first Flutter app that teaches **German through English** to one learner (Yavor, a CS student in Sofia; native Bulgarian, fluent English). It starts with his course's first unit: **(1) the alphabet, (2) letters and sounds, (3) nouns and the definite article der/die/das, (4) personal pronouns and du/Sie, (5) present-tense verb conjugation.** The whole curriculum is in §9, already translated from the Bulgarian originals into English and corrected. The app pairs a **real spaced-repetition flashcard system (FSRS)** with a **catalogue of short, targeted exercises (§5), each chosen for one specific thing to learn**. It must be **free, offline, private and extensible**. More lessons will be added later as content files, without touching code.
+Build **Stufe** (German *die Stufe* = "step, level", a word from Lesson 3). It's an Android-first Flutter app that teaches **German through English** to one learner (Yavor, a CS student in Sofia; native Bulgarian, fluent English). It starts with his course's first unit: **(1) the alphabet, (2) letters and sounds, (3) nouns and the definite article der/die/das, (4) personal pronouns and du/Sie, (5) present-tense verb conjugation.** The whole curriculum is in §9, already translated from the Bulgarian originals into English and corrected. The app pairs a **real spaced-repetition flashcard system (FSRS)** with a **catalogue of short, targeted exercises (§5), each chosen for one specific thing to learn**. It must be **free, offline, private and extensible**. More lessons will be added later as content files, without touching code. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`: Stufe now serves at least 100 testers. It stays free and offline-first; optional accounts sync progress across devices, and lessons are published from Stufe Studio as content packs.)*
 
 **Quality bar:** a learner who uses Stufe for 15 minutes a day for three weeks should be able to:
 - say the article and plural of every noun in the unit
@@ -21,13 +21,13 @@ This is not an app that looks busy but teaches nothing.
 
 ## 1. Hard constraints (non-negotiable)
 
-1. **Zero paid services and zero accounts.** No backend, no cloud, no analytics, no ads, no API keys. Everything runs on the device.
-2. **Offline-first.** Content ships as bundled JSON assets. Fonts ship as bundled assets: do **not** use `google_fonts` runtime fetching. The **release** Android manifest MUST NOT request the `INTERNET` permission. Debug builds get it automatically for hot reload, and that's fine.
-3. **Platform:** Android first. That means a physical Xiaomi 17 on HyperOS plus the Android emulator. Keep the code platform-agnostic so iOS and macOS could follow later, but don't spend time on them now.
+1. **Free for learners; accounts are optional.** The app works fully without an account. Signing in syncs progress across devices through Supabase Cloud (free plan, EU region); Stufe Studio publishes content through the same server. No analytics, no ads, no tracking. The app ships only Supabase's public key, every table is protected by row-level security, and no other key or secret is ever in the app or the repo. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`; until then: zero accounts, no backend.)*
+2. **Offline-first.** Every screen works with no network; the device's Drift database is the source of truth and the server is a copy to sync with. Content ships as bundled JSON assets, and newer content packs are downloaded on top. Fonts ship as bundled assets: do **not** use `google_fonts` runtime fetching. Until phase C2 of the cloud plan, the release Android manifest MUST NOT request `INTERNET`. From C2 on, it requests only the network permissions sync needs (`INTERNET`, plus `ACCESS_NETWORK_STATE` if the connectivity check needs it). Debug builds get `INTERNET` automatically for hot reload, and that's fine. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`.)*
+3. **Platform:** Android first. That means a physical Xiaomi 17 on HyperOS plus the Android emulator. A web build follows for iPhones and laptops (phase C6), then Windows, macOS and iPad later. Keep the code platform-agnostic. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`.)*
 4. **Interface language: English.** The German content has English translations. No Bulgarian appears anywhere in the UI.
 5. **Architecture: Clean Architecture + BLoC**, feature-first, following the local skills `flutter-bloc` (architecture, responsive layout) and `flutter-distinctive-design` (visual design) in `~/.claude/skills/`. **Load both skills before you write Dart.** For tests, `flutter-tester` exists, but its examples use Riverpod and Mockito. Translate them to `bloc_test` + `mocktail`.
 6. **Audio uses only the device's own engines:** the Android system TTS through `flutter_tts` and the Android system speech recognizer through `speech_to_text`. No recorded audio files are needed.
-7. **Local persistence:** SQLite through `drift`. Backup/restore is a single JSON export/import file.
+7. **Local persistence:** SQLite through `drift`. Backup/restore is a single JSON export/import file, and it keeps working without an account. Sync and content packs follow the rules in `docs/CLOUD_DECISION.md`. *(Amended 2026-10-23.)*
 8. **Extensible content:** adding "Lesson 6" later means adding JSON files and nothing else. No exercise may hard-code German words. Exercises get their data from content.
 9. **applicationId:** don't use `com.example.*` (it blocks a Play release). Use `dev.yyn192.stufe`.
 
@@ -528,7 +528,7 @@ Add these with `flutter pub add` so you get the latest versions compatible with 
 - **Runtime:** `flutter_bloc`, `bloc`, `equatable`, `get_it`, `go_router`, `drift`, `drift_flutter`, `path_provider`, `path`, `fsrs` (^2.0.1), `flutter_tts`, `speech_to_text`, `share_plus`, `file_picker`, `flutter_local_notifications` (reminder only), `collection`, `intl`, `uuid`
 - **Optional:** `fl_chart` for Progress charts. A small hand-written `CustomPainter` is also fine.
 - **Dev:** `build_runner`, `drift_dev`, `bloc_test`, `mocktail`, `very_good_analysis` (or `flutter_lints` plus the stricter rules below)
-- **Don't use:** `google_fonts` (the fonts are bundled), `freezed` (sealed classes + Equatable are enough; keep code generation to drift only), `dartz`/`fpdart` (use the skill's `Result`), any Firebase or cloud SDK.
+- **Don't use:** `google_fonts` (the fonts are bundled), `freezed` (sealed classes + Equatable are enough; keep code generation to drift only), `dartz`/`fpdart` (use the skill's `Result`), any Firebase SDK or any cloud SDK other than `supabase_flutter`. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`: `supabase_flutter` is allowed from phase C2.)*
 
 `analysis_options.yaml`: strict-casts, strict-inference, strict-raw-types; `prefer_const_constructors`, `require_trailing_commas`, `always_declare_return_types`, `avoid_dynamic_calls`, `unawaited_futures`. `flutter analyze` MUST report **0 issues** at every milestone.
 
@@ -1962,7 +1962,7 @@ Use `bloc_test` + `mocktail`. Adapt the `flutter-tester` skill's Riverpod exampl
 - [ ] FSRS scheduling persists across restarts; preview intervals show; leeches are handled.
 - [ ] The Today → session → summary loop works with no dead ends; the retry queue works; the "I knew it" override works.
 - [ ] TTS works with voice rotation; the app degrades gracefully with no German TTS/STT; speaking never affects the schedule.
-- [ ] Offline: the release APK has no INTERNET permission. Check with `~/Library/Android/sdk/build-tools/<ver>/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk`.
+- [ ] Offline: every screen works with no network and no account. Until phase C2 of `docs/CLOUD_DECISION.md`, the release APK has no INTERNET permission; from C2 on, it has only the network permissions §1.2 allows. Check with `~/Library/Android/sdk/build-tools/<ver>/aapt2 dump permissions build/app/outputs/flutter-apk/app-release.apk`.
 - [ ] Backup export/import round-trips.
 - [ ] `dart format`, `flutter analyze` (0 issues) and `flutter test` (all green) pass, and the integration test passes on the emulator.
 - [ ] Light and dark themes; TalkBack labels; 1.6× text scale.

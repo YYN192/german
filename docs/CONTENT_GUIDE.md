@@ -433,3 +433,27 @@ the command exits with an error when there are any.
 - **Gender rules and sequences** have English titles. They are never
   spoken (`hasGermanSpeech` is false), so they get no audio.
 
+
+## 7. Changing published content
+
+From phase C4 of `docs/CLOUD_DECISION.md`, content is published as
+**packs** that the app downloads, so a change reaches learners who already
+have cards for it. Until then these rules are good practice; from C4 the
+validator enforces them against the last published version.
+
+| You want to | Do this | What the learner sees |
+|---|---|---|
+| Fix a typo, a translation, an example or a note | Edit the item; keep its `id` | Nothing changes in their schedule |
+| Change an answer (a noun's article or plural, a verb form, a word's German) | Edit it and raise the item's `rev` by 1 | The card comes back now, once, with "Corrected: der → die"; its history is kept |
+| Remove an item | Set `"retired": true`; never delete it | The card is suspended and leaves the counts |
+| Rename, split or merge items | Give the new items new ids and add `"old-id": "new-id"` to the pack's `redirects` | Their cards and history move to the new id |
+| Bring a retired item back | Remove `"retired"` | The old card returns with its history |
+
+- **Never reuse an id**, not even a retired one.
+- **Version numbers** in `course.json`: patch (1.4.0 → 1.4.1) for fixes,
+  minor (1.4 → 1.5) for new items or lessons, major (1 → 2) for a format
+  change that needs a newer app (`minAppVersion`).
+- **Answer fields** are the German the learner produces or picks. The
+  English gloss, notes and guides are not answer fields. Phase C1 lists
+  the answer fields of each kind and bank in the validator.
+- **A changed German string needs a new audio clip** (§6).

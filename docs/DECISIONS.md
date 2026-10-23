@@ -881,3 +881,49 @@ weekly target to judgement. Calls made while building it:
   moved under the date: "Page 1 · Hello." (the number alone at large
   text). The notebook idea and the count stay; `docs/TODAY_DECISION.md`
   is updated. TalkBack reads the app bar first, as on the other tabs.
+
+## Today's contrast check in the test font (2026-10-23)
+
+- CI had failed since `84f3cb2`: the contrast guideline on the Today
+  states found 1.49 (dark) and 1.89 (light). The guideline counts exact
+  pixel colours around each text, and `today_page_test.dart` loads the
+  real fonts, which macOS and Linux anti-alias differently; on Linux the
+  rule line or an edge shade won the count over the ink. The guideline
+  checks moved to `today_page_a11y_test.dart`, which uses the test font
+  like `test/app/accessibility_test.dart`; the overflow tests keep the
+  real fonts. The states are shared in `today_page_fixtures.dart`.
+
+## Accounts, sync and Stufe Studio (2026-10-23, `docs/CLOUD_DECISION.md`)
+
+- **Deviates from BRIEF §1.1–§1.3, §1.7, §6.1 and the §13 offline
+  check** (amended there). The brief said zero accounts, no backend and
+  no `INTERNET` in release. Yavor decided against it: at least 100
+  testers (school classes, the German teachers, friends) use more than
+  one device, and from his experience the НОИТ commission scores a
+  login, user roles and a product that could earn money above an app
+  with no accounts.
+- **Offline-first stays.** Accounts are optional; every screen works
+  without a network; Drift stays the source of truth and the server is a
+  copy. The JSON backup keeps working without an account.
+- **Supabase Cloud**, free plan, EU region: Postgres fits the nine Drift
+  tables, and it has sign-in, row-level security, storage and server
+  functions. Pro ($25/month) only if a limit is hit or for the НОИТ
+  months. A daily ping keeps the free project from pausing.
+- **Not Firebase** (document store, Cloud Storage needs Blaze since
+  2026-02-03, APK size). **Not the ZimaBlade as the server**: home power
+  and internet cannot be trusted for the НОИТ availability window, and
+  it cannot run the audio pipeline. It takes nightly backups and monthly
+  restore tests instead.
+- **Roles:** learner, reviewer (German teachers), admin (Yavor), each
+  with a НОИТ test account.
+- **Content changes:** ids are never reused; a removed item is retired,
+  never deleted; an answer change raises the item's `rev` and sends its
+  cards back to relearning with their history; renames go through a
+  `redirects` map. The validator checks each new version against the
+  last published one. Full rules in `docs/CLOUD_DECISION.md` and
+  `docs/CONTENT_GUIDE.md` §7.
+- **The no-INTERNET gates stay until phase C2**, which updates them
+  together: `tool/ci/check_release_apk.sh`, the manifest comment, the PR
+  template, the feature issue template, the review prompts in
+  `.github/workflows/claude-review.yml` and `commit-rating.yml`, and the
+  About → Privacy text.

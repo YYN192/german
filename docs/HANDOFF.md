@@ -273,6 +273,11 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 
 ## Next steps (most valuable first)
 
+**Since 2026-10-23:** optional accounts, sync on Supabase Cloud and Stufe
+Studio come first, in the phases of `docs/WORKPLAN.md` → Accounts, sync
+and Stufe Studio (design: `docs/CLOUD_DECISION.md`). The list below
+continues alongside it.
+
 0. **Pronunciation audio:** Yavor rates `tool/tts_research/listen.html`
    and answers the open questions in `docs/TTS_DECISION.md`; then a new
    session runs `docs/TTS_IMPLEMENTATION_PROMPT.md`.
