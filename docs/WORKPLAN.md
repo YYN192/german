@@ -295,15 +295,15 @@ phone checks (#9, #10). Yavor's weekly hours are not known yet; if they
 are below about 9, cut in this order: the web version (C6) to after the
 upload, then Studio v1 down to nouns only.
 
-**Proposed milestones** (not created on GitHub yet; `stufe_sync.py`
-copies milestone dates into the calendar once they exist):
+**Milestones** (created on GitHub on 2026-10-23; `stufe_sync.py` copies
+their dates into the calendar):
 
 | Milestone | Due | Contents |
 |---|---|---|
-| Accounts | 06.12.2026 | C1, C2 |
-| Sync | 10.01.2027 | C3 |
-| Content packs and Studio | 07.02.2027 | C4, C5, C6 |
-| Pilot | 21.02.2027 | C7 |
+| Accounts (#11) | 06.12.2026 | C1, C2 |
+| Sync (#12) | 10.01.2027 | C3 |
+| Content packs and Studio (#13) | 07.02.2027 | C4, C5, C6 |
+| Pilot (#14) | 21.02.2027 | C7 |
 
 The НОИТ idea annotation (due 06.12) describes accounts, sync, the three
 roles and Studio. The server must stay reachable from about 27.02 to
