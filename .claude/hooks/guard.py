@@ -171,7 +171,13 @@ def check_secrets(word: str) -> None:
 def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
     # Global options come before the subcommand: `git -c k=v --no-pager push …`.
     args = skip_options(args, GIT_VALUE_OPTIONS)
-    if not maintainer and "--no-verify" in args:
+    # `--no-verify` anywhere; for `commit`, also its short form `-n`, alone
+    # or in a cluster like `-an` (for `push`, `-n` means `--dry-run`).
+    skips_hooks = "--no-verify" in args or (
+        args[:1] == ["commit"]
+        and any(re.match(r"^-[a-zA-Z]*n[a-zA-Z]*$", w) for w in args[1:])
+    )
+    if not maintainer and skips_hooks:
         block("git hooks are not skipped; fix what the hook reports instead.")
     if args[:1] != ["push"]:
         return

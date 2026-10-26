@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 repo = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
     ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
@@ -92,18 +93,25 @@ cases = [
     ("git push --force origin \\\nmain", True, True),
     ("git push origin \\\n  main", True, False),
     ("git push origin \\\n  feature/x", False, False),
+    # From the fifth Claude review of PR #28:
+    ("adb shell run-as dev.yyn192.stufe rm -r files", True, True),
+    ("git commit -n -m x", True, False),
+    ("git commit -anm x", True, False),
+    ("git -c a=b commit -n -m x", True, False),
+    ("git commit -am 'Fix: no -n here'", False, False),
+    ("git push -n origin feature/x", False, False),
 ]
 
-marker = os.path.join(repo, ".claude", "maintainer.local")
 bad = 0
-for maint in (False, True):
-    env = dict(os.environ, CLAUDE_PROJECT_DIR=repo)
-    env.pop("STUFE_MAINTAINER", None)
-    moved = False
-    if not maint and os.path.exists(marker):
-        os.rename(marker, marker + ".bak")
-        moved = True
-    try:
+with tempfile.TemporaryDirectory() as no_marker:
+    for maint in (False, True):
+        # The maintainer is set by the environment; the other contributor's
+        # project folder is an empty directory, so no marker file is seen
+        # and nothing in the checkout is touched.
+        env = dict(os.environ, CLAUDE_PROJECT_DIR=repo if maint else no_marker)
+        env.pop("STUFE_MAINTAINER", None)
+        if maint:
+            env["STUFE_MAINTAINER"] = "1"
         for cmd, other, mine in cases:
             want = mine if maint else other
             p = subprocess.run(
@@ -116,8 +124,5 @@ for maint in (False, True):
                 bad += 1
                 who = "MAINTAINER" if maint else "OTHER"
                 print(f"{who} want={want} got={got}: {cmd!r} :: {p.stderr.strip()}")
-    finally:
-        if moved:
-            os.rename(marker + ".bak", marker)
 print(f"{len(cases) * 2} checks, {bad} mismatches")
 sys.exit(1 if bad else 0)
