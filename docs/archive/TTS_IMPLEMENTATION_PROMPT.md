@@ -1,7 +1,7 @@
 # Stufe: implement the chosen German pronunciation audio (prompt for Claude Opus 5.5)
 
 > **For Yavor, before you paste this.** Use this only **after** the
-> research session (`docs/TTS_RESEARCH_PROMPT.md`) has produced
+> research session (`docs/archive/TTS_RESEARCH_PROMPT.md`) has produced
 > `docs/TTS_RESEARCH.md` and `docs/TTS_DECISION.md`, you have rated the
 > listening page, and you agree with the decision. Open a new Claude Code
 > session in `~/StudioProjects/german_learning_app` with **Opus 5.5** at

@@ -66,9 +66,12 @@ Blank issues are switched off so every issue has the fields above.
 
 ### Milestones
 
-One per goal, not per date: *Pronunciation audio*, *Phone checks*,
-*Performance report*, *Lesson 2*, *Accusative*, *Perfekt*. An issue
-belongs to at most one.
+One per goal, each with a due date: the cloud plan (*Accounts*, *Sync*,
+*Content packs and Studio*, *Pilot*), the НОИТ stages (*NOIT: idea
+project*, *NOIT: submission*, *NOIT: national version*) and the other
+open goals (*Pronunciation audio*, *Phone checks*, *Lesson 2*). The full
+list with dates is in `docs/WORKPLAN.md` → Milestones. An issue belongs
+to at most one. Close a milestone when its last issue closes.
 
 ### Board
 
@@ -124,9 +127,9 @@ performance; the issue it closes ("Closes #12").
 ```
 
 Areas in use: `Content`, `Practice`, `SRS`, `Speech`, `Settings`, `Library`,
-`Progress`, `Today`, `Learn`, `DB`, `Build`, `CI`, `Docs`, `Deps`,
-`Release`, or a milestone tag such as `M7 (docs)`. The area groups the
-release notes.
+`Progress`, `Today`, `Learn`, `DB`, `Sync`, `Studio`, `Build`, `CI`,
+`Docs`, `Deps`, `Release`. Older commits also use milestone tags such as
+`M7 (docs)`. The area groups the release notes.
 
 ## Automation (`.github/workflows/`)
 

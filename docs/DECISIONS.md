@@ -927,3 +927,31 @@ weekly target to judgement. Calls made while building it:
   template, the feature issue template, the review prompts in
   `.github/workflows/claude-review.yml` and `commit-rating.yml`, and the
   About → Privacy text.
+
+## Docs brought in line with the cloud plan (2026-10-26)
+
+- **Why.** Since 2026-10-23 the cloud plan is the main line of work, but
+  WORKPLAN, HANDOFF and the README still opened with the finished
+  optimisation pass, "next steps" that were done, and the audio as
+  "pending the listening test". A new contributor joined on 2026-10-25,
+  and the НОИТ jury reads these files.
+- **Archived, not deleted** (`docs/archive/`): the three finished
+  prompts (`OPUS_PROMPT.md`, `TTS_RESEARCH_PROMPT.md`,
+  `TTS_IMPLEMENTATION_PROMPT.md`) and the task tables of every plan before
+  the cloud plan. They are the record of how the app was built.
+- **WORKPLAN** now holds only current work: where things stand, one
+  milestone table (the GitHub milestones and the НОИТ dates merged; the
+  feature freeze is a date, not a milestone), the cloud plan, the open
+  items carried over from earlier plans (#7, #9, #10, #13, the 319
+  unrendered strings, release 1.2.0, the tap-to-sound latency, the Today
+  comparison) and the decisions waiting for Yavor (licence, jury access,
+  Viktor's role).
+- **HANDOFF** opens with a map of which doc answers which question and a
+  dated status; the operational sections (build, signing, phone safety,
+  code map, gotchas) are kept. Its finished "next steps", including the
+  accusative plan, are dropped: that work is in this file.
+- **Kept as they are:** this file, `BRIEF.md` (a status note at the top
+  says how it was amended), `RESEARCH.md`, `PERF_LOG.md`, `VERSIONS.md`,
+  the Today and audio decision and research files, and the onboarding.
+  The test count is the one measured for this change: 643 pass, 4
+  skipped, `7289478`, Mac.

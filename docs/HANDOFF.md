@@ -1,57 +1,35 @@
 # Handoff
 
-A future session should be able to continue from this file alone. The full
-brief is in `docs/BRIEF.md`; deviations and judgement calls are in
-`docs/DECISIONS.md`; the research table is in `docs/RESEARCH.md`; how to
-add content (Lesson 2 and later) is in `docs/CONTENT_GUIDE.md`.
+A new session, or a new contributor, should be able to continue from this
+file. It says what exists, how to build and check it, where the code is
+and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 
-## Optimisation pass (read first)
+## Where to read what
 
-The optimise-and-finish pass in `docs/OPUS_PROMPT.md` is tracked task by
-task in `docs/WORKPLAN.md` (its last section says where to start);
-every measurement, before and after, is in `docs/PERF_LOG.md`, every
-release's size, tests and commits in `docs/VERSIONS.md` (written by
-`tool/release.sh`), and every decision in `docs/DECISIONS.md`. The report
-with graphs is built only for the final version of the app. As of 2026-10-01 Phases 0–5 are done
-and Phase 6's emulator checks are done; left are the hands-on phone
-checks (TTS voice, microphone, reminder, TalkBack). The per-screen
-benchmark (2026-10-04) and the report with graphs (2026-10-06,
-`docs/perf_report.html`, link at the top of PERF_LOG) are done.
+| Question | File |
+|---|---|
+| What is next, and by when? | `docs/WORKPLAN.md` |
+| How do accounts, sync, content packs and Studio work? | `docs/CLOUD_DECISION.md` |
+| What was the app built to? | `docs/BRIEF.md` (the original spec, amended in place) |
+| Why does something differ from the brief? | `docs/DECISIONS.md` (dated, by topic) |
+| Why does the app teach this way? | `docs/RESEARCH.md` |
+| How do I add or change German content? | `docs/CONTENT_GUIDE.md` (§7: changing published content) |
+| What was measured? | `docs/PERF_LOG.md`; per release: `docs/VERSIONS.md` |
+| Issues, branches, CI, releases | `CONTRIBUTING.md` |
+| Setting up a new contributor | `docs/ONBOARDING.md`, `docs/prompts/` |
+| The Today page and the audio | `docs/TODAY_DECISION.md`, `docs/TTS_DECISION.md` (each with its research file) |
+| Finished prompts and old plans | `docs/archive/` |
 
-**Pronunciation audio (2026-10-02).** The research pass from
-`docs/TTS_RESEARCH_PROMPT.md` is done: `docs/TTS_RESEARCH.md` (evidence)
-and `docs/TTS_DECISION.md` (proposed contract: bundled Qwen3-TTS audio,
-just_audio, phone voice only for own cards). It waits for Yavor's blind
-listening ratings (`tool/tts_research/listen.html`); after he approves,
-run `docs/TTS_IMPLEMENTATION_PROMPT.md`. Scripts and scores are in
-`tool/tts_research/`; models (~19 GB) and renders stay in the gitignored
-`build/tts_research/`.
+## Status (2026-10-26)
 
-**Today redesign (2026-10-06/07).** Today is a dated notebook page with
-one action, a catch-up plan after breaks, the week from Monday, the
-course step and the slipping words (`docs/TODAY_DECISION.md`, approved
-by Yavor; R10 amended to Variant W). Pure logic is in
-`lib/features/today/domain/` (`planToday`, `reminder_plan.dart`,
-`study_week.dart`, `today_surface.dart`); the page in
-`lib/features/today/presentation/`. Also new: session kinds `catchup`
-and `weak`, Settings → Days a week, the `quick_actions` launcher shortcut
-"Just 5 minutes", and one-shot reminders with real counts
-(`RefreshReminders`, rescheduled after every session). Tests find
-Today's button by `TodayPage.primaryKey`, never by its text. Progress is
-tracked in WORKPLAN → "Today redesign"; numbers in PERF_LOG → "Today
-redesign"; judgement calls in DECISIONS → "Today redesign". To see whether
-it helped, after about six weeks: export a backup and run
-`python3 tool/today_compare.py <backup.json> 2026-10-07` (raw numbers,
-no graphs).
+Unit 1 is complete and runs on Yavor's Xiaomi (release key since
+2026-10-01). It is offline-only, with no account and no `INTERNET`
+permission in release builds; the cloud plan adds optional accounts from
+phase C2 (`docs/WORKPLAN.md`).
 
-## Status
-
-All milestones M0–M7 are implemented and running on Yavor's Xiaomi
-(release key since 2026-10-01). Gates: `dart format` clean, `flutter
-analyze` 0 issues, `flutter test` all green (~400 tests: unit, bloc,
-widget, app-level flows, accessibility, real-font layout, edge to edge,
-font coverage, and the §11 smoke scenario headless). The integration
-smoke test passes on the emulator.
+Gates at commit `7289478` on the Mac: `dart format` clean, `flutter
+analyze --fatal-infos` 0 issues, `flutter test` 643 pass and 4 skipped
+(benchmarks). The integration smoke test passes on the emulator.
 
 | Milestone | What | Proof in the repo |
 |---|---|---|
@@ -64,14 +42,35 @@ smoke test passes on the emulator.
 | M6 | Library, Progress, Settings, Backup, reminder | `backup_test` (identical due dates after import), `settings_flow_test`, `library_flow_test`, `progress_test` |
 | M7 | My cards, leech flow, a11y, icon, docs, smoke test | `user_cards_test`, `leech_flow_test`, `accessibility_test`, `smoke_test`, `integration_test/app_smoke_test.dart` |
 
-### Checked on real Android (2026-09-30 / 10-01)
+Built since M7 (details in DECISIONS under the same names):
 
-Release APK (22.5 MB, no INTERNET, 16 KB aligned, release key), the smoke
-test on the emulator, startup and frames on the Xiaomi (PERF_LOG), edge
-to edge with gesture and 3-button navigation, predictive back, 2.0×
-text, and a backup round trip through the share sheet and file picker
-on the phone. Still by hand with Yavor: real TTS voices, the microphone
-permission and recognition, the reminder on HyperOS, TalkBack.
+- **Optimisation pass** (2026-09-30 to 10-06): a double-saved answer
+  fixed, faster startup, SQL aggregates for Today and Progress, release
+  signing and obfuscation, font subsetting, edge to edge. Every number is
+  in `docs/PERF_LOG.md`; the report with graphs is `docs/perf_report.html`.
+- **Stufe voices** (2026-10-03, v1.1.0): optional bundled Qwen3-TTS
+  clips, played with `just_audio`; the phone voice stays the default.
+- **The accusative** (E28: den, einen, mich, dich, ihn …) and **the
+  Perfekt** (E29), 2026-10-06.
+- **Today redesign** (2026-10-06/07): a dated notebook page with one
+  action, a catch-up plan after breaks, the week from Monday, the course
+  step and the slipping words; session kinds `catchup` and `weak`;
+  Settings → Days a week; the launcher shortcut "Just 5 minutes";
+  one-shot reminders with real counts. Pure logic is in
+  `lib/features/today/domain/`. R10 is amended to Variant W.
+- **Team setup** (2026-10-25): the shared Claude Code configuration in
+  `CLAUDE.md` and `.claude/`, and `docs/ONBOARDING.md`.
+
+### Checked on real Android
+
+Release APK (no INTERNET, 16 KB aligned, release key), the smoke test on
+the emulator, startup, frames and tap → content on the Xiaomi
+(PERF_LOG), edge to edge with gesture and 3-button navigation,
+predictive back, 2.0× text, a backup round trip through the share sheet
+and file picker on the phone (2026-10-01), and the reminder on HyperOS.
+Still by hand with Yavor: the letter and minimal-pair clips (#7), the
+microphone and offline recognition (#9), TalkBack through a session
+(#10).
 
 ## Build, run and release (on the Mac)
 
@@ -167,8 +166,9 @@ with `adb uninstall dev.yyn192.stufe.perf` (mind the `.perf`).
 1. **German voice:** Settings → System → Languages → Text-to-speech →
    Google Speech Services → install German (ideally several voices).
    Without one, Today shows a banner and the app still works silently.
-   (Yavor rejected every phone voice on 2026-10-01; bundled audio is
-   proposed in `docs/TTS_DECISION.md`.)
+   Settings → Speech → Voice → Stufe voices switches the course to the
+   bundled clips (`docs/TTS_DECISION.md`); listen to new letter and
+   minimal-pair clips (#7).
 2. **Microphone:** the first "Say it" asks for permission; for offline
    recognition install German in the Google app's offline speech settings.
    Refusing hides the speaking steps; nothing else changes.
@@ -189,7 +189,7 @@ with `adb uninstall dev.yyn192.stufe.perf` (mind the `.perf`).
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs  # after DB changes
 dart format --set-exit-if-changed lib test integration_test test_driver tool
-flutter analyze                 # must report 0 issues
+flutter analyze --fatal-infos   # must report 0 issues
 flutter test                    # all green (CI runs the same three)
 python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
 
@@ -220,8 +220,14 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 - `lib/features/practice/`: exercises (sealed, three files), generators,
   evaluators (vocabulary/typed/grammar), ladder picker, session builder,
   `SessionBloc`, exercise widgets, feedback panel.
-- `lib/features/{today,learn,library,progress,settings,backup,speech}/`:
-  the screens and their cubits.
+- `lib/features/today/`: the Today page; its pure logic (`planToday`,
+  `reminder_plan.dart`, `study_week.dart`, `today_surface.dart`) is in
+  `domain/`.
+- `lib/features/{learn,library,progress,settings,backup,speech}/`:
+  the other screens and their cubits; `speech/` also plays the bundled
+  clips (`BundledSpeech`, `just_audio`).
+- `lib/db/`: the Drift schema (nine tables, version 1) and its generated
+  code. Phase C1 adds schema v2 for sync (`docs/CLOUD_DECISION.md` → Sync).
 - Tests mirror `lib/`; shared helpers are in `test/helpers/` (`setUpApp`,
   fakes, `pumpUntil`, the session driver and the smoke scenario).
 
@@ -239,7 +245,11 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 - The test font makes every glyph a 1 em square with line height 1.0, so
   widths and heights in widget tests are not real. Layout tests that
   matter load Noto Sans with a `FontLoader` (see
-  `gender_badge_layout_test.dart`, `day_bar_chart_test.dart`).
+  `gender_badge_layout_test.dart`, `day_bar_chart_test.dart`). Keep the
+  contrast guideline (`textContrastGuideline`) in files that do **not**
+  load real fonts: with real fonts it passes on macOS and fails on Linux
+  CI (DECISIONS 2026-10-23).
+- Tests find Today's button by `TodayPage.primaryKey`, never by its text.
 - Scroll views with their own `padding` on pages pushed over the tabs
   need `.withBottomInset(context)`, or their end sits under the system
   navigation bar (edge to edge).
@@ -258,8 +268,10 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
   - Run `bash tool/githooks/install.sh` once per clone.
 - **Bundled audio** ("Stufe voices", optional):
   - After any change to German content, run `tool/tts/render.sh`.
-    `test/content/audio_coverage_test.dart` fails until you do, and names
-    the missing text.
+    Each run rewrites `tool/tts/pending.txt`, the strings it has not
+    rendered yet (a `--limit` run); they use the phone voice until they
+    are. `test/content/audio_coverage_test.dart` names any string that is
+    neither rendered nor listed there or in `fallback.txt`.
   - The first run downloads about 13 GB of models into `build/tts/`.
   - Never re-design a voice in `tool/tts/voices/` without re-rendering all
     of its clips.
@@ -267,50 +279,8 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 - `build/` is deleted by `flutter clean`. The audio research's working
   copy (models, renders) lives in `build/tts_research/`; the committed
   copy of its scripts and results is `tool/tts_research/`.
-- `tool/tts_research/enumerate/speakable_test.dart` is analysed by
+- `tool/tts/speakable_test.dart` (it lists every string the app can
+  speak, for `render.sh`) is analysed by
   `flutter analyze` (keep it lint-clean) but is not run by `flutter test`
   (it is outside `test/`).
 
-## Next steps (most valuable first)
-
-**Since 2026-10-23:** optional accounts, sync on Supabase Cloud and Stufe
-Studio come first, in the phases of `docs/WORKPLAN.md` → Accounts, sync
-and Stufe Studio (design: `docs/CLOUD_DECISION.md`). The list below
-continues alongside it.
-
-0. **Pronunciation audio:** Yavor rates `tool/tts_research/listen.html`
-   and answers the open questions in `docs/TTS_DECISION.md`; then a new
-   session runs `docs/TTS_IMPLEMENTATION_PROMPT.md`.
-1. **Lesson 2 content** as JSON (see `docs/CONTENT_GUIDE.md`; no code
-   changes are needed for nouns, verbs, phrases and guides).
-2. **The accusative** (den/einen): **done 2026-10-06 (#14)**, see
-   DECISIONS → "The accusative" and "Accusative pronouns" (mich, dich,
-   ihn …, done too). Left: Stufe-voice clips for the new sentences
-   (`tool/tts/pending.txt`, `tool/tts/render.sh`). The
-   original plan, kept for reference:
-   - *What to learn:* only masculine articles change (der → den,
-     ein → einen, kein → keinen, mein → meinen); feminine, neuter and
-     plural stay. So the facet belongs on masculine nouns, with a few
-     feminine/neuter traps so "always add -n" is not rewarded.
-   - *Content (JSON only):* a `case_accusative` topic with a short guide
-     (try-first questions, then the rule); 30–40 sentences whose object is
-     a lesson noun, marked like the cloze sentences (noun id, article
-     kind definite/indefinite); 8–10 error-bank entries ("Ich habe der
-     Hund." → "den"). The verbs that take the accusative (haben,
-     brauchen, sehen, kaufen …) are already lesson verbs.
-   - *Code:* an `AccusativeFacet` (key `acc`; card ids are strings, so no
-     schema change and no migration), unlocked like gender-rule facets
-     when the topic's guide is opened and the noun's gender card is in
-     Review; a generator that reuses the cloze (E07) and article-choice
-     widgets; an evaluator rule that names the case when the nominative
-     article is given ("Masculine object: der → den"); E16 picks up the
-     new error entries as they are.
-   - *Size:* about 400–600 lines of Dart plus tests, and the JSON; a few
-     days, comparable to one M5 exercise group.
-   - *Risks:* German correctness of the new sentences (needs Yavor's
-     handout or a careful check), weak nouns (der Herr → den Herrn,
-     already flagged in DECISIONS) must be left out or handled, and the
-     accusative pronouns (mich, dich, ihn …) are a separate step.
-3. **Perfekt** (haben/sein + Partizip II): **done 2026-10-06 (#15)**, see
-   DECISIONS → "The Perfekt". Left: Stufe-voice clips for its new
-   strings, separable verbs.
