@@ -41,6 +41,7 @@ jobs:
       code: ${{ steps.filter.outputs.code }}
       release: ${{ steps.filter.outputs.release }}
       workflows: ${{ steps.filter.outputs.workflows }}
+      claude: ${{ steps.filter.outputs.claude }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,6 +71,8 @@ jobs:
             workflows:
               - '.github/workflows/**'
               - '.github/actions/**'
+            claude:
+              - '.claude/**'
 
   analyze:
     name: Format and analyze
@@ -167,9 +170,24 @@ jobs:
       - name: zizmor (workflow security audit)
         run: pipx run zizmor==1.30.1 --min-severity medium .github/workflows .github/actions
 
+  claude-hooks:
+    name: Claude hooks
+    needs: changes
+    if: needs.changes.outputs.claude == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The guard that keeps Claude sessions off main and off the phone's
+      # data (stdlib python3 only; a clean checkout has no maintainer marker).
+      - name: Guard hook tests
+        run: python3 .claude/hooks/test_guard.py
+
   ci-ok:
     name: CI result
-    needs: [changes, analyze, test, release-check, workflow-lint]
+    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2

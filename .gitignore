@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Claude Code: personal files (shared config is .claude/settings.json,
+# .claude/skills, .claude/rules, .claude/hooks and CLAUDE.md)
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/maintainer.local
+.claude/worktrees/

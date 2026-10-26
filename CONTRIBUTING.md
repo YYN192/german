@@ -1,7 +1,8 @@
 # How work happens in this repository
 
-One maintainer (Yavor), helped by Claude sessions. This page is the
-contract for both: where work is written down, how it reaches `main`, and
+One maintainer (Yavor); other contributors work through pull requests
+that Yavor reviews, and everyone is helped by Claude sessions. This page
+is the contract for all of them: where work is written down, how it reaches `main`, and
 what the automation checks. Project rules (architecture, offline, content
 as data) are in [`docs/HANDOFF.md`](docs/HANDOFF.md) and
 [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -107,8 +108,11 @@ git push -u origin HEAD && gh pr create --fill
 - CI, **Security** and **Claude review** run on every PR; merge with
   **Squash and merge** when `CI result` is green (only squash merges are
   enabled; the branch is deleted after merging).
-- Direct pushes to `main` stay possible (the Free plan cannot protect a
-  private branch); they are rated afterwards by **Commit rating**.
+- Only the maintainer pushes to `main` directly; contributors always go
+  through a PR. GitHub does not enforce this (the Free plan cannot protect
+  a private branch): it is kept by review, and for Claude sessions by the
+  guard hook in `.claude/settings.json`. Direct pushes are rated
+  afterwards by **Commit rating**.
 
 ### Commit messages
 
