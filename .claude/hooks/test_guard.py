@@ -32,7 +32,7 @@ cases = [
     ("git commit -m 'Docs: never read key.properties or run flutter drive on the phone'", False, False),
     ("cat > notes.md <<'EOF'\nflutter drive --target=x\ngit push origin main\nEOF", False, False),
     ("git push origin feature/x", False, False),
-    ("git push -u origin HEAD", False, False),
+    ("git push -u origin HEAD", ON_MAIN, False),  # HEAD is main on a push to main
     ("git push origin main", True, False),
     ("git push origin HEAD:main", True, False),
     ("git push --force origin main", True, True),
