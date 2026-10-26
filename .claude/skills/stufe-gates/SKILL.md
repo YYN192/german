@@ -15,7 +15,7 @@ Run from the repository root, in this order, and stop at the first failure
 to fix it before going on:
 
 ```bash
-dart format --set-exit-if-changed lib test integration_test test_driver
+dart format --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze --fatal-infos
 flutter test
 ```

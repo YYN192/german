@@ -10,6 +10,9 @@ import sys
 repo = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
     ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
 ).stdout.strip()
+ON_MAIN = subprocess.run(
+    ["git", "-C", repo, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True,
+).stdout.strip() == "main"
 # (command, blocked for a non-maintainer, blocked for the maintainer)
 cases = [
     ("flutter test", False, False),
@@ -38,9 +41,7 @@ cases = [
     ("tool/release.sh 1.2.0", True, False),
     ("bash tool/release.sh 1.2.0", True, False),
     # A plain push targets main only when the checkout is on main.
-    ("git status && git push",
-     subprocess.run(["git", "-C", repo, "rev-parse", "--abbrev-ref", "HEAD"],
-                    capture_output=True, text=True).stdout.strip() == "main", False),
+    ("git status && git push", ON_MAIN, False),
     # From the Claude review of PR #28:
     ("bash -c 'git push origin main'", True, False),
     ("bash -lc 'git push origin main'", True, False),
@@ -52,6 +53,17 @@ cases = [
     ("bash tool/githooks/install.sh", False, False),
     ("git push origin feature/x\ngit push origin main", True, False),
     ("echo 'unbalanced", False, False),
+    # From the second Claude review of PR #28:
+    ("git push origin HEAD", ON_MAIN, False),
+    ("git push -u origin HEAD:main", True, False),
+    ("git push origin HEAD:refs/heads/main", True, False),
+    ("git push origin :main", True, False),
+    ("cat <<EOF && git push origin main\nbody text\nEOF", True, False),
+    ("cat <<'EOF'; flutter drive --target=x\nbody\nEOF", True, True),
+    ("cat > f.md <<'EOF'\ngit push origin main\nadb uninstall dev.yyn192.stufe\nEOF\ngit status", False, False),
+    ("adb uninstall --user 0 dev.yyn192.stufe", True, True),
+    ("adb -s emulator-5554 shell pm uninstall --user 0 dev.yyn192.stufe", True, True),
+    ("adb uninstall --user 0 dev.yyn192.stufe.perf", False, False),
 ]
 
 marker = os.path.join(repo, ".claude", "maintainer.local")

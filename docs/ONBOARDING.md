@@ -34,7 +34,7 @@ no access to Yavor's phone. Nothing in the work needs them.
 gh repo clone YYN192/german stufe && cd stufe
 bash tool/githooks/install.sh        # secret scan, format check, pre-push tests
 flutter pub get
-dart format --set-exit-if-changed lib test integration_test test_driver
+dart format --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze --fatal-infos         # 0 issues
 flutter test                          # all green
 flutter emulators --launch Pixel_9_API_36 && flutter run
@@ -80,7 +80,9 @@ through a PR like code.
    is large, implements, runs the gates, records decisions and opens a PR
    after asking you.
 3. CI, Security and Claude review run on the PR. Yavor reviews and merges
-   (squash). You never push to `main`; the guard hook blocks it.
+   (squash). You never push to `main` yourself. That is a project rule
+   kept by review: GitHub cannot enforce it on this plan, and the guard
+   hook only stops your Claude sessions, not your own terminal.
 4. Before you stop for the day: `/stufe-handoff`.
 
 Other skills: `/stufe-gates`, `/stufe-content` (German content),

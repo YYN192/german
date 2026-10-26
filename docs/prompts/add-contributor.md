@@ -41,9 +41,8 @@ and the `CI result` check, block force pushes), and that I can add it in
 Settings → Rules once I have it. Don't change any repository setting.
 
 **Docs** (one commit, `Docs: Viktor Devanathan joins as contributor`):
-- `CONTRIBUTING.md`: the opening says one maintainer; make it Yavor as
-  maintainer and Viktor as contributor working through PRs that Yavor
-  reviews. Add the label `needs-viktor` to the flags list only if I said
+- `CONTRIBUTING.md`: the opening names Yavor as the one maintainer and
+  says other contributors work through PRs; name Viktor there. Add the label `needs-viktor` to the flags list only if I said
   he is a co-author.
 - `.github/labels.yml`: the `needs-viktor` label (same style as
   `needs-yavor`), only in that case.

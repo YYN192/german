@@ -188,7 +188,7 @@ with `adb uninstall dev.yyn192.stufe.perf` (mind the `.perf`).
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs  # after DB changes
-dart format --set-exit-if-changed lib test integration_test test_driver
+dart format --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze                 # must report 0 issues
 flutter test                    # all green (CI runs the same three)
 python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes

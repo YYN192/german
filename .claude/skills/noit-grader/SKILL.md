@@ -31,7 +31,7 @@ git -C <root> log --oneline | wc -l && git -C <root> log -1 --format='%H %cI'
 git -C <root> status --porcelain | wc -l
 ls <root>                                   # what actually exists
 cat <root>/pubspec.yaml                     # dependencies and version
-cd <root> && dart format --set-exit-if-changed lib test integration_test test_driver 2>&1 | tail -5
+cd <root> && dart format --set-exit-if-changed lib test integration_test test_driver tool 2>&1 | tail -5
 cd <root> && flutter analyze --fatal-infos 2>&1 | tail -30
 cd <root> && flutter test 2>&1 | tail -40
 gh -R YYN192/german run list --workflow ci.yml --limit 3   # CI on Linux

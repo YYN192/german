@@ -170,7 +170,7 @@ flutter run                 # on an emulator or a connected phone
 **Everyday commands**
 
 ```bash
-dart format lib test integration_test test_driver   # format
+dart format lib test integration_test test_driver tool   # format
 flutter analyze                                     # must report 0 issues
 flutter test                                        # the whole suite (~10 s)
 dart run build_runner build --delete-conflicting-outputs   # after changing lib/db/

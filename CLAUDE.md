@@ -60,7 +60,7 @@ Never invent German. Use words from the course, or mark new ones
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs   # after lib/db changes
-dart format --set-exit-if-changed lib test integration_test test_driver
+dart format --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze --fatal-infos     # must report 0 issues
 flutter test                      # all green; CI runs format, analyze, test
 flutter test test/content         # after any content change
@@ -90,9 +90,12 @@ the end.
 - Branch from `main` as `area/short-description` (for example
   `db/schema-v2`), open a PR with the template, `Closes #N`. Squash merge
   only; `CI result` is the gate.
-- Only Yavor pushes to `main` directly or runs `tool/release.sh`. The
-  hook `.claude/hooks/guard.py` blocks both in any checkout without the
-  gitignored marker file `.claude/maintainer.local`.
+- Only Yavor pushes to `main` directly or runs `tool/release.sh`. This is
+  a project rule kept by review, not something GitHub enforces (the Free
+  plan cannot protect a private branch). For Claude sessions, the hook
+  `.claude/hooks/guard.py` blocks both in any checkout without the
+  gitignored marker `.claude/maintainer.local`; it only sees Claude's
+  Bash calls, not a person's own terminal.
 - Commit subject `Area: what changed` (≤ 72 chars, present tense); body
   says why. Areas: Content, Practice, SRS, Speech, Settings, Library,
   Progress, Today, Learn, DB, Sync, Studio, Build, CI, Docs, Deps, Release.

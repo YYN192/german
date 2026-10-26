@@ -33,7 +33,9 @@ import sys
 OPERATORS = {";", "&&", "||", "|", "&", ";;", "|&"}
 SHELLS = {"bash", "sh", "zsh"}
 WRAPPERS = {"sudo", "time", "exec", "env", "nohup", "command", "python3"} | SHELLS
-HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", re.S)
+# A heredoc's body (the lines after the opener, up to the delimiter) is
+# data; the opener line itself is still a command and stays.
+HEREDOC = re.compile(r"(<<-?[ \t]*(['\"]?)(\w+)\2[^\n]*\n)(?:.*?\n)??[ \t]*\3[ \t]*(?=\n|$)", re.S)
 
 
 def block(reason: str) -> None:
@@ -116,10 +118,12 @@ def check_device_runs(args: list[str]) -> None:
 
 
 def check_app_data(args: list[str]) -> None:
-    if re.search(
-        r"\b(?:uninstall|pm\s+clear|pm\s+uninstall)\b(?:\s+-\w+)*\s+dev\.yyn192\.stufe(?![\w.])",
-        " ".join(args),
-    ):
+    # `adb [-s X] uninstall [flags] PKG`, `adb shell pm clear|uninstall [flags] PKG`,
+    # with any flags and values (`--user 0`, `-k`) before the package.
+    removes = "uninstall" in args or (
+        "pm" in args and ("clear" in args or "uninstall" in args)
+    )
+    if removes and "dev.yyn192.stufe" in args:
         block(
             "this would delete Stufe and its study progress. Only the benchmark "
             "app `dev.yyn192.stufe.perf` may be removed."
@@ -146,9 +150,19 @@ def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
     positional = [w for w in rest if not w.startswith("-")]
     refspecs = positional[1:]  # the first positional is the remote
     if refspecs:
-        targets_main = any(
-            re.search(r"(?:^\+?|:)(?:refs/heads/)?(?:main|master)$", r) for r in refspecs
-        )
+        branch = None
+
+        def destination(refspec: str) -> str:
+            nonlocal branch
+            dest = refspec.lstrip("+").split(":")[-1]
+            if dest in ("HEAD", "@", ""):
+                # `git push origin HEAD` pushes the current branch to its name.
+                if branch is None:
+                    branch = current_branch(cwd)
+                dest = branch
+            return re.sub(r"^refs/heads/", "", dest)
+
+        targets_main = any(destination(r) in ("main", "master") for r in refspecs)
     else:
         # `git push` / `git push origin` push the current branch.
         targets_main = current_branch(cwd) in ("main", "master")
@@ -161,14 +175,14 @@ def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
         block("force pushes to main are never allowed.")
     if targets_main and not maintainer:
         block(
-            "only Yavor pushes to main. Push your branch "
-            "(`git push -u origin HEAD`) and open a pull request."
+            "only Yavor pushes to main. Work on a branch "
+            "(`git switch -c area/short-name`), push that branch and open a pull request."
         )
 
 
 def check(text: str, cwd: str, maintainer: bool, depth: int = 0) -> None:
     # Text fed to a command through a heredoc is data, not a command.
-    text = HEREDOC.sub("\n", text)
+    text = HEREDOC.sub(r"\1", text)
     for words in commands(text):
         prog, args, inner = program(words)
         if inner is not None:
