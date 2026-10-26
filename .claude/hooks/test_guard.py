@@ -83,6 +83,15 @@ cases = [
     ("sudo -u root adb uninstall dev.yyn192.stufe", True, True),
     ("nohup flutter test integration_test/app_smoke_test.dart", True, True),
     ("bash -e tool/release.sh 1.2.0", True, False),
+    # From the fourth Claude review of PR #28:
+    ("adb shell \"pm clear dev.yyn192.stufe\"", True, True),
+    ("adb -s X shell 'pm uninstall --user 0 dev.yyn192.stufe'", True, True),
+    ("adb shell \"pm clear dev.yyn192.stufe.perf\"", False, False),
+    ("adb shell run-as dev.yyn192.stufe rm -rf databases", True, True),
+    ("adb shell \"run-as dev.yyn192.stufe ls databases\"", False, False),
+    ("git push --force origin \\\nmain", True, True),
+    ("git push origin \\\n  main", True, False),
+    ("git push origin \\\n  feature/x", False, False),
 ]
 
 marker = os.path.join(repo, ".claude", "maintainer.local")

@@ -70,6 +70,9 @@ def current_branch(cwd: str) -> str:
 
 def commands(text: str) -> list[list[str]]:
     """Shell words of `text`, grouped into one list per command."""
+    # A backslash at the end of a line continues the command; other
+    # newlines separate commands.
+    text = re.sub(r"\\\r?\n", " ", text)
     lexer = shlex.shlex(text.replace("\n", " ; "), posix=True, punctuation_chars=True)
     lexer.whitespace_split = True
     try:
@@ -143,10 +146,14 @@ def check_device_runs(args: list[str]) -> None:
 def check_app_data(args: list[str]) -> None:
     # `adb [-s X] uninstall [flags] PKG`, `adb shell pm clear|uninstall [flags] PKG`,
     # with any flags and values (`--user 0`, `-k`) before the package.
-    removes = "uninstall" in args or (
-        "pm" in args and ("clear" in args or "uninstall" in args)
+    # `adb shell "pm clear PKG"` passes one quoted string: split it again.
+    words = [w for arg in args for w in arg.split()]
+    removes = "uninstall" in words or (
+        "pm" in words and ("clear" in words or "uninstall" in words)
     )
-    if removes and "dev.yyn192.stufe" in args:
+    # `adb shell run-as PKG rm …` deletes the app's files directly.
+    deletes_files = "run-as" in words and "rm" in words
+    if (removes or deletes_files) and "dev.yyn192.stufe" in words:
         block(
             "this would delete Stufe and its study progress. Only the benchmark "
             "app `dev.yyn192.stufe.perf` may be removed."
