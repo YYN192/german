@@ -20,6 +20,7 @@ paths:
   migration.
 - The JSON backup must round-trip: export, import on a fresh install,
   identical due dates. Old backup files must still import.
-- Sync (phase C3) adds `userId`, `updatedAt`, `deletedAt` and UUIDs for
-  append-only rows; follow `docs/CLOUD_DECISION.md` → Sync, not a
+- Sync groundwork (phase C1, schema v2) adds `userId`, `updatedAt`,
+  `deletedAt` and UUIDs for append-only rows; phase C3 adds only the
+  queue and push/pull. Follow `docs/CLOUD_DECISION.md` → Sync, not a
   different scheme.

@@ -1,0 +1,83 @@
+"""Checks .claude/hooks/guard.py against sample commands, as the maintainer and not.
+
+Run from anywhere in the repo: python3 .claude/hooks/test_guard.py
+"""
+import json
+import os
+import subprocess
+import sys
+
+repo = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
+    ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+).stdout.strip()
+# (command, blocked for a non-maintainer, blocked for the maintainer)
+cases = [
+    ("flutter test", False, False),
+    ("flutter test integration_test/app_smoke_test.dart -d emulator-5554", False, False),
+    ("flutter test integration_test/app_smoke_test.dart", True, True),
+    ("flutter test integration_test/app_smoke_test.dart -d 192.168.68.112:37000", True, True),
+    ("flutter drive -d emulator-5554 --driver=test_driver/x.dart --target=integration_test/y.dart", False, False),
+    ("cd /x && flutter drive --target=integration_test/y.dart", True, True),
+    ("adb uninstall dev.yyn192.stufe.perf", False, False),
+    ("adb -s X uninstall dev.yyn192.stufe", True, True),
+    ("adb shell pm clear dev.yyn192.stufe", True, True),
+    ("cat android/key.properties", True, True),
+    ("keytool -list -keystore ~/stufe-release.jks", True, True),
+    ("cat .env", True, True),
+    ("grep -rn foo lib", False, False),
+    ("git commit -m 'Docs: never read key.properties or run flutter drive on the phone'", False, False),
+    ("cat > notes.md <<'EOF'\nflutter drive --target=x\ngit push origin main\nEOF", False, False),
+    ("git push origin feature/x", False, False),
+    ("git push -u origin HEAD", False, False),
+    ("git push origin main", True, False),
+    ("git push origin HEAD:main", True, False),
+    ("git push --force origin main", True, True),
+    ("git push origin +main", True, True),
+    ("git push -f origin feature/x", False, False),
+    ("git commit --no-verify -m x", True, False),
+    ("tool/release.sh 1.2.0", True, False),
+    ("bash tool/release.sh 1.2.0", True, False),
+    # A plain push targets main only when the checkout is on main.
+    ("git status && git push",
+     subprocess.run(["git", "-C", repo, "rev-parse", "--abbrev-ref", "HEAD"],
+                    capture_output=True, text=True).stdout.strip() == "main", False),
+    # From the Claude review of PR #28:
+    ("bash -c 'git push origin main'", True, False),
+    ("bash -lc 'git push origin main'", True, False),
+    ("sh -c \"adb uninstall dev.yyn192.stufe\"", True, True),
+    ("bash -c \"flutter drive --target=integration_test/y.dart\"", True, True),
+    ("git commit -m \"fix parser; git push origin main\"", False, False),
+    ("git commit -m \"a | flutter drive x && adb uninstall dev.yyn192.stufe\"", False, False),
+    ("git -C /tmp/x push origin main", True, False),
+    ("bash tool/githooks/install.sh", False, False),
+    ("git push origin feature/x\ngit push origin main", True, False),
+    ("echo 'unbalanced", False, False),
+]
+
+marker = os.path.join(repo, ".claude", "maintainer.local")
+bad = 0
+for maint in (False, True):
+    env = dict(os.environ, CLAUDE_PROJECT_DIR=repo)
+    env.pop("STUFE_MAINTAINER", None)
+    moved = False
+    if not maint and os.path.exists(marker):
+        os.rename(marker, marker + ".bak")
+        moved = True
+    try:
+        for cmd, other, mine in cases:
+            want = mine if maint else other
+            p = subprocess.run(
+                [sys.executable, os.path.join(repo, ".claude/hooks/guard.py")],
+                input=json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": repo}),
+                capture_output=True, text=True, env=env,
+            )
+            got = p.returncode == 2
+            if got != want:
+                bad += 1
+                who = "MAINTAINER" if maint else "OTHER"
+                print(f"{who} want={want} got={got}: {cmd!r} :: {p.stderr.strip()}")
+    finally:
+        if moved:
+            os.rename(marker + ".bak", marker)
+print(f"{len(cases) * 2} checks, {bad} mismatches")
+sys.exit(1 if bad else 0)

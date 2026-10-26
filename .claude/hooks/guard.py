@@ -14,7 +14,15 @@ Blocks, unless this checkout belongs to the maintainer:
 The maintainer is marked by a gitignored file `.claude/maintainer.local`
 or `STUFE_MAINTAINER=1` in the environment. Exit 2 blocks the call and
 shows stderr to Claude; anything else lets it through.
+
+The command is split into words the way the shell would (quotes respected),
+then into commands at `;`, `&&`, `||`, `|`, `&` and newlines; `bash -c` /
+`sh -c` strings are checked as commands too. Command substitution (`$(...)`,
+backticks) and scripts' contents are not inspected: this is a guard
+against mistakes, not a sandbox.
 """
+from __future__ import annotations
+
 import json
 import os
 import re
@@ -22,7 +30,10 @@ import shlex
 import subprocess
 import sys
 
-SEGMENT_SPLIT = re.compile(r"&&|\|\||;|\||\n")
+OPERATORS = {";", "&&", "||", "|", "&", ";;", "|&"}
+SHELLS = {"bash", "sh", "zsh"}
+WRAPPERS = {"sudo", "time", "exec", "env", "nohup", "command", "python3"} | SHELLS
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", re.S)
 
 
 def block(reason: str) -> None:
@@ -47,13 +58,56 @@ def current_branch(cwd: str) -> str:
         return ""
 
 
-def check_device_runs(segment: str) -> None:
-    runs_on_device = "flutter drive" in segment or (
-        re.search(r"\bflutter\s+test\b", segment) and "integration_test" in segment
+def commands(text: str) -> list[list[str]]:
+    """Shell words of `text`, grouped into one list per command."""
+    lexer = shlex.shlex(text.replace("\n", " ; "), posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    try:
+        words = list(lexer)
+    except ValueError:  # unbalanced quotes: fall back to plain splitting
+        words = text.split()
+    groups, current = [], []
+    for word in words:
+        if word in OPERATORS:
+            if current:
+                groups.append(current)
+            current = []
+        else:
+            current.append(word)
+    if current:
+        groups.append(current)
+    return groups
+
+
+def program(words: list[str]) -> tuple[str, list[str], str | None]:
+    """The program a command runs, its arguments, and a `sh -c` string if any."""
+    i = 0
+    while i < len(words) and (re.match(r"^\w+=", words[i]) or words[i] in WRAPPERS):
+        if words[i] in SHELLS:
+            # `bash -c "…"`, `sh -lc "…"`: the string after the flags is a command.
+            j = i + 1
+            takes_string = False
+            while j < len(words) and words[j].startswith("-"):
+                takes_string = takes_string or (
+                    not words[j].startswith("--") and "c" in words[j]
+                )
+                j += 1
+            if takes_string:
+                return words[i], [], words[j] if j < len(words) else ""
+        i += 1
+    if i >= len(words):
+        return "", [], None
+    return words[i], words[i + 1:], None
+
+
+def check_device_runs(args: list[str]) -> None:
+    joined = " ".join(args)
+    runs_on_device = (args[:1] == ["drive"]) or (
+        args[:1] == ["test"] and "integration_test" in joined
     )
     if not runs_on_device:
         return
-    if re.search(r"(?:-d|--device-id)[ =]emulator-\d+", segment):
+    if re.search(r"(?:-d|--device-id)[ =]emulator-\d+", joined):
         return
     block(
         "integration tests and `flutter drive` uninstall the app when they "
@@ -61,10 +115,10 @@ def check_device_runs(segment: str) -> None:
     )
 
 
-def check_app_data(segment: str) -> None:
+def check_app_data(args: list[str]) -> None:
     if re.search(
         r"\b(?:uninstall|pm\s+clear|pm\s+uninstall)\b(?:\s+-\w+)*\s+dev\.yyn192\.stufe(?![\w.])",
-        segment,
+        " ".join(args),
     ):
         block(
             "this would delete Stufe and its study progress. Only the benchmark "
@@ -80,16 +134,16 @@ def check_secrets(word: str) -> None:
         )
 
 
-def check_push(segment: str, cwd: str, maintainer: bool) -> None:
-    match = re.search(r"\bgit\s+(?:-C\s+\S+\s+)?push\b(.*)", segment)
-    if not match:
+def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
+    while args[:1] == ["-C"] and len(args) >= 2:
+        args = args[2:]
+    if not maintainer and "--no-verify" in args:
+        block("git hooks are not skipped; fix what the hook reports instead.")
+    if args[:1] != ["push"]:
         return
-    try:
-        words = shlex.split(match.group(1))
-    except ValueError:
-        words = match.group(1).split()
-    flags = [w for w in words if w.startswith("-")]
-    positional = [w for w in words if not w.startswith("-")]
+    rest = args[1:]
+    flags = [w for w in rest if w.startswith("-")]
+    positional = [w for w in rest if not w.startswith("-")]
     refspecs = positional[1:]  # the first positional is the remote
     if refspecs:
         targets_main = any(
@@ -112,18 +166,31 @@ def check_push(segment: str, cwd: str, maintainer: bool) -> None:
         )
 
 
-HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", re.S)
-WRAPPERS = {"sudo", "time", "exec", "env", "nohup", "command", "bash", "sh", "zsh", "python3"}
-
-
-def program(words: list[str]) -> tuple[str, list[str]]:
-    """The program a segment runs and its arguments, past `X=1` and wrappers."""
-    i = 0
-    while i < len(words) and (re.match(r"^\w+=", words[i]) or words[i] in WRAPPERS):
-        i += 1
-    if i >= len(words):
-        return "", []
-    return words[i], words[i + 1:]
+def check(text: str, cwd: str, maintainer: bool, depth: int = 0) -> None:
+    # Text fed to a command through a heredoc is data, not a command.
+    text = HEREDOC.sub("\n", text)
+    for words in commands(text):
+        prog, args, inner = program(words)
+        if inner is not None:
+            if depth < 3:
+                check(inner, cwd, maintainer, depth + 1)
+            continue
+        if not prog:
+            continue
+        name = os.path.basename(prog)
+        if name == "flutter":
+            check_device_runs(args)
+        elif name == "adb":
+            check_app_data(args)
+        elif name == "git":
+            check_git(args, cwd, maintainer)
+        if not maintainer and prog.endswith("tool/release.sh"):
+            block("releases are signed with Yavor's key on his Mac; only he runs tool/release.sh.")
+        # Path-like words only, so a commit message that mentions a file
+        # name is not a read of it.
+        for word in [prog, *args]:
+            if " " not in word:
+                check_secrets(word)
 
 
 def main() -> None:
@@ -136,35 +203,7 @@ def main() -> None:
     command = (data.get("tool_input") or {}).get("command") or ""
     cwd = data.get("cwd") or os.getcwd()
     project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or cwd
-    maintainer = is_maintainer(project_dir)
-
-    # Text fed to a command through a heredoc is data, not a command.
-    command = HEREDOC.sub("\n", command)
-    for segment in SEGMENT_SPLIT.split(command):
-        segment = segment.strip()
-        try:
-            words = shlex.split(segment)
-        except ValueError:
-            words = segment.split()
-        prog, args = program(words)
-        if not prog:
-            continue
-        name = os.path.basename(prog)
-        if name == "flutter":
-            check_device_runs(" ".join(words))
-        elif name == "adb":
-            check_app_data(" ".join(words))
-        elif name == "git":
-            check_push(segment, cwd, maintainer)
-            if not maintainer and "--no-verify" in args:
-                block("git hooks are not skipped; fix what the hook reports instead.")
-        if not maintainer and prog.endswith("tool/release.sh"):
-            block("releases are signed with Yavor's key on his Mac; only he runs tool/release.sh.")
-        # Path-like arguments only, so a commit message that mentions a
-        # file name is not a read of it.
-        for word in [prog, *args]:
-            if " " not in word:
-                check_secrets(word)
+    check(command, cwd, is_maintainer(project_dir))
 
 
 if __name__ == "__main__":
