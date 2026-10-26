@@ -142,7 +142,8 @@ The project's docs are its memory, and the НОИТ jury reads them.
   diffs; use it before committing content changes.
 - Hooks (`.claude/settings.json`): `guard.py` blocks commands that would
   delete phone data, read signing files, or push to `main` from a
-  non-maintainer checkout; `format_dart.py` formats Dart files after
-  edits. They need `python3`.
+  non-maintainer checkout. It catches common mistakes in Claude's Bash
+  calls; it is not a sandbox, so the rules above still apply.
+  `format_dart.py` formats Dart files after edits. Both need `python3`.
 - Where a general skill and these project docs disagree, the project docs
   win (for example: fonts are bundled, never `google_fonts` at runtime).

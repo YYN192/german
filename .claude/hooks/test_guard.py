@@ -64,6 +64,25 @@ cases = [
     ("adb uninstall --user 0 dev.yyn192.stufe", True, True),
     ("adb -s emulator-5554 shell pm uninstall --user 0 dev.yyn192.stufe", True, True),
     ("adb uninstall --user 0 dev.yyn192.stufe.perf", False, False),
+    # From the third Claude review of PR #28:
+    ("git -c user.name=x push origin main", True, False),
+    ("git --no-pager push origin main", True, False),
+    ("git --git-dir .git --work-tree . push origin main", True, False),
+    ("git -C /tmp/x -c a=b push origin feature/x", False, False),
+    ("git push -o ci.skip origin main", True, False),
+    ("git push -o ci.skip origin feature/x", False, False),
+    ("git push -fu origin main", True, True),
+    ("git push -fu origin feature/x", False, False),
+    ("git -c core.hooksPath=/dev/null commit --no-verify -m x", True, False),
+    ("flutter -v drive --target=integration_test/y.dart", True, True),
+    ("flutter --suppress-analytics drive -d emulator-5554 --target=integration_test/y.dart", False, False),
+    ("flutter -d emulator-5554 drive --target=integration_test/y.dart", False, False),
+    ("flutter -v test integration_test/app_smoke_test.dart", True, True),
+    ("env -i git push origin main", True, False),
+    ("env -C /tmp git push origin main", True, False),
+    ("sudo -u root adb uninstall dev.yyn192.stufe", True, True),
+    ("nohup flutter test integration_test/app_smoke_test.dart", True, True),
+    ("bash -e tool/release.sh 1.2.0", True, False),
 ]
 
 marker = os.path.join(repo, ".claude", "maintainer.local")
