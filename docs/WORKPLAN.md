@@ -18,8 +18,8 @@ cloud plan below that is not `done` (`/stufe-phase`).
 - **Release:** the latest is v1.1.0 (2026-10-04). `main` is 29 commits
   ahead of it: the accusative, the Perfekt and the Today redesign are
   not released yet.
-- **Team:** Yavor owns the project; Viktor Devanathan joined as a
-  contributor on 2026-10-25 and works through pull requests
+- **Team:** Yavor owns the project; Viktor Devanathan joined on
+  2026-10-25 as the second НОИТ author and works through pull requests
   (`docs/ONBOARDING.md`).
 - **Main line of work:** the cloud plan (below), phase C1.
 
@@ -61,7 +61,10 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 ## НОИТ 2026/27 timeline
 
-Stufe is Yavor's НОИТ 2026/27 project (up to two students per project).
+Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
+(the regulation allows up to two students per project). Both students'
+details go into the idea registration (~09.12.2026) and the signed
+declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
 
@@ -146,9 +149,6 @@ issues):
   README says "all rights reserved".
 - **Jury access.** The repository is private. The jury needs access
   before the upload, or the version history cannot be checked.
-- **Viktor's НОИТ role** (co-author or helper): it decides whether the
-  registration and the declarations need his details
-  (`docs/prompts/add-contributor.md`).
 
 ## Finished plans
 

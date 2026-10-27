@@ -1,8 +1,9 @@
 # How work happens in this repository
 
-One maintainer (Yavor); other contributors work through pull requests
-that Yavor reviews, and everyone is helped by Claude sessions. This page
-is the contract for all of them: where work is written down, how it reaches `main`, and
+One maintainer (Yavor); other contributors, now Viktor Devanathan
+(co-author for НОИТ), work through pull requests that Yavor reviews, and
+everyone is helped by Claude sessions. This page is the contract for
+all of them: where work is written down, how it reaches `main`, and
 what the automation checks. Project rules (architecture, offline, content
 as data) are in [`docs/HANDOFF.md`](docs/HANDOFF.md) and
 [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -59,6 +60,7 @@ Blank issues are switched off so every issue has the fields above.
   - `l`: several days. Split it into **sub-issues** and keep the `l` on the parent.
 - **flags**:
   - `needs-yavor`: only Yavor can do it (phone, ears, keys, accounts, a decision).
+  - `needs-viktor`: only Viktor can do it (his НОИТ details and signature, his devices, his review).
   - `blocked`: say what blocks it in a comment.
   - `needs-info`
   - `from:commit-review`: opened by the commit rating.

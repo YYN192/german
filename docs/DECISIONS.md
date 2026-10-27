@@ -955,3 +955,30 @@ weekly target to judgement. Calls made while building it:
   the Today and audio decision and research files, and the onboarding.
   The test count is the one measured for this change: 643 pass, 4
   skipped, `7289478`, Mac.
+
+## Viktor Devanathan joins as co-author (2026-10-27)
+
+- **Who and role.** Viktor Devanathan (GitHub `viktord977`) joined the
+  project on 2026-10-25 and is the second student author for НОИТ
+  2026/27; the regulation allows up to two per project. His details go
+  into the idea registration (~09.12.2026) and the declarations
+  (annexes 2–4). This settles the open item "Viktor's НОИТ role" from
+  2026-10-26.
+- **Access.** Write access to `YYN192/german` as a collaborator
+  (checked 2026-10-27): push, branches, issues and PRs, but not settings
+  or secrets. He works on branches and pull requests that Yavor (or the
+  Claude review) approves. Yavor adds him to the "Stufe" board as a
+  Writer by hand (Projects → Stufe → Settings → Manage access).
+- **`@claude` stays Yavor's.** `.github/workflows/claude.yml` still
+  answers only the repository owner, because it runs on Yavor's
+  subscription (`CLAUDE_CODE_OAUTH_TOKEN`). Claude review runs on every
+  non-draft PR, his included. He uses his own Claude plan for his
+  sessions.
+- **What stays Yavor's:** releases (`tool/release.sh`) and pushes to
+  `main`, the signing keys, the phone, the Supabase and Google Play
+  admin, and the repository settings.
+- **Protecting `main`.** The Free plan cannot protect a branch of a
+  private repository, so the protection is the review rule and
+  `.claude/hooks/guard.py`. A ruleset on `main` (PR and `CI result`
+  required, no force pushes) needs GitHub Pro.
+- **New label** `needs-viktor`, for work only he can do.
