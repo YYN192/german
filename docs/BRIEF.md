@@ -1,5 +1,13 @@
 # BUILD BRIEF — "Stufe": an offline German-learning app (Flutter · BLoC · Clean Architecture)
 
+> **Status (2026-10-26).** This is the original specification. Milestones
+> M0–M7 were built to it by 2026-09-30. It is amended in place where a
+> decision changed it: §0, §1 and §6.1 for optional accounts and sync
+> (marked *(Amended 2026-10-23 …)*, `docs/CLOUD_DECISION.md`); R10 and the
+> rewritten §3.1 for the Today page (2026-10-06, `docs/TODAY_DECISION.md`). Every
+> other deviation is in `docs/DECISIONS.md`; the current plan is
+> `docs/WORKPLAN.md`.
+
 > **For Fable:** this is a complete build brief. Read all of it before writing any code. It is long on purpose: every section settles a decision so you don't have to guess. Where it says **MUST**, treat it as a requirement. Where it says **SHOULD**, deviate only if you record why in `docs/DECISIONS.md`. Where something is truly ambiguous, choose the simplest option that keeps the architecture clean, write it down in `docs/DECISIONS.md`, and keep going. Don't stop to ask unless you are genuinely blocked.
 
 ---

@@ -9,8 +9,12 @@ sentence. It covers **Unit 1**: the alphabet, letter sounds, der/die/das
 with plurals, personal pronouns, du/Sie, the present tense, the
 accusative (den, einen) and the Perfekt (habe gemacht, bin gekommen).
 
-There is no account, no ads, no analytics and no gamification. The
-release build does not even request the `INTERNET` permission.
+There is no account, no ads, no analytics and no gamification, and the
+release build does not even request the `INTERNET` permission. Stufe is
+a НОИТ 2026/27 project; the next version adds **optional** accounts that
+sync progress across devices, and Stufe Studio for publishing lessons
+(see [Roadmap](#roadmap)). Without an account, it will keep working
+exactly as it does now.
 
 <p align="center">
   <img src="docs/screenshots/today.png" width="19%" alt="Today: a dated page with today's plan, one Start button, this week and the course step">
@@ -50,14 +54,14 @@ release build does not even request the `INTERNET` permission.
 
 | Screen | What you get |
 |---|---|
-| **Today** | One button to start: due reviews plus up to 10 new items, with an honest time estimate. **Quick 5** caps the session at about five minutes. Weak spots (leeches) and a quiet 14-day calendar sit underneath. |
+| **Today** | A dated notebook page: one sentence says what today holds ("12 reviews and 5 new words. About 6 minutes."), one button starts it, and the plan is crossed off as you go. **Just 5 minutes** is always there, also as a launcher shortcut. Below: this week from Monday against the days you chose, your step in the course, and the words that keep slipping. After a break, a paced catch-up plan replaces the backlog. |
 | **Learn** | The Unit 1 topics in course order, with mastery rings. Each topic has a short guide: 1–2 "try first" questions, then the rule, then practice for that topic alone. |
 | **Session** | Exercises chosen per card and per stage. Feedback shows the correct form, a letter-by-letter diff, the reason (the rule), audio and your memory hook. "I knew it" can override a harsh verdict. |
 | **Library** | All 392 entries, searchable in German or English (umlaut-folding: *ae* finds *ä*). Filters by topic, word type, gender and study state. Tables (alphabet, sounds, verbs, pronouns) and the **Sound lab** for minimal pairs and spelling. |
 | **Word page** | Article badge, plural, example, rule, audio, your memory hook, and every card's schedule. A card can be paused. |
 | **Progress** | Reviews per day, **true retention** (first-try answers on cards in review against your target), a 14-day due forecast, mastery per topic, slowest items and leeches. |
 | **My cards** | Your own nouns, with the same validation, badges and exercises as the course. |
-| **Settings** | Daily new items, retention target (0.80–0.95), theme, gender colours on/off, speech (phone voice or the bundled **Stufe voices**), a daily reminder, and **backup/restore** as a JSON file. |
+| **Settings** | Daily new items, days a week, retention target (0.80–0.95), theme, gender colours on/off, speech (phone voice or the bundled **Stufe voices**), a daily reminder, and **backup/restore** as a JSON file. |
 
 Everything works without a German text-to-speech voice. Listening
 exercises simply step aside, and a banner explains how to install one.
@@ -247,7 +251,7 @@ the address the phone actually announces.
 ├── test_driver/                # driver for the frame benchmark
 ├── tool/                       # icon generator, benchmark runners
 │   └── tts_research/           # pronunciation-audio research kit + listening page
-├── docs/                       # brief, decisions, research, handoff, perf log
+├── docs/                       # plan, handoff, decisions, research, perf log; archive/
 ├── android/                    # the shipping platform
 └── ios/ macos/                 # Flutter scaffolding only, not supported
 ```
@@ -307,8 +311,8 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Testing
 
-**About 420 tests** (418 pass, 3 benchmarks are skipped unless asked for)
-in these layers:
+**643 tests pass**, and 4 benchmarks are skipped unless asked for
+(`flutter test` on the Mac, commit `7289478`, 2026-10-26). The layers:
 
 | Kind | Where | Examples |
 |---|---|---|
@@ -316,7 +320,7 @@ in these layers:
 | Domain | `test/features/*/` | FSRS adapter, facet unlocker, a 30-day study simulation, every generator × stage, evaluators |
 | Bloc | `test/features/practice/` | session flow, the leech flow, cross-event concurrency (a gated repository holds a save open) |
 | Widget / app flows | `test/app/` | Today → session → summary, Library, Settings, backup round trip with identical due dates |
-| Accessibility | `test/app/accessibility_test.dart` | every screen in light and dark at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
+| Accessibility | `test/app/accessibility_test.dart`, `test/features/today/today_page_a11y_test.dart` | every screen in light and dark at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
 | Layout with real fonts | `test/core/gender_badge_layout_test.dart` | article badges at 1.0–2.0× text with the real Noto Sans |
 | On device | `integration_test/` | fresh install → session → summary → Progress → backup; frame and per-screen benchmarks |
 
@@ -384,10 +388,12 @@ Speech → Voice → Stufe voices** switches the course to recordings bundled
 in the app. They work offline, and the release build still has no
 `INTERNET` permission.
 
-- **What is recorded:** all 1,658 German strings the course can speak,
+- **What is recorded:** the course can speak 1,977 German strings,
   counted by running every exercise generator over the real curriculum.
-  1,640 of them have clips. The other 18 failed the automatic check and
-  stay on the phone voice; they are listed in `tool/tts/fallback.txt`.
+  1,640 of them have clips. 18 failed the automatic check
+  (`tool/tts/fallback.txt`), and 319 sentences added with the accusative,
+  the Perfekt and the new Today page are not rendered yet
+  (`tool/tts/pending.txt`); both use the phone voice.
 - **Two voices:**
   - Jonas speaks everything.
   - Lena joins him for the minimal pairs and letter names, so listening
@@ -404,7 +410,8 @@ in the app. They work offline, and the release build still has no
   - Decision: [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md).
 - **New content:** run `tool/tts/render.sh`. It renders only what changed,
   and the first run downloads about 13 GB of models into `build/tts/`.
-  `flutter test` fails until every new string has audio.
+  `flutter test` fails if a string is neither rendered nor listed as
+  pending.
 
 ## Release builds
 
@@ -449,7 +456,12 @@ subset to what the app shows and what a learner may type, checked by
 ## Privacy and permissions
 
 Nothing leaves the phone: there is no backend, account, analytics or
-crash reporting. What the release APK asks for, and why:
+crash reporting. This changes only for learners who choose to sign in,
+once accounts arrive (phase C2 of the [roadmap](#roadmap)): their
+progress is then copied to a server in the EU, and they can delete it
+with their account. The design is in
+[`docs/CLOUD_DECISION.md`](docs/CLOUD_DECISION.md#accounts-and-privacy).
+What the release APK asks for today, and why:
 
 | Permission | Why |
 |---|---|
@@ -499,7 +511,7 @@ How work is tracked and checked is in
   every push is rated afterwards.
 - **CI** runs only the jobs whose files changed:
   - format and analyze with `--fatal-infos`;
-  - tests with a coverage table (83 % of lines today);
+  - tests with a coverage table;
   - a release APK check: no INTERNET, 16 KB aligned, size budget;
   - workflow lint (actionlint, zizmor).
 
@@ -526,37 +538,52 @@ How work is tracked and checked is in
 
 | File | What's in it |
 |---|---|
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, gotchas, a map of the code: start here |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issues, labels, branches, commits, releases and every workflow |
-| [`SECURITY.md`](SECURITY.md) | Reporting, leaked secrets, what guards the repository |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, a map of the code, gotchas: start here |
+| [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | What is next and by when: the cloud plan, milestones, the НОИТ timeline |
+| [`docs/CLOUD_DECISION.md`](docs/CLOUD_DECISION.md) | Optional accounts, sync, content packs and Stufe Studio: the approved design |
+| [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief, amended where decisions changed it |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call, dated |
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
-| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson |
-| [`docs/PERF_LOG.md`](docs/PERF_LOG.md) | Every performance measurement |
-| [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | The optimisation pass and the audio research, task by task |
-| [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md) | Pronunciation-audio research: options, measurements, costs, licences, sources |
-| [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md) | The proposed audio implementation contract (pending the listening test) |
-| [`docs/TTS_RESEARCH_PROMPT.md`](docs/TTS_RESEARCH_PROMPT.md), [`docs/TTS_IMPLEMENTATION_PROMPT.md`](docs/TTS_IMPLEMENTATION_PROMPT.md) | The prompts for the audio research and its implementation |
-| [`tool/tts_research/README.md`](tool/tts_research/README.md) | The research scripts, test set, scores and the blind listening page |
-| [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief |
-| [`docs/OPUS_PROMPT.md`](docs/OPUS_PROMPT.md) | The prompt for the optimise-and-finish pass |
+| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson and how to change published content |
+| [`docs/PERF_LOG.md`](docs/PERF_LOG.md), [`docs/VERSIONS.md`](docs/VERSIONS.md) | Every performance measurement; size and tests per release |
+| [`docs/TODAY_DECISION.md`](docs/TODAY_DECISION.md), [`docs/TODAY_RESEARCH.md`](docs/TODAY_RESEARCH.md) | The Today page: the design contract and the research behind it |
+| [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md), [`docs/TTS_RESEARCH.md`](docs/TTS_RESEARCH.md) | The Stufe voices: what was built, and the research and listening test |
+| [`tool/tts_research/README.md`](tool/tts_research/README.md) | The audio research scripts, test set, scores and the blind listening page |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issues, labels, branches, commits, releases and every workflow |
+| [`docs/ONBOARDING.md`](docs/ONBOARDING.md), [`docs/prompts/`](docs/prompts/) | Joining the project with Claude Code; ready-to-paste prompts |
+| [`SECURITY.md`](SECURITY.md) | Reporting, leaked secrets, what guards the repository |
+| [`docs/archive/`](docs/archive/) | Finished prompts and the task tables of earlier plans |
 
 ## Roadmap
 
-1. **Stufe voices review:** listen to the letter clips and the 18
-   held-back strings (`tool/tts/fallback.txt`; issue #7).
-2. **Phone checks by hand:** microphone and offline recognition,
-   TalkBack through a session (the reminder check passed).
-3. **Lesson 2** as JSON, once the next handouts are available.
+Stufe is Yavor Nikolov's project for НОИТ 2026/27 („Софтуерни
+приложения“, VIII–X). The plan to the submission (about 28.02.2027),
+with dates and hours, is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md):
 
-Done since the first README: the performance pass at scale with its
-report (above), the release signing key (the phone runs the
-release-key build), the accusative (E28) and the Perfekt (E29).
+1. **Local groundwork** (C1): a database schema ready for sync, and
+   content rules that never lose a learner's progress when a lesson is
+   corrected.
+2. **Optional accounts** (C2, by 06.12.2026): email or Google sign-in on
+   Supabase (EU), delete account, a privacy page.
+3. **Sync** (C3, by 10.01.2027): progress on the phone, a tablet and a
+   laptop, working offline and merging when back online.
+4. **Content packs, Stufe Studio and a web version** (C4–C6, by
+   07.02.2027): lessons written, reviewed by teachers and published
+   without a new app release; Lesson 2 is the first pack.
+5. **Pilot** (C7, by 21.02.2027) with school classes and German teachers.
+
+Alongside: listening checks of the Stufe voices (#7), the microphone and
+TalkBack checks on the phone (#9, #10), and Lesson 2 (#13).
+
+Done so far: Unit 1 with 29 exercise types, the performance pass and its
+report, the release signing key, the optional Stufe voices, the
+accusative (E28), the Perfekt (E29) and the redesigned Today page.
 
 ## Licences
 
 The code is private and all rights are reserved. The bundled fonts, Noto
 Sans and Fraunces, are under the SIL Open Font License 1.1
 ([`assets/fonts/`](assets/fonts/)) and appear in the app under About →
-Licences. The proposed audio would add a credit line for Qwen3-TTS
-(Apache-2.0); see [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md#licences-and-attribution).
+Licences. The Stufe voices were rendered with Qwen3-TTS (Apache-2.0),
+credited there as well; see
+[`docs/TTS_DECISION.md`](docs/TTS_DECISION.md#licences-and-attribution).

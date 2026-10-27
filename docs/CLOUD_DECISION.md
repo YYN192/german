@@ -196,7 +196,7 @@ publish what the app would reject.
 
 | Risk | Answer |
 |---|---|
-| The time budget (165–245 h to the freeze) | Cuts in a fixed order: AI drafts and the audio queue first (already after the upload), then the web version, then Studio down to nouns only |
+| The time budget (C1–C6: 150–220 h to the freeze; with C7, 165–245 h to the upload) | Cuts in a fixed order: AI drafts and the audio queue first (already after the upload), then the web version, then Studio down to nouns only |
 | The free plan pauses or hits a limit | Daily ping; move to Pro for the НОИТ months |
 | Sync loses or duplicates progress | UUIDs, union of logs, tests that sync two simulated devices offline and back |
 | A bad pack | Validator against the last version, SHA-256, transaction, rollback |

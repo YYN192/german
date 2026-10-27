@@ -258,7 +258,7 @@ the manifest (the release manifest strips INTERNET anyway; check others).
    them).
 4. A short final message to Yavor: the recommendation, what it costs, what
    it adds to the APK, what he must do (rate the page, maybe run one
-   command with his key), and that `docs/TTS_IMPLEMENTATION_PROMPT.md` is
+   command with his key), and that `docs/archive/TTS_IMPLEMENTATION_PROMPT.md` is
    ready to use once he approves the decision.
 
 Commit only `docs/TTS_RESEARCH.md` and `docs/TTS_DECISION.md`, with a

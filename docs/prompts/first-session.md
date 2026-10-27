@@ -15,8 +15,8 @@ push anything in the repository in this session; the one file you may
 create is `CLAUDE.local.md` (step 5).
 
 1. Read `CLAUDE.md`, `docs/ONBOARDING.md`, `docs/HANDOFF.md` (status, map
-   of the code, gotchas), `docs/WORKPLAN.md` (from "Accounts, sync and
-   Stufe Studio" to the end) and `docs/CLOUD_DECISION.md`. Skim
+   of the code, gotchas), `docs/WORKPLAN.md` (the plan, milestones and
+   open items) and `docs/CLOUD_DECISION.md`. Skim
    `CONTRIBUTING.md` and `docs/DECISIONS.md` headings.
 2. Check my setup and report each result: `flutter --version` (must be
    3.47.5), `git config core.hooksPath` (must be `tool/githooks`; if not,

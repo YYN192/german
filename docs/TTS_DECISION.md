@@ -4,7 +4,7 @@ Status: **implemented 2026-10-03 as an optional voice source**; see
 [Implementation](#implementation-2026-10-03), which overrides the sections
 below where they differ.
 Evidence: `docs/TTS_RESEARCH.md`. The implementing session follows this
-file literally; where it is silent, `docs/TTS_IMPLEMENTATION_PROMPT.md`.
+file literally; where it is silent, `docs/archive/TTS_IMPLEMENTATION_PROMPT.md`.
 
 **Before implementing, check the engine gate** (Open questions, item 1).
 Everything else in this file is engine-agnostic.
