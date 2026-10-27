@@ -2,41 +2,54 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/l10n/strings.dart';
 
 void main() {
-  test('Given a count of 1, then the noun is singular; given 0 or more '
-      'than 1, then it is plural', () {
-    expect(S.libraryCount(1), '1 entry');
-    expect(S.libraryCount(0), '0 entries');
-    expect(S.libraryCount(392), '392 entries');
-    expect(S.plural(1, 'card'), 'card');
-    expect(S.plural(2, 'card'), 'cards');
-    expect(S.planReviews(1), '1 review today.');
-    expect(S.planBoth(3, 5), '3 reviews and 5 new.');
-    expect(S.minutes(1), 'About 1 minute.');
-    expect(S.minutes(6), 'About 6 minutes.');
-    expect(
-      S.finishedStats(1, 1, 1),
-      '1 answer, 1 right the first time. 1 minute.',
-    );
-    expect(S.tomorrow(1, 1), 'Tomorrow: about 1 review, 1 minute.');
-    expect(S.practiseSlipping(1), 'Practise 1 slipping word');
-    expect(S.practiseThese(1), 'Practise this one');
-    expect(S.lineNew(5, 'Which nouns are die'), '5 new · Which nouns are die');
-    expect(S.lineNew(5, null), '5 new');
+  group('plurals', () {
+    for (final (name, actual, expected) in [
+      ('libraryCount(1)', S.libraryCount(1), '1 entry'),
+      ('libraryCount(0)', S.libraryCount(0), '0 entries'),
+      ('libraryCount(392)', S.libraryCount(392), '392 entries'),
+      ('plural(1, card)', S.plural(1, 'card'), 'card'),
+      ('plural(2, card)', S.plural(2, 'card'), 'cards'),
+      ('planReviews(1)', S.planReviews(1), '1 review today.'),
+      ('planBoth(3, 5)', S.planBoth(3, 5), '3 reviews and 5 new.'),
+      ('minutes(1)', S.minutes(1), 'About 1 minute.'),
+      ('minutes(6)', S.minutes(6), 'About 6 minutes.'),
+      (
+        'finishedStats(1, 1, 1)',
+        S.finishedStats(1, 1, 1),
+        '1 answer, 1 right the first time. 1 minute.',
+      ),
+      (
+        'tomorrow(1, 1)',
+        S.tomorrow(1, 1),
+        'Tomorrow: about 1 review, 1 minute.',
+      ),
+      (
+        'practiseSlipping(1)',
+        S.practiseSlipping(1),
+        'Practise 1 slipping word',
+      ),
+      ('practiseThese(1)', S.practiseThese(1), 'Practise this one'),
+    ]) {
+      test('Given $name, then "$expected"', () {
+        expect(actual, expected);
+      });
+    }
   });
 
-  test('Given the Today copy, then no streak, flame or guilt wording', () {
-    const words = [
-      'streak',
-      'flame',
-      'xp',
-      'league',
-      'heart',
-      'gem',
-      "don't break",
-      'you missed',
-      'lose',
-      'lost',
-    ];
+  group('lineNew', () {
+    test('Given a topic, then the count and the topic', () {
+      expect(
+        S.lineNew(5, 'Which nouns are die'),
+        '5 new · Which nouns are die',
+      );
+    });
+
+    test('Given no topic, then the count alone', () {
+      expect(S.lineNew(5, null), '5 new');
+    });
+  });
+
+  group('Today copy has no streak, flame or guilt wording', () {
     final copy = [
       S.planBoth(2, 3),
       S.continuing(1, 2),
@@ -54,8 +67,22 @@ void main() {
       S.welcomeBack,
       S.overloadedSub,
     ].join(' ').toLowerCase();
-    for (final w in words) {
-      expect(copy, isNot(contains(w)), reason: w);
+
+    for (final word in [
+      'streak',
+      'flame',
+      'xp',
+      'league',
+      'heart',
+      'gem',
+      "don't break",
+      'you missed',
+      'lose',
+      'lost',
+    ]) {
+      test('Given the Today copy, then it never says "$word"', () {
+        expect(copy, isNot(contains(word)));
+      });
     }
   });
 }

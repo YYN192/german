@@ -1,11 +1,11 @@
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stufe/app/di.dart';
+import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/srs/data/study_repository_impl.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
-
-import '../../helpers/fakes.dart';
 
 /// 19:00 local on Tuesday 6 October 2026.
 final _now = DateTime(2026, 10, 6, 19).toUtc();
@@ -25,15 +25,18 @@ AttemptLog _log(
   sessionId: session,
 );
 
+/// A repository on a fresh in-memory database, closed after the test.
 Future<StudyRepository> _repo() async {
-  await setUpApp(now: _now);
-  return sl<StudyRepository>();
+  final db = AppDatabase(NativeDatabase.memory());
+  addTearDown(db.close);
+  return StudyRepositoryImpl(db);
 }
 
 void main() {
   group('Today aggregates (SQL)', () {
-    test('Given 10 answers on one day, 9 on another and a finished session '
-        'on a third, then the first and third count as studied', () async {
+    /// 10 answers on Monday, 9 on Sunday, a finished quick session on
+    /// Saturday.
+    Future<Map<DateTime, int>> studiedWeekend() async {
       final repo = await _repo();
       final mon = DateTime(2026, 10, 5, 12).toUtc();
       final sun = DateTime(2026, 10, 4, 12).toUtc();
@@ -53,10 +56,22 @@ void main() {
         itemsDone: 4,
         correctFirstTry: 4,
       );
-      final days = (await repo.studiedDays(_now)).requireValue;
+      return (await repo.studiedDays(_now)).requireValue;
+    }
+
+    test('Given 10 answers on one day, 9 on another and a finished session '
+        'on a third, then the first and third count as studied', () async {
+      final days = await studiedWeekend();
       expect(days.keys.toSet(), {DateTime(2026, 10, 5), DateTime(2026, 10, 3)});
-      expect(days[DateTime(2026, 10, 5)], 10);
     });
+
+    test(
+      'Given 10 answers on a day, then the day counts its answers',
+      () async {
+        final days = await studiedWeekend();
+        expect(days[DateTime(2026, 10, 5)], 10);
+      },
+    );
 
     test(
       'Given a Sound lab session only, then the day does not count',
@@ -163,41 +178,50 @@ void main() {
       expect((r.total, r.wrong), (3, 1));
     });
 
-    test('Given cards due at different times, then counts in a window and '
-        'the next due date', () async {
-      final repo = await _repo();
-      StudyCard c(String item, Duration inFuture, {bool suspended = false}) =>
-          StudyCard(
-            itemId: item,
-            facet: const MeaningFacet(),
-            state: CardState.review,
-            due: _now.add(inFuture),
-            createdAt: _now,
-            stability: 10,
-            suspended: suspended,
-          );
-      await repo.saveCards([
-        c('noun-a', const Duration(hours: -1)),
-        c('noun-b', const Duration(hours: 10)),
-        c('noun-c', const Duration(days: 3)),
-        c('noun-d', const Duration(days: 3), suspended: true),
-      ]);
-      expect(
-        (await repo.dueCountBetween(
+    group('due windows', () {
+      late StudyRepository repo;
+
+      setUp(() async {
+        repo = await _repo();
+        StudyCard c(String item, Duration inFuture, {bool suspended = false}) =>
+            StudyCard(
+              itemId: item,
+              facet: const MeaningFacet(),
+              state: CardState.review,
+              due: _now.add(inFuture),
+              createdAt: _now,
+              stability: 10,
+              suspended: suspended,
+            );
+        await repo.saveCards([
+          c('noun-a', const Duration(hours: -1)),
+          c('noun-b', const Duration(hours: 10)),
+          c('noun-c', const Duration(days: 3)),
+          c('noun-d', const Duration(days: 3), suspended: true),
+        ]);
+      });
+
+      test('Given cards due in the next week, then they are counted without '
+          'the overdue or suspended ones', () async {
+        final n = await repo.dueCountBetween(
           _now,
           _now.add(const Duration(days: 7)),
-        )).requireValue,
-        2,
-      );
-      expect(
-        (await repo.nextDueAfter(_now)).requireValue,
-        _now.add(const Duration(hours: 10)),
-      );
-      expect(
-        (await repo.nextDueAfter(_now.add(const Duration(days: 9))))
-            .requireValue,
-        isNull,
-      );
+        );
+        expect(n.requireValue, 2);
+      });
+
+      test('Given cards due later, then the next due date is the '
+          'earliest', () async {
+        expect(
+          (await repo.nextDueAfter(_now)).requireValue,
+          _now.add(const Duration(hours: 10)),
+        );
+      });
+
+      test('Given nothing due after a date, then no next due date', () async {
+        final next = await repo.nextDueAfter(_now.add(const Duration(days: 9)));
+        expect(next.requireValue, isNull);
+      });
     });
 
     test('Given practice and cards, then the one-round-trip todayCounts '

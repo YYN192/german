@@ -65,146 +65,215 @@ void main() {
   Evaluation grid(PerfektExercise e, String aux, String participle) =>
       evaluator.evaluate(e, GridAnswer([aux, participle]), settings);
 
-  group('rules', () {
-    test(
-      'Given the verbs, then the Partizip II rule names how it is built',
-      () {
-        expect(
-          participleRule(verb('verb-lernen')),
-          contains('ge- + stem + -t'),
-        );
-        expect(participleRule(verb('verb-bilden')), contains('-et'));
-        expect(
-          participleRule(verb('verb-sammeln')),
-          contains('ge- + stem + -t'),
-        );
-        expect(participleRule(verb('verb-vergessen')), startsWith('No ge-'));
-        expect(participleRule(verb('verb-erzaehlen')), startsWith('No ge-'));
-        expect(participleRule(verb('verb-kennen')), startsWith('Mixed verb'));
-        expect(participleRule(verb('verb-lesen')), startsWith('Strong verb'));
-        expect(auxiliaryRule(verb('verb-kommen')), contains('sein'));
-        expect(auxiliaryRule(verb('verb-sein')), 'sein takes sein itself.');
-        expect(auxiliaryRule(verb('verb-lesen')), contains('haben'));
-      },
-    );
+  group('participle rule', () {
+    for (final (id, matcher) in <(String, Matcher)>[
+      ('verb-lernen', contains('ge- + stem + -t')),
+      ('verb-bilden', contains('-et')),
+      ('verb-sammeln', contains('ge- + stem + -t')),
+      ('verb-vergessen', startsWith('No ge-')),
+      ('verb-erzaehlen', startsWith('No ge-')),
+      ('verb-kennen', startsWith('Mixed verb')),
+      ('verb-lesen', startsWith('Strong verb')),
+    ]) {
+      test('Given $id, then the Partizip II rule says how it is built', () {
+        expect(participleRule(verb(id)), matcher);
+      });
+    }
+  });
+
+  group('auxiliary rule', () {
+    for (final (id, matcher) in <(String, Matcher)>[
+      ('verb-kommen', contains('sein')),
+      ('verb-sein', equals('sein takes sein itself.')),
+      ('verb-lesen', contains('haben')),
+    ]) {
+      test('Given $id, then the rule names its auxiliary', () {
+        expect(auxiliaryRule(verb(id)), matcher);
+      });
+    }
   });
 
   group('unlocking', () {
+    final table = {
+      StudyCard.idFor('verb-lesen', const ConjugationFacet()): CardState.review,
+    };
+    UnlockContext at({Set<String> guides = const {}}) => UnlockContext(
+      introducedItemIds: const {'verb-lesen'},
+      cardStates: table,
+      openedGuideTopicIds: guides,
+    );
+
     test('Given a verb without principal parts, then it has no Perfekt '
-        'facet; a verb with them has it last', () {
+        'facet', () {
       expect(
         unlocker.allFacets(verb('verb-stehen')),
         isNot(contains(const PerfektFacet())),
       );
+    });
+
+    test('Given a verb with principal parts, then Perfekt is its last '
+        'facet', () {
       expect(unlocker.allFacets(verb('verb-lesen')).last, const PerfektFacet());
     });
 
-    test('Given the present table in Review, then the Perfekt waits for '
-        'its guide; the topic session unlocks it straight away', () {
-      final lesen = verb('verb-lesen');
-      final table = {
-        StudyCard.idFor(lesen.id, const ConjugationFacet()): CardState.review,
-      };
-      UnlockContext at({Set<String> guides = const {}, String? topic}) =>
-          UnlockContext(
-            introducedItemIds: {lesen.id},
-            cardStates: table,
-            openedGuideTopicIds: guides,
-            activeTopicId: topic,
-          );
+    test('Given the present table in Review but the guide unopened, then '
+        'the Perfekt waits', () {
       expect(
-        unlocker.unlockedFacets(lesen, at()),
+        unlocker.unlockedFacets(verb('verb-lesen'), at()),
         isNot(contains(const PerfektFacet())),
       );
+    });
+
+    test('Given the present table in Review and the guide opened, then the '
+        'Perfekt unlocks', () {
       expect(
-        unlocker.unlockedFacets(lesen, at(guides: {perfektTopicId})),
+        unlocker.unlockedFacets(
+          verb('verb-lesen'),
+          at(guides: {perfektTopicId}),
+        ),
         contains(const PerfektFacet()),
       );
-      final fresh = UnlockContext(
-        introducedItemIds: {lesen.id},
+    });
+
+    test('Given the Perfekt topic session, then it unlocks straight away', () {
+      const fresh = UnlockContext(
+        introducedItemIds: {'verb-lesen'},
         activeTopicId: perfektTopicId,
       );
       expect(
-        unlocker.unlockedFacets(lesen, fresh),
+        unlocker.unlockedFacets(verb('verb-lesen'), fresh),
         contains(const PerfektFacet()),
       );
     });
   });
 
-  group('generation and grading', () {
-    test('Given kommen for du, then the auxiliary comes from the sein table '
-        'and the choice is hast or bist', () {
-      final e = exercise('verb-kommen', Person.du, choice: true);
-      expect(e.type, ExerciseType.perfekt);
-      expect(e.options, ['hast', 'bist']);
-      expect(e.options[e.correctIndex], 'bist');
-      expect(e.answerPhrase, 'du bist gekommen');
-      expect(e.feedback.speak, 'du bist gekommen');
-      expect(e.feedback.ruleTopicId, perfektTopicId);
+  group('kommen for du as a choice', () {
+    PerfektExercise kommen() =>
+        exercise('verb-kommen', Person.du, choice: true);
+
+    test('Given kommen, then it is a Perfekt exercise', () {
+      expect(kommen().type, ExerciseType.perfekt);
     });
 
-    test('Given both parts right, then Correct; a typo in the Partizip II '
-        'is Almost', () {
-      final e = exercise('verb-lesen', Person.wir);
-      expect(grid(e, 'haben', 'gelesen'), isA<Correct>());
-      expect(grid(e, ' Haben ', 'gelesen'), isA<Correct>());
-      final typo = grid(e, 'haben', 'gelesn');
-      expect(typo, isA<Almost>());
-      expect(typo.parts.map((p) => p.verdict), [
+    test('Given kommen for du, then the choice is hast or bist', () {
+      expect(kommen().options, ['hast', 'bist']);
+    });
+
+    test('Given kommen for du, then bist is right (the sein table)', () {
+      final e = kommen();
+      expect(e.options[e.correctIndex], 'bist');
+    });
+
+    test('Given kommen for du, then the answer phrase is "du bist '
+        'gekommen"', () {
+      expect(kommen().answerPhrase, 'du bist gekommen');
+    });
+
+    test('Given kommen for du, then the feedback speaks the phrase and '
+        'links the Perfekt guide', () {
+      final f = kommen().feedback;
+      expect((f.speak, f.ruleTopicId), ('du bist gekommen', perfektTopicId));
+    });
+  });
+
+  group('grading', () {
+    PerfektExercise wirLesen() => exercise('verb-lesen', Person.wir);
+
+    test('Given both parts right, then Correct', () {
+      expect(grid(wirLesen(), 'haben', 'gelesen'), isA<Correct>());
+    });
+
+    test('Given the auxiliary with spaces and a capital, then Correct', () {
+      expect(grid(wirLesen(), ' Haben ', 'gelesen'), isA<Correct>());
+    });
+
+    test('Given a typo in the Partizip II, then Almost', () {
+      expect(grid(wirLesen(), 'haben', 'gelesn'), isA<Almost>());
+    });
+
+    test('Given a typo in the Partizip II, then only that part is almost', () {
+      expect(grid(wirLesen(), 'haben', 'gelesn').parts.map((p) => p.verdict), [
         PartVerdict.correct,
         PartVerdict.almost,
       ]);
     });
 
-    test(
-      'Given the wrong auxiliary, then the reason is the auxiliary rule',
-      () {
-        final e = exercise('verb-fahren', Person.ich);
-        final r = grid(e, 'habe', 'gefahren');
-        expect(r, isA<Wrong>());
-        expect(r.reason, 'fahren takes sein: movement to a place.');
-        expect(r.expected, 'ich bin gefahren');
-      },
-    );
+    group('the wrong auxiliary', () {
+      Evaluation habeGefahren() =>
+          grid(exercise('verb-fahren', Person.ich), 'habe', 'gefahren');
 
-    test('Given a regular-looking participle for a strong verb, then the '
-        'reason explains the Partizip II', () {
-      final e = exercise('verb-sprechen', Person.erSieEs);
-      final r = grid(e, 'hat', 'gesprecht');
-      expect(r, isA<Wrong>());
-      expect(r.reason, 'Strong verb: it ends in -en: gesprochen.');
+      test('Given habe for fahren, then Wrong', () {
+        expect(habeGefahren(), isA<Wrong>());
+      });
+
+      test('Given habe for fahren, then the reason is the auxiliary rule', () {
+        expect(
+          habeGefahren().reason,
+          'fahren takes sein: movement to a place.',
+        );
+      });
+
+      test('Given habe for fahren, then the expected answer is shown', () {
+        expect(habeGefahren().expected, 'ich bin gefahren');
+      });
+    });
+
+    group('a regular-looking participle for a strong verb', () {
+      Evaluation gesprecht() =>
+          grid(exercise('verb-sprechen', Person.erSieEs), 'hat', 'gesprecht');
+
+      test('Given "gesprecht", then Wrong', () {
+        expect(gesprecht(), isA<Wrong>());
+      });
+
+      test('Given "gesprecht", then the reason explains the Partizip II', () {
+        expect(gesprecht().reason, 'Strong verb: it ends in -en: gesprochen.');
+      });
     });
   });
 
-  group('spot the error, ladder and topic session', () {
-    test('Given the Perfekt card, then only Perfekt entries appear; the '
-        'present-tense cards never see them', () {
+  group('spot the error', () {
+    test('Given the Perfekt card, then only Perfekt entries appear', () {
       for (var s = 0; s < 30; s++) {
-        final perfekt = grammar.spotError(
+        final e = grammar.spotError(
           _card('verb-fahren', const PerfektFacet()),
           verb('verb-fahren'),
           ctx(s),
         ) as SpotErrorExercise;
-        expect(perfekt.entry.grammar, ErrorGrammar.perfekt);
-        final present = grammar.spotError(
-          _card('verb-fahren', const ConjugationFacet()),
-          verb('verb-fahren'),
-          ctx(s),
-        );
-        expect(
-          (present as SpotErrorExercise?)?.entry.grammar,
-          isNot(ErrorGrammar.perfekt),
-        );
+        expect(e.entry.grammar, ErrorGrammar.perfekt, reason: 'seed $s');
       }
     });
 
-    test('Given a new Perfekt card, then it starts with haben or sein; a '
-        'young one is typed or spot-the-error', () {
-      final picker = ExercisePicker(c);
+    test('Given a present-tense card, then Perfekt entries never appear', () {
+      for (var s = 0; s < 30; s++) {
+        final e = grammar.spotError(
+          _card('verb-fahren', const ConjugationFacet()),
+          verb('verb-fahren'),
+          ctx(s),
+        ) as SpotErrorExercise?;
+        expect(
+          e?.entry.grammar,
+          isNot(ErrorGrammar.perfekt),
+          reason: 'seed $s',
+        );
+      }
+    });
+  });
+
+  group('ladder', () {
+    test('Given a new Perfekt card, then it starts with haben or sein as a '
+        'choice', () {
       final lesen = verb('verb-lesen');
-      expect(picker.candidates(_card(lesen.id, const PerfektFacet()), lesen), [
-        const ExercisePlan(ExerciseType.perfekt, choice: true),
-      ]);
+      expect(
+        ExercisePicker(c)
+            .candidates(_card(lesen.id, const PerfektFacet()), lesen),
+        [const ExercisePlan(ExerciseType.perfekt, choice: true)],
+      );
+    });
+
+    test('Given a young Perfekt card, then it is typed or '
+        'spot-the-error', () {
+      final lesen = verb('verb-lesen');
       final young = _card(
         lesen.id,
         const PerfektFacet(),
@@ -212,26 +281,39 @@ void main() {
         state: CardState.review,
         stability: 10,
       );
-      expect(picker.candidates(young, lesen).map((p) => p.type), [
+      expect(ExercisePicker(c).candidates(young, lesen).map((p) => p.type), [
         ExerciseType.perfekt,
         ExerciseType.spotError,
       ]);
     });
+  });
+
+  group('topic session', () {
+    List<PerfektExercise> extras(int seed) => [
+      for (final e in const ExtrasBuilder().topicSpecific(
+        perfektTopicId,
+        c,
+        ctx(seed),
+      ))
+        (e as PracticeEntry).exercise as PerfektExercise,
+    ];
 
     test('Given the Perfekt topic, then the session adds four practice '
-        'verbs, one of them with sein, two as a choice', () {
+        'verbs', () {
       for (var s = 0; s < 10; s++) {
-        final exercises = [
-          for (final e in const ExtrasBuilder().topicSpecific(
-            perfektTopicId,
-            c,
-            ctx(s),
-          ))
-            (e as PracticeEntry).exercise,
-        ].cast<PerfektExercise>();
-        expect(exercises, hasLength(ExtrasBuilder.perfektCount));
-        expect(exercises.where((e) => e.takesSein), hasLength(1));
-        expect(exercises.where((e) => e.choice), hasLength(2));
+        expect(extras(s), hasLength(ExtrasBuilder.perfektCount));
+      }
+    });
+
+    test('Given the Perfekt topic, then one practice verb takes sein', () {
+      for (var s = 0; s < 10; s++) {
+        expect(extras(s).where((e) => e.takesSein), hasLength(1));
+      }
+    });
+
+    test('Given the Perfekt topic, then two practice verbs are a choice', () {
+      for (var s = 0; s < 10; s++) {
+        expect(extras(s).where((e) => e.choice), hasLength(2));
       }
     });
   });

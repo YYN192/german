@@ -7,167 +7,229 @@ import 'package:stufe/features/speech/presentation/cubit/speech_availability_cub
 import '../../helpers/fakes.dart';
 
 const _phoneVoices = [TtsVoice(name: 'de-de-x-deb', locale: 'de-DE')];
+const _bundledSource = Settings(speechSource: SpeechSource.bundled);
 
-({SpeechAvailabilityCubit cubit, FakeTts tts, FakeBundledSpeech bundled})
-_setUp({
+typedef _Setup = ({
+  SpeechAvailabilityCubit cubit,
+  FakeTts tts,
+  FakeBundledSpeech bundled,
+});
+
+/// A checked cubit with a phone voice and clips for "der Hund" (one voice)
+/// and "Hütte" (two voices), using [settings].
+Future<_Setup> _ready({
+  Settings settings = const Settings(),
   TtsStatus phone = const TtsStatus(
     germanAvailable: true,
     voices: _phoneVoices,
   ),
-  Rng? rng,
-}) {
+  List<String>? bundledVoiceIds,
+}) async {
   final tts = FakeTts(status: phone);
-  final bundled = FakeBundledSpeech(
-    clips: {
-      'der Hund': ['de-m1'],
-      'Hütte': ['de-m1', 'de-f1'],
-    },
-  );
+  final bundled = bundledVoiceIds == null
+      ? FakeBundledSpeech(
+          clips: {
+            'der Hund': ['de-m1'],
+            'Hütte': ['de-m1', 'de-f1'],
+          },
+        )
+      : FakeBundledSpeech(voices: const []);
   final cubit = SpeechAvailabilityCubit(
     tts: tts,
     bundled: bundled,
     recognizer: FakeRecognizer(),
-    rng: rng,
+    rng: Rng(1),
   );
+  await cubit.check();
+  await cubit.updateSettings(settings);
   return (cubit: cubit, tts: tts, bundled: bundled);
 }
 
 void main() {
-  group('Bundled audio ("Stufe voices")', () {
-    test('Given the default phone source, when a text with a clip is '
-        'spoken, then the phone voice speaks it and no clip plays', () async {
-      final s = _setUp();
-      await s.cubit.check();
-      await s.cubit.updateSettings(const Settings());
+  group('the default phone source', () {
+    test('Given a text with a clip, when spoken, then the phone voice '
+        'speaks it', () async {
+      final s = await _ready();
+
       await s.cubit.speak('der Hund');
+
       expect(s.tts.spoken, ['der Hund']);
-      expect(s.bundled.played, isEmpty);
-      expect(s.cubit.state.bundledAvailable, isTrue);
-      expect(s.cubit.state.usesBundled, isFalse);
     });
 
-    test('Given Stufe voices, when a text with a clip is spoken, then the '
-        'primary voice plays at normal and slow speed', () async {
-      final s = _setUp();
-      await s.cubit.check();
-      await s.cubit.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled),
+    test('Given a text with a clip, when spoken, then no clip plays', () async {
+      final s = await _ready();
+
+      await s.cubit.speak('der Hund');
+
+      expect(s.bundled.played, isEmpty);
+    });
+
+    test('Given clips in the app, then bundled audio is available but not '
+        'used', () async {
+      final s = await _ready();
+
+      expect(
+        (s.cubit.state.bundledAvailable, s.cubit.state.usesBundled),
+        (true, false),
       );
+    });
+  });
+
+  group('Stufe voices', () {
+    test('Given a text with a clip, when spoken normally and slowly, then '
+        'the primary voice plays at 1.0 and 0.8', () async {
+      final s = await _ready(settings: _bundledSource);
+
       await s.cubit.speak('der Hund');
       await s.cubit.speak('der Hund', slow: true);
+
       expect(s.bundled.played, [
         ('der Hund', 'de-m1', 1.0),
         ('der Hund', 'de-m1', 0.8),
       ]);
-      expect(s.tts.spoken, isEmpty);
     });
 
-    test('Given Stufe voices, when a text has no clip (an own card), then '
-        'the phone voice speaks it', () async {
-      final s = _setUp();
-      await s.cubit.check();
-      await s.cubit.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled),
-      );
-      await s.cubit.speak('mein eigenes Wort');
-      expect(s.tts.spoken, ['mein eigenes Wort']);
-      expect(s.bundled.played, isEmpty);
-    });
+    test('Given a text with a clip, when spoken, then the phone voice stays '
+        'silent', () async {
+      final s = await _ready(settings: _bundledSource);
 
-    test('Given Stufe voices and no German phone voice, then audio counts '
-        'as available, no banner shows, and own cards stay silent', () async {
-      final s = _setUp(phone: TtsStatus.unavailable);
-      await s.cubit.check();
-      await s.cubit.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled),
-      );
-      expect(s.cubit.state.germanTts, isTrue);
-      expect(s.cubit.state.showTtsBanner, isFalse);
       await s.cubit.speak('der Hund');
-      await s.cubit.speak('mein eigenes Wort');
-      expect(s.bundled.played.single.$1, 'der Hund');
+
       expect(s.tts.spoken, isEmpty);
     });
 
-    test('Given Stufe voices, when minimal pairs play with voice variation, '
-        'then both bundled voices and the varied speeds are used', () async {
-      final s = _setUp(rng: Rng(1));
-      await s.cubit.check();
-      await s.cubit.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled),
-      );
+    test('Given a text without a clip (an own card), when spoken, then the '
+        'phone voice speaks it', () async {
+      final s = await _ready(settings: _bundledSource);
+
+      await s.cubit.speak('mein eigenes Wort');
+
+      expect(s.tts.spoken, ['mein eigenes Wort']);
+    });
+
+    test('Given minimal pairs with variation, then both bundled voices '
+        'play', () async {
+      final s = await _ready(settings: _bundledSource);
+
       for (var i = 0; i < 20; i++) {
         await s.cubit.speakVaried('Hütte');
       }
+
       expect(s.bundled.played.map((p) => p.$2).toSet(), {'de-m1', 'de-f1'});
+    });
+
+    test('Given minimal pairs with variation, then the varied speeds are '
+        'used', () async {
+      final s = await _ready(settings: _bundledSource);
+
+      for (var i = 0; i < 20; i++) {
+        await s.cubit.speakVaried('Hütte');
+      }
+
       expect(s.bundled.played.map((p) => p.$3).toSet(), {0.8, 1.0, 1.1});
+    });
+
+    test('Given two bundled voices, then the voice count is 2', () async {
+      final s = await _ready(settings: _bundledSource);
+
       expect(s.cubit.state.voiceCount, 2);
     });
 
-    test('Given Stufe voices and variation off, when a minimal pair plays, '
-        'then only the primary voice is used', () async {
-      final s = _setUp(rng: Rng(1));
-      await s.cubit.check();
-      await s.cubit.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled, varyVoices: false),
+    test('Given variation off, when a minimal pair plays, then only the '
+        'primary voice is used', () async {
+      final s = await _ready(
+        settings: const Settings(
+          speechSource: SpeechSource.bundled,
+          varyVoices: false,
+        ),
       );
+
       for (var i = 0; i < 10; i++) {
         await s.cubit.speakVaried('Hütte');
       }
+
       expect(s.bundled.played.map((p) => p.$2).toSet(), {'de-m1'});
-    });
-
-    test('Given Stufe voices but no audio in the app, then the phone voice '
-        'is used for everything', () async {
-      final tts = FakeTts(
-        status: const TtsStatus(germanAvailable: true, voices: _phoneVoices),
-      );
-      final c = SpeechAvailabilityCubit(
-        tts: tts,
-        bundled: FakeBundledSpeech(voices: const []),
-        recognizer: FakeRecognizer(),
-      );
-      await c.check();
-      await c.updateSettings(
-        const Settings(speechSource: SpeechSource.bundled),
-      );
-      await c.speak('der Hund');
-      expect(c.state.bundledAvailable, isFalse);
-      expect(c.state.usesBundled, isFalse);
-      expect(tts.spoken, ['der Hund']);
-    });
-
-    test(
-      'When stopped, then both the phone voice and the clip player stop',
-      () async {
-        final s = _setUp();
-        await s.cubit.check();
-        await s.cubit.stop();
-        expect(s.bundled.stops, 1);
-      },
-    );
-
-    test('The speed of a clip follows the speed settings: defaults give 1.0 '
-        'and 0.8, extremes are clamped', () {
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.5), 1.0);
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.35, slow: true), 0.8);
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.8), 1.3);
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.2), 0.7);
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.1, slow: true), 0.6);
-      expect(SpeechAvailabilityCubit.bundledSpeed(0.6, slow: true), 1.0);
     });
   });
 
-  group('Settings', () {
-    test('The voice source defaults to the phone and survives a round trip; '
-        'an unknown value falls back to the phone', () {
-      expect(const Settings().speechSource, SpeechSource.phone);
-      const bundled = Settings(speechSource: SpeechSource.bundled);
-      expect(Settings.fromMap(bundled.toMap()), bundled);
-      expect(
-        Settings.fromMap({'speechSource': 'cloud'}).speechSource,
-        SpeechSource.phone,
-      );
+  group('Stufe voices without a German phone voice', () {
+    Future<_Setup> noPhone() =>
+        _ready(settings: _bundledSource, phone: TtsStatus.unavailable);
+
+    test('Given clips, then audio counts as available', () async {
+      expect((await noPhone()).cubit.state.germanTts, isTrue);
     });
+
+    test('Given clips, then no banner shows', () async {
+      expect((await noPhone()).cubit.state.showTtsBanner, isFalse);
+    });
+
+    test('Given an own card, when spoken, then it stays silent', () async {
+      final s = await noPhone();
+
+      await s.cubit.speak('mein eigenes Wort');
+
+      expect([...s.bundled.played, ...s.tts.spoken], isEmpty);
+    });
+
+    test('Given a course word, when spoken, then its clip plays', () async {
+      final s = await noPhone();
+
+      await s.cubit.speak('der Hund');
+
+      expect(s.bundled.played.single.$1, 'der Hund');
+    });
+  });
+
+  group('Stufe voices but no audio in the app', () {
+    Future<_Setup> noClips() =>
+        _ready(settings: _bundledSource, bundledVoiceIds: const []);
+
+    test(
+      'Given no clips, then bundled audio is unavailable and unused',
+      () async {
+        final s = await noClips();
+
+        expect(
+          (s.cubit.state.bundledAvailable, s.cubit.state.usesBundled),
+          (false, false),
+        );
+      },
+    );
+
+    test(
+      'Given no clips, when speaking, then the phone voice is used',
+      () async {
+        final s = await noClips();
+
+        await s.cubit.speak('der Hund');
+
+        expect(s.tts.spoken, ['der Hund']);
+      },
+    );
+  });
+
+  test('When stopped, then the clip player stops', () async {
+    final s = await _ready();
+
+    await s.cubit.stop();
+
+    expect(s.bundled.stops, 1);
+  });
+
+  group('bundledSpeed', () {
+    for (final (rate, slow, speed) in [
+      (0.5, false, 1.0),
+      (0.35, true, 0.8),
+      (0.8, false, 1.3),
+      (0.2, false, 0.7),
+      (0.1, true, 0.6),
+      (0.6, true, 1.0),
+    ]) {
+      test('Given rate $rate${slow ? ' (slow)' : ''}, then clip speed '
+          '$speed', () {
+        expect(SpeechAvailabilityCubit.bundledSpeed(rate, slow: slow), speed);
+      });
+    }
   });
 }

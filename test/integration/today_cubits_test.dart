@@ -4,7 +4,6 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
-import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -12,9 +11,8 @@ import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/today/domain/entities/today_plan.dart';
 import 'package:stufe/features/today/presentation/cubit/today_cubit.dart';
 
-import '../../helpers/fakes.dart';
-import '../../helpers/gated_repository.dart';
-import '../../helpers/widget_harness.dart';
+import '../helpers/fakes.dart';
+import '../helpers/gated_repository.dart';
 
 final _now = DateTime.utc(2026, 10, 1, 8);
 
@@ -40,6 +38,8 @@ TodayCubit today() => TodayCubit(
   changes: sl<ProgressChanges>().stream,
 );
 
+/// Today and Course cubits against the whole app (real repository,
+/// curriculum and scheduler).
 void main() {
   group('TodayCubit', () {
     setUp(() async => setUpApp(now: _now));
@@ -145,40 +145,6 @@ void main() {
       s = c.state as CourseReady;
       expect(s.topics['gender_der']!.guideOpened, isTrue);
       await c.close();
-    });
-  });
-
-  group('SettingsCubit', () {
-    blocTest<SettingsCubit, Settings>(
-      'Given a change, then it is emitted once and saved; an identical '
-      'change emits nothing',
-      build: () => SettingsCubit(MemorySettingsRepository()),
-      act: (c) async {
-        await c.update((s) => s.copyWith(newItemsPerDay: 15));
-        await c.update((s) => s.copyWith(newItemsPerDay: 15));
-      },
-      expect: () => [const Settings(newItemsPerDay: 15)],
-    );
-
-    test('Given saved settings, then a new cubit loads them', () async {
-      final repo = MemorySettingsRepository();
-      await SettingsCubit(
-        repo,
-      ).update((s) => s.copyWith(typingStrictness: TypingStrictness.lenient));
-      final c = SettingsCubit(repo);
-      await c.load();
-      expect(c.state.typingStrictness, TypingStrictness.lenient);
-    });
-
-    test('Given out-of-range stored values, then they are clamped', () {
-      final s = Settings.fromMap(const {
-        'newItemsPerDay': 99,
-        'desiredRetention': 0.5,
-        'typingStrictness': 'nonsense',
-      });
-      expect(s.newItemsPerDay, Settings.newItemsRange.max);
-      expect(s.desiredRetention, greaterThanOrEqualTo(0.8));
-      expect(s.typingStrictness, TypingStrictness.normal);
     });
   });
 

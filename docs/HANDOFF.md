@@ -57,11 +57,11 @@ smoke test passes on the emulator.
 |---|---|---|
 | M0 | Skeleton, theme, routing, DI | `lib/app/` |
 | M1 | All §9 content as JSON, entities, parser | `test/content/` (integrity §8.4 + §9 coverage) |
-| M2 | FSRS core, facets, unlocker, drift | `test/features/srs/` (incl. 30-day simulation) |
-| M3 | Session engine, E01–E05, E05b, E07 | `test/features/practice/session_*`, `app_flow_test` |
+| M2 | FSRS core, facets, unlocker, drift | `test/features/srs/`, `test/integration/srs_simulation_test.dart` (30 days) |
+| M3 | Session engine, E01–E05, E05b, E07 | `session_builder_test`, `test/integration/session_*`, `app_flow_test` |
 | M4 | TTS/STT, E08–E12, Sound lab | `speech_availability_cubit_test`, `library_test` |
-| M5 | E06, E13–E27, topic extras, article sprint | `grammar_exercises_test` (every card × stage × plan), `grammar_widgets_test`, `topic_sessions_test` (every topic) |
-| M6 | Library, Progress, Settings, Backup, reminder | `backup_test` (identical due dates after import), `settings_flow_test`, `library_flow_test`, `progress_test` |
+| M5 | E06, E13–E27, topic extras, article sprint | `grammar_exercises_test`, `test/content/exercise_coverage_test.dart` (every card × stage × plan), `grammar_widgets_test`, `topic_sessions_test` (every topic) |
+| M6 | Library, Progress, Settings, Backup, reminder | `backup_test` (identical due dates after import), `settings_flow_test`, `library_flow_test`, `study_stats_test`, `progress_page_test` |
 | M7 | My cards, leech flow, a11y, icon, docs, smoke test | `user_cards_test`, `leech_flow_test`, `accessibility_test`, `smoke_test`, `integration_test/app_smoke_test.dart` |
 
 ### Checked on real Android (2026-09-30 / 10-01)
@@ -224,6 +224,11 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
   the screens and their cubits.
 - Tests mirror `lib/`; shared helpers are in `test/helpers/` (`setUpApp`,
   fakes, `pumpUntil`, the session driver and the smoke scenario).
+  `test/features`, `test/core` and `test/db` hold unit tests (one
+  behaviour each, I/O mocked or an in-memory database) and widget tests;
+  tests that start the whole app with `setUpApp` are in
+  `test/integration/`; checks over every content item are in
+  `test/content/` (DECISIONS 2026-10-27).
 
 ## Gotchas
 

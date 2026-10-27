@@ -137,52 +137,85 @@ void main() {
     return r.requireValue.json;
   }
 
-  Future<Result<void>> import(AppDatabase db, String json) async {
-    expect(await const ReadBackup()(json), isA<Ok<BackupDocument>>());
-    return RestoreBackup(BackupRepositoryImpl(db))(json);
-  }
+  Future<Result<void>> import(AppDatabase db, String json) =>
+      RestoreBackup(BackupRepositoryImpl(db))(json);
 
-  test(
-    'Given a backup from one install, when it is imported on a fresh '
-    'install, then every card has the identical due date (M6 acceptance)',
-    () async {
-      final json = await export(source);
-      expect((await import(target, json)), isA<Ok<void>>());
+  group('round trip', () {
+    late String first;
+
+    setUp(() async {
+      first = await export(source);
+    });
+
+    test('Given a backup from one install, when it is imported on a fresh '
+        'install, then it succeeds', () async {
+      expect(await import(target, first), isA<Ok<void>>());
+    });
+
+    test('Given an imported backup, then every card is identical, due date '
+        'included (M6 acceptance)', () async {
+      await import(target, first);
 
       final before = await StudyRepositoryImpl(source).allCards();
       final after = await StudyRepositoryImpl(target).allCards();
       expect(after.requireValue, before.requireValue);
-      for (final (i, c) in after.requireValue.indexed) {
-        expect(c.due, before.requireValue[i].due);
-        expect(c.due.isUtc, isTrue);
-        expect(c.due.microsecond, before.requireValue[i].due.microsecond);
-      }
-    },
-  );
+    });
 
-  test(
-    'Given an imported backup, when exported again, then the file is the '
-    'same: logs, notes, sessions, guides, intros, settings all survive',
-    () async {
-      final first = await export(source);
+    test('Given an imported backup, then due dates stay UTC to the '
+        'microsecond', () async {
       await import(target, first);
+
+      final before = (await StudyRepositoryImpl(
+        source,
+      ).allCards()).requireValue;
+      final after = (await StudyRepositoryImpl(target).allCards()).requireValue;
+      expect(
+        [for (final c in after) (c.due.isUtc, c.due.microsecond)],
+        [for (final c in before) (true, c.due.microsecond)],
+      );
+    });
+
+    test('Given an imported backup, when exported again, then the file is '
+        'the same: logs, notes, sessions, guides and intros survive', () async {
+      await import(target, first);
+
       expect(await export(target), first);
-      final settings = await SettingsRepositoryImpl(target).load();
-      expect(settings.requireValue.newItemsPerDay, 14);
-      expect(settings.requireValue.typingStrictness, TypingStrictness.strict);
-      expect(settings.requireValue.weeklyTarget, 4);
-      expect(settings.requireValue.reminderOfferShown, isTrue);
-      final kinds = {
-        for (final s in (await StudyRepositoryImpl(
-          target,
-        ).sessions()).requireValue)
-          s.kind,
-      };
-      expect(kinds, containsAll([SessionKind.catchup, SessionKind.weak]));
+    });
+
+    test('Given an imported backup, then the settings survive', () async {
+      await import(target, first);
+
+      final s = (await SettingsRepositoryImpl(target).load()).requireValue;
+      expect(
+        (
+          s.newItemsPerDay,
+          s.typingStrictness,
+          s.weeklyTarget,
+          s.reminderOfferShown,
+        ),
+        (14, TypingStrictness.strict, 4, true),
+      );
+    });
+
+    test('Given an imported backup, then the Today session kinds '
+        'survive', () async {
+      await import(target, first);
+
+      final sessions = (await StudyRepositoryImpl(
+        target,
+      ).sessions()).requireValue;
+      expect({
+        for (final s in sessions) s.kind,
+      }, containsAll([SessionKind.catchup, SessionKind.weak]));
+    });
+
+    test('Given an imported backup, then the memory hooks survive', () async {
+      await import(target, first);
+
       final notes = await StudyRepositoryImpl(target).mnemonics();
       expect(notes.requireValue, {'noun-kind': 'a KIND child'});
-    },
-  );
+    });
+  });
 
   test('Given existing progress, when a backup is imported, then it is '
       'replaced, not merged', () async {
@@ -199,11 +232,11 @@ void main() {
     );
   });
 
-  test('Given a summary, then it counts cards and reviews', () async {
+  test('Given a summary, then it counts cards and reviews and names the '
+      'content version', () async {
     final doc = (await const ReadBackup()(await export(source))).requireValue;
-    expect(doc.summary.cards, 2);
-    expect(doc.summary.reviews, 2);
-    expect(doc.summary.contentVersion, '1.0.0');
+    final s = doc.summary;
+    expect((s.cards, s.reviews, s.contentVersion), (2, 2, '1.0.0'));
   });
 
   group('validation', () {
@@ -215,36 +248,59 @@ void main() {
       expect(await read('hello'), isA<Err<BackupDocument>>());
     });
 
-    test(
-      'Given another format or a newer version, then it is rejected',
-      () async {
-        final ok = jsonDecode(await export(source)) as Map<String, Object?>;
-        expect(
-          await read({...ok, 'format': 'anki'}),
-          isA<Err<BackupDocument>>(),
-        );
-        final newer = await read({...ok, 'version': 2});
-        expect(newer, isA<Err<BackupDocument>>());
-        expect((newer as Err).failure.message, contains('newer version'));
-      },
-    );
+    Future<Map<String, Object?>> valid() async =>
+        jsonDecode(await export(source)) as Map<String, Object?>;
 
-    test('Given a missing table, then it is rejected', () async {
-      final ok = jsonDecode(await export(source)) as Map<String, Object?>;
-      expect(await read({...ok}..remove('cards')), isA<Err<BackupDocument>>());
+    test('Given another format, then it is rejected', () async {
+      expect(
+        await read({...await valid(), 'format': 'anki'}),
+        isA<Err<BackupDocument>>(),
+      );
     });
 
-    test('Given a damaged row, then nothing is replaced', () async {
-      await StudyRepositoryImpl(target).setMnemonic('noun-tag', 'keep', _now);
-      final ok = jsonDecode(await export(source)) as Map<String, Object?>;
-      final cards = [...(ok['cards']! as List)];
-      cards[0] = {...(cards[0] as Map<String, Object?>), 'due': 42.5};
-      final damaged = text({...ok, 'cards': cards});
-      expect(await read(damaged), isA<Ok<BackupDocument>>());
-      final r = await RestoreBackup(BackupRepositoryImpl(target))(damaged);
-      expect(r, isA<Err<void>>());
-      final notes = await StudyRepositoryImpl(target).mnemonics();
-      expect(notes.requireValue, {'noun-tag': 'keep'});
+    test('Given a newer version, then it is rejected saying so', () async {
+      final newer = await read({...await valid(), 'version': 2});
+      expect(
+        newer,
+        isA<Err<BackupDocument>>().having(
+          (e) => e.failure.message,
+          'message',
+          contains('newer version'),
+        ),
+      );
+    });
+
+    test('Given an empty object, then it is rejected', () async {
+      expect(await read(<String, Object?>{}), isA<Err<BackupDocument>>());
+    });
+
+    test('Given a missing table, then it is rejected', () async {
+      expect(
+        await read({...await valid()}..remove('cards')),
+        isA<Err<BackupDocument>>(),
+      );
+    });
+
+    group('a damaged row the header check lets through', () {
+      Future<String> damaged() async {
+        final ok = await valid();
+        final cards = [...(ok['cards']! as List)];
+        cards[0] = {...(cards[0] as Map<String, Object?>), 'due': 42.5};
+        return text({...ok, 'cards': cards});
+      }
+
+      test('Given a damaged row, then restoring fails', () async {
+        expect(await import(target, await damaged()), isA<Err<void>>());
+      });
+
+      test('Given a damaged row, then existing progress is kept', () async {
+        await StudyRepositoryImpl(target).setMnemonic('noun-tag', 'keep', _now);
+
+        await import(target, await damaged());
+
+        final notes = await StudyRepositoryImpl(target).mnemonics();
+        expect(notes.requireValue, {'noun-tag': 'keep'});
+      });
     });
   });
 }

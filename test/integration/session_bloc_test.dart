@@ -8,44 +8,8 @@ import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
-import '../../helpers/fakes.dart';
-
-/// Waits for the next state matching [test].
-Future<T> next<T extends SessionState>(
-  SessionBloc bloc, [
-  bool Function(T)? test,
-]) async {
-  final s = bloc.state;
-  if (s is T && (test?.call(s) ?? true)) {
-    return s;
-  }
-  return await bloc.stream.firstWhere((x) => x is T && (test?.call(x) ?? true))
-      as T;
-}
-
-/// Continues through intro cards until an exercise is shown.
-Future<SessionRunning> nextExercise(SessionBloc bloc) async {
-  while (true) {
-    final s = await next<SessionState>(bloc, (x) => x is! SessionLoading);
-    if (s is SessionRunning &&
-        s.exercise != null &&
-        s.phase == SessionPhase.answering &&
-        s.leech == null) {
-      return s;
-    }
-    if (s is SessionRunning && s.intro != null) {
-      bloc.add(const IntroContinued());
-      await bloc.stream.firstWhere(
-        (x) => x is! SessionRunning || x.entryKey != s.entryKey,
-      );
-      continue;
-    }
-    if (s is SessionDone) {
-      throw StateError('session ended');
-    }
-    await bloc.stream.first;
-  }
-}
+import '../helpers/fakes.dart';
+import '../helpers/session_driver.dart';
 
 void main() {
   late StudyRepository repo;

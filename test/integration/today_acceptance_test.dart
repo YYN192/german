@@ -11,9 +11,9 @@ import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/today/domain/entities/today_plan.dart';
 import 'package:stufe/features/today/presentation/cubit/today_cubit.dart';
 
-import '../../helpers/fakes.dart';
-import '../../helpers/one_year_seed.dart';
-import '../../helpers/session_driver.dart';
+import '../helpers/fakes.dart';
+import '../helpers/one_year_seed.dart';
+import '../helpers/session_driver.dart';
 
 TodayCubit _today() => TodayCubit(
   repo: sl(),

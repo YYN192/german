@@ -927,3 +927,45 @@ weekly target to judgement. Calls made while building it:
   template, the feature issue template, the review prompts in
   `.github/workflows/claude-review.yml` and `commit-rating.yml`, and the
   About → Privacy text.
+
+## Unit tests: one behaviour each, I/O isolated (2026-10-27)
+
+- **Why.** On 2026-10-26 Yavor set a unit-test standard: one unit per
+  test with its I/O replaced, Arrange-Act-Assert, one behaviour per test,
+  fast and deterministic, edge cases covered. Many tests checked several
+  behaviours at once, and many "unit" tests started the whole app
+  (`setUpApp`), so a failure did not say which behaviour broke.
+- **Where tests live now.**
+  - `test/features`, `test/core`, `test/db`: unit tests and widget tests.
+  - `test/integration/` (new): tests that start the whole app or drive a
+    full session (session bloc, concurrency, leech flow, topic sessions,
+    Today/Course/Progress cubits, word detail, Sound lab, own cards,
+    reminders, Today acceptance, the 30-day SRS simulation). They are
+    kept as they were; they are integration tests, not unit tests.
+  - `test/content/exercise_coverage_test.dart` (new): the sweeps over
+    every item, card, stage and topic from the generator and grammar
+    tests. They check content, so they run with the other content tests.
+- **One behaviour per test.** Tests with two inputs or two outcomes were
+  split, or became one test per case. Several `expect`s on one result (the
+  fields of one plan or evaluation) still count as one behaviour; a
+  matcher like `isA<Wrong>().having(...)` joins a verdict and its reason.
+- **Isolation.** The SRS use cases and `SettingsCubit` now run against a
+  mocktail repository; FSRS, the unlocker and the curriculum stay real
+  because they are pure. Repository tests (`study_repository_impl_test`,
+  `progress_queries_test`, `today_repository_test`) run their SQL on an
+  in-memory database instead of through `setUpApp`. An in-memory database
+  is accepted as the fake for SQL, since the SQL is what they test.
+- **Names.** The project style `Given …, when …, then …` is kept, not
+  the `testShouldX` style of the general guide.
+- **Found on the way.** A session-builder test was named "no more than 3
+  of a type in a row" but did not check it; it now does, and it passes.
+  A few edge cases were added: empty settings map, wrong-typed setting,
+  retention with no reviews, a query with no match, no accepted answers
+  for speech, an empty backup object, a whitespace-only audio key and
+  failed saves and reads.
+- **Measured** (Mac, branch `test/unit-test-design` before commit,
+  `flutter test --reporter json`): 986 pass and 4 skipped (benchmarks),
+  up from 643 and 4. The 701 unit tests take a median of 2 ms each, the
+  slowest 144 ms (the first in-memory database of its file). The whole
+  suite took 15.5 s wall time, against 12.6 s before; the time summed
+  over tests in `test/features` fell from 23.3 s to 13.9 s.

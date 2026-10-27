@@ -1,32 +1,23 @@
 import 'package:flutter_test/flutter_test.dart' hide Evaluation;
-import 'package:stufe/app/di.dart';
-import 'package:stufe/core/random/rng.dart';
-import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/library/domain/library_search.dart';
-import 'package:stufe/features/library/presentation/cubit/sound_lab_cubit.dart';
-import 'package:stufe/features/library/presentation/cubit/word_detail_cubit.dart';
-import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
-import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
 import '../../helpers/content_fixture.dart';
-import '../../helpers/fakes.dart';
 
 final _t = DateTime.utc(2026, 10, 1, 8);
 
 StudyCard card(
-  String item,
-  Facet facet, {
+  String item, {
   CardState state = CardState.learning,
   int lapses = 0,
   bool suspended = false,
   double? s,
 }) => StudyCard(
   itemId: item,
-  facet: facet,
+  facet: const MeaningFacet(),
   state: state,
   due: _t,
   createdAt: _t,
@@ -36,169 +27,123 @@ StudyCard card(
 );
 
 void main() {
-  group('search', () {
-    late Curriculum c;
-    setUpAll(() async => c = await loadRealCurriculum());
+  late Curriculum c;
+  setUpAll(() async => c = await loadRealCurriculum());
 
-    List<String> ids(LibraryFilter f, [Map<String, List<StudyCard>>? cards]) =>
-        [for (final e in searchLibrary(c, cards ?? const {}, f)) e.item.id];
+  List<String> ids(LibraryFilter f, [Map<String, List<StudyCard>>? cards]) => [
+    for (final e in searchLibrary(c, cards ?? const {}, f)) e.item.id,
+  ];
 
+  group('query', () {
     test('Given "Kind", then das Kind comes first', () {
       expect(ids(const LibraryFilter(query: 'Kind')).first, 'noun-kind');
     });
 
-    test('Given "uebung" or "Übung", then die Übung is found (umlauts '
-        'fold to ae/oe/ue)', () {
+    test('Given "uebung", then die Übung is found (ue folds to ü)', () {
       expect(
         ids(const LibraryFilter(query: 'uebung')),
         contains('noun-uebung'),
       );
+    });
+
+    test('Given "Übung", then die Übung is found', () {
       expect(ids(const LibraryFilter(query: 'Übung')), contains('noun-uebung'));
     });
 
-    test('Given an English word, then the German entry is found after any '
-        'German prefix matches', () {
-      final r = ids(const LibraryFilter(query: 'child'));
-      expect(r, contains('noun-kind'));
+    test('Given an English word, then the German entry is found', () {
+      expect(ids(const LibraryFilter(query: 'child')), contains('noun-kind'));
     });
 
-    test('Given no filter, then transfer nouns and letters are not listed', () {
+    test('Given a query that matches nothing, then the list is empty', () {
+      expect(ids(const LibraryFilter(query: 'xyzzyq')), isEmpty);
+    });
+  });
+
+  group('no filter', () {
+    test('Given no filter, then transfer nouns are not listed', () {
       final all = searchLibrary(c, const {}, const LibraryFilter());
-      expect(all.any((e) => e.item.isTransferOnly), isFalse);
-      expect(all.any((e) => e.item is Letter || e.item is SoundRule), isFalse);
+      expect(all.where((e) => e.item.isTransferOnly), isEmpty);
+    });
+
+    test('Given no filter, then letters and sound rules are not listed', () {
+      final all = searchLibrary(c, const {}, const LibraryFilter());
+      expect(
+        all.where((e) => e.item is Letter || e.item is SoundRule),
+        isEmpty,
+      );
+    });
+
+    test('Given no filter, then the course words are listed', () {
+      final all = searchLibrary(c, const {}, const LibraryFilter());
       expect(all.length, greaterThan(200));
     });
+  });
 
-    test('Given kind, gender and topic filters, then only matching entries '
-        'remain', () {
+  group('filters', () {
+    test('Given der and a topic, then only der nouns of that topic remain', () {
       final der = searchLibrary(
         c,
         const {},
         const LibraryFilter(gender: GenderFilter.der, topicId: 'calendar'),
       );
       expect(der, isNotEmpty);
-      for (final e in der) {
-        expect((e.item as Noun).article, 'der');
-        expect(e.item.topicIds, contains('calendar'));
-      }
       expect(
-        ids(const LibraryFilter(gender: GenderFilter.plural)),
-        contains('noun-eltern'),
-      );
-      expect(
-        searchLibrary(
-          c,
-          const {},
-          const LibraryFilter(kind: WordKind.verb),
-        ).every((e) => e.item is Verb),
+        der.every(
+          (e) =>
+              (e.item as Noun).article == 'der' &&
+              e.item.topicIds.contains('calendar'),
+        ),
         isTrue,
       );
     });
 
-    test('Given cards, then the state filter picks not started, paused and '
-        'leeches correctly', () {
-      final cards = {
-        'noun-kind': [card('noun-kind', const MeaningFacet(), lapses: 5)],
-        'noun-tag': [card('noun-tag', const MeaningFacet(), suspended: true)],
-        'noun-uebung': [
-          card(
-            'noun-uebung',
-            const MeaningFacet(),
-            state: CardState.review,
-            s: 30,
-          ),
-        ],
-      };
-      expect(ids(const LibraryFilter(state: StudyStateFilter.leech), cards), [
-        'noun-kind',
-      ]);
-      expect(ids(const LibraryFilter(state: StudyStateFilter.paused), cards), [
-        'noun-tag',
-      ]);
+    test('Given the plural filter, then plural-only nouns are listed', () {
       expect(
-        ids(const LibraryFilter(state: StudyStateFilter.mastered), cards),
-        ['noun-uebung'],
+        ids(const LibraryFilter(gender: GenderFilter.plural)),
+        contains('noun-eltern'),
       );
-      final notStarted = ids(
-        const LibraryFilter(state: StudyStateFilter.notStarted),
-        cards,
+    });
+
+    test('Given the verb kind, then only verbs remain', () {
+      final verbs = searchLibrary(
+        c,
+        const {},
+        const LibraryFilter(kind: WordKind.verb),
       );
-      expect(notStarted, isNot(contains('noun-kind')));
-      expect(notStarted, contains('noun-apfel'));
+      expect(verbs.every((e) => e.item is Verb), isTrue);
     });
   });
 
-  group('word detail', () {
-    setUp(() async => setUpApp(now: _t));
+  group('study state filter', () {
+    final cards = {
+      'noun-kind': [card('noun-kind', lapses: 5)],
+      'noun-tag': [card('noun-tag', suspended: true)],
+      'noun-uebung': [card('noun-uebung', state: CardState.review, s: 30)],
+    };
+    List<String> withState(StudyStateFilter state) =>
+        ids(LibraryFilter(state: state), cards);
 
-    test('Given a word, when a hook is saved and a card paused, then both '
-        'are stored', () async {
-      await sl<StudyRepository>().saveCards([
-        card('noun-kind', const MeaningFacet()),
-        card('noun-kind', const GenderFacet()),
-      ]);
-      final cubit = sl<WordDetailCubit>(param1: 'noun-kind');
-      await cubit.load();
-      var s = cubit.state as WordDetailReady;
-      expect(s.cards.map((c) => c.facet.key), ['meaning', 'gender']);
-
-      await cubit.saveMnemonic('  a KIND child  ');
-      s = cubit.state as WordDetailReady;
-      expect(s.mnemonic, 'a KIND child');
-      expect(s.saved, isTrue);
-
-      await cubit.setPaused(s.cards.first, paused: true);
-      s = cubit.state as WordDetailReady;
-      expect(s.cards.first.suspended, isTrue);
-      await cubit.close();
+    test('Given a card with many lapses, then it is the only leech', () {
+      expect(withState(StudyStateFilter.leech), ['noun-kind']);
     });
 
-    test('Given an unknown id, then "missing"', () async {
-      final cubit = sl<WordDetailCubit>(param1: 'noun-nope');
-      await cubit.load();
-      expect(cubit.state, isA<WordDetailMissing>());
-      await cubit.close();
+    test('Given a suspended card, then it is the only paused entry', () {
+      expect(withState(StudyStateFilter.paused), ['noun-tag']);
     });
-  });
 
-  group('sound lab', () {
-    setUp(() async => setUpApp(now: _t));
+    test('Given a stable Review card, then it is the only mastered entry', () {
+      expect(withState(StudyStateFilter.mastered), ['noun-uebung']);
+    });
 
-    test('Given 20 trials answered, then results group by contrast, attempts '
-        'are logged without a card and nothing is scheduled', () async {
-      var n = 0;
-      final lab = SoundLabCubit(
-        curriculum: sl<CurriculumStore>(),
-        repo: sl(),
-        clock: sl(),
-        newId: () => 'lab-${n++}',
-        rng: Rng(3),
+    test('Given "not started", then words with cards are left out', () {
+      expect(
+        withState(StudyStateFilter.notStarted),
+        isNot(contains('noun-kind')),
       );
-      await lab.start();
-      for (var i = 0; i < SoundLabCubit.trials; i++) {
-        final s = lab.state as SoundLabTrial;
-        expect(s.index, i);
-        // Right on even trials, wrong on odd ones.
-        final pick = i.isEven
-            ? s.exercise.targetIndex
-            : 1 - s.exercise.targetIndex;
-        await lab.answer(pick, responseMs: 1200);
-        await lab.next();
-      }
-      final r = lab.state as SoundLabResults;
-      expect(r.total, SoundLabCubit.trials);
-      expect(r.right, SoundLabCubit.trials ~/ 2);
-      expect(r.scores.map((x) => x.contrast).toSet().length, r.scores.length);
+    });
 
-      final repo = sl<StudyRepository>();
-      final logs = (await repo.attemptsSince(DateTime.utc(2026))).requireValue;
-      expect(logs, hasLength(SoundLabCubit.trials));
-      expect(logs.every((l) => l.cardId == null && l.rating == null), isTrue);
-      expect((await repo.allCards()).requireValue, isEmpty);
-      final sessions = (await repo.sessions()).requireValue;
-      expect(sessions.single.kind, SessionKind.soundlab);
-      expect(sessions.single.itemsDone, SoundLabCubit.trials);
-      await lab.close();
+    test('Given "not started", then words without cards are listed', () {
+      expect(withState(StudyStateFilter.notStarted), contains('noun-apfel'));
     });
   });
 }

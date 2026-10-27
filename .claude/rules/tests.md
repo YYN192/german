@@ -6,6 +6,18 @@ paths:
 
 # Tests
 
+- Where a test goes (DECISIONS 2026-10-27): unit tests in
+  `test/features`, `test/core`, `test/db`; tests that call `setUpApp` or
+  drive a whole session in `test/integration/`; sweeps over every content
+  item in `test/content/`; app flows in `test/app/`.
+- Unit tests: one behaviour per test (several `expect`s on one result are
+  fine; two inputs or two outcomes are two tests), Arrange-Act-Assert,
+  milliseconds each. Mock I/O (repositories, platform) with mocktail or a
+  fake; keep pure collaborators (FSRS adapter, unlocker, curriculum) real.
+  Repository tests run their SQL on `NativeDatabase.memory()`, not
+  through `setUpApp`. Don't assert what a stub returns.
+- Group-level fixtures that need the curriculum must be functions, not
+  `final` values: `setUpAll` has not run when the group is declared.
 - Names read as behaviour: `'Given <state>, when <action>, then <result>'`
   (or `Given …, then …`), like the existing files.
 - Tools: `flutter_test`, `bloc_test` and `mocktail`. Not Mockito, not

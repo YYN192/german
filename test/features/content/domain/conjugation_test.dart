@@ -149,49 +149,54 @@ void main() {
       ]);
     });
 
-    test('Given the source typos, then the engine rejects them', () {
-      expect(
-        predictPresent('schlafen', VerbGroup.aToAe)[Person.ihr],
-        'schlaft',
-      );
-      expect(predictPresent('geben', VerbGroup.eToI)[Person.ihr], 'gebt');
-      expect(predictPresent('sehen', VerbGroup.eToIe)[Person.erSieEs], 'sieht');
-    });
+    // Forms the source material got wrong; the engine must not repeat them.
+    for (final (inf, group, person, form) in [
+      ('schlafen', VerbGroup.aToAe, Person.ihr, 'schlaft'),
+      ('geben', VerbGroup.eToI, Person.ihr, 'gebt'),
+      ('sehen', VerbGroup.eToIe, Person.erSieEs, 'sieht'),
+    ]) {
+      test('Given $inf for $person, then "$form", not the source typo', () {
+        expect(predictPresent(inf, group)[person], form);
+      });
+    }
   });
 
   group('stem shape', () {
-    test(
-      'Given dental stems, then -e- is inserted; lern/wohn/kenn are not',
-      () {
-        for (final s in [
-          'bild',
-          'zeichn',
-          'öffn',
-          'rechn',
-          'arbeit',
-          'find',
-          'atm',
-        ]) {
-          expect(isDentalStem(s), isTrue, reason: s);
-        }
-        for (final s in [
-          'lern',
-          'wohn',
-          'kenn',
-          'komm',
-          'schwimm',
-          'nehm',
-          'spiel',
-        ]) {
-          expect(isDentalStem(s), isFalse, reason: s);
-        }
-      },
-    );
+    for (final stem in [
+      'bild',
+      'zeichn',
+      'öffn',
+      'rechn',
+      'arbeit',
+      'find',
+      'atm',
+    ]) {
+      test('Given the stem "$stem", then it is dental (-e- is inserted)', () {
+        expect(isDentalStem(stem), isTrue);
+      });
+    }
 
-    test('Given sibilant stems, then they are detected', () {
-      for (final s in ['heiß', 'tanz', 'reis', 'sitz', 'küss', 'ess']) {
-        expect(isSibilantStem(s), isTrue, reason: s);
-      }
+    for (final stem in [
+      'lern',
+      'wohn',
+      'kenn',
+      'komm',
+      'schwimm',
+      'nehm',
+      'spiel',
+    ]) {
+      test('Given the stem "$stem", then it is not dental', () {
+        expect(isDentalStem(stem), isFalse);
+      });
+    }
+
+    for (final stem in ['heiß', 'tanz', 'reis', 'sitz', 'küss', 'ess']) {
+      test('Given the stem "$stem", then it is sibilant', () {
+        expect(isSibilantStem(stem), isTrue);
+      });
+    }
+
+    test('Given the stem "wasch", then it is not sibilant', () {
       expect(isSibilantStem('wasch'), isFalse);
     });
   });
@@ -218,8 +223,11 @@ void main() {
       });
     });
 
-    test('Given a regular or -eln verb, then none', () {
+    test('Given a regular verb, then none', () {
       expect(unpredictablePersons(_verb('lernen', VerbGroup.regular)), isEmpty);
+    });
+
+    test('Given an -eln verb, then none', () {
       expect(
         unpredictablePersons(_verb('sammeln', VerbGroup.elnStem)),
         isEmpty,

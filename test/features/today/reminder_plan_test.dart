@@ -29,13 +29,24 @@ List<ReminderNote> _plan({
 DateTime _local(int day, int hour) => DateTime(2026, 10, day, hour).toUtc();
 
 void main() {
-  test('Given new material left, then seven reminders at 19:00, today '
-      'first, and none after a week', () {
-    final notes = _plan();
-    expect(notes, hasLength(7));
-    expect(notes.first.atUtc, _local(6, 19));
-    expect(notes.last.atUtc, _local(12, 19));
-    expect(notes.every((n) => n.kind == ReminderKind.newOnly), isTrue);
+  group('new material left', () {
+    test('Given new material left, then seven reminders, none after a '
+        'week', () {
+      expect(_plan(), hasLength(7));
+    });
+
+    test('Given new material left, then the first is today at 19:00', () {
+      expect(_plan().first.atUtc, _local(6, 19));
+    });
+
+    test('Given new material left, then the last is in six days at '
+        '19:00', () {
+      expect(_plan().last.atUtc, _local(12, 19));
+    });
+
+    test('Given nothing due, then every reminder is about new material', () {
+      expect(_plan().map((n) => n.kind), everyElement(ReminderKind.newOnly));
+    });
   });
 
   test('Given today already studied, then no reminder today', () {
@@ -52,28 +63,46 @@ void main() {
     expect(_plan(anyNewLeft: false), isEmpty);
   });
 
-  test('Given cards falling due, then each day counts what is due by its '
-      'reminder, assuming no practice in between', () {
-    final notes = _plan(
+  group('cards falling due', () {
+    List<ReminderNote> falling() => _plan(
       anyNewLeft: false,
       due: [_local(6, 9), _local(6, 20), _local(7, 18), _local(9, 9)],
     );
-    expect([for (final n in notes) n.reviews], [1, 3, 3, 4, 4, 4, 4]);
-    expect(notes.first.kind, ReminderKind.reviews);
-    // One review: 1.15 screens × 12 s → about 1 minute.
-    expect(notes.first.minutes, 1);
+
+    test('Given cards falling due, then each day counts what is due by its '
+        'reminder, assuming no practice in between', () {
+      expect([for (final n in falling()) n.reviews], [1, 3, 3, 4, 4, 4, 4]);
+    });
+
+    test('Given reviews due, then the reminder is about reviews', () {
+      expect(falling().first.kind, ReminderKind.reviews);
+    });
+
+    test('Given one review, then it takes about a minute', () {
+      // 1.15 screens × 12 s → about 1 minute.
+      expect(falling().first.minutes, 1);
+    });
   });
 
-  test('Given more than twice the budget due, then the backlog wording '
-      "with today's part only", () {
-    final notes = _plan(
+  group('a backlog', () {
+    ReminderNote first() => _plan(
       due: [for (var i = 0; i < 100; i++) _local(5, 9)],
       budget: 40,
-    );
-    expect(notes.first.kind, ReminderKind.backlog);
-    expect(notes.first.reviews, 100);
-    // 40 reviews × 1.15 × 12 s = 552 s → 9 minutes; new material waits.
-    expect(notes.first.minutes, 9);
+    ).first;
+
+    test('Given more than twice the budget due, then the backlog '
+        'wording', () {
+      expect(first().kind, ReminderKind.backlog);
+    });
+
+    test('Given a backlog, then it counts every card due', () {
+      expect(first().reviews, 100);
+    });
+
+    test("Given a backlog, then the minutes cover today's part only", () {
+      // 40 reviews × 1.15 × 12 s = 552 s → 9 minutes; new material waits.
+      expect(first().minutes, 9);
+    });
   });
 
   test('Given the October DST change, then the reminder stays at 19:00 '

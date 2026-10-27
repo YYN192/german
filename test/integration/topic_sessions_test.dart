@@ -6,8 +6,8 @@ import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 
-import '../../helpers/fakes.dart';
-import '../../helpers/session_driver.dart';
+import '../helpers/fakes.dart';
+import '../helpers/session_driver.dart';
 
 void main() {
   test('Given a fresh install, when each topic is practised from its guide, '
