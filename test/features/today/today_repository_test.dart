@@ -16,6 +16,7 @@ AttemptLog _log(
   bool first = true,
   Verdict verdict = Verdict.correct,
   String? session,
+  Rating? rating,
 }) => AttemptLog(
   itemId: 'noun-kind',
   exerciseType: 'E02',
@@ -24,6 +25,7 @@ AttemptLog _log(
   reviewedAt: at,
   firstAttempt: first,
   sessionId: session,
+  rating: rating,
 );
 
 Future<StudyRepository> _repo() async {
@@ -267,22 +269,23 @@ void main() {
     });
   });
   group('XP (SQL)', () {
-    test('Given one first attempt per verdict, one more on another day and '
-        'a retry, then the SQL total matches xpFor', () async {
+    test('Given one graded first attempt per verdict, a retry and a '
+        'practice-only answer, then the SQL total matches xpFor for the '
+        'graded ones only', () async {
       final repo = await _repo();
-      final yesterday = DateTime(2026, 10, 5, 12).toUtc();
+      final at = DateTime(2026, 10, 5, 12).toUtc();
       var expected = 0;
       for (final v in Verdict.values) {
-        await repo.logAttempt(_log(yesterday, verdict: v));
+        await repo.logAttempt(_log(at, verdict: v, rating: Rating.good));
         expected += xpFor(v, firstAttempt: true);
       }
-      final todayAt = DateTime(2026, 10, 6, 9).toUtc();
-      await repo.logAttempt(_log(todayAt, verdict: Verdict.almost));
-      await repo.logAttempt(_log(todayAt, first: false));
+      await repo.logAttempt(_log(at, first: false, rating: Rating.good));
+      // Practice-only (no rating), e.g. a repeated topic session's extras.
+      await repo.logAttempt(_log(at));
 
       final xp = (await repo.xpTotal()).requireValue;
 
-      expect(xp, expected + 5);
+      expect(xp, expected);
     });
   });
 }

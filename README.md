@@ -101,7 +101,9 @@ The short version:
 - **Leeches get help, not punishment.** A card forgotten 4 times offers
   to add a memory hook (shown every time the item comes up) or to pause
   the card.
-- **No gamification.** No XP, streaks, hearts, leagues or answer timers.
+- **Light, honest gamification.** A streak that forgives one rest day a
+  week (never two in a row) and XP for graded first attempts (BRIEF R10,
+  amended 2026-12-01). No hearts, leagues, gems, flames or answer timers.
   Response time is recorded only to estimate session length and to list
   the slowest items.
 

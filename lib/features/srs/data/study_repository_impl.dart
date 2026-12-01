@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -224,18 +225,21 @@ final class StudyRepositoryImpl implements StudyRepository {
     };
   }
 
-  /// Must match `xpFor` (progress/domain/services/streak.dart); the
-  /// repository test checks every verdict against it. "I knew it"
-  /// (override) scores like a wrong answer, so it can't be farmed.
-  static const _xp =
-      "CASE evaluation WHEN 'correct' THEN 10 WHEN 'almost' THEN 5 ELSE 2 END";
+  /// `xpFor` (progress/domain/services/streak.dart) written as SQL, built
+  /// from it so the two cannot drift; an unknown verdict scores 0.
+  static final _xp =
+      'CASE evaluation ${[for (final v in Verdict.values) "WHEN '${v.name}' THEN ${xpFor(v, firstAttempt: true)}"].join(' ')} '
+      'ELSE 0 END';
 
   @override
   Future<Result<int>> xpTotal() => _guard(() async {
     final row = await _db
         .customSelect(
+          // Graded first attempts only (rating set): retries and
+          // practice-only answers, such as a repeated topic session's
+          // extras, earn nothing.
           'SELECT COALESCE(SUM($_xp), 0) AS xp FROM review_logs '
-          'WHERE first_attempt = 1',
+          'WHERE first_attempt = 1 AND rating IS NOT NULL',
           readsFrom: {_db.reviewLogs},
         )
         .getSingle();

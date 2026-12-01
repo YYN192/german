@@ -394,7 +394,10 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
 
   void _record(PendingAttempt p) {
     _done++;
-    _xp += xpFor(p.verdict, firstAttempt: p.firstAttempt);
+    // Same rule as StudyRepository.xpTotal: graded first attempts only.
+    if (p.graded) {
+      _xp += xpFor(p.verdict, firstAttempt: p.firstAttempt);
+    }
     if (!p.firstAttempt) {
       return;
     }

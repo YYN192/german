@@ -266,6 +266,9 @@ says so):**
 > never for opening the app. Nothing is taken away for a missed day.
 > Friction that aids learning (typing, recall) is kept on purpose. |
 
+*(This is R10 as approved on 2026-10-06. Its bans on streak counters and
+XP were superseded on 2026-12-01; see the note at the top and BRIEF R10.)*
+
 ## Re-entry after a break
 
 All numbers are computed in the pure domain function. Test each
@@ -715,6 +718,8 @@ opening the app; the default weekly target is 5.
 > - **This week:** Monday to Sunday, studied days marked, missed days
 >   blank. [Variant W: against a weekly target the learner chooses.] No
 >   streak counter, no flame.
+>   *(Superseded 2026-12-01: a streak chip and an XP chip now replace
+>   "Page N" in the header; still no flame.)*
 > - **Course step:** "Unit 1 · Step 7 of 19", mastery per topic as a
 >   staircase, a link to the topic and its guide.
 > - **Words that keep slipping:** up to 5 leeches, with an action that
