@@ -20,7 +20,8 @@ abstract final class S {
   static String streakLabel(int n) => plural(n, 'day streak', 'days streak');
   static const xpLabel = 'XP';
   static const bestStreak = 'best streak';
-  static String wordsLabel(int n) => plural(n, 'word');
+  static const masteredLabel = 'mastered';
+  static const emptyChart = 'Shows up after your first reviews.';
   static String streakDay(int n) => 'Day $n of your streak.';
   static const streakStarted = 'Your streak has started.';
   static const restDayForgiven = 'Rest day, forgiven';
