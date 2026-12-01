@@ -1,5 +1,6 @@
-/// The page count and this week (TODAY_DECISION.md → Consistency and
-/// motivation, Variant W). Nothing here can go down after a missed day.
+/// This week (TODAY_DECISION.md → Consistency and motivation, Variant W).
+/// The streak that replaced the page count is in
+/// `progress/domain/services/streak.dart`.
 library;
 
 import 'package:equatable/equatable.dart';
@@ -72,10 +73,3 @@ StudyWeek studyWeek({
     target: target,
   );
 }
-
-/// "Page N": the days studied before today, plus today's page. It never
-/// decreases: a missed day adds nothing and takes nothing away.
-int pageNumber({
-  required DateTime today,
-  required Iterable<DateTime> studiedDays,
-}) => studiedDays.where((d) => d.isBefore(today)).toSet().length + 1;

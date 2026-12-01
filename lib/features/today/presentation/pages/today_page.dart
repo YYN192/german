@@ -183,7 +183,8 @@ class _PageColumn extends StatelessWidget {
         // Own TalkBack nodes, so the header, the hero and the explainer are
         // read in page order instead of as one block.
         TodayHeader(
-          page: state.page,
+          streak: state.streak,
+          xp: state.xp,
           today: state.today,
           surface: state.surface,
           welcomeBack: plan.welcomeBack,
@@ -482,7 +483,7 @@ class _Record extends StatelessWidget {
     final closing =
         state.plan.hero is FinishedHero || state.plan.hero is NothingDueHero;
     final children = <Widget>[
-      if (week != null) WeekStrip(week),
+      if (week != null) WeekStrip(week, forgiven: state.streak.forgiven),
       if (course != null)
         CourseStepView(
           course,

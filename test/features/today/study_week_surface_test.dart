@@ -117,35 +117,6 @@ void main() {
     });
   });
 
-  group('pageNumber', () {
-    test('Given no studied day, then page 1', () {
-      expect(pageNumber(today: DateTime(2026, 10, 6), studiedDays: []), 1);
-    });
-
-    test('Given 60 days with gaps, then the page never decreases', () {
-      final studied = <DateTime>[];
-      var last = 0;
-      for (var d = 0; d < 60; d++) {
-        final day = DateTime(2026, 9, 1 + d);
-        final page = pageNumber(today: day, studiedDays: studied);
-        expect(page, greaterThanOrEqualTo(last));
-        last = page;
-        if (d % 3 != 0) {
-          studied.add(day);
-        }
-      }
-      expect(last, 40);
-    });
-
-    test('Given today studied, then today keeps the same page', () {
-      final today = DateTime(2026, 10, 6);
-      expect(
-        pageNumber(today: today, studiedDays: [DateTime(2026, 10, 5), today]),
-        2,
-      );
-    });
-  });
-
   group('local day boundaries', () {
     test('Given answers at 23:59 and at 00:01, then they fall on different '
         'local days', () {

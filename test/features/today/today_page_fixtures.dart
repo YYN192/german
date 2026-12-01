@@ -6,6 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/today/domain/entities/today_inputs.dart';
 import 'package:stufe/features/today/domain/services/study_week.dart';
 import 'package:stufe/features/today/domain/services/today_planner.dart';
@@ -74,7 +75,15 @@ TodayInputs _inputs({
 TodayReady _ready(TodayInputs i, {bool firstRun = false}) => TodayReady(
   plan: planToday(i),
   today: _today,
-  page: firstRun ? 1 : 41,
+  streak: firstRun
+      ? StreakInfo.none
+      : StreakInfo(
+          current: 12,
+          longest: 20,
+          todayDone: false,
+          forgiven: {DateTime(2026, 10, 4)},
+        ),
+  xp: firstRun ? 0 : 1240,
   surface: firstRun
       ? const SurfaceText(slot: GreetingSlot.evening)
       : const SurfaceText(

@@ -135,8 +135,9 @@ void main() {
     ];
     int at(String part) => labels.indexWhere((l) => l.contains(part));
     // The app bar (Today, settings) comes first, as on every tab.
-    expect(at(S.settings), lessThan(at('Page 1')));
-    expect(at('Page 1'), lessThan(at(S.firstRunHero)));
+    final streak = '0 ${S.streakLabel(0)}';
+    expect(at(S.settings), lessThan(at(streak)));
+    expect(at(streak), lessThan(at(S.firstRunHero)));
     expect(at(S.firstRunHero), lessThan(at(S.btnBegin)));
     expect(at(S.btnBegin), lessThan(at('Each day, Stufe')));
     expect(at('Each day, Stufe'), lessThan(at('Unit 1, step 1')));
@@ -149,5 +150,20 @@ void main() {
     final date = tester.widget<Text>(find.text('Dienstag, 6. Oktober'));
     expect(date.locale, const Locale('de'));
     expect(find.byTooltip(S.hearInGerman), findsOneWidget);
+  });
+
+  testWidgets('Given a 12-day streak and 1,240 XP, then the header shows '
+      'both and TalkBack reads each as one phrase', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpState(tester, todayStates[1].$2);
+    expect(
+      tester.getSemantics(find.byKey(const Key('today-streak'))).label,
+      '12 ${S.streakLabel(12)}',
+    );
+    expect(
+      tester.getSemantics(find.byKey(const Key('today-xp'))).label,
+      '1,240 ${S.xpLabel}',
+    );
+    handle.dispose();
   });
 }

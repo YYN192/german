@@ -16,7 +16,15 @@ abstract final class S {
   static const settings = 'Settings';
 
   // Today (copy: docs/TODAY_DECISION.md → Copy)
-  static String todayPage(int n) => 'Page $n';
+  // Streak and XP (BRIEF R10 as amended 2026-12-01): counts, never guilt.
+  static String streakLabel(int n) => plural(n, 'day streak', 'days streak');
+  static const xpLabel = 'XP';
+  static const bestStreak = 'best streak';
+  static String wordsLabel(int n) => plural(n, 'word');
+  static String xpEarned(int n) => '+$n XP';
+  static String streakDay(int n) => 'Day $n of your streak.';
+  static const streakStarted = 'Your streak has started.';
+  static const restDayForgiven = 'Rest day, forgiven';
   static const greetMorning = 'Good morning.';
   static const greetDay = 'Hello.';
   static const greetEvening = 'Good evening.';

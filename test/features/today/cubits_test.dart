@@ -4,6 +4,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
@@ -46,12 +47,13 @@ void main() {
 
     blocTest<TodayCubit, TodayState>(
       'Given a fresh install, when Today loads, then it is the first run: '
-      'page 1, the alphabet first, no week yet',
+      'no streak, the alphabet first, no week yet',
       build: today,
       act: (c) => c.load(),
       expect: () => [
         isA<TodayReady>()
-            .having((s) => s.page, 'page', 1)
+            .having((s) => s.streak, 'streak', StreakInfo.none)
+            .having((s) => s.xp, 'xp', 0)
             .having((s) => s.week, 'week', isNull)
             .having((s) => s.weakSpots, 'weak spots', isEmpty)
             .having(
