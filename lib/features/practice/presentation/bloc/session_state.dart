@@ -169,6 +169,7 @@ final class SessionSummary extends Equatable {
     this.sprintMedianMs,
     this.xpEarned = 0,
     this.streakDays,
+    this.milestones = const [],
   });
 
   final int itemsDone;
@@ -177,8 +178,9 @@ final class SessionSummary extends Equatable {
   final Duration elapsed;
   final List<String> newLearned;
 
-  /// Items whose first attempt failed.
-  final List<String> toWatch;
+  /// Items whose first attempt failed; the summary links each to its word
+  /// page, where a memory hook can be added.
+  final List<({String id, String display})> toWatch;
 
   /// Median response time of article-sprint answers, if any (§5 E04).
   final int? sprintMedianMs;
@@ -186,6 +188,9 @@ final class SessionSummary extends Equatable {
 
   /// The streak after this session; null when nothing was answered.
   final int? streakDays;
+
+  /// What this session achieved, most important first (`milestones`).
+  final List<Milestone> milestones;
 
   double get accuracy =>
       firstAttempts == 0 ? 0 : correctFirstTry / firstAttempts;
@@ -201,6 +206,7 @@ final class SessionSummary extends Equatable {
     sprintMedianMs,
     xpEarned,
     streakDays,
+    milestones,
   ];
 }
 

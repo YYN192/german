@@ -84,3 +84,71 @@ int xpFor(Verdict verdict, {required bool firstAttempt}) {
     Verdict.wrong => 2,
   };
 }
+
+/// Something the session just achieved (Hooked, ch. 4: a reward of the
+/// self). Only real thresholds, never random, and the learner does not
+/// see them coming, so the summary is not the same every time.
+sealed class Milestone extends Equatable {
+  const Milestone();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// This session made today count for the streak and the week.
+final class TodayCounts extends Milestone {
+  const TodayCounts();
+}
+
+/// The streak is longer than it has ever been.
+final class NewBestStreak extends Milestone {
+  const NewBestStreak(this.days);
+  final int days;
+
+  @override
+  List<Object?> get props => [days];
+}
+
+/// The streak reached one of [StreakMilestone.marks].
+final class StreakMilestone extends Milestone {
+  const StreakMilestone(this.days);
+  final int days;
+
+  static const marks = [7, 30, 100, 365];
+
+  @override
+  List<Object?> get props => [days];
+}
+
+/// Total XP passed a multiple of [XpMilestone.step].
+final class XpMilestone extends Milestone {
+  const XpMilestone(this.xp);
+  final int xp;
+
+  static const step = 1000;
+
+  @override
+  List<Object?> get props => [xp];
+}
+
+/// What changed between the streak and XP before a session and after it,
+/// most important first.
+List<Milestone> milestones({
+  required StreakInfo before,
+  required StreakInfo after,
+  required int xpBefore,
+  required int xpAfter,
+}) {
+  final xpMark = xpAfter ~/ XpMilestone.step;
+  return [
+    if (!before.todayDone && after.todayDone) const TodayCounts(),
+    for (final m in StreakMilestone.marks)
+      if (before.current < m && after.current >= m) StreakMilestone(m),
+    if (after.current > 1 &&
+        after.current == after.longest &&
+        after.longest > before.longest)
+      NewBestStreak(after.current),
+    if (xpMark > xpBefore ~/ XpMilestone.step)
+      XpMilestone(xpMark * XpMilestone.step),
+  ];
+}

@@ -86,4 +86,70 @@ void main() {
       expect(xpFor(Verdict.correct, firstAttempt: false), 0);
     });
   });
+
+  group('milestones', () {
+    StreakInfo s(int current, int longest, {bool today = true}) => StreakInfo(
+      current: current,
+      longest: longest,
+      todayDone: today,
+      forgiven: const {},
+    );
+
+    test('Given nothing new, then no milestone', () {
+      expect(
+        milestones(before: s(3, 5), after: s(3, 5), xpBefore: 40, xpAfter: 60),
+        isEmpty,
+      );
+    });
+
+    test('Given today was not counted before and is now, then today counts '
+        'comes first', () {
+      expect(
+        milestones(
+          before: s(3, 5, today: false),
+          after: s(4, 5),
+          xpBefore: 0,
+          xpAfter: 0,
+        ),
+        [const TodayCounts()],
+      );
+    });
+
+    test('Given the streak passes 7 and its old best, then the 7-day mark '
+        'and the new best', () {
+      expect(
+        milestones(
+          before: s(6, 6, today: false),
+          after: s(7, 7),
+          xpBefore: 0,
+          xpAfter: 0,
+        ),
+        [const TodayCounts(), const StreakMilestone(7), const NewBestStreak(7)],
+      );
+    });
+
+    test('Given a streak of 1, then it is not called a new best', () {
+      expect(
+        milestones(
+          before: StreakInfo.none,
+          after: s(1, 1),
+          xpBefore: 0,
+          xpAfter: 0,
+        ),
+        [const TodayCounts()],
+      );
+    });
+
+    test('Given XP crosses 2,000, then the 2,000 mark', () {
+      expect(
+        milestones(
+          before: s(2, 9),
+          after: s(2, 9),
+          xpBefore: 1990,
+          xpAfter: 2030,
+        ),
+        [const XpMilestone(2000)],
+      );
+    });
+  });
 }
