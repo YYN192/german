@@ -62,6 +62,9 @@ class DayBarChart extends StatelessWidget {
             // Datatips); the axis alone only gives a rough value.
             barTouchData: BarTouchData(
               touchTooltipData: BarTouchTooltipData(
+                // Today's bar is the last one; keep its tip on screen.
+                fitInsideHorizontally: true,
+                fitInsideVertically: true,
                 getTooltipColor: (_) => t.ink,
                 getTooltipItem: (group, _, rod, _) => BarTooltipItem(
                   '${fmt.format(days[group.x].day)} · ${rod.toY.toInt()}',
