@@ -113,11 +113,6 @@ final class Curriculum {
     return best;
   }
 
-  List<Noun> nounsForRule(String ruleId) => [
-    for (final n in itemsOfType<Noun>())
-      if (n.ruleIds.contains(ruleId)) n,
-  ];
-
   List<SentenceEntry> sentencesForVerb(String verbId) => [
     for (final s in sentences)
       if (s.verbId == verbId) s,
