@@ -150,8 +150,7 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<void>> resetAll() => _inner.resetAll();
 
   @override
-  Future<Result<({int total, int today})>> xpTotals(DateTime nowUtc) =>
-      _inner.xpTotals(nowUtc);
+  Future<Result<int>> xpTotal() => _inner.xpTotal();
 
   @override
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) async =>

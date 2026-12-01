@@ -1022,3 +1022,24 @@ weekly target to judgement. Calls made while building it:
   pages for tablets.
 - **Refused.** Autocompletion on answer fields, because it would hand
   over the answer that retrieval practice asks for (R1).
+
+## Streak and XP: review fixes (2026-12-01, PR #44)
+
+- **No flame.** The streak chip used a flame icon, which the amended R10
+  still bans. It now uses a neutral calendar-repeat icon on Today, the
+  summary and Progress.
+- **Never two missed days in a row.** Forgiveness was one day per
+  Monday–Sunday week, so a missed Sunday followed by a missed Monday were
+  both forgiven. Now a missed day is forgiven only if the day before it
+  was not; Lally et al. (2010) support forgiving one miss, not two.
+- **"I knew it" earns what a wrong answer earns (2 XP).** It corrects the
+  schedule after a typo, but scoring it like a correct answer (10) made
+  it a way to farm XP.
+- **Only total XP is read**, so the unused "XP today" figure is gone
+  (`StudyRepository.xpTotal`).
+- **Stale contracts marked.** BRIEF §3.1 and `docs/TODAY_DECISION.md`
+  now say their streak and XP bans are superseded; the bans on flames,
+  freezes, leagues, hearts and guilt copy still hold.
+- **A reminder or launcher shortcut never stacks a second session** on
+  one that is already open, and a failed notification-plugin start is
+  retried instead of being cached.

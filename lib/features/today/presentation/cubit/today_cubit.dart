@@ -205,7 +205,7 @@ class TodayCubit extends Cubit<TodayState>
         _repo.introducedItemIds(),
         _repo.introducedSince(dayStart),
         _repo.medianResponseMsSince(monthAgo),
-        _repo.xpTotals(now),
+        _repo.xpTotal(),
       ).wait,
       (
         _repo.allCards(),
@@ -336,7 +336,7 @@ class TodayCubit extends Cubit<TodayState>
         plan: plan,
         today: today,
         streak: streak(today: today, studiedDays: studied.keys),
-        xp: xpR.requireValue.total,
+        xp: xpR.requireValue,
         surface: surfaceText(
           local: now.toLocal(),
           surface: c.course.todaySurface,

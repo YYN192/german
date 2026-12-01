@@ -33,7 +33,14 @@ final class LocalNotificationReminder implements ReminderScheduler {
         ),
         onDidReceiveNotificationResponse: (_) => _opened?.call(),
       )
-      .then((_) {});
+      .then(
+        (_) {},
+        // A failed start must not be cached: the next call tries again.
+        onError: (Object e, StackTrace s) {
+          _initialized = null;
+          Error.throwWithStackTrace(e, s);
+        },
+      );
 
   Future<tz.Location> _init() async {
     final cached = _location;

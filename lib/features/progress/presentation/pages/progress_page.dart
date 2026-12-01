@@ -99,7 +99,7 @@ class _ProgressList extends StatelessWidget {
             children: [
               StatChip(
                 key: const Key('progress-streak'),
-                icon: Icons.local_fire_department_rounded,
+                icon: Icons.event_repeat_rounded,
                 value: '${s.streak.current}',
                 label: S.streakLabel,
                 accent: s.streak.current > 0,

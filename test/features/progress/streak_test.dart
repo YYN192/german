@@ -47,6 +47,16 @@ void main() {
       expect(s.forgiven, isEmpty);
     });
 
+    test('Given a missed Sunday and a missed Monday, then the run restarts: '
+        'two missed days in a row are never forgiven, even across weeks', () {
+      final s = streak(
+        today: wed,
+        studiedDays: [_d(11, 27), _d(11, 28), _d(12, 1), wed],
+      );
+      expect(s.current, 2);
+      expect(s.forgiven, isEmpty);
+    });
+
     test(
       'Given one missed day in each of two weeks, then both are forgiven',
       () {
@@ -77,9 +87,16 @@ void main() {
   group('xpFor', () {
     test('Given first attempts, then correct 10, almost 5, wrong 2', () {
       expect(xpFor(Verdict.correct, firstAttempt: true), 10);
-      expect(xpFor(Verdict.override, firstAttempt: true), 10);
       expect(xpFor(Verdict.almost, firstAttempt: true), 5);
       expect(xpFor(Verdict.wrong, firstAttempt: true), 2);
+    });
+
+    test('Given "I knew it", then it earns what a wrong answer earns, so '
+        'pressing it never pays', () {
+      expect(
+        xpFor(Verdict.override, firstAttempt: true),
+        xpFor(Verdict.wrong, firstAttempt: true),
+      );
     });
 
     test('Given a retry, then no XP', () {

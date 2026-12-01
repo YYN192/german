@@ -173,7 +173,7 @@ class SessionSummaryView extends StatelessWidget {
                 if (summary.streakDays case final n? when n > 0)
                   StatChip(
                     key: const Key('summary-streak'),
-                    icon: Icons.local_fire_department_rounded,
+                    icon: Icons.event_repeat_rounded,
                     value: '$n',
                     label: S.streakLabel,
                     accent: true,

@@ -41,7 +41,9 @@ DateTime _monday(DateTime d) => _addDays(d, -(d.weekday - DateTime.monday));
 /// `StudyRepository.studiedDays` returns them) up to [today]. One day
 /// without practice in each Monday–Sunday week is forgiven, because one
 /// missed day doesn't harm a habit (Lally et al. 2010); a second one in
-/// the same week ends the run. Today never ends it: it is still open.
+/// the same week ends the run, and so do two missed days in a row, even
+/// across a week boundary (Sunday and Monday). Today never ends it: it
+/// is still open.
 StreakInfo streak({
   required DateTime today,
   required Iterable<DateTime> studiedDays,
@@ -58,7 +60,9 @@ StreakInfo streak({
       if (run > longest) longest = run;
     } else if (d == today) {
       // Still open.
-    } else if (run > 0 && !forgiven.any((f) => _monday(f) == _monday(d))) {
+    } else if (run > 0 &&
+        !forgiven.contains(_addDays(d, -1)) &&
+        !forgiven.any((f) => _monday(f) == _monday(d))) {
       forgiven = {...forgiven, d};
     } else {
       run = 0;
@@ -75,13 +79,15 @@ StreakInfo streak({
 
 /// XP for one answer: only first attempts earn it, weighted by the
 /// result, so repeats and retries can't farm it. A wrong first attempt
-/// still earns a little: the retrieval attempt itself helps (R1).
+/// still earns a little: the retrieval attempt itself helps (R1). "I knew
+/// it" (override) scores like wrong: it fixes the schedule, not the XP,
+/// so pressing it never pays.
 int xpFor(Verdict verdict, {required bool firstAttempt}) {
   if (!firstAttempt) return 0;
   return switch (verdict) {
-    Verdict.correct || Verdict.override => 10,
+    Verdict.correct => 10,
     Verdict.almost => 5,
-    Verdict.wrong => 2,
+    Verdict.wrong || Verdict.override => 2,
   };
 }
 

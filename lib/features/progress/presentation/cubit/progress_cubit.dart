@@ -143,7 +143,7 @@ class ProgressCubit extends Cubit<ProgressState>
       _repo.allCards(),
       _repo.speechStats(),
       _repo.studiedDays(now),
-      _repo.xpTotals(now),
+      _repo.xpTotal(),
     ).wait;
     for (final Result<Object?> r in [
       timesR,
@@ -218,7 +218,7 @@ class ProgressCubit extends Cubit<ProgressState>
           today: localDay(now),
           studiedDays: studiedR.requireValue.keys,
         ),
-        xp: xpR.requireValue.total,
+        xp: xpR.requireValue,
       ),
     );
   }

@@ -34,9 +34,7 @@ class _StufeAppState extends State<StufeApp> {
     // After the first frame, so startup does not wait on the plugin.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
-        sl<ReminderScheduler>().onOpened(
-          () => unawaited(_router.push(Routes.session())),
-        ),
+        sl<ReminderScheduler>().onOpened(() => _openSession(Routes.session())),
       ),
     );
   }
@@ -49,8 +47,20 @@ class _StufeAppState extends State<StufeApp> {
     }
     final limit = await sl<QuickLimit>()();
     if (mounted) {
-      unawaited(_router.push(Routes.session(kind: 'quick', limit: limit)));
+      _openSession(Routes.session(kind: 'quick', limit: limit));
     }
+  }
+
+  /// Opens a session from outside the app (reminder, launcher shortcut),
+  /// unless one is already on screen: a second tap must not stack another.
+  void _openSession(String location) {
+    // The last match, so a pushed session counts too (the list's own uri
+    // stays at the tab underneath).
+    if (_router.routerDelegate.currentConfiguration.last.matchedLocation ==
+        Uri.parse(location).path) {
+      return;
+    }
+    unawaited(_router.push(location));
   }
 
   @override

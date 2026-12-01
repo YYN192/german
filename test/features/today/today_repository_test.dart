@@ -267,8 +267,8 @@ void main() {
     });
   });
   group('XP (SQL)', () {
-    test('Given one first attempt per verdict yesterday, one today and a '
-        'retry, then the SQL totals match xpFor', () async {
+    test('Given one first attempt per verdict, one more on another day and '
+        'a retry, then the SQL total matches xpFor', () async {
       final repo = await _repo();
       final yesterday = DateTime(2026, 10, 5, 12).toUtc();
       var expected = 0;
@@ -280,10 +280,9 @@ void main() {
       await repo.logAttempt(_log(todayAt, verdict: Verdict.almost));
       await repo.logAttempt(_log(todayAt, first: false));
 
-      final xp = (await repo.xpTotals(_now)).requireValue;
+      final xp = (await repo.xpTotal()).requireValue;
 
-      expect(xp.today, 5);
-      expect(xp.total, expected + 5);
+      expect(xp, expected + 5);
     });
   });
 }

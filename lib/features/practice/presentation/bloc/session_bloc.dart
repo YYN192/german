@@ -516,7 +516,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     final (beforeR, afterR, xpR) = await (
       _studiedBefore ?? _repo.studiedDays(now),
       _repo.studiedDays(now),
-      _repo.xpTotals(now),
+      _repo.xpTotal(),
     ).wait;
     if (isClosed) {
       return;
@@ -528,7 +528,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     final after = _done > 0 ? streakOf(afterR) : null;
     final before = streakOf(beforeR);
     final xpTotal = switch (xpR) {
-      Ok(:final value) => value.total,
+      Ok(:final value) => value,
       Err() => null,
     };
     final reached = after == null || before == null || xpTotal == null

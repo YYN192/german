@@ -52,4 +52,21 @@ void main() {
       matches(RegExp(r'^\d+ left$')),
     );
   });
+
+  testWidgets('Given a session opened from a reminder, when the reminder is '
+      'tapped again, then no second session is stacked on top', (tester) async {
+    tester.view.physicalSize =
+        const Size(390, 844) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    final app = await tester.runAsync(setUpApp);
+    await tester.pumpWidget(const StufeApp());
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
+    await tester.runAsync(() async => app!.reminders.opened!());
+    await pumpUntil(tester, find.byType(SessionView));
+
+    await tester.runAsync(() async => app!.reminders.opened!());
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(SessionView, skipOffstage: false), findsOneWidget);
+  });
 }
