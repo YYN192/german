@@ -980,3 +980,24 @@ weekly target to judgement. Calls made while building it:
   → "Engagement patterns". The local comparison script
   (`tool/today_compare.py`) can check later whether the streak changed
   how often Yavor studies; no number is claimed now.
+
+## *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`)
+
+- **Why.** Yavor asked for Eyal's *Hooked* to be read in full and each
+  principle applied. All 27 principles are mapped in
+  `docs/HOOKED_ANALYSIS.md`.
+- **Added.** A tapped reminder opens a session directly (action). The
+  summary shows milestones the learner reached (a reward of the self):
+  today counts, 7/30/100/365 days, a new best streak, every 1,000 XP. Words
+  to watch link to the memory-hook editor (an investment after the
+  reward). A note after 45 minutes suggests spreading practice
+  (the book's duty to notice overuse). The reminder offer says it can be
+  turned off (autonomy).
+- **Refused, and why.** Fake scarcity, pre-filled progress, random
+  rewards, feeds, leagues and share buttons. They are deceptive or
+  attention-capturing, they break R10, or they need a store link and
+  network access that Stufe does not have before phase C2.
+- **Performance.** The studied days before a session are read without
+  awaiting at session start. The notification plugin is set up after the
+  first frame and without the time-zone database. Neither was measured on
+  a device.

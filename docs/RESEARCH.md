@@ -36,7 +36,8 @@ but no link to it was verified.
 
 Yavor asked for research on addictive app design and chose to add a
 streak and XP (DECISIONS → "Streak and XP"). This table sorts the common
-patterns by what the evidence says and what Stufe does with each.
+patterns by what the evidence says and what Stufe does with each. The
+principle-by-principle reading of *Hooked* is in `docs/HOOKED_ANALYSIS.md`.
 
 | Pattern | Evidence | Stufe |
 |---|---|---|
@@ -47,6 +48,9 @@ patterns by what the evidence says and what Stufe does with each.
 | Leagues, leaderboards | Social comparison rewards speed over learning (Shortt et al. 2023) | Not used. |
 | Hearts, lives, energy | Block learning after mistakes (brief §2) | Not used. |
 | Variable rewards, loot | One of the attention-capture damaging patterns: they exploit psychological vulnerabilities and lead to lost time and regret (Monge Roffarello, Lukoff & De Russis 2023, CHI '23, [doi:10.1145/3544548.3580729](https://dl.acm.org/doi/abs/10.1145/3544548.3580729)) | Not used. |
+| Milestones (today counts, 7/30/100/365 days, a new best streak, every 1,000 XP) | Rewards of the self keep a routine fresh (Eyal 2014, *Hooked*, ch. 4); unexpected informational feedback does not undermine motivation (Deci et al. 1999) | **Used**, only for real thresholds, at most two lines in the summary. Nothing random. |
+| One tap from reminder to the first question | Fewer steps between trigger and action make the action likelier (Eyal 2014, ch. 3; Fogg's behaviour model) | **Used**: a tapped reminder opens the session. |
+| Investment right after the reward | People reciprocate after a reward, and stored value brings them back (Eyal 2014, ch. 5) | **Used**: words to watch in the summary link to their memory-hook editor. |
 | Infinite feeds, autoplay, pull-to-refresh "casino" | Same taxonomy: they automate use and erode the sense of control (Monge Roffarello et al. 2023) | Not used: sessions end, and the summary is a stopping point. |
 | Guilt or urgency (countdowns, "at risk", sad mascot) | Nagging and false urgency (TODAY_RESEARCH §7) | Not used. |
 
