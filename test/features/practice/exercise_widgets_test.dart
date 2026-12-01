@@ -35,6 +35,8 @@ Future<void> answerThroughUi(WidgetTester tester, Exercise e) async {
   switch (correct) {
     case TextAnswer(:final text):
       await tester.enterText(find.byType(TextField).first, text);
+      // Check turns on only once the field holds an answer.
+      await tester.pump();
       await tester.tap(find.text('Check'));
     case ChoiceAnswer(:final index):
       if (e is ArticleExercise) {

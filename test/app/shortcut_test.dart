@@ -43,7 +43,13 @@ void main() {
 
     await tester.runAsync(() async => app.reminders.opened!());
     await pumpUntil(tester, find.byType(SessionView));
+    // The bar also says how many are left (Sequence Map).
+    await pumpUntil(tester, find.byKey(const Key('session-left')));
 
     expect(find.byType(SessionView), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('session-left'))).data,
+      matches(RegExp(r'^\d+ left$')),
+    );
   });
 }

@@ -143,6 +143,8 @@ class ExerciseLayout extends StatelessWidget {
 
 /// Text field + German key row + Check (+ optional Hint).
 class TypedAnswerBar extends StatefulWidget {
+  static const checkKey = Key('typed-answer-check');
+
   const TypedAnswerBar({
     required this.onCheck,
     this.hintMask,
@@ -219,6 +221,9 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
           style: const TextStyle(fontSize: 20),
           decoration: InputDecoration(
             labelText: widget.label,
+            // Says what to do where the user looks (Designing Interfaces,
+            // Input Prompt); Check stays off until there is an answer.
+            hintText: S.typeAnswerPrompt,
             suffixIcon: widget.hintMask == null
                 ? null
                 : IconButton(
@@ -239,7 +244,14 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
         const SizedBox(height: StufeTokens.sm),
         UmlautKeyRow(controller: _controller, focusNode: _focus),
         const SizedBox(height: StufeTokens.sm),
-        FilledButton(onPressed: _check, child: const Text(S.check)),
+        ValueListenableBuilder(
+          valueListenable: _controller,
+          builder: (context, value, _) => FilledButton(
+            key: TypedAnswerBar.checkKey,
+            onPressed: value.text.trim().isEmpty ? null : _check,
+            child: const Text(S.check),
+          ),
+        ),
       ],
     );
   }

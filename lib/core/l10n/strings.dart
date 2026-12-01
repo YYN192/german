@@ -179,6 +179,8 @@ abstract final class S {
 
   // Session
   static const check = 'Check';
+  static const typeAnswerPrompt = 'Type your answer';
+  static String itemsLeft(int n) => '$n left';
   static const continueLabel = 'Continue';
   static const finish = 'Finish';
   static const show = 'Show';
@@ -209,9 +211,6 @@ abstract final class S {
   static const typeObjectArticle = 'Type the article: the noun is the object';
   static const pickAuxiliary = 'Perfekt: haben or sein?';
   static const typePerfekt = 'Put it in the Perfekt';
-  static const endSessionTitle = 'Finish this session?';
-  static const endSessionBody = 'Everything you answered so far is saved.';
-  static const keepGoing = 'Keep going';
   static const sessionFailed = 'Something went wrong';
 
   // Summary

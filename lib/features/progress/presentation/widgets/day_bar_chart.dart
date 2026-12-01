@@ -58,7 +58,17 @@ class DayBarChart extends StatelessWidget {
             maxY: max == 0 ? 1 : max * 1.15,
             gridData: const FlGridData(show: false),
             borderData: FlBorderData(show: false),
-            barTouchData: const BarTouchData(enabled: false),
+            // Tap a bar to read its day and count (Designing Interfaces,
+            // Datatips); the axis alone only gives a rough value.
+            barTouchData: BarTouchData(
+              touchTooltipData: BarTouchTooltipData(
+                getTooltipColor: (_) => t.ink,
+                getTooltipItem: (group, _, rod, _) => BarTooltipItem(
+                  '${fmt.format(days[group.x].day)} · ${rod.toY.toInt()}',
+                  tt.labelMedium!.copyWith(color: t.paper),
+                ),
+              ),
+            ),
             titlesData: FlTitlesData(
               topTitles: const AxisTitles(),
               rightTitles: const AxisTitles(),

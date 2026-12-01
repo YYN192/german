@@ -106,6 +106,10 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
   /// Max width of session content on wide screens.
   static const double sessionMaxWidth = 560;
 
+  /// Max width of text-heavy pages on tablets: about 10–12 words a line
+  /// (Designing Interfaces, ch. 9), not the full screen width.
+  static const double readingMaxWidth = 640;
+
   /// Width above which Library/Progress use two panes.
   static const double twoPaneBreakpoint = 840;
 

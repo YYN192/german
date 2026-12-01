@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
@@ -259,5 +260,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(TextField, 'Front (German)'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Given a 1280-dp-wide screen, when a word is opened, then its '
+      'page is no wider than a comfortable reading width', (tester) async {
+    await openLibrary(tester, size: const Size(1280, 800));
+    await tester.enterText(find.byType(TextField), 'Kind');
+    await tester.pump();
+    await tester.tap(find.text('Kind').last);
+    await pumpUntil(tester, find.text('Your memory hook'));
+
+    final width = tester
+        .getSize(find.widgetWithText(TextField, 'Your memory hook'))
+        .width;
+
+    expect(width, lessThanOrEqualTo(StufeTokens.readingMaxWidth));
   });
 }
