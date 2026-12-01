@@ -249,7 +249,8 @@ enum ChoiceState { idle, pickedCorrect, pickedWrong, revealCorrect, dimmed }
 
 /// One multiple-choice option (≥ 48 dp, state shown by colour + icon). It
 /// sits on a thicker bottom edge like a key, sinks a little when pressed,
-/// and fades between states in [StufeTokens.normal] (brief §2: ≤ 250 ms).
+/// and fades between states in [StufeTokens.normal] (brief §2: at most
+/// 250 ms).
 class ChoiceButton extends StatefulWidget {
   const ChoiceButton({
     required this.child,
