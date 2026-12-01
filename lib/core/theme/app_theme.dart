@@ -28,6 +28,13 @@ abstract final class AppTheme {
           seedColor: StufeTokens.seed,
           brightness: brightness,
         ).copyWith(
+          // Ink on paper: the primary action is printed, not coloured, so
+          // the gender colours and the saffron accent stay the only hues.
+          primary: tokens.ink,
+          onPrimary: tokens.paper,
+          secondaryContainer: tokens.accentContainer,
+          onSecondaryContainer: tokens.ink,
+          tertiary: tokens.accent,
           surface: tokens.paper,
           onSurface: tokens.ink,
           onSurfaceVariant: tokens.inkMuted,
@@ -51,10 +58,14 @@ abstract final class AppTheme {
         displayLarge: text.displayLarge?.copyWith(
           fontFamily: StufeFonts.display,
           fontWeight: FontWeight.w600,
+          letterSpacing: -1.5,
+          height: 1.05,
         ),
         displayMedium: text.displayMedium?.copyWith(
           fontFamily: StufeFonts.display,
           fontWeight: FontWeight.w600,
+          letterSpacing: -1,
+          height: 1.1,
         ),
         displaySmall: text.displaySmall?.copyWith(
           fontFamily: StufeFonts.display,
@@ -63,6 +74,7 @@ abstract final class AppTheme {
         headlineLarge: text.headlineLarge?.copyWith(
           fontFamily: StufeFonts.display,
           fontWeight: FontWeight.w600,
+          letterSpacing: -0.5,
         ),
         headlineMedium: text.headlineMedium?.copyWith(
           fontFamily: StufeFonts.display,
@@ -73,6 +85,12 @@ abstract final class AppTheme {
           fontWeight: FontWeight.w600,
         ),
         titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+        bodyLarge: text.bodyLarge?.copyWith(height: 1.5),
+        bodyMedium: text.bodyMedium?.copyWith(height: 1.45),
+        labelLarge: text.labelLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.2,
+        ),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: tokens.paper,
@@ -88,32 +106,49 @@ abstract final class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        color: tokens.paperRaised,
+        color: tokens.paperShade,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
-          side: BorderSide(color: tokens.rule),
+          borderRadius: BorderRadius.circular(StufeTokens.radiusLg),
         ),
       ),
       dividerTheme: DividerThemeData(color: tokens.rule, thickness: 1),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: tokens.paperRaised,
+        backgroundColor: tokens.paper,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: scheme.secondaryContainer,
+        indicatorColor: tokens.accentContainer,
         height: 68,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (s) => text.labelMedium?.copyWith(
+            fontWeight: s.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+          ),
+        ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: tokens.paper,
+        indicatorColor: tokens.accentContainer,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: tokens.accent,
+        linearTrackColor: tokens.paperShade,
+        linearMinHeight: 10,
+        borderRadius: BorderRadius.circular(StufeTokens.radiusSm),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size(64, StufeTokens.tapTarget),
+          minimumSize: const Size(64, StufeTokens.buttonHeight),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
+            borderRadius: BorderRadius.circular(StufeTokens.radiusLg),
           ),
           textStyle: const TextStyle(
             fontFamily: StufeFonts.text,
-            fontWeight: FontWeight.w600,
-            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            fontSize: 17,
+            letterSpacing: 0.2,
           ),
         ),
       ),
@@ -121,7 +156,7 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(64, StufeTokens.tapTarget),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
+            borderRadius: BorderRadius.circular(StufeTokens.radiusLg),
           ),
           side: BorderSide(color: tokens.rule, width: 1.5),
         ),
