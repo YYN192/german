@@ -21,6 +21,19 @@ final class LocalNotificationReminder implements ReminderScheduler {
   static const _title = 'Stufe';
 
   tz.Location? _location;
+  void Function()? _opened;
+  Future<void>? _initialized;
+
+  /// The plugin alone, without the time-zone database, so listening for
+  /// taps at startup stays cheap.
+  Future<void> _initPlugin() => _initialized ??= _plugin
+      .initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        ),
+        onDidReceiveNotificationResponse: (_) => _opened?.call(),
+      )
+      .then((_) {});
 
   Future<tz.Location> _init() async {
     final cached = _location;
@@ -28,11 +41,7 @@ final class LocalNotificationReminder implements ReminderScheduler {
       return cached;
     }
     tz_data.initializeTimeZones();
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      ),
-    );
+    await _initPlugin();
     var location = tz.UTC;
     try {
       final id = await _channel.invokeMethod<String>('timeZoneId');
@@ -82,6 +91,16 @@ final class LocalNotificationReminder implements ReminderScheduler {
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       );
+    }
+  }
+
+  @override
+  Future<void> onOpened(void Function() handler) async {
+    _opened = handler;
+    await _initPlugin();
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      handler();
     }
   }
 

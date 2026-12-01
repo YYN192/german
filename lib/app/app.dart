@@ -31,6 +31,14 @@ class _StufeAppState extends State<StufeApp> {
   void initState() {
     super.initState();
     unawaited(sl<AppShortcuts>().install(_onShortcut));
+    // After the first frame, so startup does not wait on the plugin.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(
+        sl<ReminderScheduler>().onOpened(
+          () => unawaited(_router.push(Routes.session())),
+        ),
+      ),
+    );
   }
 
   /// "Just 5 minutes" from the launcher: about five minutes of due

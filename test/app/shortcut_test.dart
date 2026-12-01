@@ -30,4 +30,20 @@ void main() {
     // empty, where a general one would introduce new items.
     expect((bloc.state as SessionDone).emptyReason, contains('Nothing is due'));
   });
+
+  testWidgets('Given a reminder, when it is tapped, then a session opens '
+      'without going through Today', (tester) async {
+    tester.view.physicalSize =
+        const Size(390, 844) * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    final app = await tester.runAsync(setUpApp);
+    await tester.pumpWidget(const StufeApp());
+    await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
+    expect(app!.reminders.opened, isNotNull);
+
+    await tester.runAsync(() async => app.reminders.opened!());
+    await pumpUntil(tester, find.byType(SessionView));
+
+    expect(find.byType(SessionView), findsOneWidget);
+  });
 }

@@ -182,6 +182,12 @@ final class FakeReminders implements ReminderScheduler {
     calls++;
     scheduled = const [];
   }
+
+  /// What the app does when a reminder is tapped.
+  void Function()? opened;
+
+  @override
+  Future<void> onOpened(void Function() handler) async => opened = handler;
 }
 
 AppDatabase? _lastDb;

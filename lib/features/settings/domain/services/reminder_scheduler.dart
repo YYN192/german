@@ -13,6 +13,11 @@ abstract interface class ReminderScheduler {
   Future<void> schedule(List<ScheduledReminder> reminders);
 
   Future<void> cancel();
+
+  /// Calls [handler] when the learner taps a reminder, also when the tap
+  /// started the app, so the tap can open a session directly (Hooked,
+  /// ch. 3: the fewer steps from trigger to action, the better).
+  Future<void> onOpened(void Function() handler);
 }
 
 /// Does nothing (tests, and platforms without notifications).
@@ -27,4 +32,7 @@ final class NoReminders implements ReminderScheduler {
 
   @override
   Future<void> cancel() async {}
+
+  @override
+  Future<void> onOpened(void Function() handler) async {}
 }
