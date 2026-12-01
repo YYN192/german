@@ -955,3 +955,28 @@ weekly target to judgement. Calls made while building it:
   the Today and audio decision and research files, and the onboarding.
   The test count is the one measured for this change: 643 pass, 4
   skipped, `7289478`, Mac.
+
+## Streak and XP (2026-12-01)
+
+- **Decided by Yavor** on 2026-12-01, when he asked for research on
+  addictive app design and an overhaul of the UI. It reverses part of
+  R10 (2026-10-06), which banned consecutive-day streaks and XP for the
+  reasons in `docs/TODAY_RESEARCH.md` §4 and §7.
+- **What is added.** A streak: the days in a row that count (a finished
+  session or at least 10 answers, the same rule as the week and the
+  page). One day without practice in each Monday–Sunday week is forgiven
+  automatically. XP: 10 for a first attempt that is right, 5 for almost,
+  2 for wrong; retries and repeats earn 0.
+- **How the research shaped it.** The forgiven rest day follows Lally
+  et al. (2010): one miss doesn't harm the habit, so it should not end the
+  streak. XP rewards answers, not opening the app, because
+  engagement-contingent rewards undermine motivation more than
+  performance feedback does (Deci et al. 1999). Leagues, hearts, gems,
+  bought freezes, countdowns and guilt wording stay banned, and the
+  reminders never mention the streak.
+- **No schema change.** Both are computed from `review_logs` and the
+  existing studied days, so backups and sync need nothing new.
+- **Evidence for the jury.** The research table is in `docs/RESEARCH.md`
+  → "Engagement patterns". The local comparison script
+  (`tool/today_compare.py`) can check later whether the streak changed
+  how often Yavor studies; no number is claimed now.

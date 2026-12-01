@@ -16,7 +16,7 @@ but no link to it was verified.
 | R7 | **High-variability phonetic training** (many talkers) improves L2 perception (g ≈ 0.92, 79 studies); the number of talkers matters. | Uchihara, Karas & Thomson (2025), *Studies in Second Language Acquisition* 47(3) — [doi:10.1017/S0272263125100879](https://doi.org/10.1017/S0272263125100879) | Minimal pairs rotate through every installed German voice and three speech rates; a one-time notice when only one voice exists. | `speech_availability_cubit.dart`, E11, Sound lab |
 | R8 | **Interleaving helps conjugation** after some blocked practice, across sessions. | Pan, Tajran, Lovelett, Osuna & Rickard (2019), "Does interleaved practice enhance foreign language learning? The effects of training schedule on Spanish verb conjugation skills", *Journal of Educational Psychology* — [APA PsycNet record](https://psycnet.apa.org/record/2019-01991-001), [ERIC EJ1230840](https://eric.ed.gov/?id=EJ1230840) | Topic sessions are blocked (plus E15 on transfer verbs); scheduled sessions interleave with ≤ 2 in a row per topic and ≤ 3 per type. | `session_builder.dart` |
 | R9 | **Rules plus lots of meaningful practice** lead to automatic use (skill acquisition). | DeKeyser & Criado (2013), skill acquisition theory | A short explicit guide per topic, then many fast production items; response time is logged and shown as "slowest items". | guides, `study_stats.dart` |
-| R10 | **Gamified apps mostly measure recognition**; streaks and leagues encourage shallow play, and engagement falls when a streak breaks. *Amended 2026-10-06:* monitoring progress toward a chosen goal, with slack, helps. | Shortt, Tilak, Kuznetcova, Martens & Akinkuolie (2023), *Computer Assisted Language Learning* — [doi:10.1080/09588221.2021.1933540](https://doi.org/10.1080/09588221.2021.1933540); Bjork & Bjork (2011), desirable difficulties; Silverman & Barasch (2023), *JCR* 49(6) — [doi:10.1093/jcr/ucac029](https://doi.org/10.1093/jcr/ucac029); Deci, Koestner & Ryan (1999), *Psychological Bulletin* 125(6) — [APA record](https://psycnet.apa.org/record/1999-01567-001) | No XP, leagues, hearts, gems, timers, streak counters, flames or guilt. A weekly rhythm against days the learner chooses, restarting Monday, and a page count that only grows; honest statistics; typing and recall stay on purpose. | Today (`study_week.dart`), Progress |
+| R10 | **Gamified apps mostly measure recognition**; streaks and leagues encourage shallow play, and engagement falls when a streak breaks. *Amended 2026-10-06:* monitoring progress toward a chosen goal, with slack, helps. | Shortt, Tilak, Kuznetcova, Martens & Akinkuolie (2023), *Computer Assisted Language Learning* — [doi:10.1080/09588221.2021.1933540](https://doi.org/10.1080/09588221.2021.1933540); Bjork & Bjork (2011), desirable difficulties; Silverman & Barasch (2023), *JCR* 49(6) — [doi:10.1093/jcr/ucac029](https://doi.org/10.1093/jcr/ucac029); Deci, Koestner & Ryan (1999), *Psychological Bulletin* 125(6) — [APA record](https://psycnet.apa.org/record/1999-01567-001) | *Amended 2026-12-01:* a streak with one forgiven rest day a week and XP for first attempts only (see "Engagement patterns" below). No leagues, hearts, gems, timers, flames or guilt. A weekly rhythm against days the learner chooses, restarting Monday, and a page count that only grows; honest statistics; typing and recall stay on purpose. | Today (`study_week.dart`), Progress |
 | R11 | **Guessing before instruction helps**, even when wrong, if feedback follows. | Kornell, Hays & Bjork (2009), *Journal of Experimental Psychology: Learning, Memory, and Cognition* 35(4) — [doi:10.1037/a0015729](https://doi.org/10.1037/a0015729); Richland, Kornell & Kao (2009), *Journal of Experimental Psychology: Applied* 15(3) — [doi:10.1037/a0016496](https://doi.org/10.1037/a0016496) | Every guide opens with 1–2 "try first" questions before the rule. | `guide_card_view.dart` (TryFirstCard) |
 
 ## The Today screen (2026-10-06, `docs/TODAY_RESEARCH.md`)
@@ -32,11 +32,29 @@ but no link to it was verified.
 | T7 | **Specific, varied reminders work better than one fixed message** (Duolingo's bandit: +0.5% DAU, +2% new-user retention). | Yancey & Settles (2020), KDD — [doi:10.1145/3394486.3403351](https://doi.org/10.1145/3394486.3403351) | Reminders carry the real projected count ("18 reviews ready. About 4 minutes.") and stop after a week without the app. | `reminder_plan.dart`, `RefreshReminders` |
 | T8 | **Choice overload is unreliable** (mean effect ≈ 0), but a single specific next step lowers the cost of starting. | Scheibehenne, Greifeneder & Todd (2010), *JCR* 37(3) — [RePEc](https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html); Gollwitzer & Sheeran (2006), d = .65 | One primary action sized in minutes; "Just 5 minutes" as the only alternative. | `TodayPage` |
 
+## Engagement patterns (2026-12-01)
+
+Yavor asked for research on addictive app design and chose to add a
+streak and XP (DECISIONS → "Streak and XP"). This table sorts the common
+patterns by what the evidence says and what Stufe does with each.
+
+| Pattern | Evidence | Stufe |
+|---|---|---|
+| Consecutive-day streak | Raises engagement, partly through loss aversion; engagement drops after a break (Silverman & Barasch 2023, *JCR* 49(6)); one miss doesn't harm a habit (Lally et al. 2010) | **Used**, with one rest day each week forgiven automatically, so a single miss never ends it. Never in reminders, never bought. |
+| Points (XP) | Engagement-contingent rewards undermine intrinsic motivation (d = −0.40); performance feedback that informs does not (Deci, Koestner & Ryan 1999) | **Used**, earned only by first attempts and weighted by the result. Repeats, retries and opening the app earn 0. |
+| Immediate feedback with haptics | Corrective feedback keeps most of retrieval's benefit (R1) | **Used**: colour, text, sound and a short vibration on every answer, ≤ 250 ms (§2). |
+| Visible progress within a session | Goal-gradient effect (Kivetz, Urminsky & Zheng 2006, *JMR* 43(1)) | **Used**: a progress bar and the XP counter. |
+| Leagues, leaderboards | Social comparison rewards speed over learning (Shortt et al. 2023) | Not used. |
+| Hearts, lives, energy | Block learning after mistakes (brief §2) | Not used. |
+| Variable rewards, loot | One of the attention-capture damaging patterns: they exploit psychological vulnerabilities and lead to lost time and regret (Monge Roffarello, Lukoff & De Russis 2023, CHI '23, [doi:10.1145/3544548.3580729](https://dl.acm.org/doi/abs/10.1145/3544548.3580729)) | Not used. |
+| Infinite feeds, autoplay, pull-to-refresh "casino" | Same taxonomy: they automate use and erode the sense of control (Monge Roffarello et al. 2023) | Not used: sessions end, and the summary is a stopping point. |
+| Guilt or urgency (countdowns, "at risk", sad mascot) | Nagging and false urgency (TODAY_RESEARCH §7) | Not used. |
+
 ## Anti-patterns kept out on purpose (§2)
 
 - No word-bank tapping as a main mode: tiles (E26) are a scaffold only and
   are always followed by typed translation (E27) of the same sentence.
 - No listen-and-repeat drills (R4), no multiple choice as the end point
-  (R5), no gamification (R10).
+  (R5), no leagues, hearts or variable rewards (R10 as amended 2026-12-01).
 - Speaking results never touch the schedule: recognisers are too noisy to
   be trusted with it (§5 E12).
