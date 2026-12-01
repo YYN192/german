@@ -169,8 +169,9 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
     genderColorsEnabled: true,
   );
 
-  /// Seed for the Material colour scheme ("plum ink").
-  static const Color seed = Color(0xFF6A4E8C);
+  /// Seed for the Material roles the tokens don't set (containers, chips):
+  /// the saffron accent, so nothing derived turns plum.
+  static const Color seed = Color(0xFFA85600);
 
   @override
   StufeTokens copyWith({bool? genderColorsEnabled}) {

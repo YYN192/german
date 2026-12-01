@@ -104,7 +104,7 @@ class DayBarChart extends StatelessWidget {
                     BarChartRodData(
                       toY: d.count.toDouble(),
                       width: days.length > 20 ? 5 : 12,
-                      color: highlightFirst && i == 0 ? t.almost : t.ending,
+                      color: highlightFirst && i == 0 ? t.almost : t.ink,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ],

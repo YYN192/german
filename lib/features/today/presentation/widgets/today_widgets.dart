@@ -125,7 +125,7 @@ class TodayHeader extends StatelessWidget {
                 key: const Key('today-streak'),
                 icon: Icons.local_fire_department_rounded,
                 value: '${streak.current}',
-                label: S.streakLabel(streak.current),
+                label: S.streakLabel,
                 accent: streak.current > 0,
               ),
               StatChip(

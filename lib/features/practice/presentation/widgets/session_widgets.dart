@@ -146,7 +146,7 @@ class SessionSummaryView extends StatelessWidget {
                     key: const Key('summary-streak'),
                     icon: Icons.local_fire_department_rounded,
                     value: '$n',
-                    label: S.streakLabel(n),
+                    label: S.streakLabel,
                     accent: true,
                   ),
               ],

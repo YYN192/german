@@ -135,7 +135,7 @@ void main() {
     ];
     int at(String part) => labels.indexWhere((l) => l.contains(part));
     // The app bar (Today, settings) comes first, as on every tab.
-    final streak = '0 ${S.streakLabel(0)}';
+    const streak = '0 ${S.streakLabel}';
     expect(at(S.settings), lessThan(at(streak)));
     expect(at(streak), lessThan(at(S.firstRunHero)));
     expect(at(S.firstRunHero), lessThan(at(S.btnBegin)));
@@ -158,7 +158,7 @@ void main() {
     await pumpState(tester, todayStates[1].$2);
     expect(
       tester.getSemantics(find.byKey(const Key('today-streak'))).label,
-      '12 ${S.streakLabel(12)}',
+      '12 ${S.streakLabel}',
     );
     expect(
       tester.getSemantics(find.byKey(const Key('today-xp'))).label,

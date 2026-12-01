@@ -17,7 +17,7 @@ abstract final class S {
 
   // Today (copy: docs/TODAY_DECISION.md → Copy)
   // Streak and XP (BRIEF R10 as amended 2026-12-01): counts, never guilt.
-  static String streakLabel(int n) => plural(n, 'day streak', 'days streak');
+  static const streakLabel = 'day streak';
   static const xpLabel = 'XP';
   static const bestStreak = 'best streak';
   static const masteredLabel = 'mastered';
