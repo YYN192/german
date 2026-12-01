@@ -225,6 +225,55 @@ void main() {
     });
   }
 
+  // The cases answered by typing (TypedAnswerBar).
+  const typed = {
+    'E03 noun',
+    'E03 phrase',
+    'E05 typed',
+    'E07 noun cloze',
+    'E07 verb cloze',
+    'E08 dictation',
+    'E08 sentence',
+    'E08b spelling',
+    'E09 type',
+  };
+  for (final (name, plan, itemId, facet) in cases.where(
+    (k) => typed.contains(k.$1),
+  )) {
+    testWidgets("Given $name, when Don't know is tapped, then the answer "
+        'grades Wrong, so the correct form is shown', (tester) async {
+      final exercise = factory.build(
+        plan,
+        _card(itemId, facet),
+        c.item(itemId)!,
+        GenContext(curriculum: c, rng: Rng(3)),
+      )!;
+      expect(correctAnswerFor(exercise), isA<TextAnswer>(), reason: name);
+      Answer? submitted;
+      await pumpWithProviders(
+        tester,
+        ExerciseView(
+          exercise: exercise,
+          revealed: false,
+          onSubmit: (a) => submitted = a,
+          previews: const {Rating.good: '1d'},
+        ),
+        curriculum: c,
+      );
+      await tester.ensureVisible(find.byKey(TypedAnswerBar.dontKnowKey));
+      await tester.tap(find.byKey(TypedAnswerBar.dontKnowKey));
+      expect(submitted, isNotNull, reason: name);
+      final evaluation = const AnswerEvaluator().evaluate(
+        exercise,
+        submitted!,
+        const Settings(),
+      );
+      expect(evaluation, isA<Wrong>(), reason: name);
+      // Lets the spelling exercise's letter-audio timer run out.
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
+
   testWidgets('Given the feedback phase, then the options lock and the right '
       'one is marked', (tester) async {
     final item = c.item('noun-kind')!;

@@ -180,6 +180,7 @@ abstract final class S {
   // Session
   static const check = 'Check';
   static const typeAnswerPrompt = 'Type your answer';
+  static const dontKnow = "Don't know";
   static String itemsLeft(int n) => '$n left';
   static const continueLabel = 'Continue';
   static const finish = 'Finish';

@@ -1043,3 +1043,16 @@ weekly target to judgement. Calls made while building it:
 - **A reminder or launcher shortcut never stacks a second session** on
   one that is already open, and a failed notification-plugin start is
   retried instead of being cached.
+
+## "Don't know" on typed answers (2026-12-01, PR #44)
+
+- **Why.** With Check disabled until something is typed, a learner who
+  could not recall the answer had to type something wrong to move on
+  (raised in the PR #44 review). Yavor asked for a "Don't know" button.
+- **What it does.** It sits under Check on every typed exercise and
+  submits an empty answer. That grades as wrong (tested for all nine
+  typed exercise types), so FSRS records a failed recall and the
+  feedback shows the correct form, exactly as a wrong answer would.
+- **XP.** It earns the 2 XP of a wrong first attempt: the learner did try
+  to recall, and a failed retrieval followed by feedback still helps
+  (R1, R11). It can't be farmed, since a correct answer earns 10.

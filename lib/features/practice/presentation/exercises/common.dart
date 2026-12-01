@@ -144,6 +144,7 @@ class ExerciseLayout extends StatelessWidget {
 /// Text field + German key row + Check (+ optional Hint).
 class TypedAnswerBar extends StatefulWidget {
   static const checkKey = Key('typed-answer-check');
+  static const dontKnowKey = Key('typed-answer-dont-know');
 
   const TypedAnswerBar({
     required this.onCheck,
@@ -251,6 +252,13 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
             onPressed: value.text.trim().isEmpty ? null : _check,
             child: const Text(S.check),
           ),
+        ),
+        // A way forward without guessing: grades as wrong and shows the
+        // answer, the same as a failed recall (DECISIONS 2026-12-01).
+        TextButton(
+          key: TypedAnswerBar.dontKnowKey,
+          onPressed: () => widget.onCheck('', _hints),
+          child: const Text(S.dontKnow),
         ),
       ],
     );

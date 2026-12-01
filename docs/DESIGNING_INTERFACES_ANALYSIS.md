@@ -133,7 +133,7 @@ with the reason.
 | 39 | Diagonal Balance | In Stufe: title top left, Continue bottom right in feedback |
 | 40 | Property Sheet | In Stufe: Settings tiles show the current value |
 | 41 | Responsive Disclosure | In Stufe: hint mask after the Hint tap; feedback after Check |
-| 42 | Responsive Enabling | Applied: Check is enabled once there is an answer, and the prompt says why |
+| 42 | Responsive Enabling | Applied: Check is enabled once there is an answer, and the prompt says why; "Don't know" is always there as the way forward without one |
 | 43 | Liquid Layout | In Stufe: edge to edge, 2.0× text tests. Applied: readable width cap on tablets |
 
 ### 5. Doing things
