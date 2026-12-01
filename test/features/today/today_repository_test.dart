@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/di.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -263,6 +264,26 @@ void main() {
       );
       expect(c.nextDue, (await repo.nextDueAfter(_now)).requireValue);
       expect(c.nextDue, _now.add(const Duration(hours: 10)));
+    });
+  });
+  group('XP (SQL)', () {
+    test('Given one first attempt per verdict yesterday, one today and a '
+        'retry, then the SQL totals match xpFor', () async {
+      final repo = await _repo();
+      final yesterday = DateTime(2026, 10, 5, 12).toUtc();
+      var expected = 0;
+      for (final v in Verdict.values) {
+        await repo.logAttempt(_log(yesterday, verdict: v));
+        expected += xpFor(v, firstAttempt: true);
+      }
+      final todayAt = DateTime(2026, 10, 6, 9).toUtc();
+      await repo.logAttempt(_log(todayAt, verdict: Verdict.almost));
+      await repo.logAttempt(_log(todayAt, first: false));
+
+      final xp = (await repo.xpTotals(_now)).requireValue;
+
+      expect(xp.today, 5);
+      expect(xp.total, expected + 5);
     });
   });
 }

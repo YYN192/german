@@ -16,6 +16,7 @@ import 'package:stufe/features/practice/domain/entities/session_entry.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -97,6 +98,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   int _firstAttempts = 0;
   final _sprintMs = <int>[];
   int _correctFirstTry = 0;
+  int _xp = 0;
   int _entryKey = 0;
   bool _graded = true;
   bool _finished = false;
@@ -260,6 +262,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     previews: previews,
     leech: leech,
     entryKey: _entryKey,
+    xp: _xp,
   );
 
   Future<void> _onIntroContinued(
@@ -386,6 +389,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
 
   void _record(PendingAttempt p) {
     _done++;
+    _xp += xpFor(p.verdict, firstAttempt: p.firstAttempt);
     if (!p.firstAttempt) {
       return;
     }
@@ -510,6 +514,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           newLearned: List.unmodifiable(_newLearned),
           toWatch: _toWatch.toList(),
           sprintMedianMs: _median(_sprintMs),
+          xpEarned: _xp,
         ),
         emptyReason: emptyReason,
       ),

@@ -224,6 +224,26 @@ final class StudyRepositoryImpl implements StudyRepository {
     };
   }
 
+  /// Must match `xpFor` (progress/domain/services/streak.dart); the
+  /// repository test checks every verdict against it.
+  static const _xp =
+      "CASE evaluation WHEN 'almost' THEN 5 WHEN 'wrong' THEN 2 ELSE 10 END";
+
+  @override
+  Future<Result<({int total, int today})>> xpTotals(DateTime nowUtc) =>
+      _guard(() async {
+        final row = await _db
+            .customSelect(
+              'SELECT COALESCE(SUM($_xp), 0) AS total, '
+              'COALESCE(SUM(CASE WHEN reviewed_at >= ?1 THEN $_xp ELSE 0 '
+              'END), 0) AS today FROM review_logs WHERE first_attempt = 1',
+              variables: [Variable<DateTime>(localDay(nowUtc).toUtc())],
+              readsFrom: {_db.reviewLogs},
+            )
+            .getSingle();
+        return (total: row.read<int>('total'), today: row.read<int>('today'));
+      });
+
   @override
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) => _guard(
     () async {

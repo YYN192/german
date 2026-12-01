@@ -26,6 +26,8 @@ void main() {
       expect(r.done.emptyReason, isNull, reason: t.id);
       expect(r.exercises, isNotEmpty, reason: t.id);
       expect(r.done.summary.correctFirstTry, r.done.summary.firstAttempts);
+      // Every first attempt right: 10 XP each (xpFor).
+      expect(r.done.summary.xpEarned, 10 * r.done.summary.firstAttempts);
       types.addAll(r.exercises.map((e) => e.type));
       await bloc.close();
     }
