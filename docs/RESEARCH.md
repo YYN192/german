@@ -37,7 +37,9 @@ but no link to it was verified.
 Yavor asked for research on addictive app design and chose to add a
 streak and XP (DECISIONS → "Streak and XP"). This table sorts the common
 patterns by what the evidence says and what Stufe does with each. The
-principle-by-principle reading of *Hooked* is in `docs/HOOKED_ANALYSIS.md`.
+principle-by-principle reading of *Hooked* is in `docs/HOOKED_ANALYSIS.md`;
+the interface patterns of Tidwell's *Designing Interfaces* (2005) are
+mapped in `docs/DESIGNING_INTERFACES_ANALYSIS.md`.
 
 | Pattern | Evidence | Stufe |
 |---|---|---|

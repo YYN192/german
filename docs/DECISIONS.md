@@ -1001,3 +1001,24 @@ weekly target to judgement. Calls made while building it:
   awaiting at session start. The notification plugin is set up after the
   first frame and without the time-zone database. Neither was measured on
   a device.
+
+## *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`)
+
+- **Why.** Yavor asked for Tidwell's *Designing Interfaces* to be read in
+  full and applied. All 94 patterns and the chapter principles are mapped
+  in the analysis. Most already held; six gaps were fixed.
+- **No "Finish this session?" dialog.** The X and Back now end a session
+  at once. Every answer is saved when it is given, so the dialog
+  protected nothing. A confirmation shown every time gets clicked through
+  out of habit (the book's Habituation pattern). Today's Continue resumes
+  the rest.
+- **Check needs an answer.** It used to silently refocus an empty field;
+  now the field prompts "Type your answer" and Check is disabled until
+  there is text.
+- **The leech sheet is optional.** It can be swiped away. That path
+  already resolved the leech without a memory hook.
+- **Small additions.** "N left" beside the session bar, touch tooltips on
+  the Progress charts, and a 640 dp reading width on word and topic
+  pages for tablets.
+- **Refused.** Autocompletion on answer fields, because it would hand
+  over the answer that retrieval practice asks for (R1).
