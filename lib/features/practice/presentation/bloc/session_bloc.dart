@@ -504,6 +504,19 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       );
       _changes?.notify();
     }
+    // The streak including this session; a failed read only hides it.
+    final now = _clock.nowUtc();
+    final days = await _repo.studiedDays(now);
+    final streakDays = switch (days) {
+      Ok(:final value) when _done > 0 => streak(
+        today: localDay(now),
+        studiedDays: value.keys,
+      ).current,
+      _ => null,
+    };
+    if (isClosed) {
+      return;
+    }
     emit(
       SessionDone(
         SessionSummary(
@@ -515,6 +528,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           toWatch: _toWatch.toList(),
           sprintMedianMs: _median(_sprintMs),
           xpEarned: _xp,
+          streakDays: streakDays,
         ),
         emptyReason: emptyReason,
       ),

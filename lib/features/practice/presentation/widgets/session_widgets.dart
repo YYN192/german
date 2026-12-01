@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/stat_chip.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 
 /// The one-off "Make it stick" sheet for a new leech (§4.7).
@@ -128,6 +129,38 @@ class SessionSummaryView extends StatelessWidget {
         children: [
           Text(S.summaryTitle, style: tt.headlineMedium),
           const SizedBox(height: StufeTokens.lg),
+          if (emptyReason == null) ...[
+            Wrap(
+              spacing: StufeTokens.sm,
+              runSpacing: StufeTokens.sm,
+              children: [
+                StatChip(
+                  key: const Key('summary-xp'),
+                  icon: Icons.bolt_rounded,
+                  value: '+${summary.xpEarned}',
+                  label: S.xpLabel,
+                  accent: true,
+                ),
+                if (summary.streakDays case final n? when n > 0)
+                  StatChip(
+                    key: const Key('summary-streak'),
+                    icon: Icons.local_fire_department_rounded,
+                    value: '$n',
+                    label: S.streakLabel(n),
+                    accent: true,
+                  ),
+              ],
+            ),
+            if (summary.streakDays case final n? when n > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: StufeTokens.sm),
+                child: Text(
+                  n == 1 ? S.streakStarted : S.streakDay(n),
+                  style: tt.bodyLarge?.copyWith(color: t.inkMuted),
+                ),
+              ),
+            const SizedBox(height: StufeTokens.lg),
+          ],
           if (emptyReason != null) ...[
             Text(emptyReason!, style: tt.bodyLarge),
             const SizedBox(height: StufeTokens.lg),

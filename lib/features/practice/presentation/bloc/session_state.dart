@@ -168,6 +168,7 @@ final class SessionSummary extends Equatable {
     required this.toWatch,
     this.sprintMedianMs,
     this.xpEarned = 0,
+    this.streakDays,
   });
 
   final int itemsDone;
@@ -183,6 +184,9 @@ final class SessionSummary extends Equatable {
   final int? sprintMedianMs;
   final int xpEarned;
 
+  /// The streak after this session; null when nothing was answered.
+  final int? streakDays;
+
   double get accuracy =>
       firstAttempts == 0 ? 0 : correctFirstTry / firstAttempts;
 
@@ -196,6 +200,7 @@ final class SessionSummary extends Equatable {
     toWatch,
     sprintMedianMs,
     xpEarned,
+    streakDays,
   ];
 }
 

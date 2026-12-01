@@ -28,6 +28,8 @@ void main() {
       expect(r.done.summary.correctFirstTry, r.done.summary.firstAttempts);
       // Every first attempt right: 10 XP each (xpFor).
       expect(r.done.summary.xpEarned, 10 * r.done.summary.firstAttempts);
+      // A finished session on a fresh install starts the streak.
+      expect(r.done.summary.streakDays, 1);
       types.addAll(r.exercises.map((e) => e.type));
       await bloc.close();
     }

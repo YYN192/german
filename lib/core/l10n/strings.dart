@@ -21,7 +21,6 @@ abstract final class S {
   static const xpLabel = 'XP';
   static const bestStreak = 'best streak';
   static String wordsLabel(int n) => plural(n, 'word');
-  static String xpEarned(int n) => '+$n XP';
   static String streakDay(int n) => 'Day $n of your streak.';
   static const streakStarted = 'Your streak has started.';
   static const restDayForgiven = 'Rest day, forgiven';
