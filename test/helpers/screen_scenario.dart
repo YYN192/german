@@ -139,11 +139,11 @@ Future<void> runScreenScenario(
     }
   }
 
-  await tap(find.byTooltip('Finish'));
-  await pumpUntil(tester, find.text('Finish this session?'));
+  // ✕ ends the session at once (no confirmation since 2026-12-01), so
+  // the tap on ✕ itself is what is timed.
   await measure(
     'Session summary',
-    () => tap(find.widgetWithText(FilledButton, 'Finish')),
+    () => tap(find.byTooltip('Finish')),
     () => _shows(find.text('Session summary')),
   );
   await measure(
