@@ -6,16 +6,17 @@ date. Releases are the tags `v1.0.0` and `v1.1.0`; everything after
 `v1.1.0` is unreleased. Per-release sizes and test counts are in
 [`docs/VERSIONS.md`](docs/VERSIONS.md).
 
-"Unreleased" follows the history of the branch this file was written on
-(`ui/overhaul`, up to `f414ac3`, 2026-12-02). On `main`, 25 of its
-commits arrived as one squash merge, `ddf38e6` (PR #44).
+"Unreleased" follows the history of `ui/overhaul` (up to `58503c8`,
+2026-12-02), after merging `origin/main` (`ddf38e6`),
+`docs/viktor-contributor` (`f5a0a9d`) and `test/unit-test-design`
+(`4048517`).
 
 To refresh it after new commits:
-`git log --reverse --format='%h %ad %s' --date=short v1.1.0..HEAD`.
+`git log --no-merges --reverse --format='%h %ad %s' --date=short v1.1.0..HEAD`.
 
 ## Unreleased
 
-58 commits, 2026-10-04 to 2026-12-02.
+63 non-merge commits, 2026-10-04 to 2026-12-02.
 
 ### Docs
 
@@ -33,6 +34,8 @@ To refresh it after new commits:
 - Workplan and handoff for the streak, XP and UI overhaul (`ef35b15`, 2026-12-01)
 - Hooked read in full and mapped to Stufe, principle by principle (`8247fa8`, 2026-12-01)
 - Designing Interfaces read in full and mapped, pattern by pattern (`4199013`, 2026-12-01)
+- Viktor Devanathan joins as contributor (`f5a0a9d`, 2026-10-27)
+- НОИТ 2026-27 compliance, GPL-3.0 licence and AI log (`1567a69`, 2026-12-02)
 
 ### Today
 
@@ -62,6 +65,7 @@ To refresh it after new commits:
 - Don't know on typed answers (`a4502fb`, 2026-12-01)
 - Test the leech swipe-away and a session across midnight (`a0a6166`, 2026-12-02)
 - Record and test the vibration on each verdict (`6717610`, 2026-12-02)
+- Motion, sound, haptics and Tapworthy layout (`c810dbb`, 2026-12-02)
 
 ### Perf
 
@@ -94,6 +98,7 @@ To refresh it after new commits:
 
 - Today contrast checks in the test font, so they pass on Linux (`bac81d9`, 2026-10-23)
 - Scenario helpers follow the dialog-free session exit; XP timed (`e2c7851`, 2026-12-02)
+- Unit tests check one behaviour each, with I/O isolated (`4048517`, 2026-10-27)
 
 ### Backup
 

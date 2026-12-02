@@ -21,15 +21,15 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 | The Today page and the audio | `docs/TODAY_DECISION.md`, `docs/TTS_DECISION.md` (each with its research file) |
 | Finished prompts and old plans | `docs/archive/` |
 
-## Status (2026-10-26)
+## Status (2026-12-02)
 
 Unit 1 is complete and runs on Yavor's Xiaomi (release key since
 2026-10-01). It is offline-only, with no account and no `INTERNET`
 permission in release builds; the cloud plan adds optional accounts from
 phase C2 (`docs/WORKPLAN.md`).
 
-Gates at commit `7289478` on the Mac: `dart format` clean, `flutter
-analyze --fatal-infos` 0 issues, `flutter test` 643 pass and 4 skipped
+Gates at commit `58503c8` on the Mac: `dart format` clean, `flutter
+analyze --fatal-infos` 0 issues, `flutter test` 1,031 pass and 4 skipped
 (benchmarks). The integration smoke test passes on the emulator.
 
 | Milestone | What | Proof in the repo |
@@ -73,6 +73,14 @@ Built since M7 (details in DECISIONS under the same names):
   as numbered steps with the next one marked, the topic page has one
   primary action, and Library, word pages and Settings follow the same
   rules (DECISIONS → "UI overhaul, part 2").
+- **UI overhaul, parts 3 & 4** (2026-12-02, `c810dbb`): motion, Android
+  confirm/reject haptics, synthesised answer sounds (`assets/sounds/`),
+  and *Tapworthy* (S14) thumb-zone layout fixes ("Don't know" above the
+  field, anchored choice options, full-width Continue, 8 dp grade gaps,
+  red destructive dialog buttons).
+- **Unit-test refactor** (2026-10-27, merged `58503c8`): one behaviour
+  per unit test with I/O isolated; whole-app tests in `test/integration/`
+  and content sweeps in `test/content/exercise_coverage_test.dart`.
 - **Team setup** (2026-10-25): the shared Claude Code configuration in
   `CLAUDE.md` and `.claude/`, and `docs/ONBOARDING.md`.
 

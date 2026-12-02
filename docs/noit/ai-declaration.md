@@ -84,8 +84,8 @@ Stufe Studio е планирано, но не е направено (`docs/CLOUD
 
 - Инструмент и доставчик: Claude Code, Anthropic.
 - Модел и версия: Claude Opus 5.5 — така е посочено в реда
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` на 124 от
-  129-те подавания (commits) в историята. Точното означение на модела за
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` на 130 от
+  138-те подавания (commits) в историята. Точното означение на модела за
   всяка сесия е записано в историята на сесиите на Claude Code.
 - Адрес или приложение: приложение за команден ред `claude` на Mac,
   версия 2.1.334 към 2026-12-02 (`claude --version`); по-ранните версии
@@ -470,9 +470,26 @@ Stufe Studio е планирано, но не е направено (`docs/CLOUD
   `docs/architecture.md`, `docs/testing.md`, `docs/security.md`,
   `docs/online-addresses.md`, `docs/third-party-resources.md`,
   `docs/user-guide.md`, `docs/noit/documentation.md`, този файл,
-  `tool/noit_archive.sh` [подаването се добавя при записа в git].
+  `tool/noit_archive.sh` (`1567a69`).
 - Собствена работа: [ПОПЪЛВА СЕ ОТ АВТОРА — личните данни,
   проверката на текста на български, решенията по отворените въпроси].
+
+### Б13 — Нов дизайн, части 3 и 4, и обединяване на клонове
+
+- Карта: А01 (сесии `e95971a5`, `8e396931` в Claude Code и последващото
+  обединяване в Antigravity). Период: 2026-12-02.
+- Задача: анимации, вибрации и синтезирани звуци за отговорите (част 3),
+  преглед и поправки на оформлението по *Tapworthy* (част 4), както и
+  сливане на отворените клонове (`docs/viktor-contributor`,
+  `test/unit-test-design`) и синхронизация на тестовете и документацията.
+- Входни материали: книгата *Tapworthy* (S14, PDF от автора; файлът не е
+  в хранилището).
+- Използване: `c810dbb`, `dde6a24`, `58503c8`. Засегнати: `lib/core/theme/motion.dart`,
+  `lib/features/practice/`, `lib/features/settings/`, `assets/sounds/*.wav`
+  (генерирани с `tool/make_ui_sounds.py`), `docs/research/*TAPWORTHY*`,
+  `test/`.
+- Проверка: `dart format`, `flutter analyze --fatal-infos` (0 проблема),
+  `flutter test` (1 031 успешни, 4 пропуснати).
 
 ### Предстоящи записи
 

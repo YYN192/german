@@ -3,14 +3,14 @@
  "file": "2026-12-02_ad759015",
  "title": "Regulatory compliance agent",
  "start": "2026-12-02T13:11:50.355Z",
- "end": "2026-12-02T18:33:30.906Z",
+ "end": "2026-12-02T18:36:46.996Z",
  "models": [
   "claude-opus-5-5"
  ],
  "branches": [
   "ui/overhaul"
  ],
- "prompts": 6,
+ "prompts": 8,
  "files_changed": [
   ".claude/agents/noit-fixer.md",
   ".claude/settings.json",

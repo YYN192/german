@@ -5,7 +5,7 @@ Evidence for НОИТ Приложение 5, section В. Each row links the pro
 (`requests/`), the replies and changed files (`outputs/`), and the
 commits made in that period (`meta/`). Dates are UTC.
 
-Sessions: 22. Prompts: 198.
+Sessions: 22. Prompts: 207. Not exported: 73 sessions in the same folders that were not about Stufe (school, devices, other projects).
 
 | Start | Session | Title | Models | Prompts | Files | Commits | Records |
 |---|---|---|---|---|---|---|---|
@@ -15,12 +15,12 @@ Sessions: 22. Prompts: 198.
 | 2026-09-30 10:46 | `defe9a50` | Codebase review and analysis | opus-5-5 | 30 | 25 | 24 | [prompts](requests/2026-09-30_defe9a50.md), [replies](outputs/2026-09-30_defe9a50.md) |
 | 2026-10-02 05:43 | `cf4d0daa` | TTS research prompt | opus-5-5 | 24 | 22 | 21 | [prompts](requests/2026-10-02_cf4d0daa.md), [replies](outputs/2026-10-02_cf4d0daa.md) |
 | 2026-10-02 05:43 | `e7a58928` | TTS research prompt | opus-5-5 | 25 | 22 | 27 | [prompts](requests/2026-10-02_e7a58928.md), [replies](outputs/2026-10-02_e7a58928.md) |
-| 2026-10-04 11:27 | `141c444d` | Project overview and codebase | opus-5-5 | 21 | 12 | 24 | [prompts](requests/2026-10-04_141c444d.md), [replies](outputs/2026-10-04_141c444d.md) |
+| 2026-10-04 11:27 | `141c444d` | Project overview and codebase | opus-5-5 | 21 | 12 | 23 | [prompts](requests/2026-10-04_141c444d.md), [replies](outputs/2026-10-04_141c444d.md) |
 | 2026-10-06 12:00 | `582f890b` | Language app today screen research | opus-5-5 | 2 | 2 | 0 | [prompts](requests/2026-10-06_582f890b.md), [replies](outputs/2026-10-06_582f890b.md) |
 | 2026-10-06 16:33 | `d1a2366c` | Stufe today screen | opus-5-5 | 3 | 23 | 10 | [prompts](requests/2026-10-06_d1a2366c.md), [replies](outputs/2026-10-06_d1a2366c.md) |
 | 2026-10-23 05:49 | `410e25fc` | Stufe CI failure | opus-5-5 | 13 | 7 | 3 | [prompts](requests/2026-10-23_410e25fc.md), [replies](outputs/2026-10-23_410e25fc.md) |
 | 2026-10-23 05:49 | `e7338836` | Stufe CI failure | opus-5-5 | 5 | 2 | 1 | [prompts](requests/2026-10-23_e7338836.md), [replies](outputs/2026-10-23_e7338836.md) |
-| 2026-10-23 05:49 | `eddf6c1c` | Stufe CI failure | opus-5-5 | 19 | 18 | 17 | [prompts](requests/2026-10-23_eddf6c1c.md), [replies](outputs/2026-10-23_eddf6c1c.md) |
+| 2026-10-23 05:49 | `eddf6c1c` | Stufe CI failure | opus-5-5 | 19 | 18 | 8 | [prompts](requests/2026-10-23_eddf6c1c.md), [replies](outputs/2026-10-23_eddf6c1c.md) |
 | 2026-10-25 10:40 | `17b39728` | - | haiku-5-5 | 1 | 0 | 0 | [prompts](requests/2026-10-25_17b39728.md), [replies](outputs/2026-10-25_17b39728.md) |
 | 2026-10-26 12:28 | `62c77c67` | Unit test design principles | opus-5-5 | 9 | 19 | 5 | [prompts](requests/2026-10-26_62c77c67.md), [replies](outputs/2026-10-26_62c77c67.md) |
 | 2026-10-26 12:26 | `72a40c41` | Stufe CI contrast test failures | opus-5-5 | 3 | 4 | 2 | [prompts](requests/2026-10-26_72a40c41.md), [replies](outputs/2026-10-26_72a40c41.md) |
@@ -28,6 +28,6 @@ Sessions: 22. Prompts: 198.
 | 2026-12-01 13:40 | `8828f72a` | Stufe app cleanup and UI overhaul | opus-5-5 | 9 | 13 | 26 | [prompts](requests/2026-12-01_8828f72a.md), [replies](outputs/2026-12-01_8828f72a.md) |
 | 2026-12-02 12:41 | `48ae9a40` | MCP setup and AI tools research | opus-5-5 | 3 | 4 | 1 | [prompts](requests/2026-12-02_48ae9a40.md), [replies](outputs/2026-12-02_48ae9a40.md) |
 | 2026-12-02 12:18 | `7ffeaa65` | Language-learning app redesign research | opus-5-5 | 3 | 10 | 2 | [prompts](requests/2026-12-02_7ffeaa65.md), [replies](outputs/2026-12-02_7ffeaa65.md) |
-| 2026-12-02 18:20 | `8e396931` | - | opus-5-5 | 2 | 3 | 0 | [prompts](requests/2026-12-02_8e396931.md), [replies](outputs/2026-12-02_8e396931.md) |
-| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5 | 6 | 5 | 0 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
-| 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5 | 3 | 12 | 3 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |
+| 2026-12-02 18:20 | `8e396931` | - | opus-5-5, sonnet-5-5 | 5 | 3 | 0 | [prompts](requests/2026-12-02_8e396931.md), [replies](outputs/2026-12-02_8e396931.md) |
+| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5 | 8 | 5 | 0 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
+| 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5 | 7 | 12 | 3 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |

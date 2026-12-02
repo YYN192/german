@@ -47,7 +47,6 @@
   "93a3543 Docs: performance report with graphs, published as an artifact",
   "8ae6893 Docs: flutter_tts stays at 4.2.5; fallback if Flutter rejects its KGP",
   "f8f32b8 Perf: --compare prints – for a missing timing instead of crashing",
-  "d5e2dd8 CI deps: Bump anthropics/claude-code-action",
   "1fb0779 Perf: per-screen tap-to-content benchmark, before/after on the phone",
   "b98ad34 Release: gate on debug info in libapp.so, strip flag, crash-trace recipe"
  ]

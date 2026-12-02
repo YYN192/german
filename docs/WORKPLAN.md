@@ -8,13 +8,14 @@ plans. Statuses: `todo` · `doing` · `done` · `skipped – reason` ·
 and `gh issue list`, then run the gates. Start at the first phase of the
 cloud plan below that is not `done` (`/stufe-phase`).
 
-## Where things stand (2026-10-26)
+## Where things stand (2026-12-02)
 
 - **The app:** Unit 1 is complete: 29 exercise types, FSRS, the
-  accusative, the Perfekt, the redesigned Today page and the optional
-  Stufe voices. It is offline-only and has no accounts yet.
-- **Tests:** 643 pass, 4 skipped (`flutter test` on the Mac, commit
-  `7289478`). `flutter analyze` reports 0 issues.
+  accusative, the Perfekt, the redesigned Today/Learn/Progress/session
+  screens, motion, haptics, answer sounds and the optional Stufe voices.
+  It is offline-only and has no accounts yet.
+- **Tests:** 1,031 pass, 4 skipped (`flutter test` on the Mac, commit
+  `58503c8`). `flutter analyze` reports 0 issues.
 - **Release:** the latest is v1.1.0 (2026-10-04). `main` is 29 commits
   ahead of it: the accusative, the Perfekt and the Today redesign are
   not released yet.
@@ -145,12 +146,12 @@ Work that is not part of a phase but must be done before the freeze.
 | Lesson 2 content as JSON | #13 | blocked – needs the handouts |
 | Guard hook misses `git push` with `2>&1` | #30 | todo |
 | Go back to `flutter symbolize` once it reads the new symbols | #21 | todo |
-| UI overhaul, part 1 (2026-12-01, branch `ui/overhaul`): R10 amended for a streak and XP, new design tokens, Today, the session and Progress redesigned, five unused members removed | – | doing – PR needs Yavor |
-| *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`): reminder tap → session, milestones, memory-hook links, long-session note | – | doing – PR needs Yavor |
-| *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`): answer prompt, no exit dialog, optional leech sheet, items left, chart datatips, reading width | – | doing – PR needs Yavor |
-| UI overhaul, part 2 (2026-12-02, `docs/research/`): design research library (12 sources, ledger, audit); Learn staircase with the next step, topic page with one primary action, Library, word page and Settings fixes, themed sliders and switches | – | doing – PR needs Yavor |
-| UI overhaul, part 3 (2026-12-02): motion, vibration and sound (`animations`, `flutter_animate`, Android confirm/reject haptics, synthesised answer sounds with a Settings switch), BRIEF §10 amended; DECISIONS → "Motion, vibration and sound" | – | doing – PR needs Yavor; vibration and sound to check on the Xiaomi |
-| UI overhaul, part 4 (2026-12-02): *Tapworthy* (S14) read and applied: "Don't know" away from Check, choice options anchored at the bottom, full-width Continue, wider grade-button gaps, red destructive dialog buttons; `docs/research/STUFE_TAPWORTHY_*` | – | doing – PR needs Yavor; one-handed check on the Xiaomi |
+| UI overhaul, part 1 (2026-12-01, branch `ui/overhaul`): R10 amended for a streak and XP, new design tokens, Today, the session and Progress redesigned, five unused members removed | – | done (PR #44, `ddf38e6`) |
+| *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`): reminder tap → session, milestones, memory-hook links, long-session note | – | done (PR #44, `ddf38e6`) |
+| *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`): answer prompt, no exit dialog, optional leech sheet, items left, chart datatips, reading width | – | done (PR #44, `ddf38e6`) |
+| UI overhaul, part 2 (2026-12-02, `docs/research/`): design research library (12 sources, ledger, audit); Learn staircase with the next step, topic page with one primary action, Library, word page and Settings fixes, themed sliders and switches | – | committed (`f414ac3`) – needs push to `main` |
+| UI overhaul, part 3 (2026-12-02): motion, vibration and sound (`animations`, `flutter_animate`, Android confirm/reject haptics, synthesised answer sounds with a Settings switch), BRIEF §10 amended; DECISIONS → "Motion, vibration and sound" | – | committed (`c810dbb`) – vibration and sound to check on the Xiaomi |
+| UI overhaul, part 4 (2026-12-02): *Tapworthy* (S14) read and applied: "Don't know" away from Check, choice options anchored at the bottom, full-width Continue, wider grade-button gaps, red destructive dialog buttons; `docs/research/STUFE_TAPWORTHY_*` | – | committed (`c810dbb`) – one-handed check on the Xiaomi |
 | The Today comparison above now also sees the streak (from 2026-12-01): compare only up to 2026-11-30, or read later weeks as "Today redesign plus streak" | – | needs Yavor |
 
 **Decisions waiting for Yavor** (label `needs-yavor` when they become

@@ -7,6 +7,7 @@ results. Every number below names where and when it was measured.
 
 | Date | Commit | Where | Result | Source |
 |---|---|---|---|---|
+| 2026-12-02 | `58503c8` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,031 passed, 4 skipped | Merged `test/unit-test-design` and UI overhaul parts 1–4 |
 | 2026-12-02 | `f414ac3` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 685 passed, 4 skipped | `docs/research/IMPLEMENTATION_AUDIT.md` (progress log) |
 | 2026-10-26 | `7289478` | Mac | 643 passed, 4 skipped | `docs/HANDOFF.md` |
 | 2026-10-04 | `6ef308d` (v1.1.0) | Mac | 418 passed, 2 skipped | `docs/VERSIONS.md` |
@@ -19,8 +20,11 @@ the commit that is submitted to НОИТ; the archive script
 
 ## What is tested
 
-63 test files under `test/` (2026-12-02, `git ls-files test`), mirroring
-`lib/`, plus 6 on-device tests under `integration_test/`.
+74 test files under `test/` (2026-12-02, `find test -name '*_test.dart'`),
+split into unit/widget tests (`test/features/`, `test/core/`, `test/db/`),
+whole-app integration tests (`test/integration/`), content checks
+(`test/content/`), and app flows (`test/app/`), plus 6 on-device tests
+under `integration_test/`.
 
 | Kind | Where | What it proves |
 |---|---|---|
