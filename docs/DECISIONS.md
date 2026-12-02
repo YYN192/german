@@ -1056,3 +1056,20 @@ weekly target to judgement. Calls made while building it:
 - **XP.** It earns the 2 XP of a wrong first attempt: the learner did try
   to recall, and a failed retrieval followed by feedback still helps
   (R1, R11). It can't be farmed, since a correct answer earns 10.
+
+## A vibration with each verdict (2026-12-02, PR #44)
+
+- **What.** When an answer is checked, the phone gives a short tap: a
+  light one for correct or almost, a firmer one for wrong
+  (`HapticFeedback` in `session_page.dart`).
+- **Why.** The verdict is felt as well as seen, at the moment of
+  feedback (*Hooked*, ch. 4; Designing Interfaces, immediate feedback).
+  Colour, icon and text still carry the verdict on their own, so nothing
+  depends on it.
+- **No setting.** Flutter's `HapticFeedback` uses Android's
+  `performHapticFeedback`, which follows the system's touch-feedback
+  switch, so a learner who has turned it off gets none (not checked on
+  the Xiaomi). A Stufe setting would duplicate that; add one only if a
+  learner asks.
+- **Test.** `test/features/practice/verdict_haptics_test.dart` checks the
+  firm tap for a wrong answer and the light one for a correct answer.
