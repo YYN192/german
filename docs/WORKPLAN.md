@@ -19,7 +19,8 @@ cloud plan below that is not `done` (`/stufe-phase`).
   ahead of it: the accusative, the Perfekt and the Today redesign are
   not released yet.
 - **Team:** Yavor owns the project; Viktor Devanathan joined as a
-  contributor on 2026-10-25 and works through pull requests
+  contributor on 2026-10-25, is a НОИТ co-author since 2026-12-02, and
+  redoes the UI with custom assets. He works through pull requests
   (`docs/ONBOARDING.md`).
 - **Main line of work:** the cloud plan (below), phase C1.
 
@@ -65,26 +66,30 @@ Stufe is Yavor's НОИТ 2026/27 project (up to two students per project).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
 
-The dates come from МОН order РД09-3344/31.08.2026. The 2026/27 НОИТ
-regulation is not out yet (2025/26's came on 04.11.2025); dates marked
-*est.* follow last year's pattern and must be confirmed once it is
-published.
+The dates come from the official 2026/27 НОИТ regulation („График на
+провеждане“), read on 2026-12-02; its full text is in
+`.claude/skills/noit-grader/references/regulation-2026-27.txt`.
 
 | Date | НОИТ stage |
 |---|---|
-| ~09.12.2026 *est.* | Register the idea project on edusoft.fmi.uni-sofia.bg (name, supervisor, annotation, group) |
-| by 12.12.2026 | Municipal round: defend the idea before the school commission |
-| ~24.02.2027 *est.* | Signed declarations (annexes 2–4) on paper to the school commission |
-| ~28.02.2027 *est.* | Upload source and executable, documentation (annex 1), presentation, install/uninstall guide |
+| by 12.12.2026 | Register the idea project on edusoft.fmi.uni-sofia.bg, in Bulgarian (name, supervisor, annotation, group, direction) |
+| by 15.12.2026 | Municipal round: defend the idea before the school commission with the printed annotation |
+| 30.01.2027 | Electronic submission for the regional round opens; online parts must be reachable from here |
+| by 25.02.2027 | НОИТ documentation (annex 1) and declarations (annexes 2–4) on paper to the school commission |
+| by 01.03.2027 | Upload source and executable, documentation, presentation, install/uninstall guide, AI declaration (annex 5) |
 | by 06.03.2027 | Regional round: public defence and demo |
-| ~mid-April 2027 *est.* | Finalists published |
-| 07–10.05.2027 | National round: 1-hour individual test + 20-minute defence |
+| 17.04.2027 | Finalists published |
+| 08.05.2027 | National round: 1-hour individual test + 20-minute defence |
+| to 08.06.2027 | Online parts must stay reachable (a month after the national round) |
+
+`tool/noit_archive.sh <рег. №>` builds the submission archive;
+`noit-fixer` (`.claude/agents/`) lists what is still missing.
 
 - The regulation calls publishing a mobile app in its official store
   good practice, so a Google Play listing is part of the submission
   milestone.
 - From phase C2 the server counts as an online part of the project: it
-  must stay reachable from about 27.02 to 10.06.2027, with working test
+  must stay reachable from 30.01 to 08.06.2027, with working test
   accounts (`docs/CLOUD_DECISION.md` → НОИТ requirements).
 
 ## Accounts, sync and Stufe Studio (2026-10-23, `docs/CLOUD_DECISION.md`)
@@ -141,19 +146,24 @@ Work that is not part of a phase but must be done before the freeze.
 | *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`): reminder tap → session, milestones, memory-hook links, long-session note | – | doing – PR needs Yavor |
 | *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`): answer prompt, no exit dialog, optional leech sheet, items left, chart datatips, reading width | – | doing – PR needs Yavor |
 | UI overhaul, part 2 (2026-12-02, `docs/research/`): design research library (12 sources, ledger, audit); Learn staircase with the next step, topic page with one primary action, Library, word page and Settings fixes, themed sliders and switches | – | doing – PR needs Yavor |
+| UI overhaul, part 3 (2026-12-02): motion, vibration and sound (`animations`, `flutter_animate`, Android confirm/reject haptics, synthesised answer sounds with a Settings switch), BRIEF §10 amended; DECISIONS → "Motion, vibration and sound" | – | doing – PR needs Yavor; vibration and sound to check on the Xiaomi |
+| UI overhaul, part 4 (2026-12-02): *Tapworthy* (S14) read and applied: "Don't know" away from Check, choice options anchored at the bottom, full-width Continue, wider grade-button gaps, red destructive dialog buttons; `docs/research/STUFE_TAPWORTHY_*` | – | doing – PR needs Yavor; one-handed check on the Xiaomi |
 | The Today comparison above now also sees the streak (from 2026-12-01): compare only up to 2026-11-30, or read later weeks as "Today redesign plus streak" | – | needs Yavor |
 
 **Decisions waiting for Yavor** (label `needs-yavor` when they become
 issues):
 
-- **Licence.** НОИТ requires the GPLv3 text in `LICENSE`, and the grader
-  treats a missing licence as disqualifying. The repository has none; the
-  README says "all rights reserved".
+- **Licence.** Decided 2026-12-02: GPL-3.0 in `LICENSE`. Viktor's
+  agreement as co-author still has to be recorded.
 - **Jury access.** The repository is private. The jury needs access
   before the upload, or the version history cannot be checked.
-- **Viktor's НОИТ role** (co-author or helper): it decides whether the
-  registration and the declarations need his details
-  (`docs/prompts/add-contributor.md`).
+- **Viktor's НОИТ role.** Decided 2026-12-02: co-author. The
+  registration says two participants, he needs his own edusoft
+  profile, and he fills in and signs annexes 2/3, 4 and 5 too. His
+  role: redoing the whole UI with custom assets. Every asset he adds
+  goes into `docs/third-party-resources.md` (own work or its licence),
+  and any made with AI (for example the `stufe-assets` skill) into the
+  AI declaration.
 
 ## Finished plans
 

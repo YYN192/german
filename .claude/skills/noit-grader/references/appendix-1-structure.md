@@ -1,6 +1,6 @@
 # Приложение 1 — required documentation structure
 
-Source: Регламент НОИТ 2025–2026, Приложение 1, page 17.
+Source: Регламент НОИТ 2026–2027, Приложение 1, pages 18–19.
 
 > Документацията на проекта е файл във формат pdf с име на файла, съвпадащо с регистрационния
 > номер на проекта. В него се прави детайлно представяне на проекта с илюстрации от
@@ -19,7 +19,7 @@ Source: Регламент НОИТ 2025–2026, Приложение 1, page 17
 ## Required sections, verbatim
 
 1. **ТЕМА**
-2. **АВТОРИ** — for each: три имена, ЕГН, адрес, телефон, имейл, училище, клас
+2. **АВТОРИ** — for each: три имена, ЕГН, телефон, имейл, училище, клас
 3. **РЪКОВОДИТЕЛ** — три имена, телефон, имейл, длъжност
 4. **РЕЗЮМЕ**
    - **4.1 Цели** — предназначение, кратък анализ на потребностите и на съществуващите решения
@@ -33,6 +33,39 @@ Source: Регламент НОИТ 2025–2026, Приложение 1, page 17
      поддържа
    - **4.7 Заключение** — какъв е основният резултат, дали има приложения до момента, какви
      възможности съществуват за развитие и усъвършенстване
+
+## Submission archive (new in 2026–2027)
+
+All submitted material goes into one archive named after the registration number, with at least
+this structure. Folders that would be empty may be left out; every folder present must hold files
+that are actually needed.
+
+```
+project/
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── src/
+├── tests/
+├── assets/
+├── docs/
+│   ├── noit/<рег. №>.pdf
+│   ├── installation.md
+│   ├── user-guide.pdf
+│   ├── architecture.md
+│   ├── testing.md
+│   ├── security.md
+│   ├── online-addresses.md
+│   └── third-party-resources.md
+├── presentation/
+│   ├── presentation.pptx
+│   └── presentation.pdf
+└── demo/
+    └── demo-video.mp4
+```
+
+This is the layout of the **archive**, not of the repository. A Flutter app keeps `lib/` and
+`test/` in the repo; the archive maps them to `src/` and `tests/`.
 
 ## How to grade this
 

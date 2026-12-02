@@ -184,9 +184,14 @@ publish what the app would reject.
 ## НОИТ requirements this adds
 
 - **Reachable** from at least a week before the regional round until a
-  month after the national round (about 27.02 to 10.06.2027): the
-  keep-alive job, the uptime check, and Pro for those months if the free
-  plan's pausing is a risk.
+  month after the national round (Регламент 2026–2027, IV.1), and for
+  software applications from the regional registration to the end of
+  the national round (II.2). On the 2026–2027 schedule that is
+  2027-01-30 (electronic submission opens) to at least 2027-06-08 (a
+  month after the national round on 2027-05-08); corrected 2026-12-02
+  from "about 27.02 to 10.06.2027". It needs the keep-alive job, the
+  uptime check, and Pro for those months if the free plan's pausing is
+  a risk.
 - **Test accounts** for learner, reviewer and admin in the
   documentation, checked against the live server before upload.
 - **Security** (*защита от популярни атаки*): row-level security tests,

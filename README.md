@@ -560,8 +560,9 @@ How work is tracked and checked is in
 ## Roadmap
 
 Stufe is Yavor Nikolov's project for НОИТ 2026/27 („Софтуерни
-приложения“, VIII–X). The plan to the submission (about 28.02.2027),
-with dates and hours, is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md):
+приложения“, VIII–X). The plan to the submission (documentation on
+paper by 25.02.2027, upload by 01.03.2027), with dates and hours, is in
+[`docs/WORKPLAN.md`](docs/WORKPLAN.md):
 
 1. **Local groundwork** (C1): a database schema ready for sync, and
    content rules that never lose a learner's progress when a lesson is
@@ -584,9 +585,12 @@ accusative (E28), the Perfekt (E29) and the redesigned Today page.
 
 ## Licences
 
-The code is private and all rights are reserved. The bundled fonts, Noto
-Sans and Fraunces, are under the SIL Open Font License 1.1
-([`assets/fonts/`](assets/fonts/)) and appear in the app under About →
-Licences. The Stufe voices were rendered with Qwen3-TTS (Apache-2.0),
+Stufe is free software under the GNU General Public License, version 3
+([`LICENSE`](LICENSE)), as the НОИТ regulation requires. Every
+third-party library, font and asset, with its source and licence, is
+listed in [`docs/third-party-resources.md`](docs/third-party-resources.md).
+The bundled fonts, Noto Sans and Fraunces, are under the SIL Open Font
+License 1.1 ([`assets/fonts/`](assets/fonts/)) and appear in the app
+under About → Licences. The Stufe voices were rendered with Qwen3-TTS (Apache-2.0),
 credited there as well; see
 [`docs/TTS_DECISION.md`](docs/TTS_DECISION.md#licences-and-attribution).

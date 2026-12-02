@@ -1,6 +1,6 @@
 # Приложение 6в — „Софтуерни приложения" scoring protocol
 
-Source: Регламент НОИТ 2025–2026, Приложение 6в, page 26. Transcribed verbatim below, then
+Source: Регламент НОИТ 2026–2027, Приложение 6в, page 31 (unchanged from 2025–2026). Transcribed verbatim below, then
 annotated. Total **100 points**, filled in by a three-member commission.
 
 > Протокол за оценка на проект в направление „Софтуерни приложения" с рег. № ………

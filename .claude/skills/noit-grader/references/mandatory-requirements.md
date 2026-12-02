@@ -1,11 +1,11 @@
 # Задължителни изисквания — the disqualification gate
 
-Source: Регламент НОИТ 2025–2026, section **IV.1**, page 11.
+Source: Регламент НОИТ 2026–2027, section **IV.1**, pages 11–12.
 
 > Проекти, за които не е спазено дори и едно от задължителните изисквания, не се допускат до
 > участие в олимпиадата и се **декласират**.
 
-Evaluate all six **before** scoring any points. One failure ⇒ verdict `ДЕКЛАСИРАН`.
+Evaluate all seven **before** scoring any points. One failure ⇒ verdict `ДЕКЛАСИРАН`.
 
 ---
 
@@ -98,6 +98,34 @@ same author is fine.
 
 ---
 
+## 7. Декларация за използване на ИИ (new in 2026–2027)
+
+> Да попълни декларация за използване на ИИ както е указано в Приложение 5. Ако се установи
+> използване на ИИ без изискуемото подробно описание, при съществена непълнота, възпрепятстваща
+> проверката, или при неверни сведения проектът се декласира.
+
+**Check**: Приложение 5 (regulation pages 25–28) is filled in for every author. Stufe uses AI in all
+three areas (code, documentation, and the docs' research), so every row is „Да" and sections А, Б, В
+are required:
+- **А** — one card per AI tool or configuration (A01, A02 …): tool, provider, model and version,
+  how it was used, period, who used it, role, settings, environment, access requirements.
+- **Б** — one record per task or related sequence (Б01 …): task, prompts (exact text or a path to
+  the full record), context given, result, where it is used (file, commit), own changes, how it was
+  checked, steps to reproduce. Repeated similar help (code completion) may share one record, but it
+  must name the period, every affected file and the change history; sample prompts alone do not
+  prove the full scope.
+- **В** — an inventory of the evidence files in the archive with relative paths (e.g.
+  `AI/requests/Б01.txt`, `AI/outputs/Б01.txt`), each linked to its Б record, plus the six-item
+  pre-submission checklist.
+- No passwords, keys or personal data in the records; redactions use placeholders like `[API_KEY]`.
+- Updated and resubmitted with every new project version.
+
+**Fails if**: no declaration; AI used but А/Б/В missing or too thin to verify; the declared use is
+contradicted by the repository (for example `Co-Authored-By: Claude` commits while the form says
+„Не"); a Б record points to evidence that is not in the archive.
+
+---
+
 ## Reporting format for this gate
 
 ```
@@ -108,6 +136,7 @@ same author is fine.
 4. Тестови акаунти ............... …
 5. GPLv3 лиценз .................. …
 6. Еднократно участие ............ …
+7. Декларация за ИИ .............. …
 
 ВЕРДИКТ: ДОПУСНАТ | ДЕКЛАСИРАН | ОЩЕ НЕ Е ПРИЛОЖИМО
 ```

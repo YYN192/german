@@ -1133,3 +1133,138 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
   palette, no gradients, no text in images.
 - **Linear vs GitHub issues:** CONTRIBUTING.md still uses GitHub issues
   and labels; that stays until Yavor decides otherwise.
+  *Amended 2026-12-02:* Yavor decided issues live in both. GitHub stays
+  the record (forms, labels, `Closes #N`, the Projects board); each
+  issue also has a Linear issue in team Shavi-n that links it and
+  starts its title with `#N`. Greptile's GitHub app is installed.
+
+## НОИТ 2026–2027 regulation and the noit-fixer agent (2026-12-02)
+
+- **What:** The official 2026–2027 regulation is now in the repo as
+  text (`.claude/skills/noit-grader/references/regulation-2026-27.txt`),
+  and the grader's summaries cite it instead of the 2025–2026 edition.
+  A new subagent, `noit-fixer`, audits the project against it, drafts
+  the missing documents and lists what only Yavor can do.
+- **Why:** The 2026–2027 edition adds a seventh disqualifier: the AI
+  declaration (Приложение 5), with a card per AI tool, a record per
+  task and the evidence files. It also fixes a minimum archive layout
+  (README, LICENSE, CHANGELOG, src/, tests/, docs/…).
+- **Deviation:** None from the brief. The repo keeps Flutter's `lib/`
+  and `test/`; the archive maps them to `src/` and `tests/`. The agent
+  does not add a GPL-3.0 `LICENSE` until Yavor approves it.
+- *Amended 2026-12-02:* Yavor approved GPL-3.0 for the repository.
+  `LICENSE` holds the unmodified text from
+  https://www.gnu.org/licenses/gpl-3.0.txt (674 lines). Viktor's
+  agreement as co-author still has to be recorded (comment on the PR).
+- *Amended 2026-12-02:* AI use is now logged for Приложение 5.
+  `tool/ai_log/export.py` turns Claude Code session transcripts into
+  `docs/noit/ai/` (prompts in `requests/`, replies and changed files in
+  `outputs/`, dates, models and commits in `meta/`, index in
+  `sessions.md`). A Stop hook in `.claude/settings.json` runs it after
+  every turn. It keeps only sessions that changed repo files or name the
+  project, so the school-assistant and device sessions that share the
+  folder stay out (73 of 94 on 2026-12-02). E-mails, phones, ЕГН-like
+  numbers and tokens are replaced by pattern; read the export before
+  each submission. AI use outside Claude Code (claude.ai chats, other
+  tools) is not captured and has to be added by hand.
+- *Amended 2026-12-02:* Yavor decided Viktor Devanathan is a НОИТ
+  co-author. The idea-project registration (draft in
+  `docs/noit/registration.md`) lists two participants; Viktor needs his
+  own edusoft profile and signs the declarations (annexes 2/3, 4, 5).
+  His agreement to GPL-3.0 is still to be recorded.
+
+## Motion, vibration and sound (2026-12-02, `docs/research/IMPLEMENTATION_AUDIT.md` → part 3)
+
+- **What.** Yavor asked for animation, vibration, shake and sound, using
+  existing libraries where possible. Added: Android's confirm and reject
+  vibrations for right and wrong answers (a light tap for "almost", a
+  confirm when a session ends, a reject when the card form has errors,
+  a tick per step on Settings sliders); short answer sounds, on by
+  default, with Settings → Answer sounds; a wrong choice and the wrong
+  part of a typed answer shake once; a right choice swells and settles;
+  the XP bolt and stat-chip numbers settle when they grow; each
+  exercise slides in from the right; the summary fades in line by line;
+  tabs cross-fade.
+- **The shake rule, questioned.** BRIEF §10 said "no bouncing" and the
+  anti-patterns ban "big celebratory animations after every answer".
+  The reasons behind them: practice time (a session has 100+ answers,
+  so slow feedback costs reps), attention (decorative motion is
+  extraneous load: the seductive-details and coherence findings in
+  multimedia learning), rewards after every answer pulling attention to
+  the reward (Deci, Koestner & Ryan 1999, already R10), and motion
+  sensitivity (WCAG 2.1, 2.3.3 "Animation from Interactions"). A short
+  shake of the *wrong answer only* fails none of these: it points at
+  the error (the signalling principle: cues that direct attention to
+  the relevant element help), it is over in 250 ms, before the panel is
+  read, and errors followed by feedback are part of learning, not
+  something to hide (Metcalfe 2017, "Learning from errors"). A
+  whole-screen shake does fail them: it moves the correct answer while
+  it is being read and is the kind of motion WCAG warns about. So:
+  element shake yes, whole-screen shake no, still no confetti,
+  particles or per-answer celebrations. The sources in this bullet are
+  cited from background knowledge and were not re-read for this entry.
+  BRIEF §10 is amended in place.
+- **Packages (approved by Yavor 2026-12-02).** `animations` (Flutter
+  team, BSD-3-Clause) for the shared-axis slide between exercises;
+  `flutter_animate` (BSD-3-Clause; brings `flutter_shaders`) for the
+  shake, settle and staggered entrance, wrapped in
+  `lib/core/theme/motion.dart`, where each effect is skipped when the
+  system's "Remove animations" is on. The tab cross-fade uses plain
+  `AnimatedOpacity` in go_router's custom shell pattern, since the
+  shell must keep every tab alive.
+- **No haptics package.** Flutter 3.47's `HapticFeedback.successNotification`
+  and `errorNotification` map to Android's `CONFIRM` and `REJECT`
+  through `performHapticFeedback`: they follow the phone's own
+  touch-feedback setting and need no permission. `haptic_feedback`
+  0.9.0+2 was checked and rejected: it adds the `VIBRATE` permission
+  and drives the vibrator directly, around that setting. Limit:
+  phones below Android 11 (API 30) feel nothing for right and wrong
+  answers; "almost" and the slider ticks still work there.
+- **Sounds made, not downloaded.** Kenney's and Google's interface sound
+  packs sit behind a download page that needs a browser, so
+  `tool/make_ui_sounds.py` synthesises four soft mallet tones (9–24 KB
+  each, own work). They play through `just_audio` without taking audio
+  focus, so they mix with the spoken answer instead of pausing it.
+  Replacing the WAVs changes them.
+- **Tests.** `flutter_animate` starts every effect with a zero-length
+  timer, so widget tests that end on a fresh animation pump once with a
+  duration (`pumpUntil` now does). New:
+  `test/core/motion_test.dart` (shakes and stops; nothing moves under
+  reduced motion), `test/features/settings/answer_sounds_setting_test.dart`,
+  and `verdict_haptics_test.dart` now checks the confirm and reject
+  vibrations and the sounds with the switch on and off.
+- **Not verified:** the vibrations on a real phone (the emulator has no
+  vibrator), and how the sounds sound on the Xiaomi's speaker.
+- *Amended 2026-12-02:* Viktor's role is the user interface: he redoes
+  the whole UI with custom assets. Yavor keeps the learning logic,
+  content, architecture and cloud. Written into the registration
+  annotation (part 7) and the НОИТ documentation (4.2).
+
+## *Tapworthy* applied to the session (2026-12-02, `docs/research/STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md`)
+
+- **What.** Josh Clark's *Tapworthy* (2010) was read in full and added
+  as source S14. Five changes follow from it:
+  - "Don't know" moved above the answer field, away from Check.
+  - Multiple-choice options sit at the bottom of six exercise types
+    (new `choices` slot in `ExerciseLayout`).
+  - Continue is full width.
+  - The FSRS grade buttons are 8 dp apart instead of 6.
+  - Three destructive dialog buttons use the error colour.
+- **Why.**
+  - A slip onto "Don't know" or a neighbouring grade changes the
+    schedule.
+  - Options in the middle of a tall phone are a reach, and they moved
+    with every prompt.
+  - A right-aligned Continue favoured the right thumb.
+  - The book's Rule of Thumb, its scroll rule (controls stay put) and
+    its left-handed advice (full-width controls) cover all of these.
+- **Deviates from:** nothing in BRIEF. It changes the layout from part 2
+  of the overhaul: Continue was right-aligned, and "Don't know" sat
+  under Check (from "Don't know on typed answers", 2026-12-01).
+- **Not adopted:**
+  - A left-handed mirror setting. Full-width controls cover both hands
+    without a preference.
+  - Moving the sentence-builder tiles. They belong next to the line they
+    build.
+- **Not verified:** one-handed use on the Xiaomi. No slip rates were
+  measured.

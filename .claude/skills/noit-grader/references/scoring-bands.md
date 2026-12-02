@@ -104,7 +104,7 @@ Write to `<root>/docs/grading/NOIT-<YYYY-MM-DD>-<short-sha>.md`.
 # НОИТ оценка — <date> — <short-sha>
 
 Direction: „Софтуерни приложения" · Group: VIII–X · Protocol: Приложение 6в (+ IV.2)
-Baseline regulation: 2025–2026 (2026–2027 unpublished — historical baseline only)
+Regulation: 2026–2027 (`references/regulation-2026-27.txt`)
 Graded against commit <full-sha>, working tree <clean|N uncommitted files>
 
 ## ⚠ РЕГРЕСИИ

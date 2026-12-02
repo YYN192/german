@@ -1,0 +1,54 @@
+{
+ "id": "141c444d-1897-4e1a-b7ef-f046871f1066",
+ "file": "2026-10-04_141c444d",
+ "title": "Project overview and codebase",
+ "start": "2026-10-04T11:27:07.288Z",
+ "end": "2026-10-08T09:58:21.402Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "main"
+ ],
+ "prompts": 21,
+ "files_changed": [
+  "android/app/build.gradle.kts",
+  "assets/content/lesson01/accusative.json",
+  "integration_test/perf_screens_test.dart",
+  "lib/features/content/domain/entities/enums.dart",
+  "lib/features/content/domain/services/case_rules.dart",
+  "test/benchmark/screen_scenario_test.dart",
+  "test/content/content_integrity_test.dart",
+  "test/features/practice/accusative_test.dart",
+  "test/helpers/screen_scenario.dart",
+  "test_driver/perf_screens_driver.dart",
+  "tool/perf_screens.py",
+  "tool/release_log.py"
+ ],
+ "commits_in_period": [
+  "84f3cb2 Today: the same app bar as every tab; page number under the date",
+  "17f6650 Tool: compare the weeks before and after the new Today",
+  "486cb63 Docs: Today redesign in the brief, research, decisions and handoff",
+  "ecf3c3b Today: TalkBack reads the page in order",
+  "dc1afb1 Today: keep the load within 10% of before",
+  "9e3b0e1 Today: tests for every state, the estimate, catch-up and the flow",
+  "f0d85d7 Today: launcher shortcut and reminders that say what is due",
+  "332b6c1 Today: the notebook page, one action, catch-up plan and the week",
+  "b9d32ef Today: SQL aggregates, catch-up and weak sessions, weekly target",
+  "257ce11 Today: plan, catch-up pacing and German header as pure domain logic",
+  "7836e45 Docs: Today research recommends a notebook page with one action",
+  "e3cd2c2 Docs: Learn first-open regression traced: within noise, not code",
+  "cbbc7ed Backup: export, read and restore off the UI isolate",
+  "421b2ed Practice: accusative pronouns (mich, dich, ihn …) in E28",
+  "f9ab707 Perf: E28/E29 checked on the emulator; cubits stop emitting after close",
+  "fa46822 Release: log every version in docs/VERSIONS.md",
+  "cb3f92e Practice: the Perfekt (haben/sein + Partizip II) as a facet and E29",
+  "5966028 Practice: the accusative (den, einen, keinen) as a facet and E28",
+  "93a3543 Docs: performance report with graphs, published as an artifact",
+  "8ae6893 Docs: flutter_tts stays at 4.2.5; fallback if Flutter rejects its KGP",
+  "f8f32b8 Perf: --compare prints – for a missing timing instead of crashing",
+  "d5e2dd8 CI deps: Bump anthropics/claude-code-action",
+  "1fb0779 Perf: per-screen tap-to-content benchmark, before/after on the phone",
+  "b98ad34 Release: gate on debug info in libapp.so, strip flag, crash-trace recipe"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "410e25fc-7507-42d3-b315-c7db75da8417",
+ "file": "2026-10-23_410e25fc",
+ "title": "Stufe CI failure",
+ "start": "2026-10-23T05:49:53.043Z",
+ "end": "2026-10-25T10:29:15.231Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "main"
+ ],
+ "prompts": 13,
+ "files_changed": [
+  "docs/BRIEF.md",
+  "docs/CLOUD_DECISION.md",
+  "docs/CONTENT_GUIDE.md",
+  "docs/HANDOFF.md",
+  "docs/WORKPLAN.md",
+  "test/features/today/today_page_a11y_test.dart",
+  "test/features/today/today_page_test.dart"
+ ],
+ "commits_in_period": [
+  "87a7a96 Docs: cloud plan milestones created on GitHub",
+  "0420beb Docs: accounts, sync and Stufe Studio plan",
+  "bac81d9 Test: Today contrast checks in the test font, so they pass on Linux"
+ ]
+}

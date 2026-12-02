@@ -1,0 +1,29 @@
+{
+ "id": "853c5ea4-a5aa-4f5b-a045-0c8160534985",
+ "file": "2026-09-30_853c5ea4",
+ "title": "Codebase review and analysis",
+ "start": "2026-09-30T10:46:11.947Z",
+ "end": "2026-09-30T11:25:53.263Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "HEAD",
+  "claude/exciting-lovelace-6izm3h"
+ ],
+ "prompts": 7,
+ "files_changed": [
+  "docs/PERF_LOG.md",
+  "integration_test/perf_session_test.dart",
+  "lib/features/srs/data/study_repository_impl.dart",
+  "test/features/srs/srs_usecases_test.dart",
+  "tool/perf_frames.py",
+  "tool/perf_startup.py"
+ ],
+ "commits_in_period": [
+  "1a368c5 Frame benchmark: capture the whole scenario, like the app runs it",
+  "e961397 Commit the Flutter-generated CocoaPods files for iOS and macOS",
+  "c57323b Add the optimise-and-finish prompt for the next Opus 5.5 session",
+  "8189ba5 Move app to repo root (repo now lives at ~/StudioProjects/german_learning_app)"
+ ]
+}

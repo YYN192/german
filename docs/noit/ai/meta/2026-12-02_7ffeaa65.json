@@ -1,0 +1,30 @@
+{
+ "id": "7ffeaa65-7a33-43d8-b0bf-87777883836c",
+ "file": "2026-12-02_7ffeaa65",
+ "title": "Language-learning app redesign research",
+ "start": "2026-12-02T12:18:53.826Z",
+ "end": "2026-12-02T12:44:45.870Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "ui/overhaul"
+ ],
+ "prompts": 3,
+ "files_changed": [
+  "docs/research/IMPLEMENTATION_AUDIT.md",
+  "docs/research/README.md",
+  "docs/research/RESEARCH_LEDGER.md",
+  "lib/core/l10n/strings.dart",
+  "lib/core/theme/app_theme.dart",
+  "lib/core/theme/stufe_tokens.dart",
+  "lib/features/learn/presentation/pages/topic_page.dart",
+  "test/features/learn/course_page_test.dart",
+  "test/features/practice/generators_test.dart",
+  "test/features/today/cubits_test.dart"
+ ],
+ "commits_in_period": [
+  "ddf38e6 Today: streak, XP, new design system and interface patterns (#44)",
+  "6717610 Practice: record and test the vibration on each verdict"
+ ]
+}

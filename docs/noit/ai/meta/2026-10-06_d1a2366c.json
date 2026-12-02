@@ -1,0 +1,51 @@
+{
+ "id": "d1a2366c-0439-49a7-9f9e-201036a29b01",
+ "file": "2026-10-06_d1a2366c",
+ "title": "Stufe today screen",
+ "start": "2026-10-06T16:33:20.531Z",
+ "end": "2026-10-07T08:10:00.223Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "main"
+ ],
+ "prompts": 3,
+ "files_changed": [
+  "build/today_research/audit_test.dart",
+  "build/today_research/concepts.src.html",
+  "build/today_research/notes.md",
+  "docs/TODAY_DECISION.md",
+  "docs/TODAY_RESEARCH.md",
+  "lib/features/today/domain/entities/today_inputs.dart",
+  "lib/features/today/domain/entities/today_plan.dart",
+  "lib/features/today/domain/services/reminder_plan.dart",
+  "lib/features/today/domain/services/study_week.dart",
+  "lib/features/today/domain/services/today_planner.dart",
+  "lib/features/today/domain/services/today_surface.dart",
+  "lib/features/today/presentation/cubit/today_cubit.dart",
+  "lib/features/today/presentation/pages/today_page.dart",
+  "lib/features/today/presentation/widgets/today_widgets.dart",
+  "test/app/today_flow_test.dart",
+  "test/features/today/reminder_plan_test.dart",
+  "test/features/today/study_week_surface_test.dart",
+  "test/features/today/today_acceptance_test.dart",
+  "test/features/today/today_page_test.dart",
+  "test/features/today/today_planner_test.dart",
+  "test/features/today/today_repository_test.dart",
+  "test/features/today/today_sessions_test.dart",
+  "tool/today_compare.py"
+ ],
+ "commits_in_period": [
+  "17f6650 Tool: compare the weeks before and after the new Today",
+  "486cb63 Docs: Today redesign in the brief, research, decisions and handoff",
+  "ecf3c3b Today: TalkBack reads the page in order",
+  "dc1afb1 Today: keep the load within 10% of before",
+  "9e3b0e1 Today: tests for every state, the estimate, catch-up and the flow",
+  "f0d85d7 Today: launcher shortcut and reminders that say what is due",
+  "332b6c1 Today: the notebook page, one action, catch-up plan and the week",
+  "b9d32ef Today: SQL aggregates, catch-up and weak sessions, weekly target",
+  "257ce11 Today: plan, catch-up pacing and German header as pure domain logic",
+  "7836e45 Docs: Today research recommends a notebook page with one action"
+ ]
+}

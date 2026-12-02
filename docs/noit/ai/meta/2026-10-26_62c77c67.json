@@ -1,0 +1,43 @@
+{
+ "id": "62c77c67-3445-44e0-a501-6e24b7ad5e38",
+ "file": "2026-10-26_62c77c67",
+ "title": "Unit test design principles",
+ "start": "2026-10-26T12:28:38.093Z",
+ "end": "2026-10-27T06:49:35.150Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "main",
+  "test/unit-test-design"
+ ],
+ "prompts": 9,
+ "files_changed": [
+  "test/content/exercise_coverage_test.dart",
+  "test/core/strings_test.dart",
+  "test/features/content/user_cards_test.dart",
+  "test/features/library/library_test.dart",
+  "test/features/practice/accusative_test.dart",
+  "test/features/practice/generators_test.dart",
+  "test/features/practice/grammar_exercises_test.dart",
+  "test/features/practice/perfekt_test.dart",
+  "test/features/progress/progress_queries_test.dart",
+  "test/features/progress/study_stats_test.dart",
+  "test/features/settings/settings_test.dart",
+  "test/features/speech/bundled_speech_routing_test.dart",
+  "test/features/speech/speech_availability_cubit_test.dart",
+  "test/features/srs/fsrs_scheduler_adapter_test.dart",
+  "test/features/srs/srs_usecases_test.dart",
+  "test/features/srs/study_repository_impl_test.dart",
+  "test/integration/library_test.dart",
+  "test/integration/srs_simulation_test.dart",
+  "test/integration/user_cards_test.dart"
+ ],
+ "commits_in_period": [
+  "1329f1d Merge main into test/unit-test-design",
+  "4048517 Test: unit tests check one behaviour each, with I/O isolated",
+  "6c24644 CI deps: Bump the actions group across 1 directory with 4 updates (#26)",
+  "fbfaa9a Docs: plan, handoff and README follow the cloud plan",
+  "eeba5fe Deps: Bump the pub-patch group across 1 directory with 2 updates (#29)"
+ ]
+}

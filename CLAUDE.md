@@ -148,6 +148,10 @@ The project's docs are its memory, and the НОИТ jury reads them.
   code, tests, content, the database, CI and tooling, docs.
 - Subagent `german-checker` (`.claude/agents/`) reviews German in content
   diffs; use it before committing content changes.
+- Subagent `noit-fixer` (`.claude/agents/`) brings the project in line
+  with the НОИТ 2026–2027 regulation (full text in
+  `.claude/skills/noit-grader/references/regulation-2026-27.txt`) and
+  lists what only Yavor can do.
 - Hooks (`.claude/settings.json`): `guard.py` blocks commands that would
   delete phone data, read signing files, or push to `main` from a
   non-maintainer checkout. It catches common mistakes in Claude's Bash

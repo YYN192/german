@@ -1,0 +1,58 @@
+{
+ "id": "8828f72a-5485-4720-b5d9-38cc450d4061",
+ "file": "2026-12-01_8828f72a",
+ "title": "Stufe app cleanup and UI overhaul",
+ "start": "2026-12-01T13:40:09.466Z",
+ "end": "2026-12-02T12:24:36.409Z",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "branches": [
+  "test/unit-test-design",
+  "ui/overhaul"
+ ],
+ "prompts": 9,
+ "files_changed": [
+  "docs/DESIGNING_INTERFACES_ANALYSIS.md",
+  "docs/HOOKED_ANALYSIS.md",
+  "lib/core/widgets/stat_chip.dart",
+  "lib/features/progress/domain/services/streak.dart",
+  "lib/features/progress/presentation/widgets/day_bar_chart.dart",
+  "test/features/practice/leech_sheet_swipe_test.dart",
+  "test/features/practice/session_midnight_test.dart",
+  "test/features/practice/session_summary_test.dart",
+  "test/features/practice/typed_answer_bar_test.dart",
+  "test/features/practice/verdict_haptics_test.dart",
+  "test/features/progress/streak_test.dart",
+  "test/features/settings/local_notification_reminder_test.dart",
+  "test/helpers/smoke_scenario.dart"
+ ],
+ "commits_in_period": [
+  "ddf38e6 Today: streak, XP, new design system and interface patterns (#44)",
+  "6717610 Practice: record and test the vibration on each verdict",
+  "a0a6166 Practice: test the leech swipe-away and a session across midnight",
+  "945f073 Today: test the reminder tap with nothing due; note unmeasured loads",
+  "fdf4cad SRS: move xpFor next to Verdict to break a feature cycle",
+  "36d087c Settings: reminder tap listener survives a failed plugin start",
+  "e2c7851 Test: scenario helpers follow the dialog-free session exit; XP timed",
+  "a6f6ed4 SRS: XP only for graded first attempts, SQL built from xpFor",
+  "a4502fb Practice: Don't know on typed answers",
+  "d2fcb45 Today: review fixes for the streak, XP and reminder tap",
+  "3f2d60e Progress: keep chart tooltips inside the chart",
+  "4199013 Docs: Designing Interfaces read in full and mapped, pattern by pattern",
+  "f39303a Practice: interface patterns from Designing Interfaces",
+  "8247fa8 Docs: Hooked read in full and mapped to Stufe, principle by principle",
+  "71aaaed Settings: a tapped reminder opens a session directly",
+  "0262232 Practice: milestones, memory-hook links and a long-session note",
+  "a8d6f08 Today: saffron seed, ink chart bars, 'day streak' label; screenshots",
+  "ef35b15 Docs: workplan and handoff for the streak, XP and UI overhaul",
+  "69e7c04 Practice: no ≤ in a comment the font subset test scans",
+  "40f79ff Progress: redesigned page with streak and XP summary",
+  "7373e5c Practice: redesigned session, feedback and summary",
+  "f2d29e0 Today: redesigned page with streak and XP",
+  "5928118 Today: new design system tokens and shared components",
+  "b5b0db2 Progress: streak and XP from existing study data",
+  "fc48541 Docs: amend R10 for a streak and XP; engagement research",
+  "cad006c Library: remove five unused members"
+ ]
+}

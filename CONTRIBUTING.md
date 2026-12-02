@@ -31,6 +31,11 @@ content mistake found, is an issue. Markdown plans (WORKPLAN, HANDOFF)
 describe phases and context; issues are the units of work, and commits
 and PRs close them.
 
+Since 2026-12-02 every issue lives in two places: the GitHub issue (the
+record; PRs say `Closes #N`) and a matching issue in Linear (team
+Shavi-n) for planning. The Linear issue links the GitHub issue, its
+title starts with `#N`, and its status follows the GitHub one.
+
 ### Pick the form
 
 | Form | Use it for |

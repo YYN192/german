@@ -13,8 +13,8 @@ point, not to encourage the author.
 - **Competitive group**: VIII–X клас (втора състезателна група)
 - **Direction**: „Софтуерни приложения"
 - **Scoring protocol**: Приложение 6в, plus the two extra considerations in regulation section IV.2
-- **Baseline regulation**: 2025–2026 (the 2026–2027 edition is unpublished; treat every rule as a
-  historical baseline, never as a confirmed current-year requirement)
+- **Regulation**: 2026–2027, full text in `references/regulation-2026-27.txt` (extracted from the
+  official PDF on 2026-12-02). Where a summary file disagrees with that text, the text wins.
 
 Default project root: the repository this skill ships in (Stufe). If the working directory is a
 different НОИТ project, use it and say so in the report.
@@ -51,14 +51,14 @@ Pass in the prompt:
 
 - the absolute project root
 - the raw command output collected in step 1 (verbatim, including errors)
-- instructions to read all five files in this skill's `references/` folder
+- instructions to read all six files in this skill's `references/` folder
   (`${CLAUDE_SKILL_DIR}/references/`, in this repo `.claude/skills/noit-grader/references/`)
 - the five binding rules below, quoted in full
 - the path for the report and the previous report, if any
 
 ### 3. The five binding rules (quote these to the subagent verbatim)
 
-1. **Disqualification gate first.** Evaluate the six mandatory requirements in
+1. **Disqualification gate first.** Evaluate the seven mandatory requirements in
    `references/mandatory-requirements.md` before scoring anything. If any one fails, the verdict is
    `ДЕКЛАСИРАН`. Still report the point total, but label it irrelevant — regulation IV.1 states such
    projects "не се допускат до участие в олимпиадата и се декласират". No exceptions, no partial
