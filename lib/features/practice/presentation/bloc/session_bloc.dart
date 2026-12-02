@@ -515,6 +515,9 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     // The streak and milestones this session reached; a failed read only
     // hides them.
     final now = _clock.nowUtc();
+    // Before and after are both judged on the day the session ends, the
+    // day it counts for (studiedDays), so one that crosses midnight still
+    // compares like with like.
     final today = localDay(now);
     final (beforeR, afterR, xpR) = await (
       _studiedBefore ?? _repo.studiedDays(now),

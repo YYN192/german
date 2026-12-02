@@ -77,8 +77,8 @@ StreakInfo streak({
 }
 
 /// Something the session just achieved (Hooked, ch. 4: a reward of the
-/// self). Only real thresholds, never random, and the learner does not
-/// see them coming, so the summary is not the same every time.
+/// self). Fixed thresholds only, never random (DECISIONS refuses variable
+/// rewards): the same work always earns the same line.
 sealed class Milestone extends Equatable {
   const Milestone();
 
