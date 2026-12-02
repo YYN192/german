@@ -49,7 +49,7 @@ abstract interface class StudyRepository {
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc);
 
   /// XP earned in total, weighted as `xpFor` in
-  /// `progress/domain/services/streak.dart`.
+  /// `srs/domain/entities/attempt_log.dart`.
   Future<Result<int>> xpTotal();
 
   /// Practice since [utc]: answers (re-asks included), first attempts,

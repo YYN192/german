@@ -3,7 +3,6 @@ import 'package:drift/drift.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
-import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -225,7 +224,7 @@ final class StudyRepositoryImpl implements StudyRepository {
     };
   }
 
-  /// `xpFor` (progress/domain/services/streak.dart) written as SQL, built
+  /// `xpFor` (srs/domain/entities/attempt_log.dart) written as SQL, built
   /// from it so the two cannot drift; an unknown verdict scores 0.
   static final _xp =
       'CASE evaluation ${[for (final v in Verdict.values) "WHEN '${v.name}' THEN ${xpFor(v, firstAttempt: true)}"].join(' ')} '

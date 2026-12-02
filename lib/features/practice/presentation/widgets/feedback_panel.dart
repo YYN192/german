@@ -7,8 +7,8 @@ import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
-import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/speech/presentation/widgets/speaker_button.dart';
+import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 
 /// Slides up after Check (§3.3): verdict, correct answer with a diff, the
 /// why, audio, example, a Rule link, "I knew it" and Continue. The whole

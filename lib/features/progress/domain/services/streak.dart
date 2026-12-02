@@ -1,10 +1,9 @@
-/// The streak and XP (BRIEF R10 as amended 2026-12-01). Both are computed
+/// The streak (BRIEF R10 as amended 2026-12-01; XP is `xpFor` in
+/// srs/domain/entities/attempt_log.dart). Both are computed
 /// from data the app already stores, so nothing new is saved or backed up.
 library;
 
 import 'package:equatable/equatable.dart';
-
-import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 
 final class StreakInfo extends Equatable {
   const StreakInfo({
@@ -75,20 +74,6 @@ StreakInfo streak({
     todayDone: studied.contains(today),
     forgiven: forgiven,
   );
-}
-
-/// XP for one answer: only first attempts earn it, weighted by the
-/// result, so repeats and retries can't farm it. A wrong first attempt
-/// still earns a little: the retrieval attempt itself helps (R1). "I knew
-/// it" (override) scores like wrong: it fixes the schedule, not the XP,
-/// so pressing it never pays.
-int xpFor(Verdict verdict, {required bool firstAttempt}) {
-  if (!firstAttempt) return 0;
-  return switch (verdict) {
-    Verdict.correct => 10,
-    Verdict.almost => 5,
-    Verdict.wrong || Verdict.override => 2,
-  };
 }
 
 /// Something the session just achieved (Hooked, ch. 4: a reward of the
