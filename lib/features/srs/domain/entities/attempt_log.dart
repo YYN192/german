@@ -112,3 +112,17 @@ final class StudySession extends Equatable {
     correctFirstTry,
   ];
 }
+
+/// XP for one answer: only first attempts earn it, weighted by the
+/// result, so repeats and retries can't farm it. A wrong first attempt
+/// still earns a little: the retrieval attempt itself helps (R1). "I knew
+/// it" (override) scores like wrong: it fixes the schedule, not the XP,
+/// so pressing it never pays.
+int xpFor(Verdict verdict, {required bool firstAttempt}) {
+  if (!firstAttempt) return 0;
+  return switch (verdict) {
+    Verdict.correct => 10,
+    Verdict.almost => 5,
+    Verdict.wrong || Verdict.override => 2,
+  };
+}

@@ -6,6 +6,8 @@ import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/stat_chip.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/today/domain/entities/today_plan.dart';
 import 'package:stufe/features/today/domain/services/study_week.dart';
 import 'package:stufe/features/today/domain/services/today_surface.dart';
@@ -33,7 +35,8 @@ class RuleLine extends StatelessWidget {
 /// "Page 41 · " and the greeting. The gear is in the app bar.
 class TodayHeader extends StatelessWidget {
   const TodayHeader({
-    required this.page,
+    required this.streak,
+    required this.xp,
     required this.today,
     required this.surface,
     required this.welcomeBack,
@@ -42,7 +45,8 @@ class TodayHeader extends StatelessWidget {
     super.key,
   });
 
-  final int page;
+  final StreakInfo streak;
+  final int xp;
   final DateTime today;
   final SurfaceText surface;
   final bool welcomeBack;
@@ -105,25 +109,33 @@ class TodayHeader extends StatelessWidget {
                 ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Row(
-              children: [
-                Text(
-                  // At large text the greeting goes; the page stays.
-                  large ? S.todayPage(page) : '${S.todayPage(page)} · ',
-                  style: muted?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-                if (!large)
-                  Flexible(
-                    child: _greetingIsGerman
-                        ? GermanText(_greeting, style: muted)
-                        : Text(_greeting, style: muted),
-                  ),
-              ],
+          if (!large)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: _greetingIsGerman
+                  ? GermanText(_greeting, style: muted)
+                  : Text(_greeting, style: muted),
             ),
+          const SizedBox(height: StufeTokens.md),
+          Wrap(
+            spacing: StufeTokens.sm,
+            runSpacing: StufeTokens.sm,
+            children: [
+              StatChip(
+                key: const Key('today-streak'),
+                icon: Icons.event_repeat_rounded,
+                value: '${streak.current}',
+                label: S.streakLabel,
+                accent: streak.current > 0,
+              ),
+              StatChip(
+                key: const Key('today-xp'),
+                icon: Icons.bolt_rounded,
+                value: NumberFormat.decimalPattern().format(xp),
+                label: S.xpLabel,
+                accent: xp > 0,
+              ),
+            ],
           ),
         ],
       ),
@@ -270,9 +282,12 @@ class PlanLineView extends StatelessWidget {
 /// Monday to Sunday: studied days are filled discs with a check, today an
 /// outlined ring, past days without practice blank paper.
 class WeekStrip extends StatelessWidget {
-  const WeekStrip(this.week, {super.key});
+  const WeekStrip(this.week, {this.forgiven = const {}, super.key});
 
   final StudyWeek week;
+
+  /// Rest days the streak forgave: a saffron ring instead of blank paper.
+  final Set<DateTime> forgiven;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +328,11 @@ class WeekStrip extends StatelessWidget {
                       const SizedBox(height: 6),
                       SizedBox(
                         height: 20,
-                        child: Center(child: _mark(t, week.marks[i], duration)),
+                        child: Center(
+                          child: forgiven.contains(d)
+                              ? _forgivenMark(t)
+                              : _mark(t, week.marks[i], duration),
+                        ),
                       ),
                     ],
                   ),
@@ -333,6 +352,18 @@ class WeekStrip extends StatelessWidget {
     );
   }
 
+  Widget _forgivenMark(StufeTokens t) => Tooltip(
+    message: S.restDayForgiven,
+    child: Container(
+      width: 20,
+      height: 20,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: t.accent, width: 1.6),
+      ),
+    ),
+  );
+
   Widget _mark(StufeTokens t, WeekDayMark m, Duration duration) => switch (m) {
     WeekDayMark.studied || WeekDayMark.today => AnimatedContainer(
       duration: duration,
@@ -341,8 +372,11 @@ class WeekStrip extends StatelessWidget {
       height: 20,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: m == WeekDayMark.studied ? t.ink : Colors.transparent,
-        border: Border.all(color: t.ink, width: 1.6),
+        color: m == WeekDayMark.studied ? t.accent : Colors.transparent,
+        border: Border.all(
+          color: m == WeekDayMark.studied ? t.accent : t.ink,
+          width: 1.6,
+        ),
       ),
       child: m == WeekDayMark.studied
           ? Icon(Icons.check, size: 13, color: t.paper)

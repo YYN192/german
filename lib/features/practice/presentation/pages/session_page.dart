@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
@@ -81,32 +82,16 @@ class _SessionViewState extends State<SessionView> {
     );
   }
 
-  Future<void> _confirmFinish() async {
+  /// Ends the session straight away: every answer is already saved, so a
+  /// "Finish?" dialog would only be clicked through out of habit
+  /// (Designing Interfaces, Habituation). Today's Continue resumes.
+  void _finish() {
     final bloc = context.read<SessionBloc>();
     if (bloc.state is! SessionRunning) {
       widget.onExit();
       return;
     }
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text(S.endSessionTitle),
-        content: const Text(S.endSessionBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text(S.keepGoing),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text(S.finish),
-          ),
-        ],
-      ),
-    );
-    if (ok ?? false) {
-      bloc.add(const SessionFinishRequested());
-    }
+    bloc.add(const SessionFinishRequested());
   }
 
   Future<void> _showLeech(LeechPrompt prompt) async {
@@ -119,8 +104,8 @@ class _SessionViewState extends State<SessionView> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      isDismissible: false,
-      enableDrag: false,
+      // Optional, so it can be swiped away (Designing Interfaces: modal
+      // only when the app cannot go on); that resolves without a hook.
       builder: (sheetContext) => LeechSheet(
         prompt: prompt,
         onDone: ({mnemonic, suspend = false}) {
@@ -153,6 +138,16 @@ class _SessionViewState extends State<SessionView> {
         if (state.phase == SessionPhase.answering) {
           _onShown(state);
         }
+        if (state.phase == SessionPhase.feedback) {
+          // A tap you can feel for the verdict; colour, icon and text still
+          // carry it for anyone with vibration off.
+          final wrong = state.pending?.isWrong ?? false;
+          unawaited(
+            wrong
+                ? HapticFeedback.mediumImpact()
+                : HapticFeedback.lightImpact(),
+          );
+        }
       },
       listenWhen: (a, b) =>
           b is SessionRunning &&
@@ -171,7 +166,7 @@ class _SessionViewState extends State<SessionView> {
           canPop: state is! SessionRunning,
           onPopInvokedWithResult: (didPop, _) {
             if (!didPop) {
-              unawaited(_confirmFinish());
+              _finish();
             }
           },
           child: Scaffold(
@@ -261,8 +256,10 @@ class _SessionViewState extends State<SessionView> {
           children: [
             _TopBar(
               progress: s.progress,
+              left: s.remaining,
+              xp: s.xp,
               isRetry: s.isRetry,
-              onClose: _confirmFinish,
+              onClose: _finish,
             ),
             Expanded(
               child: Center(
@@ -313,17 +310,28 @@ class _SessionViewState extends State<SessionView> {
 class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.progress,
+    required this.left,
+    required this.xp,
     required this.isRetry,
     required this.onClose,
   });
 
   final double progress;
+
+  /// Entries still to go, current one included: how far is left is what
+  /// people want to know (Designing Interfaces, Sequence Map).
+  final int left;
+  final int xp;
   final bool isRetry;
   final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final motion = MediaQuery.of(context).disableAnimations
+        ? Duration.zero
+        : StufeTokens.normal;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, StufeTokens.lg, 0),
       child: Row(
@@ -335,25 +343,50 @@ class _TopBar extends StatelessWidget {
           ),
           Expanded(
             child: Semantics(
-              label: 'Progress ${(progress * 100).round()} percent',
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 6,
-                  backgroundColor: t.rule,
-                ),
+              label:
+                  'Progress ${(progress * 100).round()} percent, '
+                  '${S.itemsLeft(left)}',
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: progress),
+                duration: motion,
+                curve: StufeTokens.easeOut,
+                builder: (context, v, _) => LinearProgressIndicator(value: v),
               ),
             ),
           ),
-          if (isRetry) ...[
-            const SizedBox(width: StufeTokens.sm),
-            Text(
-              S.retry,
-              style: Theme.of(context).textTheme.labelMedium
-                  ?.copyWith(color: t.almost),
+          const SizedBox(width: StufeTokens.md),
+          ExcludeSemantics(
+            child: Text(
+              S.itemsLeft(left),
+              key: const Key('session-left'),
+              style: tt.labelMedium?.copyWith(color: t.inkMuted),
             ),
-          ],
+          ),
+          const SizedBox(width: StufeTokens.md),
+          if (isRetry)
+            Text(S.retry, style: tt.labelMedium?.copyWith(color: t.almost))
+          else
+            Semantics(
+              label: '$xp ${S.xpLabel}',
+              excludeSemantics: true,
+              child: Row(
+                children: [
+                  Icon(Icons.bolt_rounded, size: 20, color: t.accent),
+                  TweenAnimationBuilder<int>(
+                    key: const Key('session-xp'),
+                    tween: IntTween(end: xp),
+                    duration: motion,
+                    builder: (context, v, _) => Text(
+                      '$v',
+                      style: tt.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

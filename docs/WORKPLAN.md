@@ -137,6 +137,11 @@ Work that is not part of a phase but must be done before the freeze.
 | Lesson 2 content as JSON | #13 | blocked – needs the handouts |
 | Guard hook misses `git push` with `2>&1` | #30 | todo |
 | Go back to `flutter symbolize` once it reads the new symbols | #21 | todo |
+| UI overhaul, part 1 (2026-12-01, branch `ui/overhaul`): R10 amended for a streak and XP, new design tokens, Today, the session and Progress redesigned, five unused members removed | – | doing – PR needs Yavor |
+| *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`): reminder tap → session, milestones, memory-hook links, long-session note | – | doing – PR needs Yavor |
+| *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`): answer prompt, no exit dialog, optional leech sheet, items left, chart datatips, reading width | – | doing – PR needs Yavor |
+| UI overhaul, part 2: Learn, Library and Settings in the new design (they only have the new theme so far) | – | todo |
+| The Today comparison above now also sees the streak (from 2026-12-01): compare only up to 2026-11-30, or read later weeks as "Today redesign plus streak" | – | needs Yavor |
 
 **Decisions waiting for Yavor** (label `needs-yavor` when they become
 issues):

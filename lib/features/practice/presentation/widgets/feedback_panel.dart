@@ -8,9 +8,11 @@ import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
 import 'package:stufe/features/speech/presentation/widgets/speaker_button.dart';
+import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 
 /// Slides up after Check (§3.3): verdict, correct answer with a diff, the
-/// why, audio, example, a Rule link, "I knew it" and Continue.
+/// why, audio, example, a Rule link, "I knew it" and Continue. The whole
+/// sheet takes the verdict's colour, so the result reads at a glance.
 class FeedbackPanel extends StatelessWidget {
   const FeedbackPanel({
     required this.pending,
@@ -34,12 +36,9 @@ class FeedbackPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final tt = Theme.of(context).textTheme;
-    final e = pending.evaluation;
-    final fb = pending.exercise.feedback;
     final (String label, Color fg, Color bg, IconData icon) = pending.overridden
         ? (S.markedCorrect, t.correct, t.correctContainer, Icons.check_circle)
-        : switch (e) {
+        : switch (pending.evaluation) {
             Correct() => (
               S.correct,
               t.correct,
@@ -49,174 +48,235 @@ class FeedbackPanel extends StatelessWidget {
             Almost() => (S.almost, t.almost, t.almostContainer, Icons.adjust),
             Wrong() => (S.notQuite, t.wrong, t.wrongContainer, Icons.cancel),
           };
-    final maxHeight = MediaQuery.sizeOf(context).height * 0.62;
     return Semantics(
       liveRegion: true,
       container: true,
       child: Material(
-        color: t.paperRaised,
-        elevation: 6,
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(StufeTokens.radiusLg),
+        color: bg,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(StufeTokens.radiusXl),
           ),
-          side: BorderSide(color: fg.withValues(alpha: 0.5), width: 1.5),
         ),
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: maxHeight),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.62,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(StufeTokens.radiusLg),
-                  ),
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: StufeTokens.lg,
-                  vertical: StufeTokens.md,
-                ),
-                child: Row(
-                  children: [
-                    Icon(icon, color: fg),
-                    const SizedBox(width: StufeTokens.sm),
-                    Expanded(
-                      child: Text(
-                        label,
-                        style: tt.titleLarge?.copyWith(color: fg),
-                      ),
-                    ),
-                    if (fb.speak != null) SpeakerButton(fb.speak!),
-                    if (fb.speak != null) SpeakerButton(fb.speak!, slow: true),
-                  ],
-                ),
+              _Verdict(
+                label: label,
+                icon: icon,
+                color: fg,
+                xp: xpFor(pending.verdict, firstAttempt: pending.firstAttempt),
+                speak: pending.exercise.feedback.speak,
               ),
               Flexible(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    StufeTokens.lg,
-                    StufeTokens.md,
-                    StufeTokens.lg,
-                    0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (e.expected.isNotEmpty)
-                        e is Correct || e.diff.isEmpty || pending.overridden
-                            ? GermanText(e.expected, style: tt.headlineSmall)
-                            : DiffText(diff: e.diff, style: tt.headlineSmall),
-                      if (e.reason != null && !pending.overridden) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        MarkupText(e.reason!, style: tt.bodyLarge),
-                      ],
-                      if (fb.ruleText != null && fb.ruleText != e.reason) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        Text(
-                          fb.ruleText!,
-                          style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                        ),
-                      ],
-                      if (fb.note != null) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        Text(fb.note!, style: tt.bodyMedium),
-                      ],
-                      for (final r in fb.related)
-                        GermanText(
-                          r,
-                          style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                        ),
-                      if (e.parts.isNotEmpty) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        for (final p in e.parts) _PartLine(part: p),
-                      ],
-                      if (fb.example != null) ...[
-                        const SizedBox(height: StufeTokens.md),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  GermanText(
-                                    fb.example!.de,
-                                    style: tt.bodyLarge?.copyWith(
-                                      fontStyle: FontStyle.italic,
-                                    ),
-                                  ),
-                                  Text(
-                                    fb.example!.en,
-                                    style: tt.bodySmall?.copyWith(
-                                      color: t.inkMuted,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SpeakerButton(fb.example!.de, size: 20),
-                          ],
-                        ),
-                      ],
-                      if (fb.mnemonic != null) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        MnemonicLine(fb.mnemonic!),
-                      ],
-                      if (extra != null) ...[
-                        const SizedBox(height: StufeTokens.sm),
-                        extra!,
-                      ],
-                      const SizedBox(height: StufeTokens.md),
-                    ],
-                  ),
-                ),
+                child: _Details(pending: pending, extra: extra),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  StufeTokens.lg,
-                  0,
-                  StufeTokens.lg,
-                  StufeTokens.md,
-                ),
-                child: Row(
-                  children: [
-                    // Secondary actions wrap; Continue keeps its place.
-                    Expanded(
-                      child: Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (onRule != null)
-                            TextButton.icon(
-                              onPressed: onRule,
-                              icon: const Icon(
-                                Icons.menu_book_outlined,
-                                size: 18,
-                              ),
-                              label: const Text(S.rule),
-                            ),
-                          if (canOverride && !pending.overridden)
-                            TextButton(
-                              onPressed: onOverride,
-                              child: const Text(S.iKnewIt),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: StufeTokens.sm),
-                    FilledButton(
-                      autofocus: true,
-                      onPressed: onContinue,
-                      child: const Text(S.continueLabel),
-                    ),
-                  ],
-                ),
+              _Actions(
+                color: fg,
+                onRule: onRule,
+                onOverride: canOverride && !pending.overridden
+                    ? onOverride
+                    : null,
+                onContinue: onContinue,
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Correct!" with its icon, the XP it earned and the audio buttons.
+class _Verdict extends StatelessWidget {
+  const _Verdict({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.xp,
+    required this.speak,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final int xp;
+  final String? speak;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        StufeTokens.lg,
+        StufeTokens.lg,
+        StufeTokens.sm,
+        StufeTokens.xs,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: color, size: 28),
+          const SizedBox(width: StufeTokens.sm),
+          Expanded(
+            child: Text(label, style: tt.headlineSmall?.copyWith(color: color)),
+          ),
+          if (xp > 0)
+            Padding(
+              padding: const EdgeInsets.only(right: StufeTokens.xs),
+              child: Text(
+                '+$xp ${S.xpLabel}',
+                key: const Key('feedback-xp'),
+                style: tt.labelLarge?.copyWith(color: color),
+              ),
+            ),
+          if (speak != null) SpeakerButton(speak!),
+          if (speak != null) SpeakerButton(speak!, slow: true),
+        ],
+      ),
+    );
+  }
+}
+
+/// The correct answer, why, the rule, related forms, the example, the
+/// memory hook and any extra step, scrolling if they don't fit.
+class _Details extends StatelessWidget {
+  const _Details({required this.pending, required this.extra});
+
+  final PendingAttempt pending;
+  final Widget? extra;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final tt = Theme.of(context).textTheme;
+    final e = pending.evaluation;
+    final fb = pending.exercise.feedback;
+    final muted = tt.bodyMedium?.copyWith(color: t.inkMuted);
+    const gap = SizedBox(height: StufeTokens.sm);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        StufeTokens.lg,
+        StufeTokens.sm,
+        StufeTokens.lg,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (e.expected.isNotEmpty)
+            e is Correct || e.diff.isEmpty || pending.overridden
+                ? GermanText(e.expected, style: tt.headlineSmall)
+                : DiffText(diff: e.diff, style: tt.headlineSmall),
+          if (e.reason != null && !pending.overridden) ...[
+            gap,
+            MarkupText(e.reason!, style: tt.bodyLarge),
+          ],
+          if (fb.ruleText != null && fb.ruleText != e.reason) ...[
+            gap,
+            Text(fb.ruleText!, style: muted),
+          ],
+          if (fb.note != null) ...[gap, Text(fb.note!, style: tt.bodyMedium)],
+          for (final r in fb.related) GermanText(r, style: muted),
+          if (e.parts.isNotEmpty) ...[
+            gap,
+            for (final p in e.parts) _PartLine(part: p),
+          ],
+          if (fb.example case final ex?) ...[
+            const SizedBox(height: StufeTokens.md),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GermanText(
+                        ex.de,
+                        style: tt.bodyLarge?.copyWith(
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      Text(
+                        ex.en,
+                        style: tt.bodySmall?.copyWith(color: t.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                SpeakerButton(ex.de, size: 20),
+              ],
+            ),
+          ],
+          if (fb.mnemonic != null) ...[gap, MnemonicLine(fb.mnemonic!)],
+          if (extra != null) ...[gap, extra!],
+          const SizedBox(height: StufeTokens.md),
+        ],
+      ),
+    );
+  }
+}
+
+/// Rule and "I knew it" on the left, which may wrap; Continue, in the
+/// verdict's colour, keeps its place on the right.
+class _Actions extends StatelessWidget {
+  const _Actions({
+    required this.color,
+    required this.onRule,
+    required this.onOverride,
+    required this.onContinue,
+  });
+
+  final Color color;
+  final VoidCallback? onRule;
+  final VoidCallback? onOverride;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        StufeTokens.lg,
+        0,
+        StufeTokens.lg,
+        StufeTokens.lg,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (onRule != null)
+                  TextButton.icon(
+                    onPressed: onRule,
+                    icon: const Icon(Icons.menu_book_outlined, size: 18),
+                    label: const Text(S.rule),
+                  ),
+                if (onOverride != null)
+                  TextButton(
+                    onPressed: onOverride,
+                    child: const Text(S.iKnewIt),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: StufeTokens.sm),
+          FilledButton(
+            autofocus: true,
+            style: FilledButton.styleFrom(
+              backgroundColor: color,
+              foregroundColor: t.paper,
+            ),
+            onPressed: onContinue,
+            child: const Text(S.continueLabel),
+          ),
+        ],
       ),
     );
   }

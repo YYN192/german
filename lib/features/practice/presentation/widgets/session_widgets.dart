@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
+import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/stat_chip.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 
 /// The one-off "Make it stick" sheet for a new leech (§4.7).
 class LeechSheet extends StatefulWidget {
@@ -95,6 +100,31 @@ String formatDuration(Duration d) {
   return m == 0 ? '${s}s' : '${m}m ${s.toString().padLeft(2, '0')}s';
 }
 
+/// Past this, the summary suggests spreading practice over days instead
+/// (Hooked, ch. 6: a habit-forming product should notice overuse).
+const _longSession = Duration(minutes: 45);
+
+/// At most two lines: the milestones reached, or else the streak day.
+List<String> _milestoneLines(SessionSummary s) {
+  final lines = [
+    for (final m in s.milestones)
+      switch (m) {
+        TodayCounts() => S.todayCounts,
+        StreakMilestone(:final days) => S.streakMilestone(days),
+        NewBestStreak(:final days) => S.newBestStreak(days),
+        XpMilestone(:final xp) => S.xpMilestone(
+          NumberFormat.decimalPattern().format(xp),
+        ),
+      },
+  ];
+  if (lines.isEmpty) {
+    if (s.streakDays case final n? when n > 0) {
+      lines.add(n == 1 ? S.streakStarted : S.streakDay(n));
+    }
+  }
+  return lines.take(2).toList();
+}
+
 /// End-of-session summary (§3.3). No confetti.
 class SessionSummaryView extends StatelessWidget {
   const SessionSummaryView({
@@ -128,6 +158,44 @@ class SessionSummaryView extends StatelessWidget {
         children: [
           Text(S.summaryTitle, style: tt.headlineMedium),
           const SizedBox(height: StufeTokens.lg),
+          if (emptyReason == null) ...[
+            Wrap(
+              spacing: StufeTokens.sm,
+              runSpacing: StufeTokens.sm,
+              children: [
+                StatChip(
+                  key: const Key('summary-xp'),
+                  icon: Icons.bolt_rounded,
+                  value: '+${summary.xpEarned}',
+                  label: S.xpLabel,
+                  accent: true,
+                ),
+                if (summary.streakDays case final n? when n > 0)
+                  StatChip(
+                    key: const Key('summary-streak'),
+                    icon: Icons.event_repeat_rounded,
+                    value: '$n',
+                    label: S.streakLabel,
+                    accent: true,
+                  ),
+              ],
+            ),
+            for (final line in _milestoneLines(summary))
+              Padding(
+                padding: const EdgeInsets.only(top: StufeTokens.sm),
+                child: Text(
+                  line,
+                  style: tt.bodyLarge?.copyWith(color: t.inkMuted),
+                ),
+              ),
+            if (summary.elapsed >= _longSession)
+              Padding(
+                key: const Key('summary-long'),
+                padding: const EdgeInsets.only(top: StufeTokens.sm),
+                child: Text(S.plentyToday, style: tt.bodyMedium),
+              ),
+            const SizedBox(height: StufeTokens.lg),
+          ],
           if (emptyReason != null) ...[
             Text(emptyReason!, style: tt.bodyLarge),
             const SizedBox(height: StufeTokens.lg),
@@ -154,10 +222,27 @@ class SessionSummaryView extends StatelessWidget {
             ],
             if (summary.toWatch.isNotEmpty) ...[
               Text(S.toWatch, style: tt.titleMedium),
-              const SizedBox(height: 4),
-              GermanText(
-                summary.toWatch.join(' · '),
-                style: tt.bodyLarge?.copyWith(color: t.almost),
+              Text(
+                S.addHookHint,
+                style: tt.bodySmall?.copyWith(color: t.inkMuted),
+              ),
+              Wrap(
+                spacing: StufeTokens.xs,
+                children: [
+                  for (final w in summary.toWatch)
+                    TextButton(
+                      key: ValueKey('watch-${w.id}'),
+                      onPressed: () => context.push(Routes.word(w.id)),
+                      child: GermanText(
+                        w.display,
+                        style: tt.bodyLarge?.copyWith(
+                          color: t.almost,
+                          decoration: TextDecoration.underline,
+                          decorationColor: t.almost,
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: StufeTokens.md),
             ],

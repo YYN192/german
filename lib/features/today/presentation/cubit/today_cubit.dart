@@ -11,6 +11,7 @@ import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/practice/domain/services/session_builder.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/progress/domain/services/study_stats.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -117,7 +118,8 @@ final class TodayReady extends TodayState {
   const TodayReady({
     required this.plan,
     required this.today,
-    required this.page,
+    required this.streak,
+    required this.xp,
     required this.surface,
     required this.week,
     required this.course,
@@ -129,7 +131,10 @@ final class TodayReady extends TodayState {
 
   /// Today's local date (midnight).
   final DateTime today;
-  final int page;
+  final StreakInfo streak;
+
+  /// XP earned in total.
+  final int xp;
   final SurfaceText surface;
 
   /// Null on the first run (no week before the first studied day).
@@ -144,7 +149,8 @@ final class TodayReady extends TodayState {
   List<Object?> get props => [
     plan,
     today,
-    page,
+    streak,
+    xp,
     surface,
     week,
     course,
@@ -191,7 +197,7 @@ class TodayCubit extends Cubit<TodayState>
     ).toUtc();
     // Independent reads, in parallel (all SQL aggregates but allCards).
     final (
-      (dueR, introR, todayIntroR, paceMsR),
+      (dueR, introR, todayIntroR, paceMsR, xpR),
       (cardsR, studiedR, countsR, paceR, guidesR),
     ) = await (
       (
@@ -199,6 +205,7 @@ class TodayCubit extends Cubit<TodayState>
         _repo.introducedItemIds(),
         _repo.introducedSince(dayStart),
         _repo.medianResponseMsSince(monthAgo),
+        _repo.xpTotal(),
       ).wait,
       (
         _repo.allCards(),
@@ -222,6 +229,7 @@ class TodayCubit extends Cubit<TodayState>
       introR,
       todayIntroR,
       paceMsR,
+      xpR,
       cardsR,
       studiedR,
       countsR,
@@ -327,7 +335,8 @@ class TodayCubit extends Cubit<TodayState>
       TodayReady(
         plan: plan,
         today: today,
-        page: pageNumber(today: today, studiedDays: studied.keys),
+        streak: streak(today: today, studiedDays: studied.keys),
+        xp: xpR.requireValue,
         surface: surfaceText(
           local: now.toLocal(),
           surface: c.course.todaySurface,

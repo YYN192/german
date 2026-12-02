@@ -264,7 +264,12 @@ void main() {
         dark: dark,
       );
       await tester.pumpAndSettle();
-      expect(find.text('True retention'), findsOneWidget);
+      expect(find.byKey(const Key('progress-streak')), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('True retention'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.scrollUntilVisible(
         find.text('Leeches'),
         300,

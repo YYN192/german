@@ -24,11 +24,9 @@ void main() {
     expect(S.lineNew(5, null), '5 new');
   });
 
-  test('Given the Today copy, then no streak, flame or guilt wording', () {
+  test('Given the Today copy, then no flame, league or guilt wording', () {
     const words = [
-      'streak',
       'flame',
-      'xp',
       'league',
       'heart',
       'gem',

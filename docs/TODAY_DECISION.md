@@ -7,6 +7,13 @@ of `docs/today_concepts.html`. Where this file says "R10 variant", build
 **Variant K** (keep R10) unless Yavor has accepted **Variant W** (weekly
 rhythm).
 
+> **Amended 2026-12-01** (Yavor, `docs/DECISIONS.md` → "Streak and XP"):
+> R10 now allows a consecutive-day streak (one forgiven rest day a week,
+> never two in a row, neutral calendar icon) and XP for first attempts.
+> The bans below on streaks and XP are superseded by that amendment; the
+> bans on flames, freezes, repairs, gems, leagues, hearts, countdowns,
+> "at risk" labels and guilt copy still hold.
+
 ## Summary
 
 Today becomes a dated page in a notebook. Its header is the page number
@@ -219,7 +226,8 @@ kind (see `Data and storage`).
   unsuspended Review-state cards in the curriculum, shown in tens.
 - Honest session stats in the Finished state.
 
-**Does not exist, in either variant:** consecutive-day streak counters,
+**Does not exist, in either variant** (streak counters and XP superseded
+2026-12-01, see the note at the top): consecutive-day streak counters,
 flames, freezes, repairs, XP, gems, leagues, hearts, countdowns,
 "at risk" labels, sad mascots, celebratory animations over 250 ms,
 guilt copy, and rewards for opening the app.
@@ -257,6 +265,9 @@ says so):**
 > only for real practice (a finished session or at least 10 answers),
 > never for opening the app. Nothing is taken away for a missed day.
 > Friction that aids learning (typing, recall) is kept on purpose. |
+
+*(This is R10 as approved on 2026-10-06. Its bans on streak counters and
+XP were superseded on 2026-12-01; see the note at the top and BRIEF R10.)*
 
 ## Re-entry after a break
 
@@ -655,7 +666,9 @@ change unless Yavor says yes; iOS.
 14. Load time within the performance budget, logged in `PERF_LOG.md`.
 15. `grep -riE "streak|flame|xp\b|league|heart|gem|don't break|you missed"`
     over `lib/` finds nothing new on Today, the reminder or Settings
-    (report what it finds).
+    (report what it finds). *Since 2026-12-01 "streak" and "XP" are
+    expected on Today (R10 as amended); the check still applies to the
+    reminder text and to the other words.*
 16. Release APK: no `INTERNET`, 16 KB aligned, release-signed; size
     change logged.
 
@@ -705,6 +718,8 @@ opening the app; the default weekly target is 5.
 > - **This week:** Monday to Sunday, studied days marked, missed days
 >   blank. [Variant W: against a weekly target the learner chooses.] No
 >   streak counter, no flame.
+>   *(Superseded 2026-12-01: a streak chip and an XP chip now replace
+>   "Page N" in the header; still no flame.)*
 > - **Course step:** "Unit 1 · Step 7 of 19", mastery per topic as a
 >   staircase, a link to the topic and its guide.
 > - **Words that keep slipping:** up to 5 leeches, with an action that

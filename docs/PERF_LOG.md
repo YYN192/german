@@ -395,3 +395,25 @@ Budget: no more than 10% slower than this baseline, measured the same way.
 |---|---|---|---|---|---|---|
 | 2026-10-06 | 7836e45 → dc1afb1 | Mac | release build | APK size | 27,726,786 → **27,808,898 B** (+80 KB, +0.3%) | `quick_actions` (Java plugin + shortcut drawable) and the new Today code; libapp.so 7.93 MB |
 | 2026-10-06 | dc1afb1 | Mac | release build | permissions / 16 KB / signer | no INTERNET; aligned; release key `4746e20e…` | ACCESS_NETWORK_STATE comes from `androidx.media3` (just_audio, since 2026-10-03), not from this change; `quick_actions_android` declares no permission |
+
+## Streak and XP (2026-12-01, PR #44)
+
+`StudyRepository.xpTotal` sums every graded first attempt on each Today
+and Progress load. Measured with `flutter test --tags benchmark
+--run-skipped test/benchmark/one_year_test.dart` (1,754 cards, 36,917
+review logs, in-memory DB). One run of the benchmark (each value a median
+of 5); not interleaved with the commit before the PR, so the cubit loads
+below are a reading, not a before/after comparison.
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | a6f6ed4 | Mac | test (JIT) | repo.xpTotal | **1.3 ms** | one `SUM(CASE …)` over `review_logs` where `first_attempt = 1 AND rating IS NOT NULL`; no cache needed at this size |
+| 2026-12-01 | a6f6ed4 | Mac | test (JIT) | TodayCubit.load wall (same isolate / background SQL, UI stall) | 14.6 / 14.4 ms, stall 6.1 ms | now also reads studied days for the streak and `xpTotal` |
+| 2026-12-01 | a6f6ed4 | Mac | test (JIT) | ProgressCubit.load wall (same isolate / background SQL, UI stall) | 21.6 / 21.0 ms, stall 6.2 ms | adds studied days and `xpTotal` to its parallel reads |
+| 2026-12-01 | a6f6ed4 | Mac | test (JIT) | all four tabs reload together (same isolate / background SQL, UI stall) | 61.1 / 51.5 ms, stall 10.1 ms | |
+
+Not measured (2026-12-02): the background `studiedDays` read that a
+session starts at its first item (for the streak in the summary), and the
+notification plugin start after the first frame (`onOpened`, without the
+time-zone database). Both run off the startup path; time them on the
+phone with `tool/perf_screens.py` before quoting a number.

@@ -53,8 +53,6 @@ final class StudyCard extends Equatable {
 
   bool get isLeech => lapses >= leechThreshold;
 
-  bool isDue(DateTime nowUtc) => !suspended && !due.isAfter(nowUtc);
-
   /// Stability in days, 0 for cards never reviewed.
   double get stabilityDays => stability ?? 0;
 

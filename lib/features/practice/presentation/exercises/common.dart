@@ -143,6 +143,9 @@ class ExerciseLayout extends StatelessWidget {
 
 /// Text field + German key row + Check (+ optional Hint).
 class TypedAnswerBar extends StatefulWidget {
+  static const checkKey = Key('typed-answer-check');
+  static const dontKnowKey = Key('typed-answer-dont-know');
+
   const TypedAnswerBar({
     required this.onCheck,
     this.hintMask,
@@ -219,6 +222,9 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
           style: const TextStyle(fontSize: 20),
           decoration: InputDecoration(
             labelText: widget.label,
+            // Says what to do where the user looks (Designing Interfaces,
+            // Input Prompt); Check stays off until there is an answer.
+            hintText: S.typeAnswerPrompt,
             suffixIcon: widget.hintMask == null
                 ? null
                 : IconButton(
@@ -239,7 +245,21 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
         const SizedBox(height: StufeTokens.sm),
         UmlautKeyRow(controller: _controller, focusNode: _focus),
         const SizedBox(height: StufeTokens.sm),
-        FilledButton(onPressed: _check, child: const Text(S.check)),
+        ValueListenableBuilder(
+          valueListenable: _controller,
+          builder: (context, value, _) => FilledButton(
+            key: TypedAnswerBar.checkKey,
+            onPressed: value.text.trim().isEmpty ? null : _check,
+            child: const Text(S.check),
+          ),
+        ),
+        // A way forward without guessing: grades as wrong and shows the
+        // answer, the same as a failed recall (DECISIONS 2026-12-01).
+        TextButton(
+          key: TypedAnswerBar.dontKnowKey,
+          onPressed: () => widget.onCheck('', _hints),
+          child: const Text(S.dontKnow),
+        ),
       ],
     );
   }
@@ -247,8 +267,11 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
 
 enum ChoiceState { idle, pickedCorrect, pickedWrong, revealCorrect, dimmed }
 
-/// One multiple-choice option (≥ 48 dp, state shown by colour + icon).
-class ChoiceButton extends StatelessWidget {
+/// One multiple-choice option (≥ 48 dp, state shown by colour + icon). It
+/// sits on a thicker bottom edge like a key, sinks a little when pressed,
+/// and fades between states in [StufeTokens.normal] (brief §2: at most
+/// 250 ms).
+class ChoiceButton extends StatefulWidget {
   const ChoiceButton({
     required this.child,
     required this.onTap,
@@ -263,15 +286,23 @@ class ChoiceButton extends StatelessWidget {
   final String? semanticLabel;
 
   @override
+  State<ChoiceButton> createState() => _ChoiceButtonState();
+}
+
+class _ChoiceButtonState extends State<ChoiceButton> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final (
       Color border,
-      Color? fill,
+      Color fill,
       IconData? icon,
       Color? iconColor,
-    ) = switch (state) {
-      ChoiceState.idle => (t.rule, null, null, null),
+    ) = switch (widget.state) {
+      ChoiceState.idle ||
+      ChoiceState.dimmed => (t.rule, t.paperRaised, null, null),
       ChoiceState.pickedCorrect || ChoiceState.revealCorrect => (
         t.correct,
         t.correctContainer,
@@ -284,41 +315,57 @@ class ChoiceButton extends StatelessWidget {
         Icons.cancel,
         t.wrong,
       ),
-      ChoiceState.dimmed => (t.rule, null, null, null),
     };
+    final radius = BorderRadius.circular(StufeTokens.radiusMd);
+    final edge = _pressed ? 1.5 : 4.0;
     return Padding(
-      padding: const EdgeInsets.only(bottom: StufeTokens.sm),
+      padding: const EdgeInsets.only(bottom: StufeTokens.sm + 2),
       child: Semantics(
         button: true,
-        label: semanticLabel,
-        child: Material(
-          color: fill ?? t.paperRaised,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
-            side: BorderSide(color: border, width: 1.5),
+        label: widget.semanticLabel,
+        child: AnimatedContainer(
+          duration: StufeTokens.normal,
+          curve: StufeTokens.easeOut,
+          transform: Matrix4.translationValues(0, 4 - edge, 0),
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: radius,
+            border: Border(
+              top: BorderSide(color: border, width: 1.5),
+              left: BorderSide(color: border, width: 1.5),
+              right: BorderSide(color: border, width: 1.5),
+              bottom: BorderSide(color: border, width: edge),
+            ),
           ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(StufeTokens.radiusMd),
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: StufeTokens.tapTarget + 8,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: StufeTokens.lg,
-                  vertical: StufeTokens.md,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: radius,
+              onTap: widget.onTap,
+              onHighlightChanged: (v) => setState(() => _pressed = v),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: StufeTokens.tapTarget + 8,
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Opacity(
-                        opacity: state == ChoiceState.dimmed ? 0.55 : 1,
-                        child: child,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: StufeTokens.lg,
+                    vertical: StufeTokens.md,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: AnimatedOpacity(
+                          duration: StufeTokens.normal,
+                          opacity: widget.state == ChoiceState.dimmed
+                              ? 0.55
+                              : 1,
+                          child: widget.child,
+                        ),
                       ),
-                    ),
-                    if (icon != null) Icon(icon, color: iconColor),
-                  ],
+                      if (icon != null) Icon(icon, color: iconColor),
+                    ],
+                  ),
                 ),
               ),
             ),

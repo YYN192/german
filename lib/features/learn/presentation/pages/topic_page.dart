@@ -45,54 +45,62 @@ class TopicPage extends StatelessWidget {
             }
           }
 
-          return ListView(
-            padding: const EdgeInsets.all(StufeTokens.lg),
-            children: [
-              Row(
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: StufeTokens.readingMaxWidth,
+              ),
+              child: ListView(
+                padding: const EdgeInsets.all(StufeTokens.lg),
                 children: [
-                  MasteryRing(value: info.mastery, size: 56),
-                  const SizedBox(width: StufeTokens.lg),
-                  Expanded(
-                    child: Text(
-                      '${topic.subtitle}\n'
-                      '${info.introduced} of ${info.itemCount} items started',
-                      style: tt.bodyLarge,
-                    ),
+                  Row(
+                    children: [
+                      MasteryRing(value: info.mastery, size: 56),
+                      const SizedBox(width: StufeTokens.lg),
+                      Expanded(
+                        child: Text(
+                          '${topic.subtitle}\n'
+                          '${info.introduced} of ${info.itemCount} items started',
+                          style: tt.bodyLarge,
+                        ),
+                      ),
+                    ],
                   ),
+                  const SizedBox(height: StufeTokens.xl),
+                  _Section(
+                    icon: Icons.menu_book_outlined,
+                    title: '1. Guide',
+                    subtitle: info.guideOpened
+                        ? 'Read again: short cards with try-first questions'
+                        : 'Start here: short cards with try-first questions',
+                    onTap: () => go(Routes.guide(topicId)),
+                  ),
+                  _Section(
+                    icon: Icons.fitness_center_outlined,
+                    title: '2. Practice topic',
+                    subtitle:
+                        'A focused session with only this topic '
+                        '(new items come in sets of 5)',
+                    onTap: () =>
+                        go(Routes.session(kind: 'topic', topic: topicId)),
+                  ),
+                  const SizedBox(height: StufeTokens.lg),
+                  Text('3. Items', style: tt.titleMedium),
+                  const SizedBox(height: StufeTokens.sm),
+                  for (final item in items)
+                    _ItemRow(
+                      item: item,
+                      cards: state.cards[item.id] ?? const [],
+                      onTap: () => context.push(Routes.word(item.id)),
+                    ),
+                  if (items.isEmpty)
+                    Text(
+                      'No items yet.',
+                      style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                    ),
                 ],
               ),
-              const SizedBox(height: StufeTokens.xl),
-              _Section(
-                icon: Icons.menu_book_outlined,
-                title: '1. Guide',
-                subtitle: info.guideOpened
-                    ? 'Read again: short cards with try-first questions'
-                    : 'Start here: short cards with try-first questions',
-                onTap: () => go(Routes.guide(topicId)),
-              ),
-              _Section(
-                icon: Icons.fitness_center_outlined,
-                title: '2. Practice topic',
-                subtitle:
-                    'A focused session with only this topic '
-                    '(new items come in sets of 5)',
-                onTap: () => go(Routes.session(kind: 'topic', topic: topicId)),
-              ),
-              const SizedBox(height: StufeTokens.lg),
-              Text('3. Items', style: tt.titleMedium),
-              const SizedBox(height: StufeTokens.sm),
-              for (final item in items)
-                _ItemRow(
-                  item: item,
-                  cards: state.cards[item.id] ?? const [],
-                  onTap: () => context.push(Routes.word(item.id)),
-                ),
-              if (items.isEmpty)
-                Text(
-                  'No items yet.',
-                  style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-                ),
-            ],
+            ),
           );
         },
       ),

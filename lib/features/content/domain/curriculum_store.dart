@@ -25,8 +25,6 @@ final class CurriculumStore {
     return c;
   }
 
-  bool get isLoaded => _current != null;
-
   Future<Result<Curriculum>> load() async {
     final r = await _repo.load();
     if (r case Ok(:final value)) {

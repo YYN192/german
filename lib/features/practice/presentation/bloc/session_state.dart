@@ -62,6 +62,7 @@ final class SessionRunning extends SessionState {
     this.leech,
     this.notice,
     this.entryKey = 0,
+    this.xp = 0,
   });
 
   final String sessionId;
@@ -95,6 +96,9 @@ final class SessionRunning extends SessionState {
 
   /// Changes with every new screen, so widgets reset their input.
   final int entryKey;
+
+  /// XP earned so far in this session (`xpFor`).
+  final int xp;
 
   double get progress {
     final total = done + remaining;
@@ -131,6 +135,7 @@ final class SessionRunning extends SessionState {
     leech: leech != null ? leech() : this.leech,
     notice: notice != null ? notice() : this.notice,
     entryKey: entryKey,
+    xp: xp,
   );
 
   @override
@@ -148,6 +153,7 @@ final class SessionRunning extends SessionState {
     leech,
     notice,
     entryKey,
+    xp,
   ];
 }
 
@@ -161,6 +167,9 @@ final class SessionSummary extends Equatable {
     required this.newLearned,
     required this.toWatch,
     this.sprintMedianMs,
+    this.xpEarned = 0,
+    this.streakDays,
+    this.milestones = const [],
   });
 
   final int itemsDone;
@@ -169,11 +178,19 @@ final class SessionSummary extends Equatable {
   final Duration elapsed;
   final List<String> newLearned;
 
-  /// Items whose first attempt failed.
-  final List<String> toWatch;
+  /// Items whose first attempt failed; the summary links each to its word
+  /// page, where a memory hook can be added.
+  final List<({String id, String display})> toWatch;
 
   /// Median response time of article-sprint answers, if any (§5 E04).
   final int? sprintMedianMs;
+  final int xpEarned;
+
+  /// The streak after this session; null when nothing was answered.
+  final int? streakDays;
+
+  /// What this session achieved, most important first (`milestones`).
+  final List<Milestone> milestones;
 
   double get accuracy =>
       firstAttempts == 0 ? 0 : correctFirstTry / firstAttempts;
@@ -187,6 +204,9 @@ final class SessionSummary extends Equatable {
     newLearned,
     toWatch,
     sprintMedianMs,
+    xpEarned,
+    streakDays,
+    milestones,
   ];
 }
 

@@ -5,6 +5,7 @@ import 'package:stufe/core/events/progress_changes.dart';
 import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/progress/domain/services/study_stats.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
@@ -61,6 +62,8 @@ final class ProgressReady extends ProgressState {
     required this.cards,
     required this.matureCards,
     required this.speaking,
+    this.streak = StreakInfo.none,
+    this.xp = 0,
   });
 
   /// Last 30 days, oldest first.
@@ -80,6 +83,10 @@ final class ProgressReady extends ProgressState {
   final int cards;
   final int matureCards;
   final ({int attempts, int matched}) speaking;
+  final StreakInfo streak;
+
+  /// XP earned in total.
+  final int xp;
 
   int get reviewsLast30 => reviewsPerDay.fold(0, (a, d) => a + d.count);
 
@@ -95,6 +102,8 @@ final class ProgressReady extends ProgressState {
     cards,
     matureCards,
     speaking,
+    streak,
+    xp,
   ];
 }
 
@@ -127,14 +136,24 @@ class ProgressCubit extends Cubit<ProgressState>
     final last30 = now.subtract(const Duration(days: 30));
     final last90 = now.subtract(const Duration(days: 90));
     // Independent reads, in parallel; statistics read only what they count.
-    final (timesR, retentionR, paceR, cardsR, speechR) = await (
+    final (timesR, retentionR, paceR, cardsR, speechR, studiedR, xpR) = await (
       _repo.attemptsPerLocalDaySince(last30),
       _repo.retentionSince(last90),
       _repo.itemPaceSince(last90),
       _repo.allCards(),
       _repo.speechStats(),
+      _repo.studiedDays(now),
+      _repo.xpTotal(),
     ).wait;
-    for (final r in [timesR, retentionR, paceR, cardsR, speechR]) {
+    for (final Result<Object?> r in [
+      timesR,
+      retentionR,
+      paceR,
+      cardsR,
+      speechR,
+      studiedR,
+      xpR,
+    ]) {
       if (r case Err(:final failure)) {
         emit(ProgressFailed(failure.message));
         return;
@@ -195,6 +214,11 @@ class ProgressCubit extends Cubit<ProgressState>
         cards: cards.length,
         matureCards: cards.where((x) => x.isMastered).length,
         speaking: speechR.requireValue,
+        streak: streak(
+          today: localDay(now),
+          studiedDays: studiedR.requireValue.keys,
+        ),
+        xp: xpR.requireValue,
       ),
     );
   }

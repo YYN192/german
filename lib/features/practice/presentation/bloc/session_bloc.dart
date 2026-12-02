@@ -16,6 +16,7 @@ import 'package:stufe/features/practice/domain/entities/session_entry.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
 import 'package:stufe/features/practice/domain/generators/gen_context.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
+import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
@@ -87,7 +88,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   final Map<String, StudyCard> _latestCards = {};
   final Map<String, String> _mnemonics = {};
   final List<String> _newLearned = [];
-  final Set<String> _toWatch = {};
+  final Map<String, String> _toWatch = {};
   late GenContext _ctx;
   late DateTime _startedAt;
   String _sessionId = '';
@@ -97,6 +98,11 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   int _firstAttempts = 0;
   final _sprintMs = <int>[];
   int _correctFirstTry = 0;
+  int _xp = 0;
+
+  /// Studied days as the session began, read in the background, so the
+  /// summary can tell what this session achieved (milestones).
+  Future<Result<Map<DateTime, int>>>? _studiedBefore;
   int _entryKey = 0;
   bool _graded = true;
   bool _finished = false;
@@ -112,6 +118,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     _topicId = event.topicId;
     _sessionId = _newId();
     _startedAt = _clock.nowUtc();
+    _studiedBefore = _repo.studiedDays(_startedAt);
     final r = await _build(
       curriculum: _c,
       settings: _settings(),
@@ -260,6 +267,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     previews: previews,
     leech: leech,
     entryKey: _entryKey,
+    xp: _xp,
   );
 
   Future<void> _onIntroContinued(
@@ -386,6 +394,10 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
 
   void _record(PendingAttempt p) {
     _done++;
+    // Same rule as StudyRepository.xpTotal: graded first attempts only.
+    if (p.graded) {
+      _xp += xpFor(p.verdict, firstAttempt: p.firstAttempt);
+    }
     if (!p.firstAttempt) {
       return;
     }
@@ -398,7 +410,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     } else {
       final item = _c.item(p.exercise.itemId);
       if (item != null) {
-        _toWatch.add(item.display);
+        _toWatch[item.id] = item.display;
       }
     }
   }
@@ -500,6 +512,39 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       );
       _changes?.notify();
     }
+    // The streak and milestones this session reached; a failed read only
+    // hides them.
+    final now = _clock.nowUtc();
+    // Before and after are both judged on the day the session ends, the
+    // day it counts for (studiedDays), so one that crosses midnight still
+    // compares like with like.
+    final today = localDay(now);
+    final (beforeR, afterR, xpR) = await (
+      _studiedBefore ?? _repo.studiedDays(now),
+      _repo.studiedDays(now),
+      _repo.xpTotal(),
+    ).wait;
+    if (isClosed) {
+      return;
+    }
+    StreakInfo? streakOf(Result<Map<DateTime, int>> r) => switch (r) {
+      Ok(:final value) => streak(today: today, studiedDays: value.keys),
+      Err() => null,
+    };
+    final after = _done > 0 ? streakOf(afterR) : null;
+    final before = streakOf(beforeR);
+    final xpTotal = switch (xpR) {
+      Ok(:final value) => value,
+      Err() => null,
+    };
+    final reached = after == null || before == null || xpTotal == null
+        ? const <Milestone>[]
+        : milestones(
+            before: before,
+            after: after,
+            xpBefore: xpTotal - _xp,
+            xpAfter: xpTotal,
+          );
     emit(
       SessionDone(
         SessionSummary(
@@ -508,8 +553,14 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           correctFirstTry: _correctFirstTry,
           elapsed: _clock.nowUtc().difference(_startedAt),
           newLearned: List.unmodifiable(_newLearned),
-          toWatch: _toWatch.toList(),
+          toWatch: [
+            for (final MapEntry(:key, :value) in _toWatch.entries)
+              (id: key, display: value),
+          ],
           sprintMedianMs: _median(_sprintMs),
+          xpEarned: _xp,
+          streakDays: after?.current,
+          milestones: reached,
         ),
         emptyReason: emptyReason,
       ),

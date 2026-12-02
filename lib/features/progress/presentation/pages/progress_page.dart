@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
+import 'package:stufe/core/widgets/stat_chip.dart';
 import 'package:stufe/features/progress/presentation/cubit/progress_cubit.dart';
 import 'package:stufe/features/progress/presentation/widgets/day_bar_chart.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 
-/// Progress (§3.5): simple charts and lists, nothing gamified.
+/// Progress (§3.5): the streak and XP (R10 as amended 2026-12-01), then
+/// simple charts and lists.
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
 
@@ -88,16 +91,55 @@ class _ProgressList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(StufeTokens.lg),
       children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: StufeTokens.lg),
+          child: Wrap(
+            spacing: StufeTokens.sm,
+            runSpacing: StufeTokens.sm,
+            children: [
+              StatChip(
+                key: const Key('progress-streak'),
+                icon: Icons.event_repeat_rounded,
+                value: '${s.streak.current}',
+                label: S.streakLabel,
+                accent: s.streak.current > 0,
+              ),
+              StatChip(
+                icon: Icons.emoji_events_outlined,
+                value: '${s.streak.longest}',
+                label: S.bestStreak,
+              ),
+              StatChip(
+                key: const Key('progress-xp'),
+                icon: Icons.bolt_rounded,
+                value: NumberFormat.decimalPattern().format(s.xp),
+                label: S.xpLabel,
+                accent: s.xp > 0,
+              ),
+              StatChip(
+                icon: Icons.verified_outlined,
+                value: '${s.matureCards}',
+                label: S.masteredLabel,
+              ),
+            ],
+          ),
+        ),
         _Section(
           title: 'Reviews per day',
           note: 'Last 30 days: ${s.reviewsLast30} answers',
           children: [
-            DayBarChart(
-              days: s.reviewsPerDay,
-              semanticLabel:
-                  '${s.reviewsLast30} answers in the last 30 days, '
-                  '${s.reviewsPerDay.last.count} today.',
-            ),
+            if (s.reviewsLast30 == 0)
+              Text(
+                S.emptyChart,
+                style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+              )
+            else
+              DayBarChart(
+                days: s.reviewsPerDay,
+                semanticLabel:
+                    '${s.reviewsLast30} answers in the last 30 days, '
+                    '${s.reviewsPerDay.last.count} today.',
+              ),
           ],
         ),
         _Section(

@@ -150,6 +150,9 @@ final class GatedStudyRepository implements StudyRepository {
   Future<Result<void>> resetAll() => _inner.resetAll();
 
   @override
+  Future<Result<int>> xpTotal() => _inner.xpTotal();
+
+  @override
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) async =>
       failStudiedDays
       ? const Err(StorageFailure('disk on fire'))

@@ -45,8 +45,9 @@ Never invent German. Use words from the course, or mark new ones
   never throw. Presentation logic lives in Cubits/BLoCs, not widgets.
   `package:fsrs` is imported only by the FSRS adapter in `features/srs`.
 - **Learning rules.** Speaking (`speech_to_text`) never changes the FSRS
-  schedule. No streaks, XP, leagues, hearts or guilt wording (BRIEF R10,
-  Variant W: a weekly rhythm and a count that only grows).
+  schedule. No leagues, hearts, gems or guilt wording; the streak and XP
+  follow BRIEF R10 as amended 2026-12-01 (one forgiven rest day a week,
+  XP only for first attempts, never in reminders).
 - **Stable content ids.** Progress is keyed on item ids. Never reuse or
   delete one: retire it, raise `rev` for answer changes, use `redirects`
   for renames (CONTENT_GUIDE §7).

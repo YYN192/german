@@ -224,6 +224,27 @@ final class StudyRepositoryImpl implements StudyRepository {
     };
   }
 
+  /// `xpFor` (srs/domain/entities/attempt_log.dart) written as SQL, built
+  /// from it so the two cannot drift; an unknown verdict scores 0.
+  static final _xp =
+      'CASE evaluation ${[for (final v in Verdict.values) "WHEN '${v.name}' THEN ${xpFor(v, firstAttempt: true)}"].join(' ')} '
+      'ELSE 0 END';
+
+  @override
+  Future<Result<int>> xpTotal() => _guard(() async {
+    final row = await _db
+        .customSelect(
+          // Graded first attempts only (rating set): retries and
+          // practice-only answers, such as a repeated topic session's
+          // extras, earn nothing.
+          'SELECT COALESCE(SUM($_xp), 0) AS xp FROM review_logs '
+          'WHERE first_attempt = 1 AND rating IS NOT NULL',
+          readsFrom: {_db.reviewLogs},
+        )
+        .getSingle();
+    return row.read<int>('xp');
+  });
+
   @override
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc) => _guard(
     () async {

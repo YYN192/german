@@ -58,18 +58,25 @@ class WordDetailPage extends StatelessWidget {
           WordDetailMissing() => const Center(
             child: Text('This entry is not in the course any more.'),
           ),
-          final WordDetailReady s => ListView(
-            padding: const EdgeInsets.all(StufeTokens.lg)
-                .withBottomInset(context),
-            children: [
-              _Header(item: s.item),
-              const SizedBox(height: StufeTokens.lg),
-              _Facts(item: s.item),
-              const SizedBox(height: StufeTokens.lg),
-              _MnemonicEditor(initial: s.mnemonic, saved: s.saved),
-              const SizedBox(height: StufeTokens.xl),
-              _CardStats(cards: s.cards, now: s.now),
-            ],
+          final WordDetailReady s => Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: StufeTokens.readingMaxWidth,
+              ),
+              child: ListView(
+                padding: const EdgeInsets.all(StufeTokens.lg)
+                    .withBottomInset(context),
+                children: [
+                  _Header(item: s.item),
+                  const SizedBox(height: StufeTokens.lg),
+                  _Facts(item: s.item),
+                  const SizedBox(height: StufeTokens.lg),
+                  _MnemonicEditor(initial: s.mnemonic, saved: s.saved),
+                  const SizedBox(height: StufeTokens.xl),
+                  _CardStats(cards: s.cards, now: s.now),
+                ],
+              ),
+            ),
           ),
         },
       ),

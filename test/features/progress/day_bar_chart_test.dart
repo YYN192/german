@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -69,4 +70,19 @@ void main() {
       expect(label.size.height, greaterThanOrEqualTo(needed - 0.5));
     });
   }
+
+  testWidgets('Given a bar, when it is touched, then its tooltip names the '
+      'day and the count (datatip)', (tester) async {
+    await _pumpChart(tester, [3, 0, 1]);
+    final data = tester.widget<BarChart>(find.byType(BarChart)).data;
+    expect(data.barTouchData.enabled, isTrue);
+    final group = data.barGroups.first;
+    final item = data.barTouchData.touchTooltipData.getTooltipItem(
+      group,
+      0,
+      group.barRods.first,
+      0,
+    );
+    expect(item!.text, '10/1 · 3');
+  });
 }

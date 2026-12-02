@@ -70,11 +70,10 @@ Future<void> runSmokeScenario(WidgetTester tester, TestApp app) async {
     }
   }
 
-  // Finish early through the ✕ and its confirmation.
+  // Finish early through the ✕: no confirmation, since every answer is
+  // already saved (DECISIONS → "Designing Interfaces applied").
   await tester.pump(const Duration(milliseconds: 400));
   await tester.tap(find.byTooltip('Finish'));
-  await pumpUntil(tester, find.text('Finish this session?'));
-  await tester.tap(find.widgetWithText(FilledButton, 'Finish'));
   await pumpUntil(tester, find.text('Session summary'));
   final itemsDone = find.ancestor(
     of: find.text('Items done'),

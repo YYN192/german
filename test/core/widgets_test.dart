@@ -122,6 +122,11 @@ void main() {
       expect(find.text('Not quite'), findsOneWidget);
       expect(find.byType(DiffText), findsOneWidget);
       expect(find.textContaining('Umlaut'), findsOneWidget);
+      // A wrong first attempt still earns 2 XP (xpFor).
+      expect(
+        tester.widget<Text>(find.byKey(const Key('feedback-xp'))).data,
+        '+2 XP',
+      );
       await tester.tap(find.text('I knew it'));
       expect(overridden, isTrue);
       await tester.tap(find.text('Continue'));

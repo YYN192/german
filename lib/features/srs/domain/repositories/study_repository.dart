@@ -48,6 +48,10 @@ abstract interface class StudyRepository {
   /// answers.
   Future<Result<Map<DateTime, int>>> studiedDays(DateTime nowUtc);
 
+  /// XP earned in total, weighted as `xpFor` in
+  /// `srs/domain/entities/attempt_log.dart`.
+  Future<Result<int>> xpTotal();
+
   /// Practice since [utc]: answers (re-asks included), first attempts,
   /// first attempts not wrong, first attempts in catch-up sessions, and
   /// minutes in sessions that ended since then.

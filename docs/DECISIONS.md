@@ -955,3 +955,121 @@ weekly target to judgement. Calls made while building it:
   the Today and audio decision and research files, and the onboarding.
   The test count is the one measured for this change: 643 pass, 4
   skipped, `7289478`, Mac.
+
+## Streak and XP (2026-12-01)
+
+- **Decided by Yavor** on 2026-12-01, when he asked for research on
+  addictive app design and an overhaul of the UI. It reverses part of
+  R10 (2026-10-06), which banned consecutive-day streaks and XP for the
+  reasons in `docs/TODAY_RESEARCH.md` §4 and §7.
+- **What is added.** A streak: the days in a row that count (a finished
+  session or at least 10 answers, the same rule as the week and the
+  page). One day without practice in each Monday–Sunday week is forgiven
+  automatically. XP: 10 for a first attempt that is right, 5 for almost,
+  2 for wrong; retries and repeats earn 0.
+- **How the research shaped it.** The forgiven rest day follows Lally
+  et al. (2010): one miss doesn't harm the habit, so it should not end the
+  streak. XP rewards answers, not opening the app, because
+  engagement-contingent rewards undermine motivation more than
+  performance feedback does (Deci et al. 1999). Leagues, hearts, gems,
+  bought freezes, countdowns and guilt wording stay banned, and the
+  reminders never mention the streak.
+- **No schema change.** Both are computed from `review_logs` and the
+  existing studied days, so backups and sync need nothing new.
+- **Evidence for the jury.** The research table is in `docs/RESEARCH.md`
+  → "Engagement patterns". The local comparison script
+  (`tool/today_compare.py`) can check later whether the streak changed
+  how often Yavor studies; no number is claimed now.
+
+## *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`)
+
+- **Why.** Yavor asked for Eyal's *Hooked* to be read in full and each
+  principle applied. All 27 principles are mapped in
+  `docs/HOOKED_ANALYSIS.md`.
+- **Added.** A tapped reminder opens a session directly (action). The
+  summary shows milestones the learner reached (a reward of the self):
+  today counts, 7/30/100/365 days, a new best streak, every 1,000 XP. Words
+  to watch link to the memory-hook editor (an investment after the
+  reward). A note after 45 minutes suggests spreading practice
+  (the book's duty to notice overuse). The reminder offer says it can be
+  turned off (autonomy).
+- **Refused, and why.** Fake scarcity, pre-filled progress, random
+  rewards, feeds, leagues and share buttons. They are deceptive or
+  attention-capturing, they break R10, or they need a store link and
+  network access that Stufe does not have before phase C2.
+- **Performance.** The studied days before a session are read without
+  awaiting at session start. The notification plugin is set up after the
+  first frame and without the time-zone database. Neither was measured on
+  a device.
+
+## *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`)
+
+- **Why.** Yavor asked for Tidwell's *Designing Interfaces* to be read in
+  full and applied. All 94 patterns and the chapter principles are mapped
+  in the analysis. Most already held; six gaps were fixed.
+- **No "Finish this session?" dialog.** The X and Back now end a session
+  at once. Every answer is saved when it is given, so the dialog
+  protected nothing. A confirmation shown every time gets clicked through
+  out of habit (the book's Habituation pattern). Today's Continue resumes
+  the rest.
+- **Check needs an answer.** It used to silently refocus an empty field;
+  now the field prompts "Type your answer" and Check is disabled until
+  there is text.
+- **The leech sheet is optional.** It can be swiped away. That path
+  already resolved the leech without a memory hook.
+- **Small additions.** "N left" beside the session bar, touch tooltips on
+  the Progress charts, and a 640 dp reading width on word and topic
+  pages for tablets.
+- **Refused.** Autocompletion on answer fields, because it would hand
+  over the answer that retrieval practice asks for (R1).
+
+## Streak and XP: review fixes (2026-12-01, PR #44)
+
+- **No flame.** The streak chip used a flame icon, which the amended R10
+  still bans. It now uses a neutral calendar-repeat icon on Today, the
+  summary and Progress.
+- **Never two missed days in a row.** Forgiveness was one day per
+  Monday–Sunday week, so a missed Sunday followed by a missed Monday were
+  both forgiven. Now a missed day is forgiven only if the day before it
+  was not; Lally et al. (2010) support forgiving one miss, not two.
+- **"I knew it" earns what a wrong answer earns (2 XP).** It corrects the
+  schedule after a typo, but scoring it like a correct answer (10) made
+  it a way to farm XP.
+- **Only total XP is read**, so the unused "XP today" figure is gone
+  (`StudyRepository.xpTotal`).
+- **Stale contracts marked.** BRIEF §3.1 and `docs/TODAY_DECISION.md`
+  now say their streak and XP bans are superseded; the bans on flames,
+  freezes, leagues, hearts and guilt copy still hold.
+- **A reminder or launcher shortcut never stacks a second session** on
+  one that is already open, and a failed notification-plugin start is
+  retried instead of being cached.
+
+## "Don't know" on typed answers (2026-12-01, PR #44)
+
+- **Why.** With Check disabled until something is typed, a learner who
+  could not recall the answer had to type something wrong to move on
+  (raised in the PR #44 review). Yavor asked for a "Don't know" button.
+- **What it does.** It sits under Check on every typed exercise and
+  submits an empty answer. That grades as wrong (tested for all nine
+  typed exercise types), so FSRS records a failed recall and the
+  feedback shows the correct form, exactly as a wrong answer would.
+- **XP.** It earns the 2 XP of a wrong first attempt: the learner did try
+  to recall, and a failed retrieval followed by feedback still helps
+  (R1, R11). It can't be farmed, since a correct answer earns 10.
+
+## A vibration with each verdict (2026-12-02, PR #44)
+
+- **What.** When an answer is checked, the phone gives a short tap: a
+  light one for correct or almost, a firmer one for wrong
+  (`HapticFeedback` in `session_page.dart`).
+- **Why.** The verdict is felt as well as seen, at the moment of
+  feedback (*Hooked*, ch. 4; Designing Interfaces, immediate feedback).
+  Colour, icon and text still carry the verdict on their own, so nothing
+  depends on it.
+- **No setting.** Flutter's `HapticFeedback` uses Android's
+  `performHapticFeedback`, which follows the system's touch-feedback
+  switch, so a learner who has turned it off gets none (not checked on
+  the Xiaomi). A Stufe setting would duplicate that; add one only if a
+  learner asks.
+- **Test.** `test/features/practice/verdict_haptics_test.dart` checks the
+  firm tap for a wrong answer and the light one for a correct answer.

@@ -59,9 +59,8 @@ Future<void> runPerfScenario(
     }
 
     await tester.pump(const Duration(milliseconds: 300));
+    // ✕ ends the session at once (no confirmation since 2026-12-01).
     await tester.tap(find.byTooltip('Finish'));
-    await pumpUntil(tester, find.text('Finish this session?'));
-    await tester.tap(find.widgetWithText(FilledButton, 'Finish'));
     await pumpUntil(tester, find.text('Session summary'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Back to Today'));

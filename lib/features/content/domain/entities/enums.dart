@@ -17,14 +17,6 @@ enum Gender {
     Gender.feminine => 'sie',
     Gender.neuter => 'es',
   };
-
-  static Gender? fromArticle(String article) =>
-      switch (article.trim().toLowerCase()) {
-        'der' => Gender.masculine,
-        'die' => Gender.feminine,
-        'das' => Gender.neuter,
-        _ => null,
-      };
 }
 
 /// The article family of a noun phrase: der/den, ein/einen, kein/keinen.

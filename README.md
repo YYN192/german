@@ -17,11 +17,11 @@ sync progress across devices, and Stufe Studio for publishing lessons
 exactly as it does now.
 
 <p align="center">
-  <img src="docs/screenshots/today.png" width="19%" alt="Today: a dated page with today's plan, one Start button, this week and the course step">
+  <img src="docs/screenshots/today.png" width="19%" alt="Today: the date, the streak and XP, today's plan, one Begin button and the course step">
   <img src="docs/screenshots/learn.png" width="19%" alt="Learn: the Unit 1 topics with progress">
-  <img src="docs/screenshots/session.png" width="19%" alt="A session: multiple choice for der Name">
+  <img src="docs/screenshots/session.png" width="19%" alt="A session: a listening question with key-like answer buttons and the XP counter">
   <img src="docs/screenshots/library.png" width="19%" alt="Library: every word with its article badge">
-  <img src="docs/screenshots/progress.png" width="19%" alt="Progress: reviews per day, true retention, due forecast">
+  <img src="docs/screenshots/progress.png" width="19%" alt="Progress: streak, best streak, XP and mastered cards, then reviews per day and true retention">
 </p>
 
 ---
@@ -101,7 +101,9 @@ The short version:
 - **Leeches get help, not punishment.** A card forgotten 4 times offers
   to add a memory hook (shown every time the item comes up) or to pause
   the card.
-- **No gamification.** No XP, streaks, hearts, leagues or answer timers.
+- **Light, honest gamification.** A streak that forgives one rest day a
+  week (never two in a row) and XP for graded first attempts (BRIEF R10,
+  amended 2026-12-01). No hearts, leagues, gems, flames or answer timers.
   Response time is recorded only to estimate session length and to list
   the slowest items.
 

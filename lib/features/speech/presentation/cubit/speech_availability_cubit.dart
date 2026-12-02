@@ -218,8 +218,6 @@ class SpeechAvailabilityCubit extends Cubit<SpeechAvailability> {
     return _recognizer.listen(localeId: r.localeId!, onPartial: onPartial);
   }
 
-  Future<void> stopListening() => _recognizer.stop();
-
   @override
   Future<void> close() async {
     await stop();

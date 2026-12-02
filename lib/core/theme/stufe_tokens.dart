@@ -28,6 +28,9 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
     required this.ink,
     required this.inkMuted,
     required this.rule,
+    required this.paperShade,
+    required this.accent,
+    required this.accentContainer,
     required this.genderColorsEnabled,
   });
 
@@ -61,6 +64,15 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
   /// Hairlines, like the ruled lines of a notebook.
   final Color rule;
 
+  /// Cards and panels: a few percent darker than the paper, so they stand
+  /// apart without a border.
+  final Color paperShade;
+
+  /// The one accent (saffron): the streak, XP, the selected tab. About 10%
+  /// of the screen; ink and paper do the rest.
+  final Color accent;
+  final Color accentContainer;
+
   /// When false, gender badges render in neutral ink (the badge shapes and
   /// article text always remain).
   final bool genderColorsEnabled;
@@ -76,7 +88,11 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
   // Radii.
   static const double radiusSm = 6;
   static const double radiusMd = 12;
-  static const double radiusLg = 20;
+  static const double radiusLg = 24;
+  static const double radiusXl = 32;
+
+  /// The primary action's height.
+  static const double buttonHeight = 56;
 
   // Motion (150–250 ms ease-out; see §10).
   static const Duration fast = Duration(milliseconds: 150);
@@ -89,6 +105,10 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
 
   /// Max width of session content on wide screens.
   static const double sessionMaxWidth = 560;
+
+  /// Max width of text-heavy pages on tablets: about 10–12 words a line
+  /// (Designing Interfaces, ch. 9), not the full screen width.
+  static const double readingMaxWidth = 640;
 
   /// Width above which Library/Progress use two panes.
   static const double twoPaneBreakpoint = 840;
@@ -117,6 +137,9 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
     ink: Color(0xFF1E1C19),
     inkMuted: Color(0xFF5F5A52),
     rule: Color(0xFFE2DBCD),
+    paperShade: Color(0xFFF2ECE0),
+    accent: Color(0xFFA85600),
+    accentContainer: Color(0xFFFBE3C2),
     genderColorsEnabled: true,
   );
 
@@ -144,11 +167,15 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
     ink: Color(0xFFEDE8DF),
     inkMuted: Color(0xFFB3AC9F),
     rule: Color(0xFF3A3631),
+    paperShade: Color(0xFF23211E),
+    accent: Color(0xFFFFB960),
+    accentContainer: Color(0xFF412B10),
     genderColorsEnabled: true,
   );
 
-  /// Seed for the Material colour scheme ("plum ink").
-  static const Color seed = Color(0xFF6A4E8C);
+  /// Seed for the Material roles the tokens don't set (containers, chips):
+  /// the saffron accent, so nothing derived turns plum.
+  static const Color seed = Color(0xFFA85600);
 
   @override
   StufeTokens copyWith({bool? genderColorsEnabled}) {
@@ -176,6 +203,9 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
       ink: ink,
       inkMuted: inkMuted,
       rule: rule,
+      paperShade: paperShade,
+      accent: accent,
+      accentContainer: accentContainer,
       genderColorsEnabled: genderColorsEnabled ?? this.genderColorsEnabled,
     );
   }
@@ -210,6 +240,9 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
       ink: l(ink, other.ink),
       inkMuted: l(inkMuted, other.inkMuted),
       rule: l(rule, other.rule),
+      paperShade: l(paperShade, other.paperShade),
+      accent: l(accent, other.accent),
+      accentContainer: l(accentContainer, other.accentContainer),
       genderColorsEnabled: t < 0.5
           ? genderColorsEnabled
           : other.genderColorsEnabled,

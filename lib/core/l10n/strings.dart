@@ -16,7 +16,26 @@ abstract final class S {
   static const settings = 'Settings';
 
   // Today (copy: docs/TODAY_DECISION.md → Copy)
-  static String todayPage(int n) => 'Page $n';
+  // Streak and XP (BRIEF R10 as amended 2026-12-01): counts, never guilt.
+  static const streakLabel = 'day streak';
+  static const xpLabel = 'XP';
+  static const bestStreak = 'best streak';
+  static const masteredLabel = 'mastered';
+  static const emptyChart = 'Shows up after your first reviews.';
+  static String streakDay(int n) => 'Day $n of your streak.';
+  static const streakStarted = 'Your streak has started.';
+  static const restDayForgiven = 'Rest day, forgiven';
+
+  // Milestones and the summary (docs/HOOKED_ANALYSIS.md): real
+  // achievements only, said once, calmly.
+  static const todayCounts = 'Today counts for your streak.';
+  static String streakMilestone(int n) => '$n days in a row.';
+  static String newBestStreak(int n) => 'Your best streak yet: $n days.';
+  static String xpMilestone(String n) => '$n XP in total.';
+  static const addHookHint = 'Tap a word to give it a memory hook.';
+  static const plentyToday =
+      'That was a long session. Practice spread over several days helps '
+      'memory more than one long sitting.';
   static const greetMorning = 'Good morning.';
   static const greetDay = 'Hello.';
   static const greetEvening = 'Good evening.';
@@ -122,7 +141,7 @@ abstract final class S {
       n == 1 ? 'Practise this one' : 'Practise these $n';
   static const loadFailed = "Today's page couldn't be loaded.";
   static String reminderOffer(String time) =>
-      'Want a reminder at $time each day?';
+      'Want a reminder at $time each day? You can turn it off in Settings.';
   static const reminderSet = 'Set reminder';
   static String reminderReviews(int n, int m) =>
       '$n ${plural(n, 'review')} ready. About $m ${plural(m, 'minute')}.';
@@ -160,6 +179,9 @@ abstract final class S {
 
   // Session
   static const check = 'Check';
+  static const typeAnswerPrompt = 'Type your answer';
+  static const dontKnow = "Don't know";
+  static String itemsLeft(int n) => '$n left';
   static const continueLabel = 'Continue';
   static const finish = 'Finish';
   static const show = 'Show';
@@ -190,9 +212,6 @@ abstract final class S {
   static const typeObjectArticle = 'Type the article: the noun is the object';
   static const pickAuxiliary = 'Perfekt: haben or sein?';
   static const typePerfekt = 'Put it in the Perfekt';
-  static const endSessionTitle = 'Finish this session?';
-  static const endSessionBody = 'Everything you answered so far is saved.';
-  static const keepGoing = 'Keep going';
   static const sessionFailed = 'Something went wrong';
 
   // Summary

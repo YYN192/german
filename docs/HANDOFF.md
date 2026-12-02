@@ -58,6 +58,15 @@ Built since M7 (details in DECISIONS under the same names):
   Settings → Days a week; the launcher shortcut "Just 5 minutes";
   one-shot reminders with real counts. Pure logic is in
   `lib/features/today/domain/`. R10 is amended to Variant W.
+- **Streak, XP and UI overhaul, part 1** (2026-12-01, branch
+  `ui/overhaul`): R10 amended by Yavor for a streak (one rest day a week
+  forgiven) and XP (first attempts only), both computed from existing
+  data: the streak in `lib/features/progress/domain/services/streak.dart`,
+  XP as `xpFor` (`srs/domain/entities/attempt_log.dart`) summed by
+  `StudyRepository.xpTotal`, with no schema change. New tokens (ink on
+  paper, one saffron accent, shaded cards), `StatChip`, key-like
+  `ChoiceButton`, and redesigned Today, session, feedback, summary and
+  Progress. Learn, Library and Settings only have the new theme so far.
 - **Team setup** (2026-10-25): the shared Claude Code configuration in
   `CLAUDE.md` and `.claude/`, and `docs/ONBOARDING.md`.
 

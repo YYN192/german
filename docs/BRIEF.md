@@ -4,7 +4,8 @@
 > M0–M7 were built to it by 2026-09-30. It is amended in place where a
 > decision changed it: §0, §1 and §6.1 for optional accounts and sync
 > (marked *(Amended 2026-10-23 …)*, `docs/CLOUD_DECISION.md`); R10 and the
-> rewritten §3.1 for the Today page (2026-10-06, `docs/TODAY_DECISION.md`). Every
+> rewritten §3.1 for the Today page (2026-10-06, `docs/TODAY_DECISION.md`); R10 again
+> for a streak and XP (2026-12-01, `docs/DECISIONS.md`). Every
 > other deviation is in `docs/DECISIONS.md`; the current plan is
 > `docs/WORKPLAN.md`.
 
@@ -56,7 +57,7 @@ This section is short on purpose. It explains *why* the exercise catalogue in §
 | R7 | **High-Variability Phonetic Training** (identifying minimal pairs spoken by *many different voices*) improves L2 sound perception (g ≈ 0.92 pre/post, 79 studies). The gains last and generalise. **The number of talkers** is one of the key factors. | Uchihara, Karas & Thomson 2025, *SSLA* 47(3) | Minimal-pair training rotates across **all installed German TTS voices** and several speech rates (§7). |
 | R8 | **Interleaving helps conjugation, but only after some blocked practice and across multiple sessions.** In Pan et al.'s experiments, interleaving beat blocking once training spanned two sessions. The authors recommend a hybrid: block first, then interleave. | Pan, Tajran, Lovelett, Osuna & Rickard 2019, *J. Educ. Psych.* | New verb patterns are first practised **blocked** in a topic lesson. Scheduled reviews then **interleave** across verb groups, pronouns and nouns (§4.5). |
 | R9 | **Rules plus lots of practice leads to automatic use.** Explicit declarative knowledge becomes proceduralised through practice that stays meaningful, and speeds up with repetition. | DeKeyser, Skill Acquisition Theory (DeKeyser & Criado 2013) | Each grammar topic has a short **explicit guide**, then many fast, varied production items. Response time is logged so you can show the move from "correct but slow" to "fast". |
-| R10 | **Gamified apps mostly measure recognition, and streaks reward showing up over learning.** Streaks, XP and leagues increase use but encourage shallow speed-running; engagement falls when a streak breaks; engagement-contingent rewards undermine intrinsic motivation. Monitoring progress toward a chosen goal helps, and goals with built-in slack keep people going after a miss. One missed day doesn't harm habit formation. *(Amended 2026-10-06, `docs/TODAY_DECISION.md`.)* | Shortt et al. 2023, *CALL*; Bjork & Bjork 2011; Silverman & Barasch 2023, *JCR* 49(6); Deci, Koestner & Ryan 1999, *Psych. Bull.* 125(6); Harkin et al. 2016, *Psych. Bull.* 142(2); Sharif & Shu 2017, *JMR*, and 2021, *OBHDP* 163; Lally et al. 2010, *EJSP* 40(6) | **No XP, leagues, lives/hearts, gems, timers-as-pressure, consecutive-day streak counters, flames, streak freezes or repairs, or guilt wording anywhere, notifications included.** Allowed: (a) a weekly rhythm, the days studied this week against a number of days the learner chooses (3–7), restarting every Monday, never carried over and never shown as lost or broken; (b) a count of days studied that only grows; (c) honest stats. A day counts only for real practice (a finished session or at least 10 answers), never for opening the app. Nothing is taken away for a missed day. Friction that aids learning (typing, recall) is kept on purpose. |
+| R10 | **Gamified apps mostly measure recognition, and streaks reward showing up over learning.** Streaks, XP and leagues increase use but encourage shallow speed-running; engagement falls when a streak breaks; engagement-contingent rewards undermine intrinsic motivation. Monitoring progress toward a chosen goal helps, and goals with built-in slack keep people going after a miss. One missed day doesn't harm habit formation. *(Amended 2026-10-06, `docs/TODAY_DECISION.md`.)* | Shortt et al. 2023, *CALL*; Bjork & Bjork 2011; Silverman & Barasch 2023, *JCR* 49(6); Deci, Koestner & Ryan 1999, *Psych. Bull.* 125(6); Harkin et al. 2016, *Psych. Bull.* 142(2); Sharif & Shu 2017, *JMR*, and 2021, *OBHDP* 163; Lally et al. 2010, *EJSP* 40(6) | *(Amended 2026-12-01 by Yavor, `docs/DECISIONS.md` → "Streak and XP".)* **Allowed since 2026-12-01:** (d) a consecutive-day streak of days that count (below), with one rest day each Monday–Sunday week forgiven automatically but never two missed days in a row, computed and never bought, shown with a neutral calendar icon; (e) XP earned only by graded first attempts, weighted by the result (correct 10, almost 5; wrong, "Don't know" or "I knew it" 2), so retries, practice-only answers and opening the app earn nothing, and "I knew it" earns no more than a wrong answer. **Still banned: leagues, lives/hearts, gems, timers-as-pressure, flames, bought or paid freezes and repairs, "at risk" badges, countdowns, and guilt wording anywhere, notifications included** (reminders never mention the streak). Also allowed: (a) a weekly rhythm, the days studied this week against a number of days the learner chooses (3–7), restarting every Monday, never carried over and never shown as lost or broken; (b) a count of days studied that only grows; (c) honest stats. A day counts only for real practice (a finished session or at least 10 answers), never for opening the app. Nothing is taken away for a missed day except the streak, which resets after two missed days in a row or a second missed day in one week; the week, XP and the days studied never go down. Friction that aids learning (typing, recall) is kept on purpose. |
 | R11 | **Guessing before instruction helps**, even if the guess is wrong, as long as feedback follows. | Pretesting / errorful generation literature (Kornell, Hays & Bjork 2009; Richland et al. 2009) | Each grammar guide opens with **1–2 "try first" questions** before the rule is explained. |
 
 ### Anti-patterns: MUST NOT build these
@@ -82,7 +83,8 @@ A dated page in a notebook that says what today holds and starts it in
 one tap. The contract is `docs/TODAY_DECISION.md`; the research is
 `docs/TODAY_RESEARCH.md`.
 - **Header:** "Page N" (days studied, which only grows), the date and a
-  greeting. Each switches to German once its words have been introduced
+  greeting. *(Changed 2026-12-01: "Page N" gave way to a streak chip and
+  an XP chip under the date; R10 as amended.)* Each switches to German once its words have been introduced
   (from `course.json` → `todaySurface`), with tap-to-hear.
 - **One sentence and one button:** e.g. "12 reviews and 5 new. About 6
   minutes." → **Start**. The estimate uses the learner's own wall-clock
@@ -99,7 +101,9 @@ one tap. The contract is `docs/TODAY_DECISION.md`; the research is
   to catch up. No backlog total without a plan.
 - **This week:** Monday to Sunday, studied days marked, missed days
   blank, against a weekly target the learner chooses (Settings → Days a
-  week, 3–7, default 5). No streak counter, no flame.
+  week, 3–7, default 5). No streak counter, no flame. *(Superseded
+  2026-12-01, R10 as amended: a streak chip with a neutral calendar icon
+  and an XP chip sit under the date; still no flame.)*
 - **Course step:** "Unit 1 · Step 7 of 19", mastery per topic as a
   staircase, a link to the topic and its guide.
 - **Words that keep slipping:** up to 5 leeches, with an action that

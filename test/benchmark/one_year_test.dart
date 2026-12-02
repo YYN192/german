@@ -96,6 +96,8 @@ void main() {
         () => repo.attemptsSince(oneYearNow.subtract(const Duration(days: 90))),
       );
       results['repo.speechStats'] = await median(repo.speechStats);
+      // Totals every graded first attempt on each Today/Progress load.
+      results['repo.xpTotal'] = await median(repo.xpTotal);
       results['repo.attemptsForItem'] = await median(
         () => repo.attemptsForItem('noun-kind'),
       );
