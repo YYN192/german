@@ -114,7 +114,7 @@ class _TryFirstViewState extends State<_TryFirstView> {
       children: [
         Text(
           'Try first',
-          style: tt.labelLarge?.copyWith(color: t.ending, letterSpacing: 1),
+          style: tt.labelLarge?.copyWith(color: t.accent, letterSpacing: 1),
         ),
         const SizedBox(height: StufeTokens.sm),
         Text(c.prompt, style: tt.titleLarge),

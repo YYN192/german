@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/features/learn/presentation/pages/course_page.dart';
 import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
@@ -117,8 +118,12 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.stairs_outlined).last);
       await pumpUntil(tester, find.byType(TopicCard));
-      await open(find.byType(TopicCard).first, find.text('1. Guide'), 'Topic');
-      await open(find.text('1. Guide'), find.byType(PageView), 'Guide');
+      await open(
+        find.byType(TopicCard).first,
+        find.text(S.topicReadGuide),
+        'Topic',
+      );
+      await open(find.text(S.topicReadGuide), find.byType(PageView), 'Guide');
       await back();
       await back();
 

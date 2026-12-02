@@ -136,6 +136,18 @@ abstract final class S {
     String topic,
     int p,
   ) => '$unit, step $step of $total, $topic, $p percent secure';
+  // Learn and the topic page (docs/research IMPLEMENTATION_AUDIT LE1, TO1).
+  static const learnNext = 'Next';
+  static String topicStarted(int started, int total) =>
+      '$started of $total started';
+  static const topicReadGuide = 'Read the guide';
+  static const topicPractise = 'Practise this topic';
+  static const topicActionsNote =
+      'The guide is a few short cards that open with a question. '
+      'Practice brings in new items five at a time.';
+  static const topicItems = 'Items';
+  static const noMatchesHint =
+      'Try fewer filters, or search in English instead.';
   static const slippingTitle = 'Words that keep slipping';
   static String practiseThese(int n) =>
       n == 1 ? 'Practise this one' : 'Practise these $n';

@@ -6,6 +6,7 @@ import 'package:stufe/core/result/result.dart';
 import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/course.dart';
+import 'package:stufe/features/practice/domain/services/session_builder.dart';
 import 'package:stufe/features/progress/domain/services/study_stats.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
@@ -63,16 +64,22 @@ final class CourseReady extends CourseState {
     required this.course,
     required this.topics,
     required this.cards,
+    this.nextTopicId,
   });
 
   final Course course;
+
+  /// The topic the next new item comes from, as on Today's course step;
+  /// null when everything is started (or the next item is the learner's
+  /// own card).
+  final String? nextTopicId;
   final Map<String, TopicInfo> topics;
 
   /// Cards per item (for the topic item list).
   final Map<String, List<StudyCard>> cards;
 
   @override
-  List<Object?> get props => [course, topics, cards.length];
+  List<Object?> get props => [course, topics, cards.length, nextTopicId];
 }
 
 class CourseCubit extends Cubit<CourseState>
@@ -134,7 +141,15 @@ class CourseCubit extends Cubit<CourseState>
         guideOpened: guides.contains(t.id),
       );
     }
-    emit(CourseReady(course: c.course, topics: infos, cards: byItem));
+    final next = selectNewItems(c, introduced: introduced, count: 1);
+    emit(
+      CourseReady(
+        course: c.course,
+        topics: infos,
+        cards: byItem,
+        nextTopicId: next.isEmpty ? null : c.primaryTopic(next.first)?.id,
+      ),
+    );
   }
 
   /// Opening a guide unlocks its gender rules (§4.2).

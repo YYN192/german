@@ -138,8 +138,12 @@ class _Header extends StatelessWidget {
                 plural: isPluralOnly,
                 size: GenderBadgeSize.large,
               ),
+            // The badge already says the article (once is enough).
             GermanText(
-              item.display,
+              switch (item) {
+                Noun(:final lemma) => lemma,
+                _ => item.display,
+              },
               textAlign: TextAlign.center,
               style: tt.displaySmall,
             ),

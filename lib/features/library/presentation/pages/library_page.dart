@@ -71,6 +71,14 @@ class LibraryPage extends StatelessWidget {
                   child: Column(
                     children: [
                       const Text('Nothing matches.'),
+                      const SizedBox(height: StufeTokens.xs),
+                      Text(
+                        S.noMatchesHint,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: context.tokens.inkMuted),
+                      ),
+                      const SizedBox(height: StufeTokens.sm),
                       TextButton(
                         onPressed: context.read<LibraryCubit>().clear,
                         child: const Text('Clear search and filters'),
@@ -452,12 +460,12 @@ class _EntryTile extends StatelessWidget {
         gender: gender,
         plural: isPluralOnly,
       ),
-      Verb() => const Icon(Icons.bolt_outlined),
-      PronounItem() => const Icon(Icons.person_outline),
+      Verb() => Icon(Icons.bolt_outlined, color: t.inkMuted),
+      PronounItem() => Icon(Icons.person_outline, color: t.inkMuted),
       Phrase() ||
       Chunk() ||
-      FreeCard() => const Icon(Icons.chat_bubble_outline),
-      _ => const Icon(Icons.text_fields),
+      FreeCard() => Icon(Icons.chat_bubble_outline, color: t.inkMuted),
+      _ => Icon(Icons.text_fields, color: t.inkMuted),
     };
     final cards = entry.cards;
     final status = cards.isEmpty
@@ -468,7 +476,7 @@ class _EntryTile extends StatelessWidget {
         ? (Icons.pause_circle_outline, t.inkMuted, 'paused')
         : cards.every((c) => c.suspended || c.isMastered)
         ? (Icons.verified_outlined, t.correct, 'mastered')
-        : (Icons.school_outlined, t.ending, 'learning');
+        : (Icons.school_outlined, t.inkMuted, 'learning');
     final title = switch (item) {
       Noun(:final lemma) => lemma,
       _ => item.display,

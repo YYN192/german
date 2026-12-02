@@ -1,0 +1,8 @@
+{
+  "files": [
+    { "path": "CLAUDE.md", "description": "Project rules: architecture, hard rules, git conventions" },
+    { "path": "docs/BRIEF.md", "description": "Product brief; section 1 lists the hard rules" },
+    { "path": "docs/DECISIONS.md", "description": "Dated record of every deviation from the brief and why" },
+    { "path": "docs/CONTENT_GUIDE.md", "description": "Content format and how published content may change", "scope": ["assets/content/**", "lib/features/content/**"] }
+  ]
+}

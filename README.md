@@ -18,7 +18,7 @@ exactly as it does now.
 
 <p align="center">
   <img src="docs/screenshots/today.png" width="19%" alt="Today: the date, the streak and XP, today's plan, one Begin button and the course step">
-  <img src="docs/screenshots/learn.png" width="19%" alt="Learn: the Unit 1 topics with progress">
+  <img src="docs/screenshots/learn.png" width="19%" alt="Learn: the Unit 1 topics as numbered steps, the next one marked Next">
   <img src="docs/screenshots/session.png" width="19%" alt="A session: a listening question with key-like answer buttons and the XP counter">
   <img src="docs/screenshots/library.png" width="19%" alt="Library: every word with its article badge">
   <img src="docs/screenshots/progress.png" width="19%" alt="Progress: streak, best streak, XP and mastered cards, then reviews per day and true retention">
@@ -71,7 +71,7 @@ It speaks with the phone's own German voice, or, if you choose
 
 ## How learning works
 
-The design follows the research in [`docs/RESEARCH.md`](docs/RESEARCH.md).
+The design follows the research in [`docs/RESEARCH.md`](docs/RESEARCH.md); the interface follows the design research in [`docs/research/`](docs/research/README.md).
 The short version:
 
 - **Retrieval, not re-reading.** Every exercise asks for an answer before
@@ -546,6 +546,7 @@ How work is tracked and checked is in
 | [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief, amended where decisions changed it |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call, dated |
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
+| [`docs/research/`](docs/research/README.md) | The design research library: every source read, the principle ledger, the screen-by-screen audit |
 | [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson and how to change published content |
 | [`docs/PERF_LOG.md`](docs/PERF_LOG.md), [`docs/VERSIONS.md`](docs/VERSIONS.md) | Every performance measurement; size and tests per release |
 | [`docs/TODAY_DECISION.md`](docs/TODAY_DECISION.md), [`docs/TODAY_RESEARCH.md`](docs/TODAY_RESEARCH.md) | The Today page: the design contract and the research behind it |

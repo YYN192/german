@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:stufe/app/routes.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -53,40 +54,30 @@ class TopicPage extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(StufeTokens.lg),
                 children: [
-                  Row(
-                    children: [
-                      MasteryRing(value: info.mastery, size: 56),
-                      const SizedBox(width: StufeTokens.lg),
-                      Expanded(
-                        child: Text(
-                          '${topic.subtitle}\n'
-                          '${info.introduced} of ${info.itemCount} items started',
-                          style: tt.bodyLarge,
-                        ),
-                      ),
-                    ],
+                  Text(topic.subtitle, style: tt.bodyLarge),
+                  Text(
+                    topicProgressLine(info),
+                    style: tt.bodyMedium?.copyWith(color: t.inkMuted),
                   ),
                   const SizedBox(height: StufeTokens.xl),
-                  _Section(
-                    icon: Icons.menu_book_outlined,
-                    title: '1. Guide',
-                    subtitle: info.guideOpened
-                        ? 'Read again: short cards with try-first questions'
-                        : 'Start here: short cards with try-first questions',
-                    onTap: () => go(Routes.guide(topicId)),
-                  ),
-                  _Section(
-                    icon: Icons.fitness_center_outlined,
-                    title: '2. Practice topic',
-                    subtitle:
-                        'A focused session with only this topic '
-                        '(new items come in sets of 5)',
-                    onTap: () =>
+                  ..._actions(
+                    hasGuide: curriculum.guideFor(topicId) != null,
+                    guideFirst: !info.guideOpened,
+                    readGuide: () => go(Routes.guide(topicId)),
+                    practise: () =>
                         go(Routes.session(kind: 'topic', topic: topicId)),
                   ),
-                  const SizedBox(height: StufeTokens.lg),
-                  Text('3. Items', style: tt.titleMedium),
                   const SizedBox(height: StufeTokens.sm),
+                  Text(
+                    S.topicActionsNote,
+                    style: tt.bodySmall?.copyWith(color: t.inkMuted),
+                  ),
+                  const SizedBox(height: StufeTokens.xxl),
+                  Text(
+                    S.topicItems,
+                    style: tt.labelLarge?.copyWith(color: t.inkMuted),
+                  ),
+                  const SizedBox(height: StufeTokens.xs),
                   for (final item in items)
                     _ItemRow(
                       item: item,
@@ -108,38 +99,31 @@ class TopicPage extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: StufeTokens.sm),
-      child: Card(
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: StufeTokens.lg,
-            vertical: StufeTokens.sm,
-          ),
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Text(subtitle),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
-        ),
-      ),
-    );
-  }
+/// One primary action and one secondary (Refactoring UI, RUI-16): the
+/// guide leads until it has been opened, then practice does.
+List<Widget> _actions({
+  required bool hasGuide,
+  required bool guideFirst,
+  required VoidCallback readGuide,
+  required VoidCallback practise,
+}) {
+  const guide = Text(S.topicReadGuide);
+  const practice = Text(S.topicPractise);
+  final buttons = hasGuide && guideFirst
+      ? [
+          FilledButton(onPressed: readGuide, child: guide),
+          OutlinedButton(onPressed: practise, child: practice),
+        ]
+      : [
+          FilledButton(onPressed: practise, child: practice),
+          if (hasGuide) OutlinedButton(onPressed: readGuide, child: guide),
+        ];
+  return [
+    for (final (i, b) in buttons.indexed) ...[
+      if (i > 0) const SizedBox(height: StufeTokens.sm),
+      b,
+    ],
+  ];
 }
 
 /// new / learning / mastered.
@@ -183,14 +167,13 @@ class _ItemRow extends StatelessWidget {
       _ => GermanText(item.display, style: tt.titleMedium),
     };
     return ListTile(
-      dense: true,
+      contentPadding: EdgeInsets.zero,
       onTap: onTap,
       title: title,
-      subtitle: Text(
-        item.english,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      // Letters are their own "translation" (A = A); say it once.
+      subtitle: item.english == item.display
+          ? null
+          : Text(item.english, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: Text(
         label,
         style: tt.labelSmall?.copyWith(

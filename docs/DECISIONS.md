@@ -1073,3 +1073,63 @@ weekly target to judgement. Calls made while building it:
   learner asks.
 - **Test.** `test/features/practice/verdict_haptics_test.dart` checks the
   firm tap for a wrong answer and the light one for a correct answer.
+
+## UI overhaul, part 2, from the design research (2026-12-02, `docs/research/`)
+
+- **What.** Yavor connected four books and eight web pages on interface
+  design and language apps and asked for them to be read in full and
+  applied. The sources, their status and every principle taken from them
+  are in `docs/research/` (index, ledger, audit). The changes: Learn as
+  a staircase of numbered steps with the next step marked "Next", a
+  topic page with one primary action, muted icons and a better
+  no-results state in Library, the article once on word pages, neutral
+  section headers in Settings, sliders and switches themed from the
+  tokens, and the letter hint shown once in feedback.
+- **The next step, not a forced path.** Duolingo replaced free topic
+  choice with a single path and reports better outcomes (DRR-24-04,
+  tentative: different tests before and after). Stufe keeps every topic
+  open (safe exploration, and interleaving across topics is part of the
+  method, R8) and marks the step Today would start, so the next action
+  is as clear as on a path. Same rule as Today: the topic of the next
+  new item.
+- **No mascot, candy colours or gradients.** Duolingo's "Juicy" look
+  serves a product that calls itself "a fun and motivation company".
+  Stufe keeps the calm notebook identity from part 1 (Refactoring UI:
+  pick a personality and keep it; don't copy a competitor). Delight
+  comes from short motion, the pressed-key feel and real milestones
+  (R10 unchanged).
+- **Colour roles.** Colours that mean something (gender, endings,
+  verdicts) are used only for that meaning. The grammar "ending" purple
+  had been used for Settings headers, the guides' "Try first" label and
+  Library's "learning" icon; these are now muted ink or the accent.
+- **Not changed.** Summary keeps its label/value table (labels are fine
+  when similar values are scanned); Progress and Today are unchanged.
+- **Not available.** *The Design Manual* was named but not supplied;
+  videos in the Memrise and Babbel pages and the appendices of
+  DRR-24-04 were not reachable. `docs/research/README.md` lists each gap.
+
+## Tools around Claude Code (2026-12-02)
+
+Yavor asked for the seven-tool setup from Antoine Lee's reel of
+2026-11-26 (cmux, Linear MCP, Playwright MCP, an AI PR reviewer, Mobbin
+MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
+
+- **Adopted:** cmux (free, macOS), Playwright MCP (free), Linear MCP
+  (free plan) at user scope on Yavor's Mac. They change no app code and
+  no CI.
+- **Reviewer: Greptile, not CodeRabbit.** CodeRabbit's full reviews are
+  paid for private repositories; Gemini Code Assist's free GitHub app
+  stopped taking consumer installs on 2026-06-18. Greptile's Starter
+  plan is free (50 credits a month, one active developer), so
+  `.greptile/config.json` reviews only when a PR to `main` opens, at the
+  base tier. It adds to Claude review (`stufe-review`) and Yavor's
+  approval; it does not replace them.
+- **Not adopted: Mobbin MCP.** It needs Mobbin Pro. Design references
+  stay in `docs/research/`.
+- **Art: local FLUX.1-schnell instead of fal or Higgsfield.** Both are
+  paid credits. FLUX.1-schnell is Apache-2.0 and runs offline on the
+  Mac through `mflux` (skill `stufe-assets`). Its house style follows
+  the calm notebook identity above: flat paper-cut shapes in the token
+  palette, no gradients, no text in images.
+- **Linear vs GitHub issues:** CONTRIBUTING.md still uses GitHub issues
+  and labels; that stays until Yavor decides otherwise.

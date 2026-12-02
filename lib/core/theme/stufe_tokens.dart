@@ -85,6 +85,10 @@ class StufeTokens extends ThemeExtension<StufeTokens> {
   static const double xl = 24;
   static const double xxl = 32;
 
+  /// Between sections (lessons on Learn): more space around a group than
+  /// inside it (Refactoring UI, docs/research RUI-22).
+  static const double xxxl = 48;
+
   // Radii.
   static const double radiusSm = 6;
   static const double radiusMd = 12;

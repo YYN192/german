@@ -51,8 +51,8 @@ class _Header extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: Theme.of(context).textTheme.titleSmall
-          ?.copyWith(color: context.tokens.ending),
+      style: Theme.of(context).textTheme.labelLarge
+          ?.copyWith(color: context.tokens.inkMuted),
     ),
   );
 }

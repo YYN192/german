@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/learn/presentation/pages/course_page.dart';
 import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
@@ -39,8 +40,8 @@ Future<Set<ExerciseType>> runGrammarScenario(
         scrollable: find.byType(Scrollable).last,
       );
       await tester.tap(title);
-      await pumpUntil(tester, find.text('2. Practice topic'));
-      await tester.tap(find.text('2. Practice topic'));
+      await pumpUntil(tester, find.text(S.topicPractise));
+      await tester.tap(find.text(S.topicPractise));
       await pumpUntil(tester, find.byType(SessionView));
       final bloc = tester.element(find.byType(SessionView)).read<SessionBloc>();
       var answered = 0;
@@ -87,7 +88,7 @@ Future<Set<ExerciseType>> runGrammarScenario(
       await tester.pump(const Duration(milliseconds: 500));
       // A topic session returns to its topic page; back to the course list.
       await tester.tap(find.text('Back to Today'));
-      await pumpUntil(tester, find.text('2. Practice topic'));
+      await pumpUntil(tester, find.text(S.topicPractise));
       await tester.tap(find.byTooltip('Back').last);
     }
   });

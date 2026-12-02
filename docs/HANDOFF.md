@@ -13,6 +13,7 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 | What was the app built to? | `docs/BRIEF.md` (the original spec, amended in place) |
 | Why does something differ from the brief? | `docs/DECISIONS.md` (dated, by topic) |
 | Why does the app teach this way? | `docs/RESEARCH.md` |
+| Why does the interface look this way? | `docs/research/` (design sources, principle ledger, screen audit) |
 | How do I add or change German content? | `docs/CONTENT_GUIDE.md` (§7: changing published content) |
 | What was measured? | `docs/PERF_LOG.md`; per release: `docs/VERSIONS.md` |
 | Issues, branches, CI, releases | `CONTRIBUTING.md` |
@@ -66,7 +67,12 @@ Built since M7 (details in DECISIONS under the same names):
   `StudyRepository.xpTotal`, with no schema change. New tokens (ink on
   paper, one saffron accent, shaded cards), `StatChip`, key-like
   `ChoiceButton`, and redesigned Today, session, feedback, summary and
-  Progress. Learn, Library and Settings only have the new theme so far.
+  Progress.
+- **UI overhaul, part 2** (2026-12-02, same branch): twelve design
+  sources read and recorded in `docs/research/`; Learn shows the course
+  as numbered steps with the next one marked, the topic page has one
+  primary action, and Library, word pages and Settings follow the same
+  rules (DECISIONS → "UI overhaul, part 2").
 - **Team setup** (2026-10-25): the shared Claude Code configuration in
   `CLAUDE.md` and `.claude/`, and `docs/ONBOARDING.md`.
 
@@ -215,6 +221,20 @@ flutter drive -d emulator-5554 --android-project-arg stufe-perf=true \
   --target=integration_test/grammar_views_test.dart
 python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 ```
+
+Tools around Claude Code (2026-12-02):
+
+- **cmux** (macOS terminal for agents): open the repo, then run
+  "Stufe: workspace" from the command palette (⌘⇧P). It opens Claude,
+  a shell and `flutter run` on the emulator. Commands live in
+  `.cmux/cmux.json`; cmux asks to trust them on first use.
+- **Greptile** reviews PRs to `main` (free Starter: 50 credits a month,
+  one active developer). Rules: `.greptile/config.json`; context files:
+  `.greptile/files.json`. It reviews when a PR opens, not on every push;
+  comment `@greptileai` on a PR to ask for another review.
+- **Images:** skill `stufe-assets` (FLUX.1-schnell via `mflux`, free,
+  offline). Drafts go to `build/art/`; shipped art to `assets/images/`
+  with a line in `assets/images/CREDITS.md`.
 
 ## Map of the code
 

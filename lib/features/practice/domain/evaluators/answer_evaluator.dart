@@ -183,7 +183,8 @@ final class AnswerEvaluator {
           index,
           e.correctIndex,
           '${e.letter.glyph} = ${e.letter.spokenName}',
-          reason: 'Say it like ${e.letter.hint}.',
+          // The rule text adds the IPA; the panel shows it once.
+          reason: e.feedback.ruleText,
         );
 
       case (final SoundRuleExercise e, ChoiceAnswer(:final index)):

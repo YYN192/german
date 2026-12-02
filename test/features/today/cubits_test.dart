@@ -148,6 +148,24 @@ void main() {
       expect(s.topics['gender_der']!.guideOpened, isTrue);
       await c.close();
     });
+
+    test('Given a fresh install, then the next step is the first topic; '
+        'once its items are introduced, the next step moves on', () async {
+      final c = sl<CourseCubit>();
+      final curriculum = sl<CurriculumStore>().current;
+      final first = curriculum.topics.first;
+      await c.load();
+      expect((c.state as CourseReady).nextTopicId, first.id);
+
+      for (final item in curriculum.itemsInTopic(first.id)) {
+        await sl<StudyRepository>().markIntroduced(item.id, _now);
+      }
+      await c.load();
+      final next = (c.state as CourseReady).nextTopicId;
+      expect(next, isNotNull);
+      expect(next, isNot(first.id));
+      await c.close();
+    });
   });
 
   group('SettingsCubit', () {

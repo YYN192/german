@@ -25,6 +25,7 @@ shared by everyone's sessions; personal notes go in `CLAUDE.local.md`
 | Choosing what to do | `docs/WORKPLAN.md`: the cloud plan (phases C1–C8) is the main line of work since 2026-10-23 |
 | Accounts, sync, Supabase, Studio, content packs | `docs/CLOUD_DECISION.md` |
 | A rule seems to block you | `docs/BRIEF.md` §1 (hard rules) and `docs/DECISIONS.md` (every deviation and why) |
+| How a screen should look, or why it looks that way | `docs/research/` (design sources, `RESEARCH_LEDGER.md`, `IMPLEMENTATION_AUDIT.md`) |
 | German content | `docs/CONTENT_GUIDE.md` (§7: changing published content) |
 | Process: issues, labels, branches, CI | `CONTRIBUTING.md` |
 
@@ -136,7 +137,13 @@ The project's docs are its memory, and the НОИТ jury reads them.
   `flutter-distinctive-design` (visuals), `flutter-android-perf`
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
-  `stufe-phase`, `stufe-handoff`, `stufe-review`.
+  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-assets`
+  (free local image generation in the house style).
+- Tools around Claude (set up 2026-12-02, all free): Playwright MCP for
+  web pages such as Stufe Studio (not the Android app; use the emulator
+  there); Greptile reviews PRs to `main` with the rules in `.greptile/`;
+  `.cmux/cmux.json` holds the cmux workspace and gate commands. Mobbin,
+  fal and Higgsfield are paid and not used.
 - Path rules (`.claude/rules/`) load when you touch their files: Dart
   code, tests, content, the database, CI and tooling, docs.
 - Subagent `german-checker` (`.claude/agents/`) reviews German in content

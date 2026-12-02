@@ -135,6 +135,25 @@ void main() {
     });
   });
 
+  group('E09 letter names', () {
+    test('Given a wrong pick, then the reason is the rule text with IPA, so '
+        'the feedback panel shows the hint once', () {
+      final e = build(
+        const ExercisePlan(ExerciseType.letterName, choice: true),
+        'letter-a',
+        const LetterNameFacet(),
+      ) as LetterNameExercise;
+      final r = evaluator.evaluate(
+        e,
+        ChoiceAnswer((e.correctIndex + 1) % e.options.length),
+        settings,
+      );
+      expect(r, isA<Wrong>());
+      expect(r.reason, e.feedback.ruleText);
+      expect(r.reason, contains('['));
+    });
+  });
+
   group('E05 plural', () {
     test('Given the choice variant, then distractors are other patterns and '
         'never a real form', () {

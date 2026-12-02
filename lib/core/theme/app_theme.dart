@@ -191,6 +191,31 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
       ),
+      // Without these Material derives a pink track from the seed; ink on
+      // paper keeps sliders and switches in the same voice as the buttons.
+      sliderTheme: SliderThemeData(
+        activeTrackColor: tokens.ink,
+        inactiveTrackColor: tokens.rule,
+        thumbColor: tokens.ink,
+        activeTickMarkColor: tokens.paper,
+        inactiveTickMarkColor: tokens.inkMuted,
+        overlayColor: tokens.ink.withValues(alpha: 0.12),
+        valueIndicatorColor: tokens.ink,
+        valueIndicatorTextStyle: TextStyle(color: tokens.paper),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) ? tokens.paper : tokens.inkMuted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) ? tokens.ink : tokens.paperShade,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? tokens.ink : tokens.rule,
+        ),
+      ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
       ),

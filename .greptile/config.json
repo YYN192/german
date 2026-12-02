@@ -1,0 +1,77 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax", "style"],
+  "effort": "base",
+  "autoReview": ["open"],
+  "includeBranches": ["main"],
+  "excludeAuthors": ["dependabot[bot]"],
+  "ignorePatterns": "**/*.g.dart\npubspec.lock\nassets/audio/**\ndocs/screenshots/**\n**/*.png\n**/*.ogg",
+  "fixWithAI": true,
+  "summarySection": { "included": true, "collapsible": true, "defaultOpen": false },
+  "instructions": "Stufe is an offline-first Android Flutter app that teaches German through English (BLoC/Cubit, drift, FSRS). It is a school olympiad project by two students; review for real bugs and rule breaks, not taste. The full rules are in CLAUDE.md and docs/BRIEF.md section 1.",
+  "rules": [
+    {
+      "id": "no-german-in-dart",
+      "rule": "No German words in Dart code apart from der/die/das and pronoun labels. German belongs in JSON under assets/content. UI text is English and lives in lib/core/l10n/strings.dart; no Bulgarian in the UI.",
+      "scope": ["lib/**"],
+      "severity": "high"
+    },
+    {
+      "id": "domain-is-pure",
+      "rule": "Files under lib/features/*/domain/ must not import package:flutter or package:drift.",
+      "scope": ["lib/features/**/domain/**"],
+      "severity": "high"
+    },
+    {
+      "id": "repositories-return-result",
+      "rule": "Repositories return Result (lib/core/result/) and never throw.",
+      "scope": ["lib/features/**/data/**"],
+      "severity": "high"
+    },
+    {
+      "id": "logic-in-cubits",
+      "rule": "Presentation logic lives in Cubits/BLoCs, not in widgets. Flag business logic, repository calls or date maths inside build methods.",
+      "scope": ["lib/features/**/presentation/**"],
+      "severity": "medium"
+    },
+    {
+      "id": "fsrs-adapter-only",
+      "rule": "package:fsrs may be imported only by the FSRS adapter in lib/features/srs.",
+      "scope": ["lib/**"],
+      "severity": "high"
+    },
+    {
+      "id": "speech-never-schedules",
+      "rule": "Speaking (speech_to_text) must never change the FSRS schedule.",
+      "scope": ["lib/features/speech/**", "lib/features/srs/**", "lib/features/practice/**"],
+      "severity": "high"
+    },
+    {
+      "id": "no-guilt-mechanics",
+      "rule": "No leagues, hearts, gems or guilt wording. XP only for first attempts and never mentioned in reminders; the streak allows one forgiven rest day a week.",
+      "severity": "medium"
+    },
+    {
+      "id": "stable-content-ids",
+      "rule": "Content item ids are never reused or deleted. A removed item is retired, an answer change raises rev, a rename uses redirects (docs/CONTENT_GUIDE.md section 7).",
+      "scope": ["assets/content/**"],
+      "severity": "high"
+    },
+    {
+      "id": "offline-first",
+      "rule": "Every screen must work with no network and no account. Flag code paths that block on the network or require sign-in, and any new INTERNET permission in the Android manifest.",
+      "severity": "high"
+    },
+    {
+      "id": "no-secrets",
+      "rule": "Never commit android/key.properties, *.jks, .env files, Supabase service keys or tokens. The app may ship only Supabase's public anon key.",
+      "severity": "high"
+    },
+    {
+      "id": "deps-need-decision",
+      "rule": "A new dependency in pubspec.yaml needs a matching dated entry in docs/DECISIONS.md.",
+      "scope": ["pubspec.yaml"],
+      "severity": "medium"
+    }
+  ]
+}
