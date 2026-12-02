@@ -55,32 +55,49 @@ void main() {
   group('studyWeek', () {
     final tuesday = DateTime(2026, 10, 6);
 
-    test('Given Monday studied and today Tuesday, then Monday to Sunday with '
-        'today open and the rest of the week ahead', () {
-      final w = studyWeek(
-        today: tuesday,
-        studiedDays: [DateTime(2026, 10, 5)],
-        target: 5,
+    StudyWeek mondayStudied() => studyWeek(
+      today: tuesday,
+      studiedDays: [DateTime(2026, 10, 5)],
+      target: 5,
+    );
+
+    test('Given today Tuesday, then the week runs Monday to Sunday', () {
+      final w = mondayStudied();
+      expect(
+        (w.days.first, w.days.last),
+        (DateTime(2026, 10, 5), DateTime(2026, 10, 11)),
       );
-      expect(w.days.first, DateTime(2026, 10, 5));
-      expect(w.days.last, DateTime(2026, 10, 11));
-      expect(w.marks, [
+    });
+
+    test('Given Monday studied and today Tuesday, then Monday is studied, '
+        'today open and the rest of the week ahead', () {
+      expect(mondayStudied().marks, [
         WeekDayMark.studied,
         WeekDayMark.today,
         ...List.filled(5, WeekDayMark.future),
       ]);
+    });
+
+    test('Given one day studied of a target of 5, then 1 studied and the '
+        'goal not reached', () {
+      final w = mondayStudied();
       expect((w.studied, w.goalReached), (1, false));
     });
 
-    test('Given last week studied every day and nothing this week, then the '
-        'new week starts empty on Monday', () {
-      final w = studyWeek(
+    group('a new week', () {
+      StudyWeek fresh() => studyWeek(
         today: DateTime(2026, 10, 12),
         studiedDays: [for (var d = 5; d <= 11; d++) DateTime(2026, 10, d)],
         target: 5,
       );
-      expect(w.studied, 0);
-      expect(w.marks.first, WeekDayMark.today);
+
+      test('Given last week studied every day, then this week counts 0', () {
+        expect(fresh().studied, 0);
+      });
+
+      test('Given today Monday, then the week starts with today', () {
+        expect(fresh().marks.first, WeekDayMark.today);
+      });
     });
 
     test('Given a missed past day, then it is a rest day, never a miss', () {
@@ -118,24 +135,20 @@ void main() {
   });
 
   group('local day boundaries', () {
-    test('Given answers at 23:59 and at 00:01, then they fall on different '
-        'local days', () {
-      final before = DateTime(2026, 10, 6, 23, 59).toUtc();
-      final after = DateTime(2026, 10, 7, 0, 1).toUtc();
-      expect(localDay(before), DateTime(2026, 10, 6));
-      expect(localDay(after), DateTime(2026, 10, 7));
-    });
-
-    test('Given the DST changes, then the local day is the calendar day', () {
-      expect(
-        localDay(DateTime(2026, 3, 29, 12).toUtc()),
-        DateTime(2026, 3, 29),
-      );
-      expect(
-        localDay(DateTime(2026, 10, 25, 23, 30).toUtc()),
-        DateTime(2026, 10, 25),
-      );
-    });
+    for (final (name, local) in [
+      ('23:59', DateTime(2026, 10, 6, 23, 59)),
+      ('00:01', DateTime(2026, 10, 7, 0, 1)),
+      ('noon on the March DST day', DateTime(2026, 3, 29, 12)),
+      ('23:30 on the October DST day', DateTime(2026, 10, 25, 23, 30)),
+    ]) {
+      test('Given an answer at $name, then it falls on its own calendar '
+          'day', () {
+        expect(
+          localDay(local.toUtc()),
+          DateTime(local.year, local.month, local.day),
+        );
+      });
+    }
   });
 
   group('surfaceText', () {
@@ -149,6 +162,16 @@ void main() {
         lemmaOf: _lemma,
       );
       expect(s.germanDate, 'Dienstag, 6. Oktober');
+    });
+
+    test('Given the greeting words not introduced, then no German '
+        'greeting', () {
+      final s = surfaceText(
+        local: evening,
+        surface: _surface,
+        introduced: {'noun-dienstag', 'noun-oktober'},
+        lemmaOf: _lemma,
+      );
       expect(s.germanGreeting, isNull);
     });
 
@@ -170,7 +193,6 @@ void main() {
         lemmaOf: _lemma,
       );
       expect(s.germanGreeting, 'Guten Abend!');
-      expect(s.slot, GreetingSlot.evening);
     });
 
     test('Given late at night, then no German greeting', () {

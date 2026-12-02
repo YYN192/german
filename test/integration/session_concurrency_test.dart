@@ -4,9 +4,9 @@ import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
-import '../../helpers/fakes.dart';
-import '../../helpers/gated_repository.dart';
-import 'session_bloc_test.dart' show next, nextExercise;
+import '../helpers/fakes.dart';
+import '../helpers/gated_repository.dart';
+import '../helpers/session_driver.dart';
 
 /// W1: event handlers used to be sequential per event type only, so events
 /// of different types could interleave at every await.

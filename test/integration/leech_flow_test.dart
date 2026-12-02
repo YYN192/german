@@ -7,8 +7,8 @@ import 'package:stufe/features/srs/domain/entities/facet.dart';
 import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
-import '../../helpers/fakes.dart';
-import 'session_bloc_test.dart' show next, nextExercise;
+import '../helpers/fakes.dart';
+import '../helpers/session_driver.dart';
 
 final _now = DateTime.utc(2026, 10, 1, 8);
 

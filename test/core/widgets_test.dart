@@ -47,24 +47,45 @@ void main() {
   });
 
   group('UmlautKeyRow', () {
-    test('Given a cursor in the middle, then the letter goes there and the '
-        'cursor moves after it', () {
+    TextEditingController midCursor() {
       final c = TextEditingController(text: 'Mdchen')
         ..selection = const TextSelection.collapsed(offset: 1);
       insertAtCursor(c, 'ä');
-      expect(c.text, 'Mädchen');
-      expect(c.selection.baseOffset, 2);
+      return c;
+    }
+
+    test('Given a cursor in the middle, then the letter goes there', () {
+      expect(midCursor().text, 'Mädchen');
     });
 
-    test('Given a selection, then it is replaced; with no cursor, the '
-        'letter is appended', () {
+    test('Given a cursor in the middle, then the cursor moves after the '
+        'letter', () {
+      expect(midCursor().selection.baseOffset, 2);
+    });
+
+    test('Given a selection, then it is replaced by the letter', () {
       final c = TextEditingController(text: 'Muller')
         ..selection = const TextSelection(baseOffset: 1, extentOffset: 2);
+
       insertAtCursor(c, 'ü');
+
       expect(c.text, 'Müller');
-      final d = TextEditingController(text: 'gro');
-      insertAtCursor(d, 'ß');
-      expect(d.text, 'groß');
+    });
+
+    test('Given no cursor, then the letter is appended', () {
+      final c = TextEditingController(text: 'gro');
+
+      insertAtCursor(c, 'ß');
+
+      expect(c.text, 'groß');
+    });
+
+    test('Given an empty field, then the letter becomes the text', () {
+      final c = TextEditingController();
+
+      insertAtCursor(c, 'Ü');
+
+      expect(c.text, 'Ü');
     });
 
     testWidgets('Given the key row, when ö is tapped, then it is typed into '

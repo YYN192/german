@@ -88,15 +88,21 @@ void main() {
       expect(unlocker.unlockedFacets(kind, ctx), [const MeaningFacet()]);
     });
 
-    test('Given singular-only and plural-only nouns, then a number check '
-        'replaces the plural facet', () {
-      for (final id in ['noun-obst', 'noun-eltern']) {
-        final noun = c.itemOf<Noun>(id)!;
-        final facets = unlocker.allFacets(noun);
-        expect(facets, contains(const NumberCheckFacet()), reason: id);
-        expect(facets, isNot(contains(const PluralFacet())), reason: id);
-      }
-    });
+    for (final (id, kind) in [
+      ('noun-obst', 'singular-only'),
+      ('noun-eltern', 'plural-only'),
+    ]) {
+      test('Given a $kind noun ($id), then a number check replaces the '
+          'plural facet', () {
+        expect(
+          unlocker.allFacets(c.itemOf<Noun>(id)!),
+          allOf(
+            contains(const NumberCheckFacet()),
+            isNot(contains(const PluralFacet())),
+          ),
+        );
+      });
+    }
 
     test('Given a (P) noun, then it has neither plural nor number check', () {
       final noun = c.itemOf<Noun>('noun-januar')!;
@@ -202,49 +208,62 @@ void main() {
       );
     });
 
-    test('Given a minimal pair, then it unlocks only when its sound rule is '
-        'in Review (no introduction needed)', () {
-      final p = c.itemOf<MinimalPair>('mp-zahlen-zaehlen')!;
-      expect(unlocker.unlockedFacets(p, const UnlockContext()), isEmpty);
-      final ctx = UnlockContext(
-        cardStates: review(p.soundRuleId, [const SoundRuleFacet()]),
-      );
-      expect(unlocker.unlockedFacets(p, ctx), [const DiscriminateFacet()]);
-      expect(FacetUnlocker.needsIntroduction(p), isFalse);
+    group('minimal pair', () {
+      MinimalPair pair() => c.itemOf<MinimalPair>('mp-zahlen-zaehlen')!;
+
+      test('Given its sound rule not in Review, then nothing is unlocked', () {
+        expect(unlocker.unlockedFacets(pair(), const UnlockContext()), isEmpty);
+      });
+
+      test('Given its sound rule in Review, then discrimination unlocks', () {
+        final p = pair();
+        final ctx = UnlockContext(
+          cardStates: review(p.soundRuleId, [const SoundRuleFacet()]),
+        );
+        expect(unlocker.unlockedFacets(p, ctx), [const DiscriminateFacet()]);
+      });
+
+      test('Given a minimal pair, then it needs no introduction', () {
+        expect(FacetUnlocker.needsIntroduction(pair()), isFalse);
+      });
     });
 
-    test('Given a gender rule, then it unlocks after its guide is opened', () {
-      final r = c.itemOf<GenderRule>('rule-die-suffixes')!;
-      expect(unlocker.unlockedFacets(r, const UnlockContext()), isEmpty);
-      expect(
-        unlocker.unlockedFacets(
-          r,
-          const UnlockContext(openedGuideTopicIds: {'gender_die'}),
-        ),
-        [const RuleApplyFacet()],
-      );
+    group('gender rule', () {
+      GenderRule rule() => c.itemOf<GenderRule>('rule-die-suffixes')!;
+
+      test('Given its guide unopened, then nothing is unlocked', () {
+        expect(unlocker.unlockedFacets(rule(), const UnlockContext()), isEmpty);
+      });
+
+      test('Given its guide opened, then the apply facet unlocks', () {
+        expect(
+          unlocker.unlockedFacets(
+            rule(),
+            const UnlockContext(openedGuideTopicIds: {'gender_die'}),
+          ),
+          [const RuleApplyFacet()],
+        );
+      });
     });
 
-    test('Given pronouns, phrases, chunks and sequences, then their single '
-        'facet is available once introduced', () {
-      final cases = <String, Facet>{
-        'pron-wir': const ProduceFacet(),
-        'phrase-wie-heisst-du': const ProduceFacet(),
-        'chunk-aus-der-schweiz': const ProductionFacet(),
-        'seq-weekdays': const OrderFacet(),
-      };
-      for (final e in cases.entries) {
-        final item = c.item(e.key)!;
+    for (final (id, facet) in <(String, Facet)>[
+      ('pron-wir', const ProduceFacet()),
+      ('phrase-wie-heisst-du', const ProduceFacet()),
+      ('chunk-aus-der-schweiz', const ProductionFacet()),
+      ('seq-weekdays', const OrderFacet()),
+    ]) {
+      test('Given $id introduced, then its single facet ${facet.key} is '
+          'available', () {
+        final item = c.item(id)!;
         expect(
           unlocker.unlockedFacets(
             item,
             UnlockContext(introducedItemIds: {item.id}),
           ),
-          [e.value],
-          reason: e.key,
+          [facet],
         );
-      }
-    });
+      });
+    }
 
     test('Given a word, then meaning then production', () {
       final w = c.itemOf<Word>('word-gut')!;

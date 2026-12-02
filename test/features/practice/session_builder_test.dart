@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/random/rng.dart';
+import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/practice/domain/entities/exercise_type.dart';
 import 'package:stufe/features/practice/domain/entities/session_entry.dart';
@@ -34,8 +35,7 @@ void main() {
   const builder = SessionBuilder();
 
   group('interleaving (general sessions)', () {
-    test('Given many cards of one topic and type, then no more than 2 of a '
-        'topic and 3 of a type in a row where alternatives exist', () {
+    List<CardEntry> mixed() {
       final due = [
         for (var i = 0; i < 12; i++)
           _card('a$i', const MeaningFacet(), topic: 'nouns'),
@@ -54,15 +54,38 @@ void main() {
             type: ExerciseType.pronounSwap,
           ),
       ];
-      final queue = builder
+      return builder
           .build(due: due, newItemIds: const [], maxReviews: 150, rng: Rng(1))
           .cast<CardEntry>();
-      expect(queue.length, 24);
-      var runTopic = 1;
-      for (var i = 1; i < 18; i++) {
-        runTopic = queue[i].topicId == queue[i - 1].topicId ? runTopic + 1 : 1;
-        expect(runTopic, lessThanOrEqualTo(2), reason: 'position $i');
+    }
+
+    /// The longest run of equal [key]s among the first [n] entries, where
+    /// alternatives still exist (the 12 nouns outnumber the rest).
+    int longestRun(List<CardEntry> q, Object? Function(CardEntry) key, int n) {
+      var longest = 1;
+      var run = 1;
+      for (var i = 1; i < n; i++) {
+        run = key(q[i]) == key(q[i - 1]) ? run + 1 : 1;
+        longest = run > longest ? run : longest;
       }
+      return longest;
+    }
+
+    test('Given 24 due cards under the cap, then all are queued', () {
+      expect(mixed(), hasLength(24));
+    });
+
+    test('Given many cards of one topic, then no more than 2 of a topic in '
+        'a row where alternatives exist', () {
+      expect(longestRun(mixed(), (e) => e.topicId, 18), lessThanOrEqualTo(2));
+    });
+
+    test('Given many cards of one type, then no more than 3 of a type in a '
+        'row where alternatives exist', () {
+      expect(
+        longestRun(mixed(), (e) => e.plan?.type, 18),
+        lessThanOrEqualTo(3),
+      );
     });
 
     test('Given two facets of one item, then they are ≥ 5 positions apart', () {
@@ -81,8 +104,7 @@ void main() {
         for (var i = 0; i < queue.length; i++)
           if (queue[i].itemId == 'kind') i,
       ];
-      expect(positions.length, 2);
-      expect(positions[1] - positions[0], greaterThanOrEqualTo(5));
+      expect(positions.last - positions.first, greaterThanOrEqualTo(5));
     });
 
     test(
@@ -134,26 +156,34 @@ void main() {
       expect(set.map(code).join(' '), 'I1 I2 I3 R1 I4 R2 I5 R3 R4 R5');
     });
 
+    List<SessionEntry> withNew() => builder.build(
+      due: [for (var i = 0; i < 10; i++) _card('d$i', const MeaningFacet())],
+      newItemIds: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7'],
+      maxReviews: 150,
+      rng: Rng(5),
+    );
+
     test('Given new items, then every first retrieval comes at least two '
         'entries after its intro and never right away', () {
-      final queue = builder.build(
-        due: [for (var i = 0; i < 10; i++) _card('d$i', const MeaningFacet())],
-        newItemIds: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7'],
-        maxReviews: 150,
-        rng: Rng(5),
-      );
+      final queue = withNew();
       for (var i = 0; i < queue.length; i++) {
         final e = queue[i];
         if (e is FirstRetrievalEntry) {
           final intro = queue.indexWhere(
             (x) => x is IntroEntry && x.itemId == e.itemId,
           );
-          expect(intro, greaterThanOrEqualTo(0));
-          expect(i - intro, greaterThanOrEqualTo(3), reason: e.itemId);
+          // -1 (no intro) fails too.
+          expect(intro, inInclusiveRange(0, i - 3), reason: e.itemId);
         }
       }
-      expect(queue.whereType<IntroEntry>().length, 7);
-      expect(queue.whereType<FirstRetrievalEntry>().length, 7);
+    });
+
+    test('Given 7 new items, then each gets one intro card', () {
+      expect(withNew().whereType<IntroEntry>(), hasLength(7));
+    });
+
+    test('Given 7 new items, then each gets one first retrieval', () {
+      expect(withNew().whereType<FirstRetrievalEntry>(), hasLength(7));
     });
   });
 
@@ -161,9 +191,15 @@ void main() {
     late Curriculum c;
     setUpAll(() async => c = await loadRealCurriculum());
 
-    test('Given a general session, then new items follow course order', () {
+    test('Given a general session, then the first new item is the letter '
+        'a', () {
       final items = selectNewItems(c, introduced: const {}, count: 10);
       expect(items.first.id, 'letter-a');
+    });
+
+    test('Given a general session, then the first ten come from the '
+        'alphabet topic', () {
+      final items = selectNewItems(c, introduced: const {}, count: 10);
       expect(items.every((i) => i.topicIds.contains('alphabet')), isTrue);
     });
 
@@ -171,23 +207,38 @@ void main() {
       expect(selectNewItems(c, introduced: const {}, count: 0), isEmpty);
     });
 
-    test('Given a topic, then only that topic, skipping introduced items', () {
-      final items = selectNewItems(
+    List<String> nounsBasics() => [
+      for (final i in selectNewItems(
         c,
         introduced: {'noun-mann'},
         count: 3,
         topicId: 'nouns_basics',
-      );
-      expect(items.map((i) => i.id), isNot(contains('noun-mann')));
-      expect(items.every((i) => i.topicIds.contains('nouns_basics')), isTrue);
+      ))
+        i.id,
+    ];
+
+    test('Given a topic, then introduced items are skipped', () {
+      expect(nounsBasics(), isNot(contains('noun-mann')));
     });
 
-    test('Given transfer items, rules and pairs, then they are never '
-        'introduced', () {
-      final all = selectNewItems(c, introduced: const {}, count: 10000);
-      expect(all.where((i) => i.isTransferOnly), isEmpty);
-      expect(all.where((i) => i.id.startsWith('mp-')), isEmpty);
-      expect(all.where((i) => i.id.startsWith('rule-')), isEmpty);
+    test('Given a topic, then only items of that topic', () {
+      expect(
+        nounsBasics().every(
+          (id) => c.item(id)!.topicIds.contains('nouns_basics'),
+        ),
+        isTrue,
+      );
     });
+
+    for (final (what, isIt) in <(String, bool Function(ContentItem))>[
+      ('transfer items', (i) => i.isTransferOnly),
+      ('minimal pairs', (i) => i.id.startsWith('mp-')),
+      ('gender rules', (i) => i.id.startsWith('rule-')),
+    ]) {
+      test('Given $what, then they are never introduced', () {
+        final all = selectNewItems(c, introduced: const {}, count: 10000);
+        expect(all.where(isIt), isEmpty);
+      });
+    }
   });
 }

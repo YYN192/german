@@ -503,8 +503,11 @@ void main() {
       expect(slow.secondsPerScreen, 60);
     });
 
-    test('Given anything to do, then never "0 minutes"', () {
+    test('Given one quick review, then 1 minute, never "0 minutes"', () {
       expect(const Pace(3, 0).minutes(1, 0), 1);
+    });
+
+    test('Given nothing to do, then 0 minutes', () {
       expect(const Pace(3, 0).minutes(0, 0), 0);
     });
 
@@ -518,8 +521,11 @@ void main() {
   });
 
   group('gapDays', () {
-    test('Given practice today or yesterday, then 0', () {
+    test('Given practice today, then 0', () {
       expect(gapDays([_today], _today), 0);
+    });
+
+    test('Given practice yesterday, then 0', () {
       expect(gapDays([_daysAgo(1)], _today), 0);
     });
 
@@ -534,6 +540,10 @@ void main() {
     test('Given a gap across the October DST change, then whole days', () {
       // 25 October 2026 is 25 hours long in Europe/Sofia.
       expect(gapDays([DateTime(2026, 10, 24)], DateTime(2026, 10, 27)), 2);
+    });
+
+    test('Given a gap across the March DST change, then whole days', () {
+      // 29 March 2026 is 23 hours long in Europe/Sofia.
       expect(gapDays([DateTime(2026, 3, 28)], DateTime(2026, 3, 31)), 2);
     });
   });

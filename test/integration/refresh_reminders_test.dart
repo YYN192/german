@@ -3,7 +3,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/today/domain/usecases/refresh_reminders.dart';
 
-import '../../helpers/fakes.dart';
+import '../helpers/fakes.dart';
 
 void main() {
   test('Given the reminder off, then every reminder is cancelled', () async {

@@ -8,8 +8,8 @@ import 'package:stufe/features/progress/domain/services/streak.dart';
 import 'package:stufe/features/srs/domain/entities/attempt_log.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 
-import '../../helpers/fakes.dart';
-import '../../helpers/session_driver.dart';
+import '../helpers/fakes.dart';
+import '../helpers/session_driver.dart';
 
 void main() {
   test('Given a fresh install, when each topic is practised from its guide, '

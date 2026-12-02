@@ -11,7 +11,7 @@ import 'package:stufe/features/srs/domain/entities/study_card.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/srs/domain/services/spaced_repetition_scheduler.dart';
 
-import '../../helpers/fakes.dart';
+import '../helpers/fakes.dart';
 
 final _now = DateTime.utc(2026, 10, 16, 16);
 

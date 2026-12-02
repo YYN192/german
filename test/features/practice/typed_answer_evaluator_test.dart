@@ -1,4 +1,4 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide Evaluation;
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
@@ -13,6 +13,15 @@ import '../../helpers/content_fixture.dart';
 const normal = TypingStrictness.normal;
 const strict = TypingStrictness.strict;
 const lenient = TypingStrictness.lenient;
+
+Matcher _almost(String reason) =>
+    isA<Almost>().having((e) => e.reason, 'reason', reason);
+
+Matcher _wrong(String reason) =>
+    isA<Wrong>().having((e) => e.reason, 'reason', reason);
+
+Matcher _wrongRated(Rating rating) =>
+    isA<Wrong>().having((e) => e.defaultRating, 'rating', rating);
 
 void main() {
   late Curriculum c;
@@ -52,11 +61,18 @@ void main() {
   });
 
   group('umlaut transliteration', () {
-    test('Given ae for ä, then almost with a key-row note', () {
-      final e = evaluateWord('Kaese', ['Käse'], strictness: normal);
-      expect(e, isA<Almost>());
-      expect(e.reason, contains('ä'));
-      expect(e.defaultRating, Rating.hard);
+    test('Given ae for ä, then almost with a note naming ä', () {
+      expect(
+        evaluateWord('Kaese', ['Käse'], strictness: normal),
+        isA<Almost>().having((e) => e.reason, 'reason', contains('ä')),
+      );
+    });
+
+    test('Given ae for ä, then it is rated Hard', () {
+      expect(
+        evaluateWord('Kaese', ['Käse'], strictness: normal).defaultRating,
+        Rating.hard,
+      );
     });
 
     test('Given ss for ß, then almost', () {
@@ -79,8 +95,7 @@ void main() {
         strictness: normal,
         caseMode: CaseMode.nounCapital,
       );
-      expect(e, isA<Almost>());
-      expect(e.reason, GradingText.nounCapital);
+      expect(e, _almost(GradingText.nounCapital));
     });
 
     test('Given a non-noun, then case is ignored', () {
@@ -94,8 +109,7 @@ void main() {
         strictness: normal,
         caseMode: CaseMode.exact,
       );
-      expect(e, isA<Wrong>());
-      expect(e.reason, GradingText.formalSie);
+      expect(e, _wrong(GradingText.formalSie));
     });
 
     test('Given a sentence with sie for formal Sie, then wrong', () {
@@ -104,8 +118,7 @@ void main() {
         const SentenceTarget(accepted: ['Wie heißen Sie?']),
         strictness: normal,
       );
-      expect(e, isA<Wrong>());
-      expect(e.reason, GradingText.formalSie);
+      expect(e, _wrong(GradingText.formalSie));
     });
 
     test(
@@ -126,8 +139,7 @@ void main() {
         const SentenceTarget(accepted: ['Ich lerne Deutsch.']),
         strictness: normal,
       );
-      expect(e, isA<Almost>());
-      expect(e.reason, GradingText.nounCapital);
+      expect(e, _almost(GradingText.nounCapital));
     });
   });
 
@@ -139,8 +151,7 @@ void main() {
         strictness: normal,
         caseMode: CaseMode.nounCapital,
       );
-      expect(e, isA<Almost>());
-      expect(e.reason, GradingText.typo);
+      expect(e, _almost(GradingText.typo));
     });
 
     test('Given a swapped pair of letters, then almost (Damerau)', () {
@@ -162,12 +173,16 @@ void main() {
       );
     });
 
-    test('Given two typos on an 8+ letter word, then lenient allows it and '
-        'normal does not', () {
+    test('Given two typos on an 8+ letter word, then normal mode says '
+        'wrong', () {
       expect(
         evaluateWord('zusamnem', ['zusammen'], strictness: normal),
         isA<Wrong>(),
       );
+    });
+
+    test('Given two typos on an 8+ letter word, then lenient mode says '
+        'almost', () {
       expect(
         evaluateWord('zusamnem', ['zusammen'], strictness: lenient),
         isA<Almost>(),
@@ -183,19 +198,28 @@ void main() {
   });
 
   group('article errors are never "almost"', () {
+    Evaluation derKind() =>
+        evaluateNounWithArticle('der Kind', kind, strictness: normal);
+
     test('Given the right noun with the wrong article, then Not quite, '
-        'rated Hard, and the gender card is brought forward', () {
-      final e = evaluateNounWithArticle('der Kind', kind, strictness: normal);
-      expect(e, isA<Wrong>());
-      expect(e.defaultRating, Rating.hard);
-      expect(e.bringForward, [const GenderFacet()]);
-      expect(e.expected, 'das Kind');
+        'rated Hard', () {
+      expect(derKind(), _wrongRated(Rating.hard));
+    });
+
+    test('Given the wrong article, then the gender card is brought '
+        'forward', () {
+      expect(derKind().bringForward, [const GenderFacet()]);
+    });
+
+    test('Given the wrong article, then the expected answer is shown', () {
+      expect(derKind().expected, 'das Kind');
     });
 
     test('Given no article, then Not quite and rated Hard', () {
-      final e = evaluateNounWithArticle('Kind', kind, strictness: normal);
-      expect(e, isA<Wrong>());
-      expect(e.defaultRating, Rating.hard);
+      expect(
+        evaluateNounWithArticle('Kind', kind, strictness: normal),
+        _wrongRated(Rating.hard),
+      );
     });
 
     test('Given a wrong article and a typo, then still not almost', () {
@@ -207,10 +231,12 @@ void main() {
       expect(e, isA<Wrong>());
     });
 
-    test('Given the right article and a lowercase noun, then almost', () {
-      final e = evaluateNounWithArticle('das kind', kind, strictness: normal);
-      expect(e, isA<Almost>());
-      expect(e.expected, 'das Kind');
+    test('Given the right article and a lowercase noun, then almost '
+        'showing the capital', () {
+      expect(
+        evaluateNounWithArticle('das kind', kind, strictness: normal),
+        isA<Almost>().having((e) => e.expected, 'expected', 'das Kind'),
+      );
     });
 
     test('Given the right article and a typo in a long noun, then almost', () {
@@ -221,9 +247,10 @@ void main() {
     });
 
     test('Given the wrong noun, then wrong and rated Again', () {
-      final e = evaluateNounWithArticle('das Bild', kind, strictness: normal);
-      expect(e, isA<Wrong>());
-      expect(e.defaultRating, Rating.again);
+      expect(
+        evaluateNounWithArticle('das Bild', kind, strictness: normal),
+        _wrongRated(Rating.again),
+      );
     });
 
     test('Given a plural-only noun, then its article is die', () {
@@ -236,16 +263,14 @@ void main() {
   });
 
   group('plural', () {
-    test('Given the plural with or without die, then correct', () {
-      expect(
-        evaluatePlural('Bücher', buch, strictness: normal),
-        isA<Correct>(),
-      );
-      expect(
-        evaluatePlural('die Bücher', buch, strictness: normal),
-        isA<Correct>(),
-      );
-    });
+    for (final answer in ['Bücher', 'die Bücher']) {
+      test('Given "$answer", then correct', () {
+        expect(
+          evaluatePlural(answer, buch, strictness: normal),
+          isA<Correct>(),
+        );
+      });
+    }
 
     test('Given another article, then wrong', () {
       expect(
@@ -272,11 +297,12 @@ void main() {
       );
     });
 
-    test('Given Säue or Sauen, then both are accepted', () {
-      final sau = c.itemOf<Noun>('noun-sau')!;
-      expect(evaluatePlural('Säue', sau, strictness: normal), isA<Correct>());
-      expect(evaluatePlural('Sauen', sau, strictness: normal), isA<Correct>());
-    });
+    for (final answer in ['Säue', 'Sauen']) {
+      test('Given "$answer" for die Sau, then it is accepted', () {
+        final sau = c.itemOf<Noun>('noun-sau')!;
+        expect(evaluatePlural(answer, sau, strictness: normal), isA<Correct>());
+      });
+    }
   });
 
   group('verb forms', () {
@@ -292,16 +318,14 @@ void main() {
       backen = c.itemOf<Verb>('verb-backen')!;
     });
 
-    test('Given the form with or without the pronoun, then correct', () {
-      expect(
-        evaluateVerbForm('liest', lesen, Person.du, strictness: normal),
-        isA<Correct>(),
-      );
-      expect(
-        evaluateVerbForm('du liest', lesen, Person.du, strictness: normal),
-        isA<Correct>(),
-      );
-    });
+    for (final answer in ['liest', 'du liest']) {
+      test('Given "$answer" for du lesen, then correct', () {
+        expect(
+          evaluateVerbForm(answer, lesen, Person.du, strictness: normal),
+          isA<Correct>(),
+        );
+      });
+    }
 
     test('Given a missing vowel change, then wrong (not a typo)', () {
       expect(
@@ -310,16 +334,18 @@ void main() {
       );
     });
 
-    test('Given a wrong ending one letter off, then wrong (not a typo)', () {
-      expect(
-        evaluateVerbForm('bildst', bilden, Person.du, strictness: normal),
-        isA<Wrong>(),
-      );
-      expect(
-        evaluateVerbForm('bildt', bilden, Person.ihr, strictness: normal),
-        isA<Wrong>(),
-      );
-    });
+    for (final (answer, person) in [
+      ('bildst', Person.du),
+      ('bildt', Person.ihr),
+    ]) {
+      test('Given "$answer" for $person, one letter off, then wrong (not a '
+          'typo)', () {
+        expect(
+          evaluateVerbForm(answer, bilden, person, strictness: normal),
+          isA<Wrong>(),
+        );
+      });
+    }
 
     test('Given ae for ä in a verb form, then almost', () {
       expect(
@@ -328,16 +354,14 @@ void main() {
       );
     });
 
-    test('Given backen, then bäckst and backst are both accepted', () {
-      expect(
-        evaluateVerbForm('bäckst', backen, Person.du, strictness: normal),
-        isA<Correct>(),
-      );
-      expect(
-        evaluateVerbForm('backst', backen, Person.du, strictness: normal),
-        isA<Correct>(),
-      );
-    });
+    for (final answer in ['bäckst', 'backst']) {
+      test('Given "$answer" for du backen, then it is accepted', () {
+        expect(
+          evaluateVerbForm(answer, backen, Person.du, strictness: normal),
+          isA<Correct>(),
+        );
+      });
+    }
   });
 
   group('sentences', () {
@@ -375,20 +399,32 @@ void main() {
       );
     });
 
-    test('Given a known mistake, then wrong with its specific reason', () {
-      final e = evaluateSentence(
-        'Montag ist heute.',
-        target('sent-45'),
-        strictness: normal,
+    test('Given a known word-order mistake, then wrong with its specific '
+        'reason', () {
+      expect(
+        evaluateSentence(
+          'Montag ist heute.',
+          target('sent-45'),
+          strictness: normal,
+        ),
+        isA<Wrong>().having(
+          (e) => e.reason,
+          'reason',
+          contains('Heute ist Montag'),
+        ),
       );
-      expect(e, isA<Wrong>());
-      expect(e.reason, contains('Heute ist Montag'));
-      final f = evaluateSentence(
-        'Er fährt nach Berlin.',
-        target('sent-13'),
-        strictness: normal,
+    });
+
+    test('Given a known wrong-verb mistake, then its reason names the right '
+        'verb', () {
+      expect(
+        evaluateSentence(
+          'Er fährt nach Berlin.',
+          target('sent-13'),
+          strictness: normal,
+        ).reason,
+        contains('reisen'),
       );
-      expect(f.reason, contains('reisen'));
     });
 
     test('Given an "almost" alternative, then almost with its reason', () {
@@ -397,8 +433,10 @@ void main() {
         target('sent-16'),
         strictness: normal,
       );
-      expect(e, isA<Almost>());
-      expect(e.reason, contains('sammle'));
+      expect(
+        e,
+        isA<Almost>().having((e) => e.reason, 'reason', contains('sammle')),
+      );
     });
 
     test('Given a wrong verb ending, then wrong naming the verb ending', () {
@@ -407,8 +445,7 @@ void main() {
         target('sent-02'),
         strictness: normal,
       );
-      expect(e, isA<Wrong>());
-      expect(e.reason, GradingText.verbEnding('wohnst'));
+      expect(e, _wrong(GradingText.verbEnding('wohnst')));
     });
 
     test('Given the right words in the wrong order, then word order', () {
@@ -426,8 +463,7 @@ void main() {
         target('sent-07'),
         strictness: normal,
       );
-      expect(e, isA<Wrong>());
-      expect(e.reason, GradingText.articleToken('Das Kind'));
+      expect(e, _wrong(GradingText.articleToken('Das Kind')));
     });
 
     test('Given a one-letter typo in a long non-verb word, then almost', () {
