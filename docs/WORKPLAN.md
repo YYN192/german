@@ -62,7 +62,10 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 ## НОИТ 2026/27 timeline
 
-Stufe is Yavor's НОИТ 2026/27 project (up to two students per project).
+Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
+(the regulation allows up to two students per project). Both students'
+details go into the idea registration (~09.12.2026) and the signed
+declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
 

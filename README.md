@@ -559,10 +559,13 @@ How work is tracked and checked is in
 
 ## Roadmap
 
-Stufe is Yavor Nikolov's project for НОИТ 2026/27 („Софтуерни
-приложения“, VIII–X). The plan to the submission (documentation on
-paper by 25.02.2027, upload by 01.03.2027), with dates and hours, is in
-[`docs/WORKPLAN.md`](docs/WORKPLAN.md):
+Stufe is a НОИТ 2026/27 project („Софтуерни приложения“, VIII–X).
+
+**Authors:** Yavor Nikolov (maintainer) and Viktor Devanathan
+(co-author since 2026-10-25).
+
+The plan to the submission (documentation on paper by 25.02.2027, upload
+by 01.03.2027), with dates and hours, is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md):
 
 1. **Local groundwork** (C1): a database schema ready for sync, and
    content rules that never lose a learner's progress when a lesson is
