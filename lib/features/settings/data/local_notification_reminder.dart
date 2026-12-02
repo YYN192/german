@@ -104,10 +104,15 @@ final class LocalNotificationReminder implements ReminderScheduler {
   @override
   Future<void> onOpened(void Function() handler) async {
     _opened = handler;
-    await _initPlugin();
-    final launch = await _plugin.getNotificationAppLaunchDetails();
-    if (launch?.didNotificationLaunchApp ?? false) {
-      handler();
+    try {
+      await _initPlugin();
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        handler();
+      }
+    } on Exception {
+      // Notifications unavailable: the app works without them, and the
+      // next schedule() starts the plugin again.
     }
   }
 

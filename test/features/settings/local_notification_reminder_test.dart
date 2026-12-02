@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,8 +16,8 @@ void main() {
   );
 
   test('Given the plugin fails to start once, when the app listens for '
-      'taps again, then it starts the plugin again instead of keeping the '
-      'failure', () async {
+      'taps twice, then the failure is not thrown and the second call '
+      'starts the plugin again', () async {
     final plugin = _Plugin();
     var calls = 0;
     when(
@@ -29,14 +30,14 @@ void main() {
     ).thenAnswer((_) async {
       calls++;
       if (calls == 1) {
-        throw StateError('not ready');
+        throw PlatformException(code: 'not ready');
       }
       return true;
     });
     when(plugin.getNotificationAppLaunchDetails).thenAnswer((_) async => null);
     final reminder = LocalNotificationReminder(plugin);
 
-    await expectLater(reminder.onOpened(() {}), throwsStateError);
+    await expectLater(reminder.onOpened(() {}), completes);
     await reminder.onOpened(() {});
 
     expect(calls, 2);
