@@ -411,3 +411,9 @@ below are a reading, not a before/after comparison.
 | 2026-12-01 | a6f6ed4 | Mac | test (JIT) | TodayCubit.load wall (same isolate / background SQL, UI stall) | 14.6 / 14.4 ms, stall 6.1 ms | now also reads studied days for the streak and `xpTotal` |
 | 2026-12-01 | a6f6ed4 | Mac | test (JIT) | ProgressCubit.load wall (same isolate / background SQL, UI stall) | 21.6 / 21.0 ms, stall 6.2 ms | adds studied days and `xpTotal` to its parallel reads |
 | 2026-12-01 | a6f6ed4 | Mac | test (JIT) | all four tabs reload together (same isolate / background SQL, UI stall) | 61.1 / 51.5 ms, stall 10.1 ms | |
+
+Not measured (2026-12-02): the background `studiedDays` read that a
+session starts at its first item (for the streak in the summary), and the
+notification plugin start after the first frame (`onOpened`, without the
+time-zone database). Both run off the startup path; time them on the
+phone with `tool/perf_screens.py` before quoting a number.
