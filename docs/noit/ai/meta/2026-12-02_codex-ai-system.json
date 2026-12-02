@@ -1,0 +1,25 @@
+{
+ "id": "codex-2026-12-02-ai-system",
+ "file": "2026-12-02_codex-ai-system",
+ "title": "Document and enforce the AI development system",
+ "start": "2026-12-02T19:39:26Z",
+ "end": "2026-12-02T19:47:31Z",
+ "models": [
+  "gpt-5.6-luna"
+ ],
+ "branches": [
+  "main"
+ ],
+ "prompts": 2,
+ "files_changed": [
+  ".claude/skills/stufe-session/SKILL.md",
+  "CLAUDE.md",
+  "README.md",
+  "docs/AI_SYSTEM.md",
+  "docs/HANDOFF.md",
+  "docs/noit/ai-declaration.md",
+  "docs/noit/ai/",
+  "tool/ai_log/export.py"
+ ],
+ "commits_in_period": []
+}

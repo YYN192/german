@@ -7,6 +7,10 @@ word in JSON content. It is Yavor Nikolov's НОИТ 2026/27 project
 shared by everyone's sessions; personal notes go in `CLAUDE.local.md`
 (gitignored).
 
+At the beginning of every new session, use the `stufe-session` skill before
+editing files. It is the mandatory entry point for the AI development system
+documented in `docs/AI_SYSTEM.md`.
+
 ## People and who decides
 
 - **Yavor** (GitHub `YYN192`) owns the project and decides scope, the
@@ -137,8 +141,9 @@ The project's docs are its memory, and the НОИТ jury reads them.
   `flutter-distinctive-design` (visuals), `flutter-android-perf`
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
-  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-assets`
-  (free local image generation in the house style).
+  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-session`
+  (mandatory session entry point), and `stufe-assets` (free local image
+  generation in the house style).
 - Tools around Claude (set up 2026-12-02, all free): Playwright MCP for
   web pages such as Stufe Studio (not the Android app; use the emulator
   there); Greptile reviews PRs to `main` with the rules in `.greptile/`;

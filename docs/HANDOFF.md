@@ -18,6 +18,7 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 | What was measured? | `docs/PERF_LOG.md`; per release: `docs/VERSIONS.md` |
 | Issues, branches, CI, releases | `CONTRIBUTING.md` |
 | Setting up a new contributor | `docs/ONBOARDING.md`, `docs/prompts/` |
+| AI workspace, tools and session contract | `docs/AI_SYSTEM.md`; start every Claude session with the `stufe-session` skill |
 | The Today page and the audio | `docs/TODAY_DECISION.md`, `docs/TTS_DECISION.md` (each with its research file) |
 | Finished prompts and old plans | `docs/archive/` |
 
@@ -326,4 +327,3 @@ Tools around Claude Code (2026-12-02):
   speak, for `render.sh`) is analysed by
   `flutter analyze` (keep it lint-clean) but is not run by `flutter test`
   (it is outside `test/`).
-

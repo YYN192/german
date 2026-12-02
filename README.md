@@ -43,6 +43,7 @@ exactly as it does now.
 - [Privacy and permissions](#privacy-and-permissions)
 - [Adding content](#adding-content)
 - [Tech stack](#tech-stack)
+- [AI development system](#ai-development-system)
 - [GitHub workflow](#github-workflow)
 - [Documentation](#documentation)
 - [Roadmap](#roadmap)
@@ -497,6 +498,19 @@ optional Stufe voices cover the new German.
 | Tests | `flutter_test`, `bloc_test`, `mocktail`, `integration_test`, `flutter_driver` |
 | CI | GitHub Actions: format, analyze, tests with coverage, release APK checks, secret and dependency scans, Claude review; Dependabot (see [GitHub workflow](#github-workflow)) |
 
+## AI development system
+
+Stufe is developed with a documented, auditable agent workspace: Claude Code
+in cmux, Linear plus GitHub for organisation, Playwright for web surfaces,
+Greptile as an additional PR reviewer, and free local FLUX.1-schnell for
+reviewed custom artwork. Paid Mobbin, fal and Higgsfield services are not
+used. The agents are development tools and are not included in the app.
+
+See [`docs/AI_SYSTEM.md`](docs/AI_SYSTEM.md) for the session contract, tool
+boundaries and attribution. Gemini in Antigravity performed the final branch
+integration for the latest development batch; the current HEAD is a later
+Claude-assisted documentation sync.
+
 ## GitHub workflow
 
 How work is tracked and checked is in
@@ -541,6 +555,7 @@ How work is tracked and checked is in
 | File | What's in it |
 |---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, a map of the code, gotchas: start here |
+| [`docs/AI_SYSTEM.md`](docs/AI_SYSTEM.md) | The agent workspace, mandatory session workflow, free design tooling and AI attribution |
 | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | What is next and by when: the cloud plan, milestones, the НОИТ timeline |
 | [`docs/CLOUD_DECISION.md`](docs/CLOUD_DECISION.md) | Optional accounts, sync, content packs and Stufe Studio: the approved design |
 | [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief, amended where decisions changed it |
