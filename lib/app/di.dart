@@ -24,6 +24,7 @@ import 'package:stufe/features/library/presentation/cubit/my_card_cubit.dart';
 import 'package:stufe/features/library/presentation/cubit/sound_lab_cubit.dart';
 import 'package:stufe/features/library/presentation/cubit/word_detail_cubit.dart';
 import 'package:stufe/features/practice/domain/generators/exercise_factory.dart';
+import 'package:stufe/features/practice/domain/services/answer_sounds.dart';
 import 'package:stufe/features/practice/domain/services/exercise_picker.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
@@ -78,6 +79,7 @@ Future<void> configureDependencies({
   required TextToSpeech tts,
   required SpeechRecognizer recognizer,
   BundledSpeech bundledSpeech = const NoBundledSpeech(),
+  AnswerSounds answerSounds = const NoAnswerSounds(),
   required BackupFiles backupFiles,
   required ReminderScheduler reminders,
   AppShortcuts shortcuts = const NoShortcuts(),
@@ -149,6 +151,7 @@ Future<void> configureDependencies({
   sl
     ..registerSingleton<TextToSpeech>(tts)
     ..registerSingleton<BundledSpeech>(bundledSpeech)
+    ..registerSingleton<AnswerSounds>(answerSounds)
     ..registerSingleton<SpeechRecognizer>(recognizer)
     ..registerLazySingleton<SpeechAvailabilityCubit>(
       () => SpeechAvailabilityCubit(

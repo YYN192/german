@@ -632,7 +632,11 @@ class _WhoCouldItBeViewState extends State<WhoCouldItBeView> {
             ),
           ),
           _Muted(c.context),
-          const SizedBox(height: StufeTokens.lg),
+        ],
+      ),
+      choices: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (final (i, m) in WhoCouldItBeExercise.meanings.indexed)
             ChoiceButton(
               state: choiceStateFor(

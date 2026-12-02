@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 
 /// A number with an icon and a label: the streak, XP, words learned.
@@ -43,9 +44,14 @@ class StatChip extends StatelessWidget {
               children: [
                 Icon(icon, size: 20, color: accent ? t.accent : t.inkMuted),
                 const SizedBox(width: StufeTokens.xs + 2),
-                Text(
-                  value,
-                  style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                SettleOnChange(
+                  value: value,
+                  child: Text(
+                    value,
+                    style: tt.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: StufeTokens.xs),
                 Flexible(

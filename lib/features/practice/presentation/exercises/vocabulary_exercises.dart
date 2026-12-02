@@ -151,7 +151,9 @@ class _RatingButtons extends StatelessWidget {
         for (final r in Rating.values)
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3),
+              // 8 dp between grades: a slip to the neighbour reschedules
+              // the card wrongly (TW-07).
+              padding: const EdgeInsets.symmetric(horizontal: StufeTokens.xs),
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colors[r],
@@ -251,7 +253,11 @@ class _MeaningChoiceViewState extends State<MeaningChoiceView> {
                 style: tt.headlineSmall,
               ),
             ),
-          const SizedBox(height: StufeTokens.xl),
+        ],
+      ),
+      choices: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (var i = 0; i < e.options.length; i++)
             ChoiceButton(
               state: choiceStateFor(
@@ -492,33 +498,37 @@ class _PluralViewState extends State<PluralView> {
             textAlign: TextAlign.center,
             style: tt.bodyMedium?.copyWith(color: context.tokens.inkMuted),
           ),
-          if (e.isChoice) ...[
-            const SizedBox(height: StufeTokens.xl),
-            for (var i = 0; i < e.options.length; i++)
-              ChoiceButton(
-                state: choiceStateFor(
-                  i,
-                  picked: _picked,
-                  correct: e.correctIndex,
-                  revealed: widget.revealed,
-                ),
-                semanticLabel: 'die ${e.options[i]}',
-                onTap: widget.revealed
-                    ? null
-                    : () {
-                        setState(() => _picked = i);
-                        widget.onSubmit(ChoiceAnswer(i));
-                      },
-                child: NounLabel(
-                  lemma: e.options[i],
-                  gender: null,
-                  plural: true,
-                  style: tt.titleLarge,
-                ),
-              ),
-          ],
         ],
       ),
+      choices: !e.isChoice
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < e.options.length; i++)
+                  ChoiceButton(
+                    state: choiceStateFor(
+                      i,
+                      picked: _picked,
+                      correct: e.correctIndex,
+                      revealed: widget.revealed,
+                    ),
+                    semanticLabel: 'die ${e.options[i]}',
+                    onTap: widget.revealed
+                        ? null
+                        : () {
+                            setState(() => _picked = i);
+                            widget.onSubmit(ChoiceAnswer(i));
+                          },
+                    child: NounLabel(
+                      lemma: e.options[i],
+                      gender: null,
+                      plural: true,
+                      style: tt.titleLarge,
+                    ),
+                  ),
+              ],
+            ),
       bottom: e.isChoice || widget.revealed
           ? null
           : TypedAnswerBar(
@@ -566,7 +576,11 @@ class _NumberCheckViewState extends State<NumberCheckView> {
               badgeSize: GenderBadgeSize.large,
             ),
           ),
-          const SizedBox(height: StufeTokens.xl),
+        ],
+      ),
+      choices: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (var i = 0; i < NumberCheckExercise.options.length; i++)
             ChoiceButton(
               state: choiceStateFor(

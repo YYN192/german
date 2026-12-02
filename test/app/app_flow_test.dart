@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/features/practice/domain/services/auto_answer.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/pages/session_page.dart';
@@ -65,5 +66,8 @@ void main() {
     );
     expect(logs!.requireValue, isNotEmpty);
     expect(tester.takeException(), isNull);
+    // Lets the next exercise's slide-in finish before the test ends.
+    await tester.pump(StufeTokens.slow);
+    await tester.pump();
   });
 }

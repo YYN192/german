@@ -8,6 +8,10 @@ Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
     );
     await tester.pump(const Duration(milliseconds: 50));
     if (finder.evaluate().isNotEmpty) {
+      // Lets widgets that just mounted start their animations
+      // (flutter_animate schedules a zero-length timer to do it; only a pump
+      // with a duration advances fake time far enough to run it).
+      await tester.pump(Duration.zero);
       return;
     }
   }

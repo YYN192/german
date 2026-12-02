@@ -1,14 +1,20 @@
 import 'dart:async';
 
+import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:stufe/app/di.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/learn/presentation/widgets/guide_sheet.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
+import 'package:stufe/features/practice/domain/entities/evaluation.dart';
+import 'package:stufe/features/practice/domain/services/answer_sounds.dart';
+import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/bloc/session_bloc.dart';
 import 'package:stufe/features/practice/presentation/exercises/exercise_view.dart';
 import 'package:stufe/features/practice/presentation/widgets/feedback_panel.dart';
@@ -44,6 +50,25 @@ class _SessionViewState extends State<SessionView> {
       context.read<SpeechAvailabilityCubit>();
 
   bool get _autoPlay => context.read<SettingsCubit>().state.autoPlay;
+
+  void _sound(AnswerSound sound) {
+    if (context.read<SettingsCubit>().state.answerSounds) {
+      sl<AnswerSounds>().play(sound);
+    }
+  }
+
+  /// What a verdict feels and sounds like: Android's confirm and reject
+  /// patterns (API 30+; they follow the phone's touch-feedback setting) and
+  /// a short tone. Colour, icon and text still carry it on their own.
+  void _signalVerdict(PendingAttempt pending) {
+    final (haptic, sound) = pending.isWrong
+        ? (HapticFeedback.errorNotification, AnswerSound.wrong)
+        : pending.evaluation is Almost && !pending.overridden
+        ? (HapticFeedback.lightImpact, AnswerSound.almost)
+        : (HapticFeedback.successNotification, AnswerSound.correct);
+    unawaited(haptic());
+    _sound(sound);
+  }
 
   /// Starts the response timer for a newly shown exercise; prompt audio
   /// played before the first interaction is excluded (§4.9).
@@ -125,6 +150,13 @@ class _SessionViewState extends State<SessionView> {
   Widget build(BuildContext context) {
     return BlocConsumer<SessionBloc, SessionState>(
       listener: (context, state) {
+        if (state is SessionDone) {
+          if (state.emptyReason == null) {
+            unawaited(HapticFeedback.successNotification());
+            _sound(AnswerSound.finished);
+          }
+          return;
+        }
         if (state is! SessionRunning) {
           return;
         }
@@ -138,23 +170,17 @@ class _SessionViewState extends State<SessionView> {
         if (state.phase == SessionPhase.answering) {
           _onShown(state);
         }
-        if (state.phase == SessionPhase.feedback) {
-          // A tap you can feel for the verdict; colour, icon and text still
-          // carry it for anyone with vibration off.
-          final wrong = state.pending?.isWrong ?? false;
-          unawaited(
-            wrong
-                ? HapticFeedback.mediumImpact()
-                : HapticFeedback.lightImpact(),
-          );
+        if (state.phase == SessionPhase.feedback && state.pending != null) {
+          _signalVerdict(state.pending!);
         }
       },
       listenWhen: (a, b) =>
+          (b is SessionDone && a is! SessionDone) ||
           b is SessionRunning &&
-          (a is! SessionRunning ||
-              a.entryKey != b.entryKey ||
-              a.leech != b.leech ||
-              (a.phase != b.phase && b.phase == SessionPhase.feedback)),
+              (a is! SessionRunning ||
+                  a.entryKey != b.entryKey ||
+                  a.leech != b.leech ||
+                  (a.phase != b.phase && b.phase == SessionPhase.feedback)),
       builder: (context, state) {
         if (state is SessionRunning &&
             state.phase == SessionPhase.feedback &&
@@ -267,7 +293,21 @@ class _SessionViewState extends State<SessionView> {
                   constraints: const BoxConstraints(
                     maxWidth: StufeTokens.sessionMaxWidth,
                   ),
-                  child: content,
+                  // Each new exercise slides in from the right, the last one
+                  // out to the left: a sequence of steps (Material shared
+                  // axis, from package:animations).
+                  child: PageTransitionSwitcher(
+                    duration: reduceMotion ? Duration.zero : StufeTokens.slow,
+                    transitionBuilder: (child, primary, secondary) =>
+                        SharedAxisTransition(
+                          animation: primary,
+                          secondaryAnimation: secondary,
+                          transitionType: SharedAxisTransitionType.horizontal,
+                          fillColor: Colors.transparent,
+                          child: child,
+                        ),
+                    child: content,
+                  ),
                 ),
               ),
             ),
@@ -371,7 +411,10 @@ class _TopBar extends StatelessWidget {
               excludeSemantics: true,
               child: Row(
                 children: [
-                  Icon(Icons.bolt_rounded, size: 20, color: t.accent),
+                  SettleOnChange(
+                    value: xp,
+                    child: Icon(Icons.bolt_rounded, size: 20, color: t.accent),
+                  ),
                   TweenAnimationBuilder<int>(
                     key: const Key('session-xp'),
                     tween: IntTween(end: xp),

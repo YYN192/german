@@ -34,6 +34,8 @@ dependencies:
   fl_chart: ^1.2.0
   just_audio: ^0.10.6
   quick_actions: ^1.1.1
+  animations: ^3.0.0
+  flutter_animate: ^4.5.2
 
 dev_dependencies:
   flutter_test:

@@ -47,6 +47,8 @@ Future<List<String>> _pump(WidgetTester tester, SessionSummary s) async {
     MaterialApp.router(theme: AppTheme.light(), routerConfig: router),
   );
   await tester.pump();
+  // Runs the zero-length timers that start the summary's entrance.
+  await tester.pump(Duration.zero);
   return visited;
 }
 

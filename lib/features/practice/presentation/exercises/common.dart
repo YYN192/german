@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -106,25 +109,60 @@ class PromptWord extends StatelessWidget {
 /// Layout: a scrollable prompt area and an optional answer bar that stays
 /// above the keyboard (§10).
 class ExerciseLayout extends StatelessWidget {
-  const ExerciseLayout({required this.prompt, this.bottom, super.key});
+  const ExerciseLayout({
+    required this.prompt,
+    this.choices,
+    this.bottom,
+    super.key,
+  });
 
   final Widget prompt;
+
+  /// Answer options. They sit at the bottom of the scroll area when it has
+  /// room, so they stay in the same place whatever the prompt's height,
+  /// and scroll with the prompt when it does not (Tapworthy TW-03, TW-05).
+  final Widget? choices;
   final Widget? bottom;
+
+  static const _padding = EdgeInsets.fromLTRB(
+    StufeTokens.lg,
+    StufeTokens.xl,
+    StufeTokens.lg,
+    StufeTokens.lg,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final choices = this.choices;
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              StufeTokens.lg,
-              StufeTokens.xl,
-              StufeTokens.lg,
-              StufeTokens.lg,
-            ),
-            child: prompt,
-          ),
+          child: choices == null
+              ? SingleChildScrollView(padding: _padding, child: prompt)
+              : LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    padding: _padding,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: math.max(
+                          0,
+                          box.maxHeight - _padding.vertical,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          prompt,
+                          Padding(
+                            padding: const EdgeInsets.only(top: StufeTokens.xl),
+                            child: choices,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
         ),
         if (bottom != null)
           Padding(
@@ -210,6 +248,16 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
               ),
             ),
           ),
+        // Grades as wrong and shows the answer (DECISIONS 2026-12-01). Kept
+        // away from Check, as a slip here costs a wrong grade (TW-04, TW-12).
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: TypedAnswerBar.dontKnowKey,
+            onPressed: () => widget.onCheck('', _hints),
+            child: const Text(S.dontKnow),
+          ),
+        ),
         TextField(
           controller: _controller,
           focusNode: _focus,
@@ -252,13 +300,6 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
             onPressed: value.text.trim().isEmpty ? null : _check,
             child: const Text(S.check),
           ),
-        ),
-        // A way forward without guessing: grades as wrong and shows the
-        // answer, the same as a failed recall (DECISIONS 2026-12-01).
-        TextButton(
-          key: TypedAnswerBar.dontKnowKey,
-          onPressed: () => widget.onCheck('', _hints),
-          child: const Text(S.dontKnow),
         ),
       ],
     );
@@ -323,48 +364,54 @@ class _ChoiceButtonState extends State<ChoiceButton> {
       child: Semantics(
         button: true,
         label: widget.semanticLabel,
-        child: AnimatedContainer(
-          duration: StufeTokens.normal,
-          curve: StufeTokens.easeOut,
-          transform: Matrix4.translationValues(0, 4 - edge, 0),
-          decoration: BoxDecoration(
-            color: fill,
-            borderRadius: radius,
-            border: Border(
-              top: BorderSide(color: border, width: 1.5),
-              left: BorderSide(color: border, width: 1.5),
-              right: BorderSide(color: border, width: 1.5),
-              bottom: BorderSide(color: border, width: edge),
-            ),
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              borderRadius: radius,
-              onTap: widget.onTap,
-              onHighlightChanged: (v) => setState(() => _pressed = v),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: StufeTokens.tapTarget + 8,
+        child: ShakeWhen(
+          active: widget.state == ChoiceState.pickedWrong,
+          child: SettleWhen(
+            active: widget.state == ChoiceState.pickedCorrect,
+            child: AnimatedContainer(
+              duration: StufeTokens.normal,
+              curve: StufeTokens.easeOut,
+              transform: Matrix4.translationValues(0, 4 - edge, 0),
+              decoration: BoxDecoration(
+                color: fill,
+                borderRadius: radius,
+                border: Border(
+                  top: BorderSide(color: border, width: 1.5),
+                  left: BorderSide(color: border, width: 1.5),
+                  right: BorderSide(color: border, width: 1.5),
+                  bottom: BorderSide(color: border, width: edge),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: StufeTokens.lg,
-                    vertical: StufeTokens.md,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedOpacity(
-                          duration: StufeTokens.normal,
-                          opacity: widget.state == ChoiceState.dimmed
-                              ? 0.55
-                              : 1,
-                          child: widget.child,
-                        ),
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  borderRadius: radius,
+                  onTap: widget.onTap,
+                  onHighlightChanged: (v) => setState(() => _pressed = v),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: StufeTokens.tapTarget + 8,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: StufeTokens.lg,
+                        vertical: StufeTokens.md,
                       ),
-                      if (icon != null) Icon(icon, color: iconColor),
-                    ],
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: AnimatedOpacity(
+                              duration: StufeTokens.normal,
+                              opacity: widget.state == ChoiceState.dimmed
+                                  ? 0.55
+                                  : 1,
+                              child: widget.child,
+                            ),
+                          ),
+                          if (icon != null) Icon(icon, color: iconColor),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

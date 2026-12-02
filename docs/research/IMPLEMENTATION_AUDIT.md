@@ -15,7 +15,8 @@ branch `ui/overhaul` (UI overhaul, part 2 in `docs/WORKPLAN.md`).
 6. [Principle matrix](#principle-matrix)
 7. [Verification](#verification)
 8. [Outstanding issues and limits](#outstanding-issues-and-limits)
-9. [Progress log](#progress-log)
+9. [Part 3: motion, vibration and sound](#part-3-motion-vibration-and-sound-2026-12-02)
+10. [Progress log](#progress-log)
 
 ## Method
 
@@ -320,6 +321,55 @@ this pass uncommitted on top of `6717610`:
 - **Not on the phone:** nothing in this pass was installed on Yavor's
   Xiaomi.
 
+## Part 3: motion, vibration and sound (2026-12-02)
+
+Asked by Yavor after part 2: animation, vibration, shake and sound, with
+existing libraries wherever they do the job, plus the checks part 2 left
+open. Reasoning and rejected options: DECISIONS → "Motion, vibration and
+sound".
+
+### Decisions
+
+| ID | Decision | Why | Status |
+|---|---|---|---|
+| MO1 | `lib/core/theme/motion.dart`: `ShakeWhen`, `SettleWhen`, `SettleOnChange`, `entrance` on `flutter_animate`; all skipped under reduced motion | One small motion vocabulary (RUI-08); WCAG 2.3.3 | done |
+| MO2 | Wrong choice and the wrong part of a typed answer shake once (6 dp, 250 ms); never the screen | Signalling the error; BRIEF §10 amended | done |
+| MO3 | Right choice swells to 106% and settles; XP and stat numbers settle when they grow | RUI-36 (pressed and released states), AB-03 | done |
+| MO4 | Shared-axis slide between exercises (`animations`), tab cross-fade, summary fades in line by line | TB-03, DI pattern 30 (Animated Transition) | done |
+| MO5 | Confirm / reject vibrations for verdicts, light tap for almost, confirm at the end of a session, reject on form errors, a tick per slider step | Felt feedback without a package; follows the phone's setting | done |
+| MO6 | Four synthesised answer sounds, on by default, Settings switch | Yavor's choice | done |
+| MO7 | My card form: error vibration and a shake of the fields that need fixing | UIC-20 | done |
+| MO8 | No confetti, particles, whole-screen shake or per-answer celebration | R10, BRIEF §10 | kept |
+
+### Matrix updates
+
+| ID | Was | Now | Evidence |
+|---|---|---|---|
+| TB-03 | Partial | Implemented | MO4; slide seen in an emulator screen recording (one frame shows the new exercise fading in) |
+| AB-03 | In Stufe | Implemented | MO3, MO5 |
+| RUI-36 | In Stufe | Implemented | MO3 adds release motion to the pressed key |
+| RUI-02, UIC-10 | Not verified | Implemented | Greyscale of Today, Learn, Topic and feedback: the filled button and the "Next" well still lead; right and wrong options differ by icon |
+| UIC-01 | Partial | Implemented | Emulator at 360 dp (`wm density 480`): Today, Learn, Progress, Library and the summary fit with no clipping |
+| UIC-16 | Not verified | Partial | Disabled Check button seen (muted fill); focus states rely on Material's default focus overlay, not tried with a keyboard |
+| UIC-20, LI4 | Not implemented | Implemented | My card form already labels every field, marks optional ones and shows a message under each invalid field; MO7 adds feel |
+| DS7 | Partial | Implemented | Empty states checked: Progress ("Shows up once cards reach review"), word page ("Not studied yet. It comes up in its topic in Learn."), Library no-results |
+
+### Verification
+
+- Gates on 2026-12-02: `dart format` 0 changed, `flutter analyze
+  --fatal-infos` no issues, `flutter test` 689 passed, 4 skipped.
+- Emulator (Pixel 9, API 36, debug build, dark theme at the time):
+  wrong typed answer → panel and shake (frames recorded with
+  `screenrecord`); Continue → slide to the next card; closing the
+  session → summary fades in line by line; ExoPlayer started for the
+  sounds with no errors in `logcat`.
+- **Not verified:** vibrations (the emulator has no vibrator; covered by
+  `verdict_haptics_test.dart` at the platform-channel level), how the
+  sounds sound on the Xiaomi, the shake visible frame by frame (the
+  screen recorder drops frames; the motion is covered by
+  `test/core/motion_test.dart`), the letter see-and-pick feedback on
+  screen.
+
 ## Progress log
 
 | Date | Step | Result |
@@ -329,3 +379,5 @@ this pass uncommitted on top of `6717610`:
 | 2026-12-02 | Plan for LE1, TO1, TO2, LI2, LI3, LI5, SE1, FB1, DS2–DS10 | Approved by Yavor |
 | 2026-12-02 | Implemented the plan; tests added; emulator re-audit | Letter rows showed "A / A"; fixed (topic rows hide an English line equal to the German) |
 | 2026-12-02 | Gates on the final code | format 0 changed, analyze 0 issues, 685 tests passed, 4 skipped |
+| 2026-12-02 | Part 3: motion, vibration and sound (MO1–MO8) and the open checks | Gates: 689 passed, 4 skipped |
+| 2026-12-02 | *Tapworthy* (S14): read, audited for reach and slips, five changes (`STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md`) | Gates: 691 passed, 4 skipped |

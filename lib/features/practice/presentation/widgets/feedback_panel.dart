@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/diff_text.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -171,7 +172,13 @@ class _Details extends StatelessWidget {
           if (e.expected.isNotEmpty)
             e is Correct || e.diff.isEmpty || pending.overridden
                 ? GermanText(e.expected, style: tt.headlineSmall)
-                : DiffText(diff: e.diff, style: tt.headlineSmall),
+                // The learner's mistake shakes once, after the panel has
+                // slid in, to point at it (DECISIONS: motion).
+                : ShakeWhen(
+                    active: e is Wrong,
+                    delay: StufeTokens.normal,
+                    child: DiffText(diff: e.diff, style: tt.headlineSmall),
+                  ),
           if (e.reason != null && !pending.overridden) ...[
             gap,
             MarkupText(e.reason!, style: tt.bodyLarge),
@@ -246,10 +253,14 @@ class _Actions extends StatelessWidget {
         StufeTokens.lg,
         StufeTokens.lg,
       ),
-      child: Row(
+      // Continue is the most frequent tap in a session: full width, so
+      // either thumb reaches it, under the occasional links (TW-04, TW-06).
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: Wrap(
+          if (onRule != null || onOverride != null)
+            Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (onRule != null)
@@ -265,8 +276,6 @@ class _Actions extends StatelessWidget {
                   ),
               ],
             ),
-          ),
-          const SizedBox(width: StufeTokens.sm),
           FilledButton(
             autofocus: true,
             style: FilledButton.styleFrom(

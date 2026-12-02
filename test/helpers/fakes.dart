@@ -5,6 +5,7 @@ import 'package:stufe/core/time/clock.dart';
 import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/backup/domain/services/backup_files.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
+import 'package:stufe/features/practice/domain/services/answer_sounds.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/speech/domain/services/bundled_speech.dart';
 import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
@@ -245,4 +246,12 @@ Future<TestApp> setUpApp({
     files: files,
     reminders: reminders,
   );
+}
+
+/// Records which answer sounds were played.
+final class FakeAnswerSounds implements AnswerSounds {
+  final played = <AnswerSound>[];
+
+  @override
+  void play(AnswerSound sound) => played.add(sound);
 }

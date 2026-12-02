@@ -1867,7 +1867,7 @@ Load and follow `~/.claude/skills/flutter-distinctive-design/SKILL.md`. On top o
   - Plural nouns show a neutral "die (pl.)" badge. Don't reuse the feminine colour, which would suggest femininity.
 - **Verb ending highlight:** the stem is in the normal text colour; the ending gets an accent underline plus a tint; a changed stem vowel gets a second accent. Use the same colours in the tables and the feedback.
 - **Themes:** light and dark via `ColorScheme.fromSeed` + a `ThemeExtension<StufeTokens>` holding the gender colours, the ending/vowel-change accents, the correct/almost/wrong colours, spacing, radii and durations. **No hex literals outside `core/theme/`.**
-- **Motion:** 150–250 ms ease-out for the feedback panel and card flip. No confetti, no particles, no bouncing. Respect `MediaQuery.disableAnimations`.
+- **Motion:** 150–250 ms ease-out for the feedback panel and card flip. No confetti, no particles, no bouncing. Respect `MediaQuery.disableAnimations`. *(Amended 2026-12-02 by Yavor, DECISIONS → "Motion, vibration and sound": allowed within 250 ms are one small shake of the wrong answer only (never the whole screen), a swell-and-settle without overshoot for a right choice and for a number that grows, a slide between exercises, a tab cross-fade and a once-only fade-in of the session summary. Still no confetti, particles or per-answer celebration.)*
 - **Layout:**
   - Phone portrait is primary (360–430 dp).
   - Use the responsive rules from the flutter-bloc skill: on wide screens (tablet, foldable) the session content centres at max 560 dp; Library/Progress use two panes above 840 dp.

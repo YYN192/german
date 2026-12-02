@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/random/rng.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
@@ -293,6 +294,7 @@ void main() {
     await tester.pump();
     expect(submits, 0);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    await tester.pump(StufeTokens.slow);
   });
 
   testWidgets('Given a 360 dp phone at 1.6× text, then typed exercises lay out '
@@ -313,5 +315,48 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text('Check'), findsOneWidget);
+  });
+
+  testWidgets("Given a typed exercise, then Don't know sits above the field, "
+      'away from Check (Tapworthy TW-04)', (tester) async {
+    final item = c.item('noun-uebung')!;
+    final e = factory.build(
+      const ExercisePlan(ExerciseType.typedProduction),
+      _card(item.id, const ProductionFacet()),
+      item,
+      GenContext(curriculum: c, rng: Rng(1)),
+    )!;
+    await pumpWithProviders(
+      tester,
+      ExerciseView(exercise: e, revealed: false, onSubmit: (_) {}),
+      curriculum: c,
+      size: const Size(360, 640),
+    );
+    final dontKnow = tester.getRect(find.byKey(TypedAnswerBar.dontKnowKey));
+    final field = tester.getRect(find.byType(TextField));
+    final check = tester.getRect(find.byKey(TypedAnswerBar.checkKey));
+    expect(dontKnow.bottom, lessThanOrEqualTo(field.top));
+    expect(check.top - dontKnow.bottom, greaterThan(StufeTokens.tapTarget));
+  });
+
+  testWidgets('Given a short multiple-choice prompt, then the options sit at '
+      'the bottom of the screen (Tapworthy TW-03)', (tester) async {
+    final item = c.item('noun-kind')!;
+    final e = factory.build(
+      const ExercisePlan(ExerciseType.meaningChoice),
+      _card(item.id, const MeaningFacet()),
+      item,
+      GenContext(curriculum: c, rng: Rng(1)),
+    )!;
+    await pumpWithProviders(
+      tester,
+      ExerciseView(exercise: e, revealed: false, onSubmit: (_) {}),
+      curriculum: c,
+      size: const Size(400, 900),
+    );
+    await tester.pumpAndSettle();
+    final last = tester.getRect(find.byType(ChoiceButton).last);
+    expect(last.bottom, greaterThan(900 - 2 * StufeTokens.xl));
+    expect(tester.takeException(), isNull);
   });
 }

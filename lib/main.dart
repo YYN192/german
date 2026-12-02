@@ -6,6 +6,7 @@ import 'package:stufe/app/di.dart';
 import 'package:stufe/db/app_database.dart';
 import 'package:stufe/features/backup/data/platform_backup_files.dart';
 import 'package:stufe/features/content/data/datasources/asset_content_datasource.dart';
+import 'package:stufe/features/practice/data/just_audio_answer_sounds.dart';
 import 'package:stufe/features/settings/data/local_notification_reminder.dart';
 import 'package:stufe/features/speech/data/flutter_tts_service.dart';
 import 'package:stufe/features/speech/data/just_audio_bundled_speech.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
     content: AssetContentDataSource(),
     tts: FlutterTtsService(),
     bundledSpeech: JustAudioBundledSpeech(),
+    answerSounds: JustAudioAnswerSounds(),
     recognizer: SpeechToTextService(),
     backupFiles: const PlatformBackupFiles(),
     reminders: LocalNotificationReminder(),

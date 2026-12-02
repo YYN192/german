@@ -248,7 +248,11 @@ class _LetterNameViewState extends State<LetterNameView> {
             textAlign: TextAlign.center,
             style: tt.displayLarge?.copyWith(fontFamily: StufeFonts.display),
           ),
-          const SizedBox(height: StufeTokens.xl),
+        ],
+      ),
+      choices: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (var i = 0; i < e.options.length; i++)
             ChoiceButton(
               state: choiceStateFor(
@@ -364,7 +368,11 @@ class _SoundRuleViewState extends State<SoundRuleView> {
           const Instruction('How is the highlighted part pronounced?'),
           MarkedWordText(e.word),
           if (widget.revealed) Center(child: SpeakerButton(e.word.text)),
-          const SizedBox(height: StufeTokens.xl),
+        ],
+      ),
+      choices: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (var i = 0; i < e.options.length; i++)
             ChoiceButton(
               state: choiceStateFor(

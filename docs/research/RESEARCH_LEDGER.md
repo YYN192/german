@@ -234,6 +234,27 @@ Only the principles this redesign relies on are repeated here.
 | SD-01 | Describing screens from the server speeds up experiments and keeps versions consistent. | **NA**: Stufe is offline-first with no shop; screens ship in the app. | — | NA |
 | SD-02 | A shared stylesheet of named appearance properties keeps components consistent across platforms. | Same idea as `StufeTokens`. | Tokens | In Stufe |
 
+## S14. Tapworthy
+
+Josh Clark, 2010. The full write-up, with every principle's PDF page,
+reasoning, priority and check, is in
+[`TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md`](TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md).
+Only the rows that drive a change or a standing rule are repeated here.
+Audit IDs (SE-, LI-) are in
+[`STUFE_TAPWORTHY_UI_AUDIT.md`](STUFE_TAPWORTHY_UI_AUDIT.md).
+
+| ID | Principle and its reasoning | What it means for Stufe | Where | Decision |
+|---|---|---|---|---|
+| TW-01 | Phones are used one-handed, half-attentively, in short sprints; fingers are blunt and miss. (ch. 1, p. 11–14, 21) | The session is such a sprint: every recurring tap must be big, low and hard to confuse. | Session | SE-1 – SE-4 |
+| TW-03 | Content at the top, controls at the bottom, because the hand covers the bottom. (ch. 3, p. 122–127) | Choice options anchored to the bottom of the exercise. | Exercises | SE-2 |
+| TW-04 | Only about a third of the screen is easy for the thumb; frequent actions there, rare and data-changing ones out of reach. (ch. 3, p. 96–99) | "Don't know" (grades Wrong) moved away from Check; the close ✕ stays top-left. | Typed exercises | SE-1, SE-8 |
+| TW-05 | Primary controls never scroll away and stay in the same place each time. (ch. 3, p. 130–140; p. 347) | Options in a fixed place on every item; Check disabled, not hidden. | Exercises | SE-2, SE-6 |
+| TW-06 | Full-width controls are fair to both hands; a mirror setting is rarely worth it. (ch. 3, p. 100–103) | Continue full width. | Feedback | SE-3 |
+| TW-07 | 44 pt (≈ 7 mm; 48 dp on Android) minimum; spacing matters as much as size. (ch. 3, p. 104–110) | 48 dp everywhere; grade buttons 8 dp apart. | Flashcards | SE-4 |
+| TW-12 | Make slips hard; destructive actions red and far away; undo beats confirmation. (ch. 5, p. 264–287; ch. 8, p. 422–424) | Red destructive dialog buttons; "I knew it" is the undo. | Dialogs, feedback | LI-1 |
+| TW-14 | Sound restrained, never the only cue, and optional. (ch. 3, p. 111–121; ch. 8, p. 425–429) | Confirms part 3's sound switch and phone-setting haptics. | Session | In Stufe |
+| TW-25 | Alerts only when needed; calm question titles; the safe choice is the default. (ch. 10, p. 449–455) | Same as TW-12 for dialogs. | Dialogs | LI-1 |
+
 ## Overlaps
 
 - **Systems over one-off values**: RUI-08, RUI-18, RUI-23, UIC-02, UIC-26, HD-01, HD-02, VB-04, SD-02. One rule in Stufe: every value comes from the tokens or the text theme.

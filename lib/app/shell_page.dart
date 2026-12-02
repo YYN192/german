@@ -65,3 +65,46 @@ class ShellPage extends StatelessWidget {
     );
   }
 }
+
+/// The tab bodies, kept alive like an `IndexedStack`, but switching with a
+/// short cross-fade instead of a cut (Material's fade-through for bottom
+/// navigation; go_router's documented custom shell pattern).
+///
+/// Hidden tabs keep their state, get no taps, no focus and no TalkBack
+/// (opacity 0 drops semantics), and have [TickerMode] off, which
+/// `ReloadWhenShown` uses to know a tab is hidden.
+class FadingBranches extends StatelessWidget {
+  const FadingBranches({
+    required this.currentIndex,
+    required this.children,
+    super.key,
+  });
+
+  final int currentIndex;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : StufeTokens.normal;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (final (i, child) in children.indexed)
+          AnimatedOpacity(
+            opacity: i == currentIndex ? 1 : 0,
+            duration: duration,
+            curve: StufeTokens.easeOut,
+            child: IgnorePointer(
+              ignoring: i != currentIndex,
+              child: ExcludeFocus(
+                excluding: i != currentIndex,
+                child: TickerMode(enabled: i == currentIndex, child: child),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}

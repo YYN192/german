@@ -11,6 +11,9 @@ so every entry keeps its original link.
 | `README.md` (this file) | The resource index: every source, its status and what it informed |
 | [`RESEARCH_LEDGER.md`](RESEARCH_LEDGER.md) | Every principle taken from the sources, with an ID, the reasoning, what it means for Stufe and where it applies |
 | [`IMPLEMENTATION_AUDIT.md`](IMPLEMENTATION_AUDIT.md) | The screen-by-screen audit, the design system, the changes made, the principle-by-principle verification matrix and the progress log |
+| [`TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md`](TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md) | *Tapworthy* (S14) chapter by chapter: each principle with its PDF page, what it means for Stufe, a priority and a check |
+| [`STUFE_TAPWORTHY_UI_AUDIT.md`](STUFE_TAPWORTHY_UI_AUDIT.md) | The app checked against S14: reach, slips, position and feedback, screen by screen, with a thumb-first walk through one exercise |
+| [`STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md`](STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md) | What the S14 audit changed, before and after, how it was verified, and what is still open |
 
 Older research that this library builds on stays where it was, so
 existing links keep working:
@@ -27,7 +30,8 @@ read in full and applied to the whole app. Books were read through their
 extracted text, page by page in order. Web pages were fetched and read
 in full. Where a source is mostly pictures (screenshots, videos) and the
 text could not carry them, the entry says so. Nothing below claims a
-page, figure or video that was not seen.
+page, figure or video that was not seen. Later on 2026-12-02 Yavor
+supplied a fifth PDF, *Tapworthy* (S14), which was read the same way.
 
 Copyright: the ledger restates ideas in our own words. No source text,
 figure or screenshot is copied into the repo. The PDFs themselves are
@@ -68,6 +72,15 @@ pages).
 - Covers: what users do, organising content, navigation, page layout, actions, complex data, input, editors, visual design; 94 named patterns.
 - Status: **Full** (read in full on 2026-12-01, commit `4199013`). This pass checked that the local PDF is the same edition and re-checked the analysis against the app; it did not re-read the book.
 - Principles: the full mapping is [`../DESIGNING_INTERFACES_ANALYSIS.md`](../DESIGNING_INTERFACES_ANALYSIS.md); the ledger repeats only the principles that drive this redesign ([DI-01 – DI-08](RESEARCH_LEDGER.md#s4-designing-interfaces)).
+
+**S14. *Tapworthy: Designing Great iPhone Apps*** — Josh Clark, O'Reilly Media, 2010. Book (512-page PDF; 11 chapters with interviews).
+- Source: published by O'Reilly Media (copyright page, PDF p. 2; the PDF gives no ISBN or book URL, so none is given here). Sold through O'Reilly and its online library. Read from a local PDF that Yavor supplied on 2026-12-02 (`~/Downloads/tapworthy-designing-great-iphone-apps.pdf`); the PDF is not in the repo. It is an e-book conversion without printed page numbers, so every reference uses PDF pages.
+- Covers: one-handed, partial-attention use; the thumb's reach ("Rule of Thumb"); target size and spacing; content-top, controls-bottom layouts; navigation models; standard controls; personality; first launch; gestures; orientation; alerts, notifications and waiting; links to other apps.
+- Chapters used: all eleven (1 Touch and Go, 2 Is It Tapworthy?, 3 Tiny Touchscreen, 4 Get Organized, 5 The Standard Controls, 6 Stand Out, 7 First Impressions, 8 Swipe! Pinch! Flick!, 9 Know the Landscape, 10 Polite Conversation, 11 Howdy, Neighbor). Chapters 3, 5 and 8 informed the code changes.
+- Why it was used: Stufe's session is a few-minute, one-handed sprint repeated hundreds of times. The earlier sources cover how screens look; this book covers where the thumb is and what a slip costs.
+- Status: **Full text, figures partly.** Every page of text read in order; figures were understood from their captions and the text around them, and are described in our own words, never copied. The book targets the 2010 iPhone; each principle says whether it still holds, and 44 pt is read as Android's 48 dp.
+- Principles: [TW-01 – TW-33](RESEARCH_LEDGER.md#s14-tapworthy); full write-up in [`TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md`](TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md).
+- Informed: "Don't know" moved away from Check, choice options anchored at the bottom of exercises, a full-width Continue, wider gaps between grade buttons, red destructive buttons in dialogs. See [`STUFE_TAPWORTHY_UI_AUDIT.md`](STUFE_TAPWORTHY_UI_AUDIT.md) and [`STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md`](STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md).
 
 **S6. Duolingo usability study (student project)** — Kyla Harrod with a team of four at SCAD, 2025. Case study.
 - Source: <https://kylaharrod.com/work/duolingo>. Not affiliated with Duolingo.
@@ -140,6 +153,26 @@ S4 (feedback and readability), S5 (contrast and touch targets), S9
 (animated exercises) and S11 (character animation as reward). The
 ledger tags each with **motion** or **a11y** so they can be found
 together.
+
+**Wanted for this category** (Yavor offered books from his library on
+2026-12-02; none is read yet, so nothing from them is in the ledger):
+
+- *Game Feel* (Steve Swink, 2008): how input, response and polish make
+  an action feel good; the closest book to "sensation".
+- *Microinteractions* (Dan Saffer, 2013): triggers, rules, feedback and
+  loops of small interactions like a verdict.
+- *Designing Interface Animation* (Val Head, 2016) and *Animation at
+  Work* (Rachel Nabors, 2017): purposeful UI motion and reduced motion.
+- *The Illusion of Life* (Frank Thomas and Ollie Johnston, 1981): the
+  twelve principles of animation behind easing and anticipation.
+- *Designing for Emotion* (Aarron Walter, 2nd ed. 2020): delight
+  without manipulation.
+- *Multimedia Learning* (Richard E. Mayer, 3rd ed. 2021): the evidence
+  on signalling and on decorative detail in learning material.
+
+Free references that cover the same ground and need no copy: Material
+Design 3's motion and haptics guidance, Android's "Haptics design
+principles" and WCAG 2.1 success criterion 2.3.3.
 
 ## Not reviewed, and why
 

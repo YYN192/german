@@ -207,6 +207,7 @@ dart format --set-exit-if-changed lib test integration_test test_driver tool
 flutter analyze --fatal-infos   # must report 0 issues
 flutter test                    # all green (CI runs the same three)
 python3 tool/make_icon.py && dart run flutter_launcher_icons  # icon changes
+python3 tool/make_ui_sounds.py   # rewrites assets/sounds/*.wav (answer sounds)
 
 # Performance (docs/PERF_LOG.md has every result)
 flutter test --tags benchmark --run-skipped test/benchmark   # 1-year data paths

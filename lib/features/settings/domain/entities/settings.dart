@@ -36,6 +36,7 @@ final class Settings extends Equatable {
     this.normalRate = 0.5,
     this.slowRate = 0.35,
     this.autoPlay = true,
+    this.answerSounds = true,
     this.varyVoices = true,
     this.speakingEnabled = true,
     this.typingStrictness = TypingStrictness.normal,
@@ -67,6 +68,9 @@ final class Settings extends Equatable {
 
   /// Play audio when an answer is revealed.
   final bool autoPlay;
+
+  /// Short sounds with each verdict and at the end of a session.
+  final bool answerSounds;
 
   /// Rotate German voices in listening drills (§7).
   final bool varyVoices;
@@ -103,6 +107,7 @@ final class Settings extends Equatable {
     double? normalRate,
     double? slowRate,
     bool? autoPlay,
+    bool? answerSounds,
     bool? varyVoices,
     bool? speakingEnabled,
     TypingStrictness? typingStrictness,
@@ -125,6 +130,7 @@ final class Settings extends Equatable {
       normalRate: normalRate ?? this.normalRate,
       slowRate: slowRate ?? this.slowRate,
       autoPlay: autoPlay ?? this.autoPlay,
+      answerSounds: answerSounds ?? this.answerSounds,
       varyVoices: varyVoices ?? this.varyVoices,
       speakingEnabled: speakingEnabled ?? this.speakingEnabled,
       typingStrictness: typingStrictness ?? this.typingStrictness,
@@ -151,6 +157,7 @@ final class Settings extends Equatable {
     'normalRate': normalRate,
     'slowRate': slowRate,
     'autoPlay': autoPlay,
+    'answerSounds': answerSounds,
     'varyVoices': varyVoices,
     'speakingEnabled': speakingEnabled,
     'typingStrictness': typingStrictness.name,
@@ -207,6 +214,7 @@ final class Settings extends Equatable {
       normalRate: pickDouble('normalRate', d.normalRate).clamp(0.1, 1.0),
       slowRate: pickDouble('slowRate', d.slowRate).clamp(0.1, 1.0),
       autoPlay: pick('autoPlay', d.autoPlay),
+      answerSounds: pick('answerSounds', d.answerSounds),
       varyVoices: pick('varyVoices', d.varyVoices),
       speakingEnabled: pick('speakingEnabled', d.speakingEnabled),
       typingStrictness: pickEnum(

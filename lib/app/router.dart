@@ -33,8 +33,12 @@ GoRouter buildRouter() {
     navigatorKey: _rootKey,
     initialLocation: Routes.today,
     routes: [
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (context, state, shell) => ShellPage(shell: shell),
+        navigatorContainerBuilder: (context, shell, children) => FadingBranches(
+          currentIndex: shell.currentIndex,
+          children: children,
+        ),
         branches: [
           StatefulShellBranch(
             routes: [

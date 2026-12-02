@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -264,6 +267,12 @@ class SettingsPage extends StatelessWidget {
             onChanged: (v) => set((s) => s.copyWith(autoPlay: v)),
           ),
           SwitchListTile(
+            title: const Text(S.answerSoundsTitle),
+            subtitle: const Text(S.answerSoundsSub),
+            value: settings.answerSounds,
+            onChanged: (v) => set((s) => s.copyWith(answerSounds: v)),
+          ),
+          SwitchListTile(
             title: const Text('Vary voices in listening drills'),
             subtitle: Text(
               speech.usesBundled
@@ -436,7 +445,13 @@ class _SliderTile extends StatelessWidget {
             divisions: divisions,
             label: label,
             semanticFormatterCallback: (_) => '$title $label',
-            onChanged: onChanged,
+            onChanged: (v) {
+              // A tick you can feel at each step, like a detent.
+              if (v != value) {
+                unawaited(HapticFeedback.selectionClick());
+              }
+              onChanged(v);
+            },
             onChangeEnd: onChangeEnd,
           ),
         ],

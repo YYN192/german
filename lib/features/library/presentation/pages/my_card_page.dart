@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
@@ -86,6 +88,10 @@ class _MyCardPageState extends State<MyCardPage> {
             child: const Text(S.keepEditing),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             onPressed: () => Navigator.pop(context, true),
             child: const Text(S.discard),
           ),
@@ -165,17 +171,21 @@ class _MyCardPageState extends State<MyCardPage> {
     int maxLines = 1,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: StufeTokens.md),
-    child: TextField(
-      controller: c,
-      focusNode: german ? _nodeOf(c) : null,
-      autocorrect: !german,
-      enableSuggestions: !german,
-      minLines: 1,
-      maxLines: maxLines,
-      decoration: InputDecoration(
-        labelText: label,
-        errorText: error,
-        helperText: helper,
+    // A field that needs fixing shakes once as its message appears.
+    child: ShakeWhen(
+      active: error != null,
+      child: TextField(
+        controller: c,
+        focusNode: german ? _nodeOf(c) : null,
+        autocorrect: !german,
+        enableSuggestions: !german,
+        minLines: 1,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          labelText: label,
+          errorText: error,
+          helperText: helper,
+        ),
       ),
     ),
   );
@@ -185,8 +195,15 @@ class _MyCardPageState extends State<MyCardPage> {
     final editing = widget.initial != null;
     return BlocConsumer<MyCardCubit, MyCardState>(
       listenWhen: (a, b) =>
-          b.saved != null && a.saved == null || b.failure != a.failure,
+          b.saved != null && a.saved == null ||
+          b.failure != a.failure ||
+          b.errors.isNotEmpty && b.errors != a.errors,
       listener: (context, state) {
+        if (state.errors.isNotEmpty && state.saved == null) {
+          // Felt as well as seen, like a wrong answer.
+          unawaited(HapticFeedback.errorNotification());
+          return;
+        }
         if (state.failure case final f?) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(f)));

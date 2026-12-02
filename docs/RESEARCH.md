@@ -39,7 +39,9 @@ streak and XP (DECISIONS → "Streak and XP"). This table sorts the common
 patterns by what the evidence says and what Stufe does with each. The
 principle-by-principle reading of *Hooked* is in `docs/HOOKED_ANALYSIS.md`;
 the interface patterns of Tidwell's *Designing Interfaces* (2005) are
-mapped in `docs/DESIGNING_INTERFACES_ANALYSIS.md`.
+mapped in `docs/DESIGNING_INTERFACES_ANALYSIS.md`; Clark's *Tapworthy* (2010:
+reach, slips and one-handed use) is in
+`docs/research/TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md`.
 
 | Pattern | Evidence | Stufe |
 |---|---|---|

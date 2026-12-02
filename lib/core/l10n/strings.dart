@@ -148,6 +148,9 @@ abstract final class S {
   static const topicItems = 'Items';
   static const noMatchesHint =
       'Try fewer filters, or search in English instead.';
+  static const answerSoundsTitle = 'Answer sounds';
+  static const answerSoundsSub =
+      'A short tone with each answer and at the end of a session.';
   static const slippingTitle = 'Words that keep slipping';
   static String practiseThese(int n) =>
       n == 1 ? 'Practise this one' : 'Practise these $n';

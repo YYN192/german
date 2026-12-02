@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/stat_chip.dart';
@@ -155,7 +156,9 @@ class SessionSummaryView extends StatelessWidget {
       padding: const EdgeInsets.all(StufeTokens.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+        // The summary arrives once, top to bottom: the end of a session is
+        // the one place a little ceremony fits (DECISIONS: motion).
+        children: _staggered(context, [
           Text(S.summaryTitle, style: tt.headlineMedium),
           const SizedBox(height: StufeTokens.lg),
           if (emptyReason == null) ...[
@@ -249,8 +252,13 @@ class SessionSummaryView extends StatelessWidget {
           ],
           const SizedBox(height: StufeTokens.lg),
           FilledButton(onPressed: onDone, child: const Text(S.backToToday)),
-        ],
+        ]),
       ),
     );
   }
+
+  static List<Widget> _staggered(BuildContext context, List<Widget> items) => [
+    // Capped so the button never waits more than about half a second.
+    for (final (i, w) in items.indexed) w.entrance(context, i < 10 ? i : 10),
+  ];
 }
