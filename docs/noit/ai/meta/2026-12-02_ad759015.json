@@ -3,12 +3,13 @@
  "file": "2026-12-02_ad759015",
  "title": "Regulatory compliance agent",
  "start": "2026-12-02T13:11:50.355Z",
- "end": "2026-12-03T14:01:26.217Z",
+ "end": "2026-12-03T14:02:40.048Z",
  "models": [
   "claude-opus-5-5",
   "claude-sonnet-5-5"
  ],
  "branches": [
+  "docs/sync-sessions",
   "main",
   "ui/overhaul"
  ],
@@ -21,6 +22,8 @@
   "tool/ai_log/test_export.py"
  ],
  "commits_in_period": [
+  "e5476e5 Docs: refresh the AI log and keep its not-exported count",
+  "be68e62 Build: open the Stufe cmux workspace with New Workspace",
   "b1f7e71 Deps: Bump the pub-minor group across 1 directory with 4 updates",
   "1bcfdb2 Docs: document the AI development system",
   "dd10359 Docs: sync NOIT records, changelog and AI log after merges",

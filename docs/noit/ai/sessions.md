@@ -30,7 +30,7 @@ Sessions: 24. Prompts: 218. Not exported: 77 sessions in the same folders that w
 | 2026-12-02 12:41 | `48ae9a40` | MCP setup and AI tools research | opus-5-5 | 3 | 4 | 1 | [prompts](requests/2026-12-02_48ae9a40.md), [replies](outputs/2026-12-02_48ae9a40.md) |
 | 2026-12-02 12:18 | `7ffeaa65` | Language-learning app redesign research | opus-5-5 | 3 | 10 | 2 | [prompts](requests/2026-12-02_7ffeaa65.md), [replies](outputs/2026-12-02_7ffeaa65.md) |
 | 2026-12-02 18:20 | `8e396931` | - | opus-5-5, sonnet-5-5 | 5 | 3 | 7 | [prompts](requests/2026-12-02_8e396931.md), [replies](outputs/2026-12-02_8e396931.md) |
-| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5, sonnet-5-5 | 11 | 5 | 8 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
+| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5, sonnet-5-5 | 11 | 5 | 10 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
 | 2026-12-02 19:39 | `codex-20` | Document and enforce the AI development system | gpt-5.6-luna | 2 | 8 | 0 | [prompts](requests/2026-12-02_codex-ai-system.md), [replies](outputs/2026-12-02_codex-ai-system.md) |
 | 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5, sonnet-5-5 | 11 | 12 | 11 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |
 | 2026-12-03 13:56 | `166fc8e2` | cmux interface configuration | sonnet-5-5 | 2 | 2 | 0 | [prompts](requests/2026-12-03_166fc8e2.md), [replies](outputs/2026-12-03_166fc8e2.md) |
