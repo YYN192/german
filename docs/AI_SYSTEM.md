@@ -23,9 +23,15 @@ with the `stufe-session` skill. The standard workspace is:
   using `.greptile/config.json`. It supplements CI, Claude review and Yavor's
   approval; it does not replace them.
 
-The system has no paid-tool dependency. Mobbin MCP, fal and Higgsfield are not
-used because they require payment. Design evidence is kept in
-`docs/research/`. Custom raster art uses the `stufe-assets` skill and local
+- **Pablooo MCP** (free, no account) supplies design references: real
+  screens from shipped apps, searched by app or screen type. Before
+  designing or restyling a screen, look up how shipped apps solve it there,
+  then check the idea against `docs/research/`.
+
+The system has no paid-tool dependency. Mobbin MCP (needs Mobbin Pro), fal
+and Higgsfield are not used because they require payment; Mobbin is not
+blocked, so it can be connected if a paid plan ever becomes available.
+Design evidence is kept in `docs/research/`. Custom raster art uses the `stufe-assets` skill and local
 FLUX.1-schnell through `mflux`; generated drafts must be reviewed by Yavor
 before they can ship.
 
@@ -54,9 +60,10 @@ catches misses.
 | Contract in every session | Hook: SessionStart prints it, plus what the machine lacks (cmux, mflux, git hooks) | Instruction |
 | GitHub issue for every PR | CI job "PR links" | CI job "PR links" |
 | Linear twin (`SHA-N`) | CI for Yavor's PRs; the Linear MCP is in the contract | CI warning (Viktor is not in the Linear team yet) |
-| No paid generators (Higgsfield, fal, Mobbin) | Hook: every tool of a server named Higgsfield, fal or Mobbin, every tool of Yavor's Higgsfield connector (by its id), and any MCP tool named like a hosted generator (`generate_image`, `upscale_video`, …) is blocked. A new paid connector under another name is not caught until it is added | Instruction |
+| No paid generators (Higgsfield, fal) | Hook: every tool of a server named Higgsfield or fal, every tool of Yavor's Higgsfield connector (by its id), and any MCP tool named like a hosted generator (`generate_image`, `upscale_video`, …) is blocked. A new paid connector under another name is not caught until it is added | Instruction |
 | Gates before commit and push | Git hooks (format on commit, tests on push) and CI | Git hooks, if installed, and CI |
 | Playwright for web, emulator for the app | Instruction | Instruction |
+| Design references from Pablooo and `docs/research/` | Instruction (in the session-start contract) | Instruction |
 | Run inside cmux | Reported at session start, not blocked | Instruction |
 
 The hooks are `.claude/hooks/contract.py` (tested by `test_contract.py`

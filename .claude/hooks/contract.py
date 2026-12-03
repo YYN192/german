@@ -12,7 +12,7 @@ One script, one subcommand per hook event:
   pre-edit       PreToolUse on Edit|Write|NotebookEdit: blocks edits to
                  files in the repo until the session is marked.
   paid-tool      PreToolUse on MCP tools: blocks paid generation tools
-                 (Higgsfield, fal, Mobbin and the like) by tool name.
+                 (Higgsfield, fal and the like) by tool name.
 
 Markers live in the gitignored `.claude/state/sessions/`. In GitHub
 Actions (`GITHUB_ACTIONS`) every check is off: the @claude workflows have
@@ -43,7 +43,7 @@ PAID_TOOL = re.compile(
     r")$"
 )
 # Matched against the server part of `mcp__<server>__<tool>`, as a word.
-PAID_SERVER = re.compile(r"(^|[_-])(mobbin|fal|higgsfield|higgdfield)([_-]|$)", re.I)
+PAID_SERVER = re.compile(r"(^|[_-])(fal|higgsfield|higgdfield)([_-]|$)", re.I)
 # The desktop app names claude.ai connectors by id, not name. This is
 # Yavor's Higgsfield connector; the CLI's name for it is caught above.
 PAID_CONNECTORS = {"a7982dda-131d-492f-988b-fdbe002a1c31"}
@@ -54,7 +54,7 @@ Stufe session contract (docs/AI_SYSTEM.md). Enforced by .claude/hooks/contract.p
 2. Every task has a GitHub issue (the record, `Closes #N`) and a Linear twin in team SHA whose title starts with `#N`. Use the Linear MCP to find or create it, move it to In Progress when you start and to Done when the PR merges, and comment what changed. If Linear tools are missing, say so once and continue from GitHub.
 3. PRs need `Closes #N` and the Linear key (`SHA-N`) in the body; CI job "PR links" checks it.
 4. Web surfaces (Stufe Studio, any page) are checked with the Playwright MCP; the Flutter app with flutter test and the emulator (-d emulator-5554), never Playwright.
-5. Custom images only through the `stufe-assets` skill (local FLUX). Paid generators (Higgsfield, fal, Mobbin) are blocked.
+5. Design references come from the Pablooo MCP (free real app screens) and docs/research/. Custom images only through the `stufe-assets` skill (local FLUX). Paid generators (Higgsfield, fal) are blocked.
 6. Before a commit or PR run `stufe-gates`; after status or setup changes run `stufe-handoff`."""
 
 

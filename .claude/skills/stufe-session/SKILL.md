@@ -20,8 +20,10 @@ than blocking the task.
 
 Use Playwright MCP only for web surfaces such as Stufe Studio. Use Flutter
 tests and the Android emulator for the mobile app. Load only the task-specific
-skills listed in `CLAUDE.md`; use `stufe-assets` for custom raster art and
-never substitute paid Mobbin, fal or Higgsfield services.
+skills listed in `CLAUDE.md`. Before designing or restyling a screen, search
+the Pablooo MCP for how shipped apps solve it, then check `docs/research/`.
+Use `stufe-assets` for custom raster art and never substitute paid Mobbin,
+fal or Higgsfield services.
 
 Before a commit or PR, use `stufe-gates`. When the session changes project
 status, setup or decisions, use `stufe-handoff`. The Stop hook records Claude

@@ -1361,6 +1361,13 @@ this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
   of repeating them. For them only CI and the git hooks enforce anything.
 - **cmux is not required.** Sessions in the Claude desktop app or on
   Viktor's machine run outside cmux; the hook reports it and goes on.
+- **Mobbin unblocked, Pablooo added (2026-12-03).** Mobbin is a paid
+  reference library, not a generator, so the hook no longer blocks it; it
+  stays unused while it needs a paid plan. The free Pablooo MCP (about
+  8,000 real app screens, no account) is the design-reference step
+  instead. Its "free" status comes from directory listings, not an
+  independent source.
+
 
 ## Product vision (2026-12-07, `docs/VISION.md`, #49)
 

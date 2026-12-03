@@ -20,8 +20,9 @@ Antigravity, Codex, Cursor, Copilot and others). Claude Code reads
    the emulator (`-d emulator-5554`). Never run `flutter drive` or
    integration tests on a phone.
 6. Make images only with local FLUX.1-schnell as described in
-   `.claude/skills/stufe-assets/SKILL.md`. Do not use paid generators
-   (Higgsfield, fal, Mobbin) or any paid tool.
+   `.claude/skills/stufe-assets/SKILL.md`. For design references use
+   the free Pablooo MCP (`https://mcp.pablooo.club`) and `docs/research/`.
+   Do not use paid tools (Higgsfield, fal, Mobbin).
 7. The PR body needs `Closes #N` and `Linear: SHA-N`; CI ("PR links")
    checks it. Record your session in `docs/noit/ai/` and
    `docs/noit/ai-declaration.md`, since only Claude Code is logged

@@ -62,7 +62,7 @@
         ]
       },
       {
-        "matcher": "mcp__.*(generate|upscale|outpaint|remove_background|gpu_|mobbin|fal|igg|a7982dda).*",
+        "matcher": "mcp__.*(generate|upscale|outpaint|remove_background|gpu_|fal|igg|a7982dda).*",
         "hooks": [
           {
             "type": "command",

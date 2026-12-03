@@ -155,8 +155,9 @@ The project's docs are its memory, and the НОИТ jury reads them.
 - Tools around Claude (set up 2026-12-02, all free): Playwright MCP for
   web pages such as Stufe Studio (not the Android app; use the emulator
   there); Greptile reviews PRs to `main` with the rules in `.greptile/`;
-  `.cmux/cmux.json` holds the cmux workspace and gate commands. Mobbin,
-  fal and Higgsfield are paid and not used.
+  `.cmux/cmux.json` holds the cmux workspace and gate commands; Pablooo
+  MCP (free) gives real app screens as design references. Mobbin, fal and
+  Higgsfield are paid and not used.
 - Path rules (`.claude/rules/`) load when you touch their files: Dart
   code, tests, content, the database, CI and tooling, docs.
 - Subagent `german-checker` (`.claude/agents/`) reviews German in content
