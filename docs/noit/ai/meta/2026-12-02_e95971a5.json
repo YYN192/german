@@ -3,14 +3,16 @@
  "file": "2026-12-02_e95971a5",
  "title": "Language-learning app redesign research",
  "start": "2026-12-02T12:18:53.826Z",
- "end": "2026-12-02T18:43:59.042Z",
+ "end": "2026-12-03T13:59:31.697Z",
  "models": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "branches": [
+  "main",
   "ui/overhaul"
  ],
- "prompts": 7,
+ "prompts": 11,
  "files_changed": [
   "docs/research/IMPLEMENTATION_AUDIT.md",
   "docs/research/README.md",
@@ -26,6 +28,14 @@
   "tool/make_ui_sounds.py"
  ],
  "commits_in_period": [
+  "b1f7e71 Deps: Bump the pub-minor group across 1 directory with 4 updates",
+  "1bcfdb2 Docs: document the AI development system",
+  "dd10359 Docs: sync NOIT records, changelog and AI log after merges",
+  "58503c8 Merge branch 'test/unit-test-design' into ui/overhaul",
+  "dde6a24 Merge branch 'docs/viktor-contributor' into ui/overhaul",
+  "690146f Merge origin/main (PR #44 already in ancestor 6717610)",
+  "1567a69 Docs: НОИТ 2026-27 compliance, GPL-3.0 licence and AI log",
+  "c810dbb Practice: motion, sound, haptics and Tapworthy layout",
   "f414ac3 Learn: UI overhaul part 2 and free agent tooling",
   "ddf38e6 Today: streak, XP, new design system and interface patterns (#44)",
   "6717610 Practice: record and test the vibration on each verdict"

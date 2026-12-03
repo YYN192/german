@@ -3,12 +3,13 @@
  "file": "2026-12-02_8e396931",
  "title": null,
  "start": "2026-12-02T18:20:50.389Z",
- "end": "2026-12-02T18:43:51.573Z",
+ "end": "2026-12-02T22:59:02.906Z",
  "models": [
   "claude-opus-5-5",
   "claude-sonnet-5-5"
  ],
  "branches": [
+  "main",
   "ui/overhaul"
  ],
  "prompts": 5,
@@ -17,5 +18,13 @@
   "docs/research/STUFE_TAPWORTHY_UI_AUDIT.md",
   "docs/research/TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md"
  ],
- "commits_in_period": []
+ "commits_in_period": [
+  "1bcfdb2 Docs: document the AI development system",
+  "dd10359 Docs: sync NOIT records, changelog and AI log after merges",
+  "58503c8 Merge branch 'test/unit-test-design' into ui/overhaul",
+  "dde6a24 Merge branch 'docs/viktor-contributor' into ui/overhaul",
+  "690146f Merge origin/main (PR #44 already in ancestor 6717610)",
+  "1567a69 Docs: НОИТ 2026-27 compliance, GPL-3.0 licence and AI log",
+  "c810dbb Practice: motion, sound, haptics and Tapworthy layout"
+ ]
 }
