@@ -42,6 +42,32 @@ session metadata to `docs/noit/ai/`. Work performed in another agent is added
 there manually. This makes AI assistance auditable for the НОИТ declaration;
 git history remains the source of truth for shipped changes.
 
+## How the rules are enforced (2026-12-03)
+
+Only some rules can be enforced by software. Each rule below names the
+layer that enforces it. "Instruction" means the agent is told, and review
+catches misses.
+
+| Rule | Claude Code | Other agents and people |
+|---|---|---|
+| Start with `stufe-session` | Hook: edits to repo files are blocked until the skill runs in that session | Instruction (`AGENTS.md`) |
+| Contract in every session | Hook: SessionStart prints it, plus what the machine lacks (cmux, mflux, git hooks) | Instruction |
+| GitHub issue for every PR | CI job "PR links" | CI job "PR links" |
+| Linear twin (`SHA-N`) | CI for Yavor's PRs; the Linear MCP is in the contract | CI warning (Viktor is not in the Linear team yet) |
+| No paid generators (Higgsfield, fal, Mobbin) | Hook: every tool of a server named Higgsfield, fal or Mobbin, every tool of Yavor's Higgsfield connector (by its id), and any MCP tool named like a hosted generator (`generate_image`, `upscale_video`, …) is blocked. A new paid connector under another name is not caught until it is added | Instruction |
+| Gates before commit and push | Git hooks (format on commit, tests on push) and CI | Git hooks, if installed, and CI |
+| Playwright for web, emulator for the app | Instruction | Instruction |
+| Run inside cmux | Reported at session start, not blocked | Instruction |
+
+The hooks are `.claude/hooks/contract.py` (tested by `test_contract.py`
+in CI) and run only in local Claude Code sessions: in GitHub Actions they
+are off, because the `@claude` workflows have no cmux, Linear or mflux.
+Any hook error lets the call through, so a broken hook never stops work.
+A subagent inherits its parent's start. Nothing here can stop a person
+or a non-Claude agent from editing files directly; CI and review are the
+backstop. `CI result` is a required gate by project rule, not by GitHub
+branch protection (see `CLAUDE.md`).
+
 ## Attribution of the latest development batch
 
 Gemini in Google Antigravity performed the final branch integration for the

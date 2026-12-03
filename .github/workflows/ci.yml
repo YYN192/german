@@ -184,10 +184,47 @@ jobs:
       # data (stdlib python3 only; a clean checkout has no maintainer marker).
       - name: Guard hook tests
         run: python3 .claude/hooks/test_guard.py
+      # The session contract: edit gate, paid-tool block, session start.
+      - name: Contract hook tests
+        run: python3 .claude/hooks/test_contract.py
+
+  # Every PR, by any person or agent, names its GitHub issue; Yavor's PRs
+  # also name the Linear twin (SHA-N). Viktor is not in the Linear team
+  # yet, so for others a missing key is a warning. Fixed the body? Re-run
+  # this workflow: an `edited` trigger would cancel the running CI.
+  pr-links:
+    name: PR links
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Issue and Linear key in the PR body
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          case "$AUTHOR" in dependabot*|*'[bot]') echo "Bot PR, skipped."; exit 0;; esac
+          # The template's examples sit in HTML comments; they do not count.
+          clean=$(printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs')
+          status=0
+          if ! printf '%s' "$clean" | grep -qiE '(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?) #[0-9]+'; then
+            echo "::error::The PR body needs 'Closes #N' (or 'Refs #N') for its GitHub issue. See CONTRIBUTING.md."
+            status=1
+          fi
+          if ! printf '%s' "$clean" | grep -qE '\bSHA-[0-9]+\b'; then
+            if [ "$AUTHOR" = "YYN192" ]; then
+              echo "::error::The PR body needs the Linear key of the issue's twin (SHA-N). See docs/AI_SYSTEM.md."
+              status=1
+            else
+              echo "::warning::No Linear key (SHA-N) in the PR body; Yavor adds the Linear twin."
+            fi
+          fi
+          exit "$status"
 
   ci-ok:
     name: CI result
-    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks]
+    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks, pr-links]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2

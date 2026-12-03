@@ -5,6 +5,10 @@ description: Initialise and coordinate every Claude Code session in the Stufe re
 
 # Stufe session
 
+Running this skill unlocks file edits for the session: until then the
+`contract.py` hook blocks every edit in the repo (`docs/AI_SYSTEM.md`,
+"How the rules are enforced").
+
 Keep startup short. Read `docs/HANDOFF.md`, the relevant row in
 `docs/WORKPLAN.md`, and `docs/AI_SYSTEM.md`. Check the current branch and
 working tree before editing; preserve unrelated changes.

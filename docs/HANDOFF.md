@@ -280,6 +280,10 @@ Tools around Claude Code (2026-12-02):
 
 ## Gotchas
 
+- **"Blocked by the Stufe session contract"** on an edit: the session has not run
+  `stufe-session` yet. Run the skill (or type `/stufe-session`) and retry.
+  Markers are kept in the gitignored `.claude/state/sessions/` for 14 days.
+
 - `lib/db/app_database.g.dart` is generated and committed.
 - In widget tests, real file or DB I/O must run inside `tester.runAsync`
   (or in `setUpAll`); otherwise it never completes under the fake clock.

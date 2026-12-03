@@ -4,6 +4,8 @@
 
 <!-- The problem, and the issue it closes: "Closes #12". -->
 
+Linear: <!-- the issue's Linear twin, e.g. SHA-4 (CI "PR links" checks both) -->
+
 ## What changed
 
 -

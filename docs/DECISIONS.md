@@ -1338,6 +1338,30 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
 - **Not verified:** one-handed use on the Xiaomi. No slip rates were
   measured.
 
+## Enforcing the agent workflow (2026-12-03)
+
+Yavor asked for rules that force every agent working on Stufe to use the
+tools from "Tools around Claude Code". Software can force only part of
+this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
+
+- **Claude Code hooks** (`.claude/hooks/contract.py`): the contract is
+  printed at session start, repo edits are blocked until `stufe-session`
+  has run, and paid generation tools are blocked by name. They are off in
+  GitHub Actions and fail open on any error, so a hook bug cannot stop
+  work or the `@claude` workflows.
+- **CI for everyone:** the job "PR links" in `ci.yml`, part of `CI
+  result`, needs `Closes #N` in every non-bot PR, and `SHA-N` in Yavor's.
+  Viktor is not in the Linear team (checked 2026-12-03), so his PRs get a
+  warning instead of a failure until he joins.
+- **No `edited` trigger.** Re-running CI when a PR body changes would
+  cancel the running CI through its concurrency group and could leave a
+  green `CI result` with skipped tests. After fixing a body, re-run CI.
+- **Other agents** (Gemini in Antigravity, Codex, Cursor) get `AGENTS.md`
+  and `GEMINI.md`, which point to `CLAUDE.md` and `AI_SYSTEM.md` instead
+  of repeating them. For them only CI and the git hooks enforce anything.
+- **cmux is not required.** Sessions in the Claude desktop app or on
+  Viktor's machine run outside cmux; the hook reports it and goes on.
+
 ## Product vision (2026-12-07, `docs/VISION.md`, #49)
 
 - **What.** Yavor set the product direction in a planning session:

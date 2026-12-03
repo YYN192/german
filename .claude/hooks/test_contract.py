@@ -1,0 +1,89 @@
+"""Checks .claude/hooks/contract.py with sample hook payloads.
+
+Run from anywhere in the repo: python3 .claude/hooks/test_contract.py
+Each case runs in a fresh temporary project folder, so no real markers
+are touched.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent / "contract.py"
+failures = 0
+
+
+def run(cmd: str, payload, project: Path, extra_env=None) -> subprocess.CompletedProcess:
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "CMUX_WORKSPACE_ID")}
+    env["CLAUDE_PROJECT_DIR"] = str(project)
+    env.update(extra_env or {})
+    data = payload if isinstance(payload, str) else json.dumps(payload)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), cmd], input=data, capture_output=True, text=True, env=env,
+    )
+
+
+def check(name: str, ok: bool) -> None:
+    global failures
+    print(("ok   " if ok else "FAIL ") + name)
+    failures += 0 if ok else 1
+
+
+def edit(path: str, session="s1", **extra) -> dict:
+    return {"session_id": session, "tool_name": "Edit", "tool_input": {"file_path": path}, **extra}
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp).resolve()
+    inside = str(root / "lib" / "main.dart")
+
+    # The edit gate
+    check("edit in repo before the skill is blocked", run("pre-edit", edit(inside), root).returncode == 2)
+    check("relative path in repo is blocked", run("pre-edit", edit("docs/x.md"), root).returncode == 2)
+    check("edit outside the repo passes", run("pre-edit", edit("/tmp/elsewhere/notes.md"), root).returncode == 0)
+    check("a subagent passes", run("pre-edit", edit(inside, agent_id="a1"), root).returncode == 0)
+    check("GitHub Actions passes", run("pre-edit", edit(inside), root, {"GITHUB_ACTIONS": "true"}).returncode == 0)
+    check("bad JSON fails open", run("pre-edit", "not json", root).returncode == 0)
+
+    # Marking the session
+    run("skill", {"session_id": "s1", "tool_name": "Skill", "tool_input": {"skill": "stufe-gates"}}, root)
+    check("another skill does not unlock", run("pre-edit", edit(inside), root).returncode == 2)
+    run("skill", {"session_id": "s1", "tool_name": "Skill", "tool_input": {"skill": "stufe-session"}}, root)
+    check("stufe-session unlocks its session", run("pre-edit", edit(inside), root).returncode == 0)
+    check("other sessions stay locked", run("pre-edit", edit(inside, session="s2"), root).returncode == 2)
+    run("prompt", {"session_id": "s3", "prompt": "/stufe-session then fix #12"}, root)
+    check("typing /stufe-session unlocks", run("pre-edit", edit(inside, session="s3"), root).returncode == 0)
+    run("prompt", {"session_id": "s4", "prompt": "please run /stufe-session"}, root)
+    check("a mention mid-prompt does not unlock", run("pre-edit", edit(inside, session="s4"), root).returncode == 2)
+    notebook = {"session_id": "s5", "tool_name": "NotebookEdit", "tool_input": {"notebook_path": inside}}
+    check("notebook edits are gated too", run("pre-edit", notebook, root).returncode == 2)
+
+    # Paid tools
+    for tool, blocked in [
+        ("mcp__a7982dda-131d-492f-988b-fdbe002a1c31__generate_image", True),
+        ("mcp__a7982dda-131d-492f-988b-fdbe002a1c31__generate_video_batch", True),
+        ("mcp__claude_ai_Higgdfield_AI__balance", True),
+        ("mcp__a7982dda-131d-492f-988b-fdbe002a1c31__ai_influencer_generate", True),
+        ("mcp__a7982dda-131d-492f-988b-fdbe002a1c31__balance", True),
+        ("mcp__mobbin__search_screens", True),
+        ("mcp__fal__run", True),
+        ("mcp__b1ba__generate_ai_gateway_image", True),
+        ("mcp__linear__save_issue", False),
+        ("mcp__playwright__browser_navigate", False),
+        ("mcp__fallback__generate_route", False),
+        ("mcp__vercel__generate_route", False),
+    ]:
+        code = run("paid-tool", {"session_id": "s1", "tool_name": tool}, root).returncode
+        check(f"{tool} {'blocked' if blocked else 'allowed'}", code == (2 if blocked else 0))
+
+    # Session start
+    out = run("session-start", {"session_id": "s9"}, root)
+    check("session start prints the contract", out.returncode == 0 and "stufe-session" in out.stdout)
+    check("session start reports missing cmux", "not running inside cmux" in out.stdout)
+    quiet = run("session-start", {"session_id": "s9"}, root, {"GITHUB_ACTIONS": "true"})
+    check("session start is silent in GitHub Actions", quiet.stdout == "")
+
+print(f"{failures} failure(s)")
+sys.exit(1 if failures else 0)

@@ -11,7 +11,9 @@ shared by everyone's sessions; personal notes go in `CLAUDE.local.md`
 
 At the beginning of every new session, use the `stufe-session` skill before
 editing files. It is the mandatory entry point for the AI development system
-documented in `docs/AI_SYSTEM.md`.
+documented in `docs/AI_SYSTEM.md`; the hook `.claude/hooks/contract.py`
+blocks repo edits until it has run. Agents other than Claude Code follow
+`AGENTS.md`.
 
 ## People and who decides
 
@@ -167,6 +169,8 @@ The project's docs are its memory, and the НОИТ jury reads them.
   delete phone data, read signing files, or push to `main` from a
   non-maintainer checkout. It catches common mistakes in Claude's Bash
   calls; it is not a sandbox, so the rules above still apply.
-  `format_dart.py` formats Dart files after edits. Both need `python3`.
+  `format_dart.py` formats Dart files after edits. `contract.py` prints
+  the session contract at start, gates edits on `stufe-session` and
+  blocks paid generation tools. All need `python3`.
 - Where a general skill and these project docs disagree, the project docs
   win (for example: fonts are bundled, never `google_fonts` at runtime).
