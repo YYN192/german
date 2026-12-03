@@ -188,23 +188,30 @@ jobs:
       - name: Contract hook tests
         run: python3 .claude/hooks/test_contract.py
 
-  # Every PR, by any person or agent, names its GitHub issue; Yavor's PRs
-  # also name the Linear twin (SHA-N). Viktor is not in the Linear team
-  # yet, so for others a missing key is a warning. Fixed the body? Re-run
-  # this workflow: an `edited` trigger would cancel the running CI.
+  # Every PR, by any person or agent (claude[bot] included), names its
+  # GitHub issue; Yavor's PRs also name the Linear twin (SHA-N). Viktor is
+  # not in the Linear team yet, so for others a missing key is a warning.
+  # Only Dependabot is exempt. The body is fetched live, so after fixing
+  # it a re-run of this workflow sees the new text (an `edited` trigger
+  # would cancel the running CI).
   pr-links:
     name: PR links
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    permissions:
+      pull-requests: read
     steps:
       - name: Issue and Linear key in the PR body
         env:
-          BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
-          case "$AUTHOR" in dependabot*|*'[bot]') echo "Bot PR, skipped."; exit 0;; esac
+          case "$AUTHOR" in dependabot*) echo "Dependabot PR, skipped."; exit 0;; esac
+          BODY=$(gh pr view "$PR" --repo "$REPO" --json body --jq .body)
           # The template's examples sit in HTML comments; they do not count.
           clean=$(printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs')
           status=0

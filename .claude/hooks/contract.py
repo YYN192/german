@@ -77,8 +77,11 @@ def prune_markers() -> None:
     folder = project_dir() / ".claude" / "state" / "sessions"
     cutoff = time.time() - MARKER_DAYS * 86400
     for f in folder.glob("*") if folder.is_dir() else []:
-        if f.stat().st_mtime < cutoff:
-            f.unlink()
+        try:
+            if f.stat().st_mtime < cutoff:
+                f.unlink()
+        except OSError:
+            pass  # removed by a parallel session, or unreadable: skip it
 
 
 def machine_gaps() -> list[str]:
@@ -100,8 +103,8 @@ def machine_gaps() -> list[str]:
 
 
 def session_start(payload: dict) -> int:
-    prune_markers()
     print(CONTRACT)
+    prune_markers()
     gaps = machine_gaps()
     if gaps:
         print("This machine: " + "; ".join(gaps) + ". Report these to the user once; they do not block work.")
@@ -109,7 +112,7 @@ def session_start(payload: dict) -> int:
 
 
 def prompt(payload: dict) -> int:
-    if str(payload.get("prompt", "")).lstrip().startswith("/" + SKILL):
+    if re.match(r"/" + SKILL + r"(\s|$)", str(payload.get("prompt", "")).lstrip()):
         mark(payload)
     return 0
 

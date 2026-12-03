@@ -55,6 +55,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check("other sessions stay locked", run("pre-edit", edit(inside, session="s2"), root).returncode == 2)
     run("prompt", {"session_id": "s3", "prompt": "/stufe-session then fix #12"}, root)
     check("typing /stufe-session unlocks", run("pre-edit", edit(inside, session="s3"), root).returncode == 0)
+    run("prompt", {"session_id": "s6", "prompt": "/stufe-session"}, root)
+    check("a bare /stufe-session unlocks", run("pre-edit", edit(inside, session="s6"), root).returncode == 0)
+    for i, near in enumerate(["/stufe-sessions", "/stufe-session-foo"]):
+        run("prompt", {"session_id": f"n{i}", "prompt": near}, root)
+        check(f"{near} does not unlock", run("pre-edit", edit(inside, session=f"n{i}"), root).returncode == 2)
     run("prompt", {"session_id": "s4", "prompt": "please run /stufe-session"}, root)
     check("a mention mid-prompt does not unlock", run("pre-edit", edit(inside, session="s4"), root).returncode == 2)
     notebook = {"session_id": "s5", "tool_name": "NotebookEdit", "tool_input": {"notebook_path": inside}}
@@ -83,6 +88,14 @@ with tempfile.TemporaryDirectory() as tmp:
     out = run("session-start", {"session_id": "s9"}, root)
     check("session start prints the contract", out.returncode == 0 and "stufe-session" in out.stdout)
     check("session start reports missing cmux", "not running inside cmux" in out.stdout)
+    sessions = root / ".claude" / "state" / "sessions"
+    stale = sessions / "old"
+    stale.write_text("x")
+    os.utime(stale, (0, 0))
+    (sessions / "dangling").symlink_to(root / "missing")
+    out = run("session-start", {"session_id": "s9"}, root)
+    check("stale and broken markers do not hide the contract", out.returncode == 0 and "stufe-session" in out.stdout)
+    check("a stale marker is pruned", not stale.exists())
     quiet = run("session-start", {"session_id": "s9"}, root, {"GITHUB_ACTIONS": "true"})
     check("session start is silent in GitHub Actions", quiet.stdout == "")
 

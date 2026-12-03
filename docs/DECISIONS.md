@@ -588,7 +588,6 @@ police officers").
   for gender rules and sequences. The word page hides its speaker buttons
   for them, and a sequence intro no longer autoplays.
 
-
 ## Release build: stripping and crash traces (2026-10-04, #20)
 
 - **The shipped Dart code never contained DWARF.** gen_snapshot writes
@@ -1350,7 +1349,7 @@ this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
   GitHub Actions and fail open on any error, so a hook bug cannot stop
   work or the `@claude` workflows.
 - **CI for everyone:** the job "PR links" in `ci.yml`, part of `CI
-  result`, needs `Closes #N` in every non-bot PR, and `SHA-N` in Yavor's.
+  result`, needs `Closes #N` in every PR except Dependabot's (`claude[bot]` included), and `SHA-N` in Yavor's. It reads the PR body live, so a re-run after a fix sees the new text.
   Viktor is not in the Linear team (checked 2026-12-03), so his PRs get a
   warning instead of a failure until he joins.
 - **No `edited` trigger.** Re-running CI when a PR body changes would
@@ -1375,8 +1374,6 @@ this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
   hot-reload. Taps still come from Flutter and integration tests. Its
   `pub` tool does not override the rule that new dependencies need
   Yavor's approval.
-
-
 
 ## Product vision (2026-12-07, `docs/VISION.md`, #49)
 
