@@ -1,5 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "actions": {
+    "stufe-workspace": {
+      "type": "workspaceCommand",
+      "commandName": "Stufe: workspace",
+      "title": "Stufe: workspace"
+    }
+  },
+  "ui": {
+    "newWorkspace": { "action": "stufe-workspace" }
+  },
   "commands": [
     {
       "name": "Stufe: workspace",

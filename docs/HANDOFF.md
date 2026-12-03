@@ -234,10 +234,12 @@ python3 tool/perf_startup.py DEVICE_ID   # cold start, release build
 
 Tools around Claude Code (2026-12-02):
 
-- **cmux** (macOS terminal for agents): open the repo, then run
-  "Stufe: workspace" from the command palette (⌘⇧P). It opens Claude,
-  a shell and `flutter run` on the emulator. Commands live in
-  `.cmux/cmux.json`; cmux asks to trust them on first use.
+- **cmux** (macOS terminal for agents): in a workspace inside the repo,
+  New Workspace (⌘N) opens "Stufe: workspace" (Claude, a shell and
+  `flutter run` on the emulator), or switches to it if it is already
+  open (`ui.newWorkspace.action`, 2026-12-03). It is also in the command
+  palette (⌘⇧P). Commands live in `.cmux/cmux.json`; cmux asks to trust
+  them on first use.
 - **Greptile** reviews PRs to `main` (free Starter: 50 credits a month,
   one active developer). Rules: `.greptile/config.json`; context files:
   `.greptile/files.json`. It reviews when a PR opens, not on every push;
