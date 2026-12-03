@@ -17,7 +17,8 @@ Antigravity, Codex, Cursor, Copilot and others). Claude Code reads
    `flutter analyze --fatal-infos`, `flutter test`. Install the git hooks
    once: `bash tool/githooks/install.sh`. Never skip them.
 5. Test web pages with Playwright; test the app with `flutter test` and
-   the emulator (`-d emulator-5554`). Never run `flutter drive` or
+   the emulator (`-d emulator-5554`), using the Dart and Flutter MCP
+   (`dart mcp-server`) to inspect the running app if you have it. Never run `flutter drive` or
    integration tests on a phone.
 6. Make images only with local FLUX.1-schnell as described in
    `.claude/skills/stufe-assets/SKILL.md`. For design references use

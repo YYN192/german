@@ -17,6 +17,11 @@ with the `stufe-session` skill. The standard workspace is:
   their matching Linear issues use the GitHub number in the title.
 - **Playwright MCP** tests web work such as Stufe Studio. Flutter screens are
   tested with Flutter tests and the Android emulator, not Playwright.
+- **Dart and Flutter MCP** (`dart mcp-server`, part of the Flutter SDK)
+  connects to the app running on the emulator: after a UI change Claude
+  inspects the screen and widget tree, reads runtime errors and hot-reloads.
+  It is experimental. Its `pub` tool can add packages; new dependencies
+  still need Yavor's approval.
 - **Claude Code** implements and verifies work using the repository rules,
   path-specific rules, skills, hooks and subagents under `.claude/`.
 - **Greptile** provides an additional AI review when a PR to `main` opens,
@@ -62,7 +67,7 @@ catches misses.
 | Linear twin (`SHA-N`) | CI for Yavor's PRs; the Linear MCP is in the contract | CI warning (Viktor is not in the Linear team yet) |
 | No paid generators (Higgsfield, fal) | Hook: every tool of a server named Higgsfield or fal, every tool of Yavor's Higgsfield connector (by its id), and any MCP tool named like a hosted generator (`generate_image`, `upscale_video`, …) is blocked. A new paid connector under another name is not caught until it is added | Instruction |
 | Gates before commit and push | Git hooks (format on commit, tests on push) and CI | Git hooks, if installed, and CI |
-| Playwright for web, emulator for the app | Instruction | Instruction |
+| Playwright for web; emulator plus Dart MCP for the app | Instruction (in the session-start contract) | Instruction |
 | Design references from Pablooo and `docs/research/` | Instruction (in the session-start contract) | Instruction |
 | Run inside cmux | Reported at session start, not blocked | Instruction |
 

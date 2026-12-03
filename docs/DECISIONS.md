@@ -1367,6 +1367,15 @@ this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
   8,000 real app screens, no account) is the design-reference step
   instead. Its "free" status comes from directory listings, not an
   independent source.
+- **Dart and Flutter MCP for the emulator (2026-12-03).** Playwright
+  drives browsers and cannot see a Flutter app on Android, so it stays
+  for web work such as Stufe Studio. The official Dart MCP server (free,
+  in the Flutter SDK, experimental) connects to the app on the emulator
+  to inspect the screen and widget tree, read runtime errors and
+  hot-reload. Taps still come from Flutter and integration tests. Its
+  `pub` tool does not override the rule that new dependencies need
+  Yavor's approval.
+
 
 
 ## Product vision (2026-12-07, `docs/VISION.md`, #49)

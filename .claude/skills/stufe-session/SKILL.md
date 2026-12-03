@@ -19,7 +19,9 @@ authenticated or available, report that once and continue from GitHub rather
 than blocking the task.
 
 Use Playwright MCP only for web surfaces such as Stufe Studio. Use Flutter
-tests and the Android emulator for the mobile app. Load only the task-specific
+tests and the Android emulator for the mobile app; with the app running
+(`flutter run -d emulator-5554`), use the Dart MCP (`dtd`, `widget_inspector`,
+`get_runtime_errors`) to look at the screen after a UI change. Load only the task-specific
 skills listed in `CLAUDE.md`. Before designing or restyling a screen, search
 the Pablooo MCP for how shipped apps solve it, then check `docs/research/`.
 Use `stufe-assets` for custom raster art and never substitute paid Mobbin,
