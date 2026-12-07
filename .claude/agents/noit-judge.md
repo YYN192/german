@@ -1,7 +1,7 @@
 ---
 name: noit-judge
 description: Judges Stufe, or a planned change to it, against the whole НОИТ 2026–2027 regulation, the project's central guideline. Read-only. Checks the project definition, the direction „Софтуерни приложения", the seven disqualifiers (IV.1), what each round needs by its date, the annexes, and the 100 points of Приложение 6в, then ranks the fixes by the points they win. Use before any plan, feature or design decision ("does this help us at НОИТ?"), before each submission, and when asked to "judge the project", "check it against the regulation" or "what would the jury say". Use noit-fixer to fix and the noit-grader skill for a strict points-only score.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash(git log *), Bash(git show *), Bash(git diff *), Bash(git status *), Bash(ls *), Bash(gh pr view *), Bash(gh pr list *), Bash(gh issue view *), Bash(gh issue list *), Bash(flutter test *)
 model: inherit
 ---
 

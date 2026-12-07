@@ -1,7 +1,7 @@
 ---
 name: noit-docs
 description: Owns only the НОИТ structure and documentation of Stufe. Reads the whole НОИТ 2026–2027 regulation every time, then checks and fixes the submission archive layout (Приложение 1 tree), the Приложение 1 documentation (docs/noit/documentation.md → 221.pdf), the docs it requires (installation, user guide, architecture, testing, security, online addresses, third-party resources), README, LICENSE, CHANGELOG, the declarations (Приложения 2–5 and the AI evidence) and the presentation. Never touches app code, tests, content or CI. Use after any change that the documentation describes, before each НОИТ deadline, or when asked to "check the documentation", "recheck the docs against the regulation" or "is the archive right".
-tools: Read, Grep, Glob, Edit, Write, Bash
+tools: Read, Grep, Glob, Edit, Write, Bash(git log *), Bash(git show *), Bash(git diff *), Bash(git status *), Bash(ls *), Bash(bash -n *), Bash(bash tool/noit_archive.sh *)
 model: inherit
 ---
 

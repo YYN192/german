@@ -186,6 +186,10 @@ The project's docs are its memory, and the НОИТ jury reads them.
   with the НОИТ 2026–2027 regulation (full text in
   `.claude/skills/noit-grader/references/regulation-2026-27.txt`) and
   lists what only Yavor can do.
+- Subagent `noit-judge` (`.claude/agents/`) judges the project or a
+  planned change against the whole regulation; read-only.
+- Subagent `noit-docs` (`.claude/agents/`) keeps the НОИТ documentation
+  and archive structure in line with the regulation; it edits docs only.
 - Hooks (`.claude/settings.json`): `guard.py` blocks commands that would
   delete phone data, read signing files, or push to `main` from a
   non-maintainer checkout. It catches common mistakes in Claude's Bash
