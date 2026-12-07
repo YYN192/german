@@ -28,8 +28,9 @@ address will be in [`online-addresses.md`](online-addresses.md).
 Each release has a signed APK on the project's GitHub releases page,
 named `stufe-vX.Y.Z-arm64.apk`, with a `.sha256` file next to it. The
 newest is `stufe-v1.1.0-arm64.apk` (2026-10-04). The repository is
-private today, so the jury gets the APK in the НОИТ archive or through
-the address in [`online-addresses.md`](online-addresses.md).
+public since 2026-12-07, so the APK can be downloaded from
+https://github.com/YYN192/german/releases; the НОИТ archive also
+carries it (see [`online-addresses.md`](online-addresses.md)).
 
 1. Copy the APK to the phone, or download it on the phone.
 2. Optional: check the file. On a computer,
