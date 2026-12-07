@@ -66,7 +66,7 @@ jobs:
           fi
           echo "base=$prev" >> "$GITHUB_OUTPUT"
           echo "Rating \`${prev:0:7}..${HEAD_SHA:0:7}\` ($(git rev-list --count "$prev..$HEAD_SHA" 2>/dev/null || echo 1) commits)" >> "$GITHUB_STEP_SUMMARY"
-      - uses: anthropics/claude-code-action@16f9f71ab9c490faf367f94dd294897edc25be33 # v1
+      - uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
         if: steps.token.outputs.present == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
