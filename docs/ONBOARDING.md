@@ -2,8 +2,7 @@
 
 For a new contributor (first: Viktor Devanathan, 2026-10-25). It takes
 about an hour on a machine that already has Flutter, and an afternoon on
-one that does not. Yavor's side of adding someone is in
-`docs/prompts/add-contributor.md`.
+one that does not.
 
 ## 1. Accounts
 
@@ -60,8 +59,8 @@ fails, open an issue (Task) with the output before changing anything.
 5. Optional personal notes for your sessions only: create
    `CLAUDE.local.md` in the repository root (gitignored), for example your
    OS, your emulator's name, or how you like answers written.
-6. Paste the prompt in `docs/prompts/first-session.md` as your first
-   message.
+6. Start your first session with `/stufe-session`, which loads the
+   project's workflow.
 
 What is shared through git, and what is yours:
 

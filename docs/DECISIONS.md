@@ -1337,3 +1337,30 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
     build.
 - **Not verified:** one-handed use on the Xiaomi. No slip rates were
   measured.
+
+## Product vision (2026-12-07, `docs/VISION.md`, #49)
+
+- **What.** Yavor set the product direction in a planning session:
+  - Two tracks to A2: Cambridge IGCSE German (taught in English) and the
+    first stage toward TestDaF (taught in English or Bulgarian).
+  - The app stays free; Stufe Plus, an AI tutor, is the one paid feature,
+    with no free trial.
+  - Friend leaderboards for learners with accounts.
+  - A native iOS app by 1 March 2027.
+  - Onboarding first; a content system before a full curriculum; Today
+    and Learn become one ladder home screen; a paper look.
+- **Why.** The НОИТ jury and future users should see a product with a
+  clear audience and a way to pay for itself. The AI tutor is the only
+  part with a running cost, so it is the only part that is paid.
+- **Deviates from:**
+  - BRIEF §1.1 (free, no paid features): amended for Stufe Plus.
+  - BRIEF §1.4 (no Bulgarian in the UI): amended for the TestDaF track,
+    planned for the national round.
+  - BRIEF R10 (no leagues): amended for friend leaderboards. Public
+    leagues stay banned.
+  - CLAUDE.md and `.greptile/config.json` were updated to match.
+- **Not changed yet:** `test/content/content_integrity_test.dart` still
+  fails on Cyrillic in content files. It changes when the Bulgarian
+  track's content format is designed.
+- **Not verified:** the AI tutor cost in VISION §3 is an estimate from
+  list prices, not a measurement.

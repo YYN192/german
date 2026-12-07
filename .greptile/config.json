@@ -12,7 +12,7 @@
   "rules": [
     {
       "id": "no-german-in-dart",
-      "rule": "No German words in Dart code apart from der/die/das and pronoun labels. German belongs in JSON under assets/content. UI text is English and lives in lib/core/l10n/strings.dart; no Bulgarian in the UI.",
+      "rule": "No German words in Dart code apart from der/die/das and pronoun labels. German belongs in JSON under assets/content. UI text is English and lives in lib/core/l10n/strings.dart; no Bulgarian in the UI until the Bulgarian TestDaF track ships (docs/VISION.md).",
       "scope": ["lib/**"],
       "severity": "high"
     },
@@ -48,7 +48,7 @@
     },
     {
       "id": "no-guilt-mechanics",
-      "rule": "No leagues, hearts, gems or guilt wording. XP only for first attempts and never mentioned in reminders; the streak allows one forgiven rest day a week.",
+      "rule": "No leagues, hearts, gems or guilt wording; friend leaderboards for account holders are allowed (docs/VISION.md). XP only for first attempts and never mentioned in reminders; the streak allows one forgiven rest day a week.",
       "severity": "medium"
     },
     {

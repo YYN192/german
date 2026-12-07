@@ -26,6 +26,7 @@ documented in `docs/AI_SYSTEM.md`.
 | When | Read |
 |---|---|
 | Any task | `docs/HANDOFF.md` (status, map of the code, gotchas) |
+| What Stufe is for, its tracks, the paid tier, priorities to 1 March | `docs/VISION.md` (2026-12-07) |
 | Choosing what to do | `docs/WORKPLAN.md`: the cloud plan (phases C1–C8) is the main line of work since 2026-10-23 |
 | Accounts, sync, Supabase, Studio, content packs | `docs/CLOUD_DECISION.md` |
 | A rule seems to block you | `docs/BRIEF.md` §1 (hard rules) and `docs/DECISIONS.md` (every deviation and why) |
@@ -43,14 +44,16 @@ Never invent German. Use words from the course, or mark new ones
   (`tool/ci/check_release_apk.sh` fails it).
 - **Content is data.** No German words in Dart (apart from der/die/das and
   pronoun labels). New lessons are JSON only. UI text is English, in
-  `lib/core/l10n/strings.dart`; no Bulgarian anywhere in the UI.
+  `lib/core/l10n/strings.dart`; no Bulgarian in the UI until the
+  Bulgarian TestDaF track ships (`docs/VISION.md`, 2026-12-07).
 - **Architecture** (skill `flutter-bloc`): feature-first
   `lib/features/<f>/{domain,data,presentation}`. `domain/` imports neither
   Flutter nor drift. Repositories return `Result` (`lib/core/result/`) and
   never throw. Presentation logic lives in Cubits/BLoCs, not widgets.
   `package:fsrs` is imported only by the FSRS adapter in `features/srs`.
 - **Learning rules.** Speaking (`speech_to_text`) never changes the FSRS
-  schedule. No leagues, hearts, gems or guilt wording; the streak and XP
+  schedule. No leagues, hearts, gems or guilt wording (friend
+  leaderboards for account holders are allowed, `docs/VISION.md`); the streak and XP
   follow BRIEF R10 as amended 2026-12-01 (one forgiven rest day a week,
   XP only for first attempts, never in reminders).
 - **Stable content ids.** Progress is keyed on item ids. Never reuse or
@@ -141,7 +144,7 @@ The project's docs are its memory, and the НОИТ jury reads them.
   `flutter-distinctive-design` (visuals), `flutter-android-perf`
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
-  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-session`
+  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-book` (apply a book to the app), `stufe-session`
   (mandatory session entry point), and `stufe-assets` (free local image
   generation in the house style).
 - Tools around Claude (set up 2026-12-02, all free): Playwright MCP for
