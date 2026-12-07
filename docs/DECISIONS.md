@@ -1374,7 +1374,11 @@ Yavor asked Claude Code to settle three points from
   country (no account or tutor under 13; a parent's email consent from
   13 to 15; own consent from 16), store-only purchases, no name, email,
   age or audio sent to the AI provider, no conversation text stored on
-  the server, Anthropic's safeguards for products serving minors.
+  the server except reported turns (deleted after review, at most 90
+  days), moderation by a small Claude model so no second provider gets
+  the text, Anthropic's safeguards for products serving minors. The
+  pilot runs without accounts or Plus until the school approves the
+  privacy text.
   `docs/TUTOR_PRIVACY.md`; BRIEF §1.10.
 - **Platforms:** Android, a native iOS app and the web by 01.03.2027.
   Windows, macOS and Linux come later (Yavor, 2026-12-07). BRIEF §1.3.

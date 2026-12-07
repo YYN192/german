@@ -62,11 +62,12 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
 | The conversation of this session, as text. Whatever the learner says in it is sent too, so the tutor's first screen tells learners not to share their full name, address or school, and the tutor steers off such details | The learner's database or review history |
 
 - Requests carry a random session id, not the user id.
-- The server (a Supabase Edge Function) holds the AI key, counts
-  requests per day and month for the limits, and stores no conversation
-  text. Conversations stay on the device and can be cleared.
-- Deleting the account deletes the profile, the consent record and the
-  counters.
+- The server (a Supabase Edge Function) holds the AI key and counts
+  requests per day and month for the limits. It stores no conversation
+  text, with one exception: a turn the learner reports (below).
+  Conversations stay on the device and can be cleared.
+- Deleting the account deletes the profile, the consent record, the
+  counters and any reports.
 - To verify before launch: whether and how Anthropic's commercial
   terms allow API data to be used for training, and how long it is
   kept. Both go into the privacy page from the current terms, not from
@@ -78,10 +79,14 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
   message.
 - Its instructions limit it to practising German and explaining the
   course, and include Anthropic's child-safety prompt where offered.
-- A cheap moderation check on the server reads each turn; a flagged
-  turn ends the session with a short, neutral message.
-- Every reply has a "Report" button; reports go to Yavor's review
-  queue with the session text the learner chooses to send.
+- A cheap moderation check on the server reads each turn: a small
+  Claude model from the same provider (Anthropic), so no second
+  provider gets the text, and the check stores nothing. A flagged turn
+  ends the session with a short, neutral message.
+- Every reply has a "Report" button. A report stores the session text
+  the learner chooses to send in a Supabase table that only Yavor can
+  read. It is deleted after review, at the latest after 90 days, or
+  earlier when the learner deletes the account.
 - Daily and monthly limits, the same for every learner; no free trial.
 - The privacy page states the age rule, what is sent and that the
   product follows GDPR (and COPPA's under-13 rule by not serving under

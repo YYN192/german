@@ -65,7 +65,11 @@ closes.
 
 **Freeze 14.02.2027:** only fixes after it. The pilot starts on
 01.02 with changing builds; from 14.02 testers switch to the frozen
-build, which the НОИТ documents describe.
+build, which the НОИТ documents describe. Until the school approves
+the privacy text, pilot testers use the app without an account (it
+works fully offline) and without Plus; accounts, and Plus for testers
+aged 16 and over or with a parent's consent, follow the approval and
+stream 6 (14.02).
 
 **What matters most** (the jury's scoring sheet, Приложение 6в: 20 general,
 25 design, 35 implementation, 20 defence):
@@ -104,7 +108,7 @@ evening, so change dates on the milestone, not in the calendar.
 | 31.01.2027 | Lesson 2 | Lesson 2 (4) | #13; ships as the first content pack (C4) |
 | 07.02.2027 | Content packs and Studio | Content packs and Studio (13) | C4, C5, C6 |
 | 14.02.2027 | Feature freeze | none (a date) | Only fixes after this date |
-| 21.02.2027 | Pilot | Pilot (14) | C7 |
+| 21.02.2027 | Pilot | Pilot (14) | C7: 01.02–21.02 on Android, iOS (TestFlight) and the web; no accounts or Plus until the school approves the privacy text |
 | 21.02.2027 | НОИТ submission | NOIT: submission (9) | Documentation, presentation, install guide, Play listing, declarations |
 | 01.05.2027 | НОИТ national version | NOIT: national version (10) | Regional jury feedback, C8, final upload |
 
@@ -172,7 +176,7 @@ native iOS app joins the web version in stream 5.)*
 | C5 Stufe Studio v1 | 11.01–07.02 | 35–50 | Flutter web, admin and reviewer sign-in; parser and validator in a shared package; nouns, verbs, words, phrases, sentences; exercise preview; draft → approval → publish | todo |
 | C6 Web version | 25.01–07.02 | 20–30 | The app on the web for iPhones and laptops: Drift on the web, audio, speaking degrades as with no recognizer; tablet layouts | todo |
 | Feature freeze | 14.02 | – | Only fixes after this date | – |
-| C7 Pilot and hardening | 01.02–21.02 | 15–25 | Pilot with the classes (Android from 01.02, web from 08.02); school approves the privacy text first; security pass, sign-in rate limits; test accounts for the three roles; НОИТ documentation of the architecture; real usage numbers for the documentation | todo |
+| C7 Pilot and hardening | 01.02–21.02 | 15–25 | Pilot with the classes from 01.02 on Android, iOS (TestFlight) and the web; without accounts until the school approves the privacy text, Plus only after stream 6 (14.02); security pass, sign-in rate limits; test accounts for the three roles; НОИТ documentation of the architecture; real usage numbers for the documentation | todo |
 | C8 After the upload | 01.03–01.05 | 40–60 | AI lesson drafts with reviewer approval; the audio queue to the Mac; Windows, macOS and iPad builds; uptime check through the НОИТ window | todo |
 
 **Budget.** C1–C6 is 150–220 hours in the 16 weeks to the freeze, about

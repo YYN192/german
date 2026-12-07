@@ -29,7 +29,7 @@ documented in `docs/AI_SYSTEM.md`.
 |---|---|
 | Any task | `docs/HANDOFF.md` (status, map of the code, gotchas) |
 | What Stufe is for, its tracks, the paid tier, priorities to 1 March | `docs/VISION.md` (2026-12-07) |
-| Choosing what to do | `docs/WORKPLAN.md`: the cloud plan (phases C1–C8) is the main line of work since 2026-10-23 |
+| Choosing what to do | `docs/WORKPLAN.md`: the "Build plan to 01.03.2027" (seven parallel streams, 2026-12-07) is the main line of work; the cloud phases C1–C8 sit inside it |
 | Accounts, sync, Supabase, Studio, content packs | `docs/CLOUD_DECISION.md` |
 | A rule seems to block you | `docs/BRIEF.md` §1 (hard rules) and `docs/DECISIONS.md` (every deviation and why) |
 | How a screen should look, or why it looks that way | `docs/research/` (design sources, `RESEARCH_LEDGER.md`, `IMPLEMENTATION_AUDIT.md`) |
