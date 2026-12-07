@@ -1,6 +1,6 @@
 {
  "de-f1|A": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/62ffb7e9d2afe8c1.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -8,7 +8,7 @@
   "seed": 0
  },
  "de-f1|Be": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/69cfbb2fe4b509e2.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -16,7 +16,7 @@
   "seed": 0
  },
  "de-f1|Beine": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/2fa2ffe886d9060f.ogg",
   "heard": "Beine",
   "ok": true,
@@ -24,7 +24,7 @@
   "seed": 0
  },
  "de-f1|Biene": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/4d5957fe3772226b.ogg",
   "heard": "Biene",
   "ok": true,
@@ -32,7 +32,7 @@
   "seed": 0
  },
  "de-f1|Bruder": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/bb8b5d7351260d7c.ogg",
   "heard": "Bruder",
   "ok": true,
@@ -40,15 +40,15 @@
   "seed": 0
  },
  "de-f1|Brüder": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/a2f290f37b0c27fb.ogg",
   "heard": "Brüder",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-f1|Buch": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/27dec72e67bfb438.ogg",
   "heard": "Buch",
   "ok": true,
@@ -56,7 +56,7 @@
   "seed": 0
  },
  "de-f1|Bücher": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/4c9d486ec58ceb5a.ogg",
   "heard": "Bücher",
   "ok": true,
@@ -64,7 +64,7 @@
   "seed": 0
  },
  "de-f1|Ce": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/20bfaa1a071d0dd7.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -72,15 +72,15 @@
   "seed": 0
  },
  "de-f1|De": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/43b8300af088c0fb.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-f1|E": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/1a7360dec21b9e85.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -88,7 +88,7 @@
   "seed": 0
  },
  "de-f1|Eff": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/fe6a7653af2a559c.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -96,7 +96,7 @@
   "seed": 0
  },
  "de-f1|El": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/6a94053bb25b780d.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -104,7 +104,7 @@
   "seed": 0
  },
  "de-f1|Em": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/66b1617b867f1c2f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -112,7 +112,7 @@
   "seed": 0
  },
  "de-f1|En": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/a34380780bbd7262.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -120,7 +120,7 @@
   "seed": 0
  },
  "de-f1|Er": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/bfffac098f53c8fa.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -128,7 +128,7 @@
   "seed": 0
  },
  "de-f1|Es": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/cb823a89f2c0c463.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -136,7 +136,7 @@
   "seed": 0
  },
  "de-f1|Eszett": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/17298fc4e14d739e.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -144,7 +144,7 @@
   "seed": 0
  },
  "de-f1|Ge": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/83e8e4052b3b5fcc.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -152,7 +152,7 @@
   "seed": 0
  },
  "de-f1|Ha": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/e868865dfea3bd2f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -160,7 +160,7 @@
   "seed": 0
  },
  "de-f1|Hüte": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/11f1cf33ce12d311.ogg",
   "heard": "Hüte",
   "ok": true,
@@ -168,7 +168,7 @@
   "seed": 0
  },
  "de-f1|Hütte": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/1c9edf1d91f56e74.ogg",
   "heard": "Hütte",
   "ok": true,
@@ -176,7 +176,7 @@
   "seed": 0
  },
  "de-f1|I": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/6ca63411f53d2cf5.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -184,7 +184,7 @@
   "seed": 0
  },
  "de-f1|Ix": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/99992393a83e16c6.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -192,7 +192,7 @@
   "seed": 0
  },
  "de-f1|Jott": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/eabd3272dea9279f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -200,7 +200,7 @@
   "seed": 0
  },
  "de-f1|Ka": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/737303d1bf2f3a77.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -208,7 +208,7 @@
   "seed": 0
  },
  "de-f1|Kahn": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/14994af3356248c2.ogg",
   "heard": "Kahn",
   "ok": true,
@@ -216,7 +216,7 @@
   "seed": 0
  },
  "de-f1|Koma": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/68f7b3c596b52934.ogg",
   "heard": "Koma",
   "ok": true,
@@ -224,7 +224,7 @@
   "seed": 0
  },
  "de-f1|Komma": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/8a98fbf24467bd65.ogg",
   "heard": "Komma",
   "ok": true,
@@ -232,7 +232,7 @@
   "seed": 0
  },
  "de-f1|Ku": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/7e2d32c65def6936.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -240,7 +240,7 @@
   "seed": 0
  },
  "de-f1|Kuchen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/f740fa716f40affc.ogg",
   "heard": "Kuchen",
   "ok": true,
@@ -248,7 +248,7 @@
   "seed": 1
  },
  "de-f1|Küchen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/de23f9b8fdf276ea.ogg",
   "heard": "Küchen",
   "ok": true,
@@ -256,7 +256,7 @@
   "seed": 0
  },
  "de-f1|Laute": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/ee3ee2066ba5b572.ogg",
   "heard": "Laute",
   "ok": true,
@@ -264,7 +264,7 @@
   "seed": 0
  },
  "de-f1|Leid": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/dede6d074602b6fb.ogg",
   "heard": "Leid",
   "ok": true,
@@ -272,15 +272,15 @@
   "seed": 0
  },
  "de-f1|Leute": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/d382745f967809df.ogg",
-  "heard": "Leute!",
+  "heard": "Leute",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-f1|Lied": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/0c6066cb9e986af9.ogg",
   "heard": "Lied",
   "ok": true,
@@ -288,15 +288,15 @@
   "seed": 0
  },
  "de-f1|Miete": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/d693bfeb4a523832.ogg",
   "heard": "Miete",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 1
  },
  "de-f1|Mitte": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/21169a16a0e6fcd2.ogg",
   "heard": "Mitte",
   "ok": true,
@@ -304,7 +304,7 @@
   "seed": 0
  },
  "de-f1|Mutter": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/9576271d3497c9bd.ogg",
   "heard": "Mutter",
   "ok": true,
@@ -312,7 +312,7 @@
   "seed": 0
  },
  "de-f1|Mütter": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/8c0bcc28f477b967.ogg",
   "heard": "Mütter",
   "ok": true,
@@ -320,7 +320,7 @@
   "seed": 0
  },
  "de-f1|Nacht": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/db2c6a3bd2aa414c.ogg",
   "heard": "Nacht",
   "ok": true,
@@ -328,7 +328,7 @@
   "seed": 0
  },
  "de-f1|Nächte": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/c11261764f2f77a5.ogg",
   "heard": "Nächte",
   "ok": true,
@@ -336,7 +336,7 @@
   "seed": 0
  },
  "de-f1|O": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/7193f8af1c6de283.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -344,7 +344,7 @@
   "seed": 0
  },
  "de-f1|Ofen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/949e92a7358d1604.ogg",
   "heard": "Ofen",
   "ok": true,
@@ -352,7 +352,7 @@
   "seed": 0
  },
  "de-f1|Pe": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/55cadbeb43a4c80c.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -360,7 +360,7 @@
   "seed": 0
  },
  "de-f1|Staat": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/d64495877657a7d7.ogg",
   "heard": "Start",
   "ok": true,
@@ -368,7 +368,7 @@
   "seed": 0
  },
  "de-f1|Stadt": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/9480fce9923128d2.ogg",
   "heard": "Stadt",
   "ok": true,
@@ -376,7 +376,7 @@
   "seed": 0
  },
  "de-f1|Te": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/3629b32ce77d8843.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -402,15 +402,15 @@
   "seed": 0
  },
  "de-f1|U": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/066ef887a14a2a2a.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 4
  },
  "de-f1|Vater": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/eefbfc49b8e8e1f8.ogg",
   "heard": "Vater",
   "ok": true,
@@ -418,7 +418,7 @@
   "seed": 0
  },
  "de-f1|Vau": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/74e1917ed9bba6e4.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -426,7 +426,7 @@
   "seed": 0
  },
  "de-f1|Väter": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/4a9f0ecb31c5fe0b.ogg",
   "heard": "Väter",
   "ok": true,
@@ -434,15 +434,15 @@
   "seed": 0
  },
  "de-f1|We": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/18918bec755887fa.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-f1|Ypsilon": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/cfdfa4b4f8bb1c5f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -450,7 +450,7 @@
   "seed": 0
  },
  "de-f1|Zett": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/f8f29e09bcc0ec11.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -467,7 +467,7 @@
   "seed": 10
  },
  "de-f1|bitte": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/a416a6da3cc354bd.ogg",
   "heard": "Bitte.",
   "ok": true,
@@ -475,7 +475,7 @@
   "seed": 0
  },
  "de-f1|bitter": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/3c76e6b43efacd3f.ogg",
   "heard": "Bitter.",
   "ok": true,
@@ -483,7 +483,7 @@
   "seed": 0
  },
  "de-f1|den": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/7609b5eccd3c314d.ogg",
   "heard": "den",
   "ok": true,
@@ -491,15 +491,15 @@
   "seed": 0
  },
  "de-f1|denn": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/b9df5f724691e1e0.ogg",
   "heard": "Denn",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 103
  },
  "de-f1|kann": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/6073a47b66c04b2d.ogg",
   "heard": "kann.",
   "ok": true,
@@ -507,7 +507,7 @@
   "seed": 0
  },
  "de-f1|offen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/e8cc9b83cb427b82.ogg",
   "heard": "Offen",
   "ok": true,
@@ -515,7 +515,7 @@
   "seed": 0
  },
  "de-f1|reisen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/390b59072ae3f885.ogg",
   "heard": "Reisen",
   "ok": true,
@@ -523,7 +523,7 @@
   "seed": 0
  },
  "de-f1|reißen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/11e38c5f7de9507a.ogg",
   "heard": "Reißen",
   "ok": true,
@@ -531,7 +531,7 @@
   "seed": 0
  },
  "de-f1|schon": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/0c4475fe33da4974.ogg",
   "heard": "Schon.",
   "ok": true,
@@ -539,7 +539,7 @@
   "seed": 0
  },
  "de-f1|schön": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/4f359253d1d70e7c.ogg",
   "heard": "Schön.",
   "ok": true,
@@ -556,7 +556,7 @@
   "seed": 0
  },
  "de-f1|vier": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/f0a80b7885cd2fd9.ogg",
   "heard": "4.",
   "ok": true,
@@ -564,7 +564,7 @@
   "seed": 0
  },
  "de-f1|wir": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/fa243cdb9bc0b066.ogg",
   "heard": "Wir",
   "ok": true,
@@ -572,7 +572,7 @@
   "seed": 0
  },
  "de-f1|zahlen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/661a986c49296c35.ogg",
   "heard": "Zahlen",
   "ok": true,
@@ -580,7 +580,7 @@
   "seed": 0
  },
  "de-f1|zählen": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/b33463caa26310df.ogg",
   "heard": "Zählen",
   "ok": true,
@@ -588,15 +588,15 @@
   "seed": 0
  },
  "de-f1|Ä": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/8eb138dedaae6395.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-f1|Ö": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/dc7fb2ab071880d3.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -604,15 +604,15 @@
   "seed": 0
  },
  "de-f1|Ü": {
-  "approved": false,
+  "approved": true,
   "file": "de-f1/4047ca9ee4b22adf.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|A": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/85776cfdca59b81f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -788,7 +788,7 @@
   "seed": 0
  },
  "de-m1|Be": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/8bac6dc0fd708827.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -796,7 +796,7 @@
   "seed": 0
  },
  "de-m1|Beine": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/0eb8d2728f03f4f0.ogg",
   "heard": "Beine",
   "ok": true,
@@ -804,7 +804,7 @@
   "seed": 0
  },
  "de-m1|Biene": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/dd2b8c6e8da55761.ogg",
   "heard": "Biene!",
   "ok": true,
@@ -876,7 +876,7 @@
   "seed": 0
  },
  "de-m1|Bruder": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/3c152ed1cc29d9be.ogg",
   "heard": "Bruder!",
   "ok": true,
@@ -892,7 +892,7 @@
   "seed": 0
  },
  "de-m1|Brüder": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/97fc3d6efbb35f0d.ogg",
   "heard": "Brüder!",
   "ok": true,
@@ -900,7 +900,7 @@
   "seed": 0
  },
  "de-m1|Buch": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/7998aff58128d521.ogg",
   "heard": "Buch!",
   "ok": true,
@@ -940,7 +940,7 @@
   "seed": 0
  },
  "de-m1|Bücher": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/6a400c4eef809a55.ogg",
   "heard": "Bücher.",
   "ok": true,
@@ -964,7 +964,7 @@
   "seed": 0
  },
  "de-m1|Ce": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1586a82b1f969442.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1108,7 +1108,7 @@
   "seed": 0
  },
  "de-m1|De": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/e4cf668854965f49.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1540,7 +1540,7 @@
   "seed": 0
  },
  "de-m1|E": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/fcf194a2e5e50a76.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1556,7 +1556,7 @@
   "seed": 0
  },
  "de-m1|Eff": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/dc4bd44ba5325a06.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1628,7 +1628,7 @@
   "seed": 0
  },
  "de-m1|El": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1da770eabc1f5eb9.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1660,7 +1660,7 @@
   "seed": 0
  },
  "de-m1|Em": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/efd93a2a474d324d.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1668,12 +1668,12 @@
   "seed": 0
  },
  "de-m1|En": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/12f730fdf7312756.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 1
  },
  "de-m1|Ente": {
   "approved": false,
@@ -1684,7 +1684,7 @@
   "seed": 0
  },
  "de-m1|Er": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/95e7905f7b9304e7.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -1836,12 +1836,12 @@
   "seed": 0
  },
  "de-m1|Es": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/6e069aedd81c76eb.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 1
  },
  "de-m1|Es gab viel Ärger wegen der Verspätung.": {
   "approved": false,
@@ -1924,7 +1924,7 @@
   "seed": 0
  },
  "de-m1|Eszett": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1390701ad1475222.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -2069,12 +2069,12 @@
   "seed": 0
  },
  "de-m1|Ge": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/b1a790a7c1a7b956.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|Gesundheit": {
   "approved": false,
@@ -2141,12 +2141,12 @@
   "seed": 0
  },
  "de-m1|Ha": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/a84f7dc14576f1b2.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 4
  },
  "de-m1|Hagel": {
   "approved": false,
@@ -2293,7 +2293,7 @@
   "seed": 0
  },
  "de-m1|Hüte": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/63d8d3ed5a79c721.ogg",
   "heard": "Hüte",
   "ok": true,
@@ -2301,7 +2301,7 @@
   "seed": 0
  },
  "de-m1|Hütte": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1095c9a71de4fb0d.ogg",
   "heard": "Hütte",
   "ok": true,
@@ -2317,7 +2317,7 @@
   "seed": 6
  },
  "de-m1|I": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/308a07920ca98137.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -2629,12 +2629,12 @@
   "seed": 0
  },
  "de-m1|Ix": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1fa70f56f683d8b7.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-m1|Jacke": {
   "approved": false,
@@ -2653,7 +2653,7 @@
   "seed": 0
  },
  "de-m1|Jott": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/22b76da1438176b0.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -2693,7 +2693,7 @@
   "seed": 0
  },
  "de-m1|Ka": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/680c15b7a6e91347.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -2701,12 +2701,12 @@
   "seed": 0
  },
  "de-m1|Kahn": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/6c123b4477e2fb12.ogg",
   "heard": "Kahn",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 7
  },
  "de-m1|Kandidat": {
   "approved": false,
@@ -2781,7 +2781,7 @@
   "seed": 0
  },
  "de-m1|Koma": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/46d0f29810de2449.ogg",
   "heard": "Koma.",
   "ok": true,
@@ -2797,12 +2797,12 @@
   "seed": 0
  },
  "de-m1|Komma": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/396c6345e4094fb9.ogg",
-  "heard": "Komma",
+  "heard": "Komma.",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-m1|Konto": {
   "approved": false,
@@ -2821,7 +2821,7 @@
   "seed": 0
  },
  "de-m1|Ku": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/2453ad88c4375e99.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -2829,12 +2829,12 @@
   "seed": 0
  },
  "de-m1|Kuchen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/140a64b233981660.ogg",
-  "heard": "Kuchen",
+  "heard": "Kuchen!",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 1
  },
  "de-m1|Kuchen / Küchen": {
   "approved": false,
@@ -2893,7 +2893,7 @@
   "seed": 0
  },
  "de-m1|Küchen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/3ebceef831a3c94c.ogg",
   "heard": "Küchen",
   "ok": true,
@@ -2925,7 +2925,7 @@
   "seed": 0
  },
  "de-m1|Laute": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/bfa5fccf591b8b1a.ogg",
   "heard": "Laute!",
   "ok": true,
@@ -2949,7 +2949,7 @@
   "seed": 0
  },
  "de-m1|Leid": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/61ffce921a211d69.ogg",
   "heard": "Light",
   "ok": true,
@@ -2973,7 +2973,7 @@
   "seed": 0
  },
  "de-m1|Leute": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/3d988ad162cec2da.ogg",
   "heard": "Leute!",
   "ok": true,
@@ -2989,7 +2989,7 @@
   "seed": 0
  },
  "de-m1|Lied": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/fee61f5402f229b1.ogg",
   "heard": "Lied",
   "ok": true,
@@ -3061,7 +3061,7 @@
   "seed": 0
  },
  "de-m1|Miete": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/69b90c4184fbb332.ogg",
   "heard": "Miete!",
   "ok": true,
@@ -3077,7 +3077,7 @@
   "seed": 0
  },
  "de-m1|Mitte": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/33c9d369f1095739.ogg",
   "heard": "Mitte",
   "ok": true,
@@ -3133,7 +3133,7 @@
   "seed": 0
  },
  "de-m1|Mutter": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/03fc2a5de20a8f61.ogg",
   "heard": "Mutter",
   "ok": true,
@@ -3165,7 +3165,7 @@
   "seed": 0
  },
  "de-m1|Mütter": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/2fd8f69a8c0d8114.ogg",
   "heard": "Mütter",
   "ok": true,
@@ -3205,12 +3205,12 @@
   "seed": 0
  },
  "de-m1|Nacht": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/56667b601b74035c.ogg",
-  "heard": "Nacht",
+  "heard": "Nacht.",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-m1|Nacht / Nächte": {
   "approved": false,
@@ -3301,20 +3301,20 @@
   "seed": 0
  },
  "de-m1|Nächte": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/5586b8fb3aa5e414.ogg",
-  "heard": "Nächte",
+  "heard": "Nächte!",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|O": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/997b01e6a1bfb903.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 2
  },
  "de-m1|Obst": {
   "approved": false,
@@ -3325,7 +3325,7 @@
   "seed": 0
  },
  "de-m1|Ofen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/0e0f38273e46cc02.ogg",
   "heard": "Ofen",
   "ok": true,
@@ -3381,7 +3381,7 @@
   "seed": 0
  },
  "de-m1|Pe": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/b9ea9df828841782.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -3901,7 +3901,7 @@
   "seed": 0
  },
  "de-m1|Staat": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/60de36fe715b65f3.ogg",
   "heard": "Start!",
   "ok": true,
@@ -3909,12 +3909,12 @@
   "seed": 0
  },
  "de-m1|Stadt": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/d2ff0e253703f4c0.ogg",
-  "heard": "Stadt!",
+  "heard": "Stadt.",
   "ok": true,
   "review": true,
-  "seed": 1
+  "seed": 7
  },
  "de-m1|Stadt / Staat": {
   "approved": false,
@@ -4029,7 +4029,7 @@
   "seed": 0
  },
  "de-m1|Te": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/6c5bc6428c4ae7a3.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -4176,7 +4176,7 @@
   "seed": 0
  },
  "de-m1|U": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/5d56d90afbced420.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -4200,12 +4200,12 @@
   "seed": 0
  },
  "de-m1|Vater": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/45ad80341e71f03b.ogg",
   "heard": "Vater!",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|Vater / Väter": {
   "approved": false,
@@ -4216,12 +4216,12 @@
   "seed": 0
  },
  "de-m1|Vau": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/7f8dcbaf03420c3a.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 1
+  "seed": 2
  },
  "de-m1|Verb": {
   "approved": false,
@@ -4280,7 +4280,7 @@
   "seed": 0
  },
  "de-m1|Väter": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/a9c47076977c211d.ogg",
   "heard": "Väter",
   "ok": true,
@@ -4296,7 +4296,7 @@
   "seed": 0
  },
  "de-m1|We": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/1c5c653ad1e0a35a.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -4552,12 +4552,12 @@
   "seed": 0
  },
  "de-m1|Ypsilon": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/d1c191cf7b99ba0f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|Zahl": {
   "approved": false,
@@ -4584,7 +4584,7 @@
   "seed": 0
  },
  "de-m1|Zett": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/53dab527e1906ed4.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -4762,12 +4762,12 @@
   "seed": 3
  },
  "de-m1|bitte": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/314062656726bb4d.ogg",
-  "heard": "Bitte.",
+  "heard": "Bitte!",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 3
  },
  "de-m1|bitte / bitter": {
   "approved": false,
@@ -4778,12 +4778,12 @@
   "seed": 0
  },
  "de-m1|bitter": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/c43692bc7c480e50.ogg",
   "heard": "Bitter!",
   "ok": true,
   "review": true,
-  "seed": 7
+  "seed": 60
  },
  "de-m1|brate": {
   "approved": false,
@@ -5699,12 +5699,12 @@
   "seed": 0
  },
  "de-m1|den": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/9acfb68efce4a8df.ogg",
   "heard": "den.",
   "ok": true,
   "review": true,
-  "seed": 3
+  "seed": 6
  },
  "de-m1|den / denn": {
   "approved": false,
@@ -5715,7 +5715,7 @@
   "seed": 0
  },
  "de-m1|denn": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/fa4c8f37668c8c37.ogg",
   "heard": "Denn",
   "ok": true,
@@ -11585,12 +11585,12 @@
   "seed": 0
  },
  "de-m1|kann": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/73d27081341931a8.ogg",
   "heard": "Kann.",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 1
  },
  "de-m1|kann / Kahn": {
   "approved": false,
@@ -12067,7 +12067,7 @@
   "seed": 0
  },
  "de-m1|offen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/8bd189badeebc969.ogg",
   "heard": "offen.",
   "ok": true,
@@ -12099,7 +12099,7 @@
   "seed": 0
  },
  "de-m1|reisen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/461c0cd681adf2f7.ogg",
   "heard": "reisen",
   "ok": true,
@@ -12123,7 +12123,7 @@
   "seed": 0
  },
  "de-m1|reißen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/5db8f4bdf76e9fa6.ogg",
   "heard": "reißen",
   "ok": true,
@@ -12243,7 +12243,7 @@
   "seed": 0
  },
  "de-m1|schon": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/e2296791a65e7a1c.ogg",
   "heard": "Schon.",
   "ok": true,
@@ -12291,7 +12291,7 @@
   "seed": 0
  },
  "de-m1|schön": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/42df0c25e9f6f226.ogg",
   "heard": "Schön!",
   "ok": true,
@@ -13117,12 +13117,12 @@
   "seed": 1
  },
  "de-m1|vier": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/5f7f829db9c35f53.ogg",
   "heard": "4.",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 4
  },
  "de-m1|vier / wir": {
   "approved": false,
@@ -13181,7 +13181,7 @@
   "seed": 0
  },
  "de-m1|wir": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/433ff5f35da14a2c.ogg",
   "heard": "Wir.",
   "ok": true,
@@ -13702,7 +13702,7 @@
   "seed": 0
  },
  "de-m1|zahlen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/62fece475d6829bd.ogg",
   "heard": "Zahlen",
   "ok": true,
@@ -13806,12 +13806,12 @@
   "seed": 0
  },
  "de-m1|zählen": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/407849e6e0c0a250.ogg",
-  "heard": "Zählen!",
+  "heard": "Zählen.",
   "ok": true,
   "review": true,
-  "seed": 0
+  "seed": 4
  },
  "de-m1|zählst": {
   "approved": false,
@@ -13830,7 +13830,7 @@
   "seed": 0
  },
  "de-m1|Ä": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/a9118e888b4b3d52.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
@@ -13854,12 +13854,12 @@
   "seed": 0
  },
  "de-m1|Ö": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/468b70f7acaf1c4f.ogg",
   "heard": "letter (review by ear)",
   "ok": true,
   "review": true,
-  "seed": 1
+  "seed": 3
  },
  "de-m1|Öl": {
   "approved": false,
@@ -13870,7 +13870,7 @@
   "seed": 0
  },
  "de-m1|Ü": {
-  "approved": false,
+  "approved": true,
   "file": "de-m1/bbe75eeb389ee244.ogg",
   "heard": "letter (review by ear)",
   "ok": true,

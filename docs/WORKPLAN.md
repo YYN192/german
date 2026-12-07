@@ -136,7 +136,7 @@ Work that is not part of a phase but must be done before the freeze.
 
 | Item | Issue | Status |
 |---|---|---|
-| Listen to and approve the 76 letter and minimal-pair clips in every voice | #7 | needs Yavor |
+| Listen to and approve the letter and minimal-pair clips in both voices | #7 | done – 2026-12-07: Yavor approved all 144 clips; 31 rejected clips replaced by takes he picked; Tier/Teer and Zoo/so stay on the phone voice |
 | Render Stufe-voice clips for the 319 strings in `tool/tts/pending.txt` (the accusative, Perfekt and Today sentences); until then they use the phone voice | – | needs Mac – `tool/tts/render.sh` |
 | Microphone permission and offline recognition on the Xiaomi | #9 | needs Yavor |
 | TalkBack through a full session on the phone | #10 | needs Yavor |
