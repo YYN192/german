@@ -38,6 +38,15 @@ offline-first German course with optional accounts, sync across devices,
 content packs and Stufe Studio, piloted with real testers before the
 upload (about 28.02.2027). The design is in `docs/CLOUD_DECISION.md`.
 
+*(Changed 2026-12-07, `docs/VISION.md`.)* The product vision sets the
+audience (two tracks to A2: Cambridge IGCSE German and the first stage
+toward TestDaF), Stufe Plus (a paid AI tutor) and the order of work to
+01.03.2027: onboarding, accounts and sync, a content system, a native
+iOS app, one ladder home screen, the AI tutor. This plan has not been
+re-planned around it yet: onboarding, iOS, the ladder home and the tutor
+have no phase, dates or hours below. The open points are in
+`docs/research/VISION_AUDIT.md`.
+
 ## Milestones
 
 One table for every dated goal. GitHub milestones carry the due dates;
@@ -65,7 +74,7 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
 (the regulation allows up to two students per project). Both students'
-details go into the idea registration (~09.12.2026) and the signed
+details go into the idea registration (by 12.12.2026) and the signed
 declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
@@ -106,6 +115,11 @@ in `docs/CLOUD_DECISION.md`; the brief change is in `docs/DECISIONS.md`.
 Hours assume Claude Code writes most of the code and Yavor reviews and
 tests on the phone. They are estimates, not measurements; log the real
 hours per phase here as each one closes.
+
+*(Changed 2026-12-07, `docs/VISION.md`: not yet re-planned. VISION §4
+asks for a native iOS app by 01.03.2027, where C6 plans a web version
+for iPhones, and for Claude lesson drafts before the upload, where C8
+plans them after it. See `docs/research/VISION_AUDIT.md`.)*
 
 | Phase | Dates | Hours | Contents | Status |
 |---|---|---|---|---|

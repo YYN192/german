@@ -4,6 +4,16 @@ Status: **approved by Yavor on 2026-10-23**. Written 2026-10-23 against
 commit `bac81d9`. The phased plan is in `docs/WORKPLAN.md` → Accounts, sync
 and Stufe Studio; the deviation from the brief is in `docs/DECISIONS.md`.
 
+> **Read with `docs/VISION.md` (2026-12-07).** Accounts, sync and
+> Studio stay as decided here. Two points are overtaken: VISION §4 asks
+> for a native iOS app by 1 March 2027, where this file plans only a
+> web version beside the Android app; and it puts Claude drafting new lessons in Studio
+> before the upload, where this file puts AI drafts after it and first in
+> line to be cut. The vision also adds Stufe Plus, an AI tutor whose key
+> lives in a Supabase Edge Function. How these change the phases, the
+> budget and the privacy rules below is not decided yet
+> (`docs/research/VISION_AUDIT.md`).
+
 ## Summary
 
 Stufe gets optional accounts that sync a learner's progress across their

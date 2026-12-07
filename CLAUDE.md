@@ -1,8 +1,10 @@
 # Stufe: instructions for Claude Code
 
-Stufe is an Android-first Flutter app that teaches German through English:
-FSRS spaced repetition plus short targeted exercises, with every German
-word in JSON content. It is Yavor Nikolov's НОИТ 2026/27 project
+Stufe is a Flutter app that teaches German through English: FSRS spaced
+repetition plus short targeted exercises, with every German word in JSON
+content. It runs on Android today; a native iOS app, two exam tracks to
+A2 and a paid AI tutor are planned (`docs/VISION.md`, 2026-12-07).
+It is Yavor Nikolov's НОИТ 2026/27 project
 („Софтуерни приложения“, VIII–X), built with Viktor Devanathan. This file is
 shared by everyone's sessions; personal notes go in `CLAUDE.local.md`
 (gitignored).

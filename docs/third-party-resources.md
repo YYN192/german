@@ -42,7 +42,7 @@ command is recorded in `docs/DECISIONS.md` → Fonts.
 | App icon (three steps in the gender colours) | `assets/icon/icon.png`, `assets/icon/icon_foreground.png`, `android/app/src/main/res/*/ic_launcher*.png` | Drawn by Stufe's own script `tool/make_icon.py` (Pillow), then sized by `flutter_launcher_icons` | Own work, GPL-3.0 |
 | Screenshots | `docs/screenshots/*.png` | Taken from the app itself | Own work, GPL-3.0 |
 | Material icons used in the UI | from the Flutter SDK (`uses-material-design: true`) | Google, Material Symbols / Icons | Apache-2.0 (Flutter SDK NOTICES); compatible |
-| iOS and macOS app icons | `ios/Runner/Assets.xcassets/`, `macos/Runner/Assets.xcassets/` | Flutter's project template (not shipped: Stufe supports Android only) | Flutter SDK, BSD-3-Clause; compatible |
+| iOS and macOS app icons | `ios/Runner/Assets.xcassets/`, `macos/Runner/Assets.xcassets/` | Flutter's project template (not shipped yet: Stufe ships on Android only; a native iOS app is planned, `docs/VISION.md`) | Flutter SDK, BSD-3-Clause; compatible |
 
 No photo, illustration or clip-art from another author is in the app.
 `assets/images/` does not exist; the local image generator described in

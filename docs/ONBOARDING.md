@@ -102,7 +102,8 @@ reviews German in a content diff.
 
 ## 7. Where to read more
 
-`CLAUDE.md` (the short version), `CONTRIBUTING.md` (issues, labels,
+`CLAUDE.md` (the short version), `docs/VISION.md` (what Stufe is for and
+what gets built in which order), `CONTRIBUTING.md` (issues, labels,
 branches, CI), `docs/HANDOFF.md` (status, code map, gotchas),
 `docs/WORKPLAN.md` (what is next), `docs/CLOUD_DECISION.md` (accounts,
 sync, Studio), `docs/BRIEF.md` (the original spec) and `docs/DECISIONS.md`

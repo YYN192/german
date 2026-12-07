@@ -25,7 +25,8 @@ Check in particular:
 - schema changes without a version bump, an upgrade step and a test;
 - the release build requesting `INTERNET` before phase C2; secrets or keys
   in the diff;
-- speaking that changes the FSRS schedule; leagues, hearts, gems, guilt
+- speaking that changes the FSRS schedule; leagues (friend leaderboards
+  for account holders are allowed, `docs/VISION.md`), hearts, gems, guilt
   wording, or a streak/XP that breaks BRIEF R10 as amended 2026-12-01;
 - docs not updated where CLAUDE.md → "Keeping the record" requires it.
 

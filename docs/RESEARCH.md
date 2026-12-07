@@ -49,7 +49,7 @@ reach, slips and one-handed use) is in
 | Points (XP) | Engagement-contingent rewards undermine intrinsic motivation (d = −0.40); performance feedback that informs does not (Deci, Koestner & Ryan 1999) | **Used**, earned only by first attempts and weighted by the result. Repeats, retries and opening the app earn 0. |
 | Immediate feedback with haptics | Corrective feedback keeps most of retrieval's benefit (R1) | **Used**: colour, text, sound and a short vibration on every answer, ≤ 250 ms (§2). |
 | Visible progress within a session | Goal-gradient effect (Kivetz, Urminsky & Zheng 2006, *JMR* 43(1)) | **Used**: a progress bar and the XP counter. |
-| Leagues, leaderboards | Social comparison rewards speed over learning (Shortt et al. 2023) | Not used. |
+| Leagues, leaderboards | Social comparison rewards speed over learning (Shortt et al. 2023) | Leagues not used. Leaderboards among friends added by code are allowed for learners with accounts since 2026-12-07 (Yavor, `docs/VISION.md`; R10 as amended); not built yet. Public leagues stay banned. |
 | Hearts, lives, energy | Block learning after mistakes (brief §2) | Not used. |
 | Variable rewards, loot | One of the attention-capture damaging patterns: they exploit psychological vulnerabilities and lead to lost time and regret (Monge Roffarello, Lukoff & De Russis 2023, CHI '23, [doi:10.1145/3544548.3580729](https://dl.acm.org/doi/abs/10.1145/3544548.3580729)) | Not used. |
 | Milestones (today counts, 7/30/100/365 days, a new best streak, every 1,000 XP) | Rewards of the self keep a routine fresh (Eyal 2014, *Hooked*, ch. 4); unexpected informational feedback does not undermine motivation (Deci et al. 1999) | **Used**, only for real thresholds, at most two lines in the summary. Nothing random. |

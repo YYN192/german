@@ -9,12 +9,18 @@ sentence. It covers **Unit 1**: the alphabet, letter sounds, der/die/das
 with plurals, personal pronouns, du/Sie, the present tense, the
 accusative (den, einen) and the Perfekt (habe gemacht, bin gekommen).
 
-There is no account, no ads, no analytics and no gamification, and the
-release build does not even request the `INTERNET` permission. Stufe is
-a НОИТ 2026/27 project; the next version adds **optional** accounts that
-sync progress across devices, and Stufe Studio for publishing lessons
-(see [Roadmap](#roadmap)). Without an account, it will keep working
-exactly as it does now.
+There is no account, no ads and no analytics, and the only gamification
+is a forgiving streak and XP for first attempts. The release build does
+not even request the `INTERNET` permission. Stufe is a НОИТ 2026/27
+project; the next version adds **optional** accounts that sync progress
+across devices, and Stufe Studio for publishing lessons (see
+[Roadmap](#roadmap)). Without an account, it will keep working exactly
+as it does now.
+
+Where it is going (`docs/VISION.md`, 2026-12-07): two tracks to A2
+(Cambridge IGCSE German, and the first stage on the road to TestDaF), a
+native iOS app, and one paid feature, Stufe Plus, an AI tutor.
+Everything else stays free.
 
 <p align="center">
   <img src="docs/screenshots/today.png" width="19%" alt="Today: the date, the streak and XP, today's plan, one Begin button and the course step">
@@ -555,6 +561,7 @@ How work is tracked and checked is in
 | File | What's in it |
 |---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | Status, build and run, a map of the code, gotchas: start here |
+| [`docs/VISION.md`](docs/VISION.md) | What Stufe is for, who it is for, the tracks, Stufe Plus and the order of work to 1 March 2027 |
 | [`docs/AI_SYSTEM.md`](docs/AI_SYSTEM.md) | The agent workspace, mandatory session workflow, free design tooling and AI attribution |
 | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) | What is next and by when: the cloud plan, milestones, the НОИТ timeline |
 | [`docs/CLOUD_DECISION.md`](docs/CLOUD_DECISION.md) | Optional accounts, sync, content packs and Stufe Studio: the approved design |
@@ -577,7 +584,14 @@ How work is tracked and checked is in
 Stufe is a НОИТ 2026/27 project („Софтуерни приложения“, VIII–X).
 
 **Authors:** Yavor Nikolov (maintainer) and Viktor Devanathan
-(co-author since 2026-10-25).
+(co-author since 2026-10-25; interface and visual design).
+
+The product vision (`docs/VISION.md`, 2026-12-07) sets the order of
+work to 1 March 2027: onboarding first, then accounts and sync, a
+content system before a full curriculum, a native iOS app, one ladder
+home screen in place of Today and Learn, and the AI tutor (Stufe Plus).
+The workplan has not been re-planned around it yet; the cloud phases
+below cover accounts, sync and the content system.
 
 The plan to the submission (documentation on paper by 25.02.2027, upload
 by 01.03.2027), with dates and hours, is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md):
