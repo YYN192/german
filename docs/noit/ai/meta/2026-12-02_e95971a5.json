@@ -28,7 +28,6 @@
   "tool/make_ui_sounds.py"
  ],
  "commits_in_period": [
-  "b1f7e71 Deps: Bump the pub-minor group across 1 directory with 4 updates",
   "1bcfdb2 Docs: document the AI development system",
   "dd10359 Docs: sync NOIT records, changelog and AI log after merges",
   "58503c8 Merge branch 'test/unit-test-design' into ui/overhaul",

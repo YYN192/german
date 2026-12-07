@@ -33,8 +33,9 @@ EXTRA_SESSIONS = ['-Users-yavor/d0cf9556-e989-4b83-a64d-b53b82769d07.jsonl']
 # A session counts as Stufe work if Claude changed a repo file or a prompt
 # names the project; the rest are counted in the index but not exported.
 KEYWORDS = ('stufe', 'german_learning_app', 'flutter', 'noit', 'ноит')
-# Matched a keyword but are not Stufe work (school assistant setup, C++ demo).
-EXCLUDE_SESSIONS = ('8ecd58f4', '1fc5d9f7')
+# Matched a keyword but are not Stufe work (school assistant setup, C++ demo,
+# keyboard layout).
+EXCLUDE_SESSIONS = ('8ecd58f4', '1fc5d9f7', '5add9ee5')
 
 SKIP_PREFIXES = ('<system-reminder>', '<task-notification', '<side-sessions-event',
                  '<local-command-stdout', '<local-command-stderr', '<ci-monitor-event',

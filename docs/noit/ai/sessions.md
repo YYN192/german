@@ -6,7 +6,7 @@ Evidence for НОИТ Приложение 5, section В. Each row links the pro
 commits made in that period (`meta/`). Other AI agents are added manually
 in the same format. Dates are UTC.
 
-Sessions: 24. Prompts: 218. Not exported: 77 sessions in the same folders that were not about Stufe (school, devices, other projects).
+Sessions: 27. Prompts: 270. Not exported: 88 sessions in the same folders that were not about Stufe (school, devices, other projects).
 
 | Start | Session | Title | Models | Prompts | Files | Commits | Records |
 |---|---|---|---|---|---|---|---|
@@ -27,10 +27,13 @@ Sessions: 24. Prompts: 218. Not exported: 77 sessions in the same folders that w
 | 2026-10-26 12:26 | `72a40c41` | Stufe CI contrast test failures | opus-5-5 | 3 | 4 | 2 | [prompts](requests/2026-10-26_72a40c41.md), [replies](outputs/2026-10-26_72a40c41.md) |
 | 2026-10-27 06:46 | `ee56fa49` | Add Viktor Devanathan as contributor | opus-5-5 | 4 | 0 | 2 | [prompts](requests/2026-10-27_ee56fa49.md), [replies](outputs/2026-10-27_ee56fa49.md) |
 | 2026-12-01 13:40 | `8828f72a` | Stufe app cleanup and UI overhaul | opus-5-5 | 9 | 13 | 26 | [prompts](requests/2026-12-01_8828f72a.md), [replies](outputs/2026-12-01_8828f72a.md) |
-| 2026-12-02 12:41 | `48ae9a40` | MCP setup and AI tools research | opus-5-5 | 3 | 4 | 1 | [prompts](requests/2026-12-02_48ae9a40.md), [replies](outputs/2026-12-02_48ae9a40.md) |
+| 2026-12-02 12:41 | `48ae9a40` | MCP setup and AI tools research | opus-5-5 | 13 | 13 | 16 | [prompts](requests/2026-12-02_48ae9a40.md), [replies](outputs/2026-12-02_48ae9a40.md) |
 | 2026-12-02 12:18 | `7ffeaa65` | Language-learning app redesign research | opus-5-5 | 3 | 10 | 2 | [prompts](requests/2026-12-02_7ffeaa65.md), [replies](outputs/2026-12-02_7ffeaa65.md) |
 | 2026-12-02 18:20 | `8e396931` | - | opus-5-5, sonnet-5-5 | 5 | 3 | 7 | [prompts](requests/2026-12-02_8e396931.md), [replies](outputs/2026-12-02_8e396931.md) |
-| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5, sonnet-5-5 | 11 | 5 | 10 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
+| 2026-12-02 13:11 | `ad759015` | Regulatory compliance agent | opus-5-5, sonnet-5-5 | 12 | 5 | 10 | [prompts](requests/2026-12-02_ad759015.md), [replies](outputs/2026-12-02_ad759015.md) |
 | 2026-12-02 19:39 | `codex-20` | Document and enforce the AI development system | gpt-5.6-luna | 2 | 8 | 0 | [prompts](requests/2026-12-02_codex-ai-system.md), [replies](outputs/2026-12-02_codex-ai-system.md) |
-| 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5, sonnet-5-5 | 11 | 12 | 11 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |
-| 2026-12-03 13:56 | `166fc8e2` | cmux interface configuration | sonnet-5-5 | 2 | 2 | 0 | [prompts](requests/2026-12-03_166fc8e2.md), [replies](outputs/2026-12-03_166fc8e2.md) |
+| 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5, sonnet-5-5 | 11 | 12 | 10 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |
+| 2026-12-03 13:56 | `166fc8e2` | cmux interface configuration | sonnet-5-5 | 4 | 2 | 3 | [prompts](requests/2026-12-03_166fc8e2.md), [replies](outputs/2026-12-03_166fc8e2.md) |
+| 2026-12-03 17:39 | `c427c1a8` | App roadmap | sonnet-5-5 | 21 | 3 | 11 | [prompts](requests/2026-12-03_c427c1a8.md), [replies](outputs/2026-12-03_c427c1a8.md) |
+| 2026-12-07 17:15 | `02d8e2ed` | Side chat | sonnet-5-5 | 2 | 0 | 0 | [prompts](requests/2026-12-07_02d8e2ed.md), [replies](outputs/2026-12-07_02d8e2ed.md) |
+| 2026-12-07 17:15 | `82dacad8` | /advisor opus | sonnet-5-5 | 16 | 0 | 19 | [prompts](requests/2026-12-07_82dacad8.md), [replies](outputs/2026-12-07_82dacad8.md) |
