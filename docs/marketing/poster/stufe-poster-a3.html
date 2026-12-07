@@ -4,199 +4,162 @@
 <meta charset="utf-8">
 <title>Stufe poster (A3)</title>
 <style>
+  @font-face { font-family: "Jost"; src: url("../fonts/Jost[wght].ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: "Jost"; src: url("../fonts/Jost-Italic[wght].ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
   @page { size: 297mm 420mm; margin: 0; }
   :root {
-    --paper: #f2eadb;
-    --paper-2: #e9dfcc;
-    --ink: #1f1b16;
-    --ink-soft: #5d574e;
-    --der: #1f5aa6;
-    --die: #b3261e;
-    --das: #2b7432;
-    --step: #fbf7ef;
-    --step-shade: #ddd2bd;
-    --serif: "Baskerville", "Iowan Old Style", Georgia, serif;
-    --sans: "Avenir Next", "Gill Sans", "Helvetica Neue", sans-serif;
+    --paper: #f5f7f6;
+    --grid: #d3dee6;
+    --ink: #1b2232;
+    --ink-2: #566074;
+    --blue: #2c4fd0;
+    --der: #1f5aa6; --die: #b3261e; --das: #2b7432;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 297mm; height: 420mm; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    position: relative;
-    overflow: hidden;
+    font-family: "Jost", sans-serif; color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) .25mm, transparent .25mm),
+      linear-gradient(90deg, var(--grid) .25mm, transparent .25mm);
+    background-size: 5mm 5mm;
+    position: relative; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .grain { position: absolute; inset: 0; width: 100%; height: 100%; }
-  /* shortcut: the grain filter rasterises to a 20 MB PDF, so print drops it; a real paper texture comes with the brand work */
-  @media print { .grain { display: none; } body { background: radial-gradient(ellipse at 30% 20%, #f5eee1, var(--paper) 60%, var(--paper-2)); } .pillar { box-shadow: 0 1.6mm 0 var(--step-shade); } }
-  .page { position: absolute; inset: 0; padding: 22mm 22mm 18mm; display: flex; flex-direction: column; }
-
-  .top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .tabs { display: flex; gap: 3mm; }
-  .tab {
-    font: 600 11pt/1 var(--sans); letter-spacing: .04em; color: #fff;
-    padding: 2.2mm 4mm 2.6mm; border-radius: 1.5mm 1.5mm 0 0;
-    box-shadow: 0 1.2mm 0 rgba(0,0,0,.12);
-  }
-  .tab.der { background: var(--der); transform: rotate(-2deg); }
-  .tab.die { background: var(--die); transform: rotate(1.5deg); }
-  .tab.das { background: var(--das); transform: rotate(-1deg); }
-  .kicker { font: 600 10pt/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); text-align: right; }
-
-  h1 {
-    font: 400 150pt/0.9 var(--serif); letter-spacing: -0.02em;
-    margin-top: 16mm;
-  }
-  h1 .dot { color: var(--die); }
-  .tagline { font: italic 400 30pt/1.15 var(--serif); margin-top: 5mm; }
-  .tagline-bg { font: 500 16pt/1.3 var(--sans); color: var(--ink-soft); margin-top: 2.5mm; }
-
-  .art { position: relative; flex: 1; margin: 6mm -22mm 0; overflow: hidden; }
-  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-top: 4mm; }
-  .pillar {
-    background: var(--step); padding: 6mm 6mm 6.5mm; border-radius: 1.2mm;
-    box-shadow: 0 1.6mm 0 var(--step-shade), 0 3mm 6mm rgba(60,40,10,.10);
-  }
-  .pillar .n { font: 400 24pt/1 var(--serif); color: var(--die); }
-  .pillar h2 { font: 600 14pt/1.2 var(--sans); margin-top: 2.5mm; }
-  .pillar p { font: 400 10.5pt/1.45 var(--sans); color: var(--ink-soft); margin-top: 2mm; }
-
-  .foot {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-top: 9mm; padding-top: 4mm; border-top: .4mm solid rgba(31,27,22,.25);
-    font: 500 9.5pt/1.5 var(--sans); color: var(--ink-soft);
-  }
-  .foot strong { color: var(--ink); font-weight: 600; }
+  .abs { position: absolute; }
+  .wordmark { left: 19mm; top: 12mm; font-weight: 800; font-size: 168pt; line-height: 1; letter-spacing: -0.035em; }
+  .sub { left: 21mm; top: 78mm; }
+  .sub .en { font-size: 30pt; font-weight: 450; line-height: 1.15; }
+  .sub .bg { font-size: 20pt; font-style: italic; color: var(--ink-2); margin-top: 2mm; }
+  .curve-copy { left: 20mm; top: 330mm; width: 250mm; font-size: 15pt; line-height: 1.4; }
+  .curve-copy b { font-weight: 600; }
+  .facts { left: 20mm; top: 350mm; width: 257mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 15mm; row-gap: 4mm; font-size: 11.5pt; line-height: 1.45; }
+  .facts b { font-weight: 600; display: block; }
+  .foot { left: 20mm; right: 20mm; top: 399mm; display: flex; justify-content: space-between; font-size: 10pt; line-height: 1.45; color: var(--ink-2); }
+  .foot b { color: var(--ink); font-weight: 600; }
+  svg.art { left: 0; top: 0; width: 297mm; height: 420mm; }
+  svg text { font-family: "Jost", sans-serif; }
 </style>
 </head>
 <body>
-<svg class="grain" aria-hidden="true">
-  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
-    <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .09 0"/></filter>
-  <rect width="100%" height="100%" filter="url(#g)"/>
+<svg class="abs art" viewBox="0 0 297 420" role="img" aria-label="A climber in school-blue paper goes up a ladder between index cards that form steps: der Mond, das Buch, die Stufe. Below, a drawn forgetting curve jumps back up at each review.">
+  <defs>
+    <filter id="lift" x="-10%" y="-10%" width="125%" height="135%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#1b2232" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- brand mark: three cards stepping up -->
+  <g transform="translate(243 22)" filter="url(#lift)">
+    <rect x="0" y="18" width="16" height="10" fill="#fff"/><rect x="0" y="18" width="16" height="1.8" fill="#1f5aa6"/>
+    <rect x="9" y="9" width="16" height="10" fill="#fff"/><rect x="9" y="9" width="16" height="1.8" fill="#2b7432"/>
+    <rect x="18" y="0" width="16" height="10" fill="#fff"/><rect x="18" y="0" width="16" height="1.8" fill="#b3261e"/>
+  </g>
+
+  <g transform="translate(0 -20)">
+  <!-- the next steps, not yet built -->
+  <g transform="translate(200 104) rotate(1.5)">
+    <rect width="74" height="30" fill="none" stroke="#8d98ab" stroke-width=".5" stroke-dasharray="2 1.6"/>
+    <text x="5" y="10" font-size="5" font-style="italic" fill="#6e798c">B1 and B2 come next</text>
+  </g>
+
+  <!-- staircase of index cards; ruled lines like a real Karteikarte -->
+  <g filter="url(#lift)">
+    <g transform="translate(20 230) rotate(-2.2)">
+      <rect width="100" height="62" fill="#fff"/>
+      <g stroke="#cfdaee" stroke-width=".25"><line x1="0" y1="48" x2="100" y2="48"/><line x1="0" y1="54" x2="100" y2="54"/></g>
+      <rect width="100" height="3" fill="#1f5aa6"/>
+      <text x="7" y="12" font-size="5" font-style="italic" fill="#6e798c">A1</text>
+      <text x="7" y="32" font-size="12"><tspan fill="#1f5aa6" font-weight="600">der</tspan><tspan fill="#1b2232" font-weight="500"> Mond</tspan></text>
+      <text x="7" y="41" font-size="5.5" fill="#566074">the moon</text>
+    </g>
+    <g transform="translate(98 186) rotate(1.4)">
+      <rect width="100" height="62" fill="#fff"/>
+      <g stroke="#cfdaee" stroke-width=".25"><line x1="0" y1="48" x2="100" y2="48"/><line x1="0" y1="54" x2="100" y2="54"/></g>
+      <rect width="100" height="3" fill="#2b7432"/>
+      <text x="7" y="12" font-size="5" font-style="italic" fill="#6e798c">A1</text>
+      <text x="7" y="32" font-size="12"><tspan fill="#2b7432" font-weight="600">das</tspan><tspan fill="#1b2232" font-weight="500"> Buch</tspan></text>
+      <text x="7" y="41" font-size="5.5" fill="#566074">the book</text>
+    </g>
+    <g transform="translate(176 142) rotate(-1)">
+      <rect width="100" height="62" fill="#fff"/>
+      <g stroke="#cfdaee" stroke-width=".25"><line x1="0" y1="48" x2="100" y2="48"/><line x1="0" y1="54" x2="100" y2="54"/></g>
+      <rect width="100" height="3" fill="#b3261e"/>
+      <text x="7" y="12" font-size="5" font-style="italic" fill="#6e798c">A2</text>
+      <text x="7" y="32" font-size="12"><tspan fill="#b3261e" font-weight="600">die</tspan><tspan fill="#1b2232" font-weight="500"> Stufe</tspan></text>
+      <text x="7" y="41" font-size="5.5" fill="#566074">the step</text>
+    </g>
+  </g>
+
+  <!-- ladder from the das-Buch card to the die-Stufe card -->
+  <g stroke="#1b2232" stroke-linecap="round">
+    <line x1="160" y1="188" x2="174" y2="139" stroke-width="1.6"/>
+    <line x1="168" y1="188" x2="182" y2="139" stroke-width="1.6"/>
+    <g stroke-width="1.1">
+      <line x1="161.7" y1="182" x2="169.7" y2="182"/>
+      <line x1="164" y1="174" x2="172" y2="174"/>
+      <line x1="166.3" y1="166" x2="174.3" y2="166"/>
+      <line x1="168.6" y1="158" x2="176.6" y2="158"/>
+      <line x1="170.9" y1="150" x2="178.9" y2="150"/>
+      <line x1="173.2" y1="142" x2="181.2" y2="142"/>
+    </g>
+  </g>
+
+  <!-- the climber, cut from school-blue paper -->
+  <g filter="url(#lift)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M169.4 170 L166.8 176 L168 182" fill="none" stroke="#1b2232" stroke-width="2.6"/>
+    <path d="M172.6 170 L176.4 172.6 L174.8 174" fill="none" stroke="#1b2232" stroke-width="2.6"/>
+    <path d="M167.4 157 Q171.2 155 174.8 157.4 L175.2 170.6 Q171.4 172 167.8 170.6 Z" fill="#2c4fd0"/>
+    <path d="M174.4 159 L178.2 154 L179 150" fill="none" stroke="#2c4fd0" stroke-width="2.1"/>
+    <path d="M168 160 L170.4 164.4 L174.6 166" fill="none" stroke="#2443b4" stroke-width="2.1"/>
+    <circle cx="171.4" cy="152.4" r="3.4" fill="#f1c7a3"/>
+    <path d="M168.1 152 Q168.6 148.4 171.8 148.6 Q174.8 148.8 174.8 151.6 Q172.8 150.4 170.4 151 Z" fill="#1b2232"/>
+  </g>
+
+  <!-- speech bubble: reviews come first -->
+  <g filter="url(#lift)">
+    <path d="M104 124 h56 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 h-2 l4 7 l-10 -7 h-45 a3 3 0 0 1 -3 -3 v-12 a3 3 0 0 1 3 -3 z" fill="#fff"/>
+  </g>
+  <text x="107.5" y="131.6" font-size="4.4" font-weight="600" fill="#1b2232">12 words to review first,</text>
+  <text x="107.5" y="137.8" font-size="4.4" fill="#566074">then today’s new step</text>
+
+  </g>
+
+  <!-- forgetting curve in school-blue ink -->
+  <g transform="translate(20 284)" fill="none" stroke-linecap="round">
+    <line x1="0" y1="38" x2="257" y2="38" stroke="#1b2232" stroke-width=".4"/>
+    <line x1="0" y1="2" x2="0" y2="38" stroke="#1b2232" stroke-width=".4"/>
+    <path d="M0 4 C 6 17, 12 23, 22 26 L 22 4 C 34 14, 46 19, 62 22 L 62 4 C 82 11, 102 15, 126 17 L 126 4 C 158 9, 196 11, 257 13" stroke="#2c4fd0" stroke-width="1"/>
+    <g fill="#2c4fd0" stroke="none"><circle cx="22" cy="4" r="1.3"/><circle cx="62" cy="4" r="1.3"/><circle cx="126" cy="4" r="1.3"/></g>
+    <g stroke="none" font-size="4" fill="#566074">
+      <text x="3" y="-5">how well you remember a word</text>
+      <text x="257" y="44" text-anchor="end">time</text>
+    </g>
+    <g stroke="none" font-size="3.8" font-style="italic" fill="#2c4fd0">
+      <text x="24.5" y="1.6">review</text><text x="64.5" y="1.6">review</text><text x="128.5" y="1.6">review: each gap is longer</text>
+    </g>
+  </g>
 </svg>
 
-<div class="page">
-  <div class="top">
-    <div class="tabs"><span class="tab der">der</span><span class="tab die">die</span><span class="tab das">das</span></div>
-    <div class="kicker">A German course for Android &amp; iOS<br>Free · Works offline</div>
-  </div>
+<div class="abs wordmark">Stufe</div>
+<div class="abs sub">
+  <div class="en">German, step by step.</div>
+  <div class="bg">Немски, стъпка по стъпка.</div>
+</div>
 
-  <h1>Stufe<span class="dot">.</span></h1>
-  <div class="tagline">German, step by step.</div>
-  <div class="tagline-bg">Немски, стъпка по стъпка.</div>
+<div class="abs curve-copy">You start forgetting a new word within days. <b>Stufe brings it back just before you would lose it</b>, with FSRS, the scheduler that medical students rely on in Anki. Each time, the word stays longer.</div>
 
-  <div class="art">
-    <svg viewBox="0 0 1123 760" preserveAspectRatio="xMidYMax slice" aria-label="A paper figure climbs a ladder up steps labelled A1, A2, B1 and B2">
-      <defs>
-        <filter id="cut" x="-10%" y="-10%" width="130%" height="140%">
-          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#5a4320" flood-opacity=".22"/>
-        </filter>
-        <filter id="cut-sm" x="-20%" y="-20%" width="140%" height="160%">
-          <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#5a4320" flood-opacity=".28"/>
-        </filter>
-      </defs>
+<div class="abs facts">
+  <p><b>A course with an exam at the end</b>From zero to A2 on your track: Cambridge IGCSE German, or the first stage on the road to TestDaF.</p>
+  <p><b>Practice that makes you produce German</b>Short exercises for articles, plurals, verb endings and sounds, with the rule shown when you get it wrong.</p>
+  <p><b>Free, and it works offline</b>Every lesson and review is free on Android and iOS. Talk with an AI tutor, by voice or text, with Stufe Plus.</p>
+  <p><b>A НОИТ 2026/27 project</b>Category „Софтуерни приложения“, grades 8 to 10.</p>
+</div>
 
-      <!-- sun / circle behind, cut paper -->
-      <circle cx="250" cy="300" r="105" fill="#efc9a0" filter="url(#cut)"/>
-      <circle cx="250" cy="300" r="70" fill="#f3d7b6"/>
-
-      <!-- back hills -->
-      <path d="M0 560 C 180 470, 330 520, 470 470 S 760 420, 1123 470 L1123 760 L0 760 Z" fill="#e3d6bd"/>
-      <path d="M0 640 C 200 590, 420 640, 620 600 S 960 570, 1123 610 L1123 760 L0 760 Z" fill="#d9cab0"/>
-
-      <!-- steps: A1, A2 (done), B1, B2 (ahead) -->
-      <g font-family="Baskerville, Georgia, serif" font-size="46" text-anchor="middle">
-        <g filter="url(#cut)">
-          <rect x="120" y="610" width="230" height="150" fill="#fbf7ef"/>
-          <rect x="350" y="500" width="230" height="260" fill="#fbf7ef"/>
-          <rect x="580" y="390" width="230" height="370" fill="#f6f0e4"/>
-          <rect x="810" y="280" width="230" height="480" fill="#f1e9da"/>
-        </g>
-        <!-- step tops -->
-        <rect x="120" y="610" width="230" height="10" fill="#2b7432"/>
-        <rect x="350" y="500" width="230" height="10" fill="#1f5aa6"/>
-        <rect x="580" y="390" width="230" height="10" fill="#cdbfa5"/>
-        <rect x="810" y="280" width="230" height="10" fill="#cdbfa5"/>
-        <text x="235" y="700" fill="#2b7432">A1</text>
-        <text x="465" y="600" fill="#1f5aa6">A2</text>
-        <text x="695" y="490" fill="#a2967f">B1</text>
-        <text x="925" y="380" fill="#a2967f">B2</text>
-      </g>
-
-      <!-- small flag on B2 -->
-      <g filter="url(#cut-sm)">
-        <rect x="1000" y="190" width="6" height="92" fill="#3b342b"/>
-        <path d="M1006 194 L1066 210 L1006 228 Z" fill="#b3261e"/>
-      </g>
-
-      <!-- ladder leaning from A2 up to B1 -->
-      <g filter="url(#cut-sm)" stroke="#8a5a2b" stroke-linecap="round">
-        <line x1="508" y1="500" x2="586" y2="300" stroke-width="12"/>
-        <line x1="556" y1="500" x2="634" y2="300" stroke-width="12"/>
-        <g stroke-width="9">
-          <line x1="520" y1="470" x2="568" y2="470"/>
-          <line x1="532" y1="440" x2="580" y2="440"/>
-          <line x1="544" y1="410" x2="592" y2="410"/>
-          <line x1="555" y1="380" x2="603" y2="380"/>
-          <line x1="567" y1="350" x2="615" y2="350"/>
-          <line x1="579" y1="320" x2="627" y2="320"/>
-        </g>
-      </g>
-
-      <!-- the climber, cut paper, on the ladder -->
-      <g filter="url(#cut-sm)" stroke-linecap="round" stroke-linejoin="round">
-        <!-- back leg (on lower rung) -->
-        <path d="M565 372 L551 404 L560 438" fill="none" stroke="#2d3a55" stroke-width="17"/>
-        <!-- front leg (stepping up) -->
-        <path d="M580 372 L604 392 L594 410" fill="none" stroke="#33415f" stroke-width="17"/>
-        <!-- body -->
-        <path d="M556 300 Q 574 290 590 302 L 590 372 Q 574 380 558 372 Z" fill="#1f5aa6"/>
-        <!-- scarf -->
-        <path d="M556 304 Q 574 316 592 304 L 594 314 Q 574 328 554 314 Z" fill="#b3261e"/>
-        <path d="M560 312 L 538 330 L 546 336 L 566 318 Z" fill="#b3261e"/>
-        <!-- arms reaching to the rails -->
-        <path d="M588 312 L 612 300 L 622 284" fill="none" stroke="#1f5aa6" stroke-width="13"/>
-        <path d="M560 316 L 578 334 L 600 330" fill="none" stroke="#1a4d8f" stroke-width="13"/>
-        <!-- head -->
-        <circle cx="576" cy="276" r="21" fill="#e8b48a"/>
-        <path d="M556 272 Q 560 250 580 252 Q 598 254 597 272 Q 586 262 570 266 Z" fill="#3b2a1e"/>
-      </g>
-
-      <!-- speech bubble: due reviews -->
-      <g filter="url(#cut-sm)">
-        <path d="M640 196 h236 a14 14 0 0 1 14 14 v60 a14 14 0 0 1 -14 14 h-196 l-26 22 l4 -22 h-18 a14 14 0 0 1 -14 -14 v-52 a14 14 0 0 1 14 -14 z" fill="#fffdf8"/>
-      </g>
-      <text x="760" y="234" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#1f1b16">12 words to review</text>
-      <text x="760" y="262" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="17" fill="#5d574e">before you learn new ones</text>
-    </svg>
-  </div>
-
-  <div class="pillars">
-    <div class="pillar">
-      <div class="n">01</div>
-      <h2>Every word, right before you forget it</h2>
-      <p>The FSRS scheduler, the same one Anki uses, brings each word and rule back at the moment you are about to lose it.</p>
-    </div>
-    <div class="pillar">
-      <div class="n">02</div>
-      <h2>A course with a goal</h2>
-      <p>From zero to A2 on your track: Cambridge IGCSE German, or the first stage on the road to TestDaF.</p>
-    </div>
-    <div class="pillar">
-      <div class="n">03</div>
-      <h2>Practice, not just recognition</h2>
-      <p>29 short exercise types for articles, plurals, verbs and sounds. Free and offline; an AI tutor to talk to with Stufe&nbsp;Plus.</p>
-    </div>
-  </div>
-
-  <div class="foot">
-    <div><strong>НОИТ 2026/27</strong> · Софтуерни приложения<br>Явор Николов · Виктор Деванатан</div>
-    <div style="text-align:right">ЧПГДН „СофтУни БУДИТЕЛ“, София<br>Concept poster · December 2026</div>
-  </div>
+<div class="abs foot">
+  <div><b>Явор Николов и Виктор Деванатан</b><br>ЧПГДН „СофтУни БУДИТЕЛ“, София</div>
+  <div style="text-align:right">Concept poster, December 2026.<br>Stufe is in development; the design may change.</div>
 </div>
 </body>
 </html>
