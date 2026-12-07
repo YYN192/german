@@ -57,8 +57,16 @@ Viktor also needs his own edusoft profile.
 (public since 2026-12-07; the web version's address can be added to the
 documentation later).
 
-**Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, учител
-(confirm his exact job title with him)
+**Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, преподавател
+
+The regulation (т. 2 „Общински кръг“) requires the registration in
+Bulgarian with the supervisor named; т. III.1 defines the supervisor
+as „учител или специалист“; Приложение 1 later asks the documentation
+for his three names, phone, email and position. The form asks only
+„име, длъжност“, so: all three names, a comma, the position. Middle name
+Иванов (Yavor, 2026-12-03); position „преподавател“ as in the school's
+participant data (`Данни за участниците.docx`), confirmed by Yavor on
+2026-12-03.
 
 **e-mail адрес на ръководител:** nikolai.palashev@buditel.bg
 
