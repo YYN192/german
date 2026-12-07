@@ -53,7 +53,7 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
 |---|---|
 | Track, goal, exam month, level estimate, minutes a day, reason (chosen from a fixed list) | Name, email, birth year, age band, location, school |
 | Up to 20 items the learner gets wrong most often, as course words with the kind of mistake | Free-text answers from onboarding |
-| The current lesson's topic | Audio: speech is turned into text on the phone (`speech_to_text`, on-device where available); the reply is read by the phone's or Stufe's voices |
+| The current lesson's topic | Audio: Stufe never uploads audio. Speech is turned into text by the system recognizer (`speech_to_text`); it runs on the device where an offline model exists, otherwise the phone's recognizer service (for example Google's) may process it, as BRIEF §7.2 says and the privacy page must state. Replies are read by the phone's or Stufe's voices |
 | The conversation of this session, as text | The learner's database or review history |
 
 - Requests carry a random session id, not the user id.
@@ -62,9 +62,10 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
   text. Conversations stay on the device and can be cleared.
 - Deleting the account deletes the profile, the consent record and the
   counters.
-- Under Anthropic's commercial terms API data is not used to train
-  models; the retention period is checked and written into the privacy
-  page before launch.
+- To verify before launch: whether and how Anthropic's commercial
+  terms allow API data to be used for training, and how long it is
+  kept. Both go into the privacy page from the current terms, not from
+  this document.
 
 ## Safeguards for minors
 
