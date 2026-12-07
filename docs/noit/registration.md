@@ -17,7 +17,10 @@ so the description and plan fields carry the short version, and the
 full seven-part annotation below goes on the printout for the school
 commission. The description says „самоучител“ because the regulation
 names it as an example of „Софтуерни приложения“. Counts rechecked
-2026-12-07: 30, 298, 125, 282, 30. The description leads with the
+2026-12-07: 30, 291, 125, 282, 30. The description was
+reworded for natural Bulgarian with the bg-text rules (ИБЕ при БАН,
+BERON): "му я припомня точно навреме", "граматиката се учи",
+"първа стъпка към TestDaF". The description leads with the
 problem and explains the method in plain words; the jury may not know
 Anki or FSRS, so those names stay in the technologies field and the
 annotation. Platforms: Yavor asked on 2026-12-07 to name every Flutter
@@ -32,7 +35,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **Кратко описание и целева потребителска група** (до 300):
 
-> Новите думи се забравят за дни. Самоучителят Stufe изчислява кога ученикът ще забрави всяка немска дума и я повтаря точно преди това, а кратки упражнения учат граматиката. За начинаещи от цял свят, които искат изпит: курсове до A2 за Cambridge IGCSE и първи етап към TestDaF. За Android, iOS и уеб.
+> Новите думи се забравят за дни. Самоучителят Stufe изчислява кога ученикът ще забрави всяка немска дума и му я припомня точно навреме, а граматиката се учи с кратки упражнения. За начинаещи от цял свят: курсове до ниво A2 за Cambridge IGCSE и първа стъпка към TestDaF. За Android, iOS и уеб.
 
 **Технологии** (до 150):
 
