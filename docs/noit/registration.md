@@ -11,6 +11,14 @@ submitted. The annotation follows the seven parts of the regulation
 
 ## Полета на формата
 
+The form (checked 2026-12-07 from Yavor's screenshot) has three steps:
+Проект, Участници, Потвърждение. Step 1 has no separate annotation box,
+so the description and plan fields carry the short version, and the
+full seven-part annotation below goes on the printout for the school
+commission. The description says „самоучител“ because the regulation
+names it as an example of „Софтуерни приложения“. Counts rechecked
+2026-12-07: 30, 290, 125, 284, 30.
+
 **Име на проекта** (до 50 символа):
 
 > Stufe: немски стъпка по стъпка
@@ -19,7 +27,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **Кратко описание и целева потребителска група** (до 300):
 
-> Мобилно приложение за Android и iOS, което води начинаещи до ниво A2 по немски чрез интервално повторение (FSRS) и кратки упражнения. Два курса: Cambridge IGCSE German и първи етап към TestDaF. За ученици по целия свят; платен AI учител по желание.
+> Мобилно приложение-самоучител за Android и iOS, с което начинаещи стигат до ниво A2 по немски. Повтаря всяка дума точно преди да бъде забравена (FSRS, като Anki) и дава кратки упражнения с обратна връзка. Два курса: Cambridge IGCSE German и първи етап към TestDaF. За ученици по целия свят.
 
 **Технологии** (до 150):
 
@@ -27,7 +35,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **План за реализация** (до 300):
 
-> Готово: офлайн курс, 29 вида упражнения, аудио, тестове. Дек.–февр.: въвеждащ процес, акаунти и синхронизация, система за съдържание Stufe Studio, версия за iOS, начален екран „стълба“, AI учител. Март–май: курс на български, класации с приятели.
+> Готово: офлайн курс за Android, 29 вида упражнения, аудио, автоматични тестове. До 03.2027: въвеждащ процес, акаунти и синхронизация, система за съдържание Stufe Studio, версия за iOS, начален екран „стълба“, AI учител (Stufe Plus). До 05.2027: курс на български, класации с приятели.
 
 **Възрастова група:** 8. – 10. клас
 
@@ -39,7 +47,8 @@ Viktor also needs his own edusoft profile.
 **Интернет адрес:** празно засега; попълва се, когато има публична
 страница (сайт на Stufe, Google Play или App Store).
 
-**Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, преподавател
+**Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, учител
+(confirm his exact job title with him)
 
 **e-mail адрес на ръководител:** nikolai.palashev@buditel.bg
 
