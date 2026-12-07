@@ -52,10 +52,9 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 **Брой участници:** двама (Явор Николов и Виктор Деванатан, съавтори).
 Viktor also needs his own edusoft profile.
 
-**Интернет адрес** (до 80, optional): leave it empty. The repository
-https://github.com/YYN192/german is private, so a link would be dead for
-the commission. Fill it in only if Yavor makes the repository public
-(it is GPL-3.0 anyway), or later with the web version's address.
+**Интернет адрес** (до 80): https://github.com/YYN192/german
+(public since 2026-12-07; the web version's address can be added to the
+documentation later).
 
 **Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, учител
 (confirm his exact job title with him)

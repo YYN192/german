@@ -214,8 +214,9 @@ issues):
 
 - **Licence.** Decided 2026-12-02: GPL-3.0 in `LICENSE`. Viktor's
   agreement as co-author still has to be recorded.
-- **Jury access.** The repository is private. The jury needs access
-  before the upload, or the version history cannot be checked.
+- **Jury access.** Done 2026-12-07: the repository is public
+  (https://github.com/YYN192/german), so the jury can read the version
+  history.
 - **Viktor's НОИТ role.** Decided 2026-12-02: co-author. The
   registration says two participants, he needs his own edusoft
   profile, and he fills in and signs annexes 2/3, 4 and 5 too. His
