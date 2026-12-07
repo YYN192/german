@@ -27,6 +27,9 @@ regulation wins. Idea-project registration no. 221 was submitted on
   read-only and judges the project or a proposed change against every
   rule (the seven disqualifiers, each round's deliverables, Приложение 1
   and the 100 points of Приложение 6в).
+- `noit-docs` owns only the НОИТ structure and documentation (the
+  Приложение 1 archive, `221.pdf`, the declarations, the user guide and
+  defence material); it never touches app code.
 - `noit-fixer` then fixes what it may; the `noit-grader` skill gives a
   strict points-only score.
 - Never trade a disqualifier (copyright, source code, online
