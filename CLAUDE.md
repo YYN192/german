@@ -102,8 +102,9 @@ the end.
   `db/schema-v2`), open a PR with the template, `Closes #N`. Squash merge
   only; `CI result` is the gate.
 - Only Yavor pushes to `main` directly or runs `tool/release.sh`. This is
-  a project rule kept by review, not something GitHub enforces (the Free
-  plan cannot protect a private branch). For Claude sessions, the hook
+  a project rule kept by review, not something GitHub enforces yet (the
+  repo is public since 2026-12-07, so branch protection is now possible;
+  turning it on is Yavor's decision). For Claude sessions, the hook
   `.claude/hooks/guard.py` blocks both in any checkout without the
   gitignored marker `.claude/maintainer.local`; it only sees Claude's
   Bash calls, not a person's own terminal.

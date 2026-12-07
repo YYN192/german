@@ -16,8 +16,8 @@ phases C2–C7).
 
 | Part | Address | Signed-out check | Status |
 |---|---|---|---|
-| Source code (GitHub) | https://github.com/YYN192/german | – | **Private.** The jury needs access before the upload (see below) |
-| Releases with the APK | https://github.com/YYN192/german/releases | – | Private, like the repository |
+| Source code (GitHub) | https://github.com/YYN192/german | – | **Public** since 2026-12-07 (GPL-3.0); the jury can read it without an account |
+| Releases with the APK | https://github.com/YYN192/german/releases | – | Public, like the repository |
 | Google Play listing | none | – | Not published |
 | App Store listing | none | – | Not published; a native iOS app is planned by 01.03.2027 (`docs/VISION.md` §4) |
 | Supabase project (sync, sign-in) | none | – | Planned, phase C2 |

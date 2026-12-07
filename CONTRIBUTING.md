@@ -119,8 +119,8 @@ git push -u origin HEAD && gh pr create --fill
   **Squash and merge** when `CI result` is green (only squash merges are
   enabled; the branch is deleted after merging).
 - Only the maintainer pushes to `main` directly; contributors always go
-  through a PR. GitHub does not enforce this (the Free plan cannot protect
-  a private branch): it is kept by review, and for Claude sessions by the
+  through a PR. GitHub does not enforce this yet (the repo is public since
+  2026-12-07, so branch protection is possible; Yavor decides): it is kept by review, and for Claude sessions by the
   guard hook in `.claude/settings.json`. Direct pushes are rated
   afterwards by **Commit rating**.
 

@@ -529,8 +529,9 @@ How work is tracked and checked is in
   milestone. Big ones are split into sub-issues.
 - **Changes** go through a short-lived branch and a squash-merged PR
   (template with the project rules). Direct pushes to `main` are still
-  possible, because the Free plan can't protect a private branch, and
-  every push is rated afterwards.
+  possible: GitHub branch protection is not turned on (it became
+  available when the repo went public on 2026-12-07), and every push is
+  rated afterwards.
 - **CI** runs only the jobs whose files changed:
   - format and analyze with `--fatal-infos`;
   - tests with a coverage table;
