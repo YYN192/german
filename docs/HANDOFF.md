@@ -9,7 +9,7 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 | Question | File |
 |---|---|
 | What is Stufe for, who is it for, and in what order is it built? | `docs/VISION.md` (2026-12-07) |
-| What is next, and by when? | `docs/WORKPLAN.md` (not yet re-planned around the vision) |
+| What is next, and by when? | `docs/WORKPLAN.md` → "Build plan to 01.03.2027" (seven parallel streams, 2026-12-07) |
 | How do accounts, sync, content packs and Studio work? | `docs/CLOUD_DECISION.md` |
 | What was the app built to? | `docs/BRIEF.md` (the original spec, amended in place) |
 | Why does something differ from the brief? | `docs/DECISIONS.md` (dated, by topic) |

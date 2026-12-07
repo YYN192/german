@@ -590,8 +590,9 @@ The product vision (`docs/VISION.md`, 2026-12-07) sets the order of
 work to 1 March 2027: onboarding first, then accounts and sync, a
 content system before a full curriculum, a native iOS app, one ladder
 home screen in place of Today and Learn, and the AI tutor (Stufe Plus).
-The workplan has not been re-planned around it yet; the cloud phases
-below cover accounts, sync and the content system.
+`docs/WORKPLAN.md` → "Build plan to 01.03.2027" splits this into seven
+parallel workstreams; the cloud phases cover accounts, sync and the
+content system.
 
 The plan to the submission (documentation on paper by 25.02.2027, upload
 by 01.03.2027), with dates and hours, is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md):

@@ -44,7 +44,7 @@ This is not an app that looks busy but teaches nothing.
 7. **Local persistence:** SQLite through `drift`. Backup/restore is a single JSON export/import file, and it keeps working without an account. Sync and content packs follow the rules in `docs/CLOUD_DECISION.md`. *(Amended 2026-10-23.)*
 8. **Extensible content:** adding "Lesson 6" later means adding JSON files and nothing else. No exercise may hard-code German words. Exercises get their data from content.
 9. **applicationId:** don't use `com.example.*` (it blocks a Play release). Use `dev.yyn192.stufe`.
-10. **Learners under 18.** Accounts and Stufe Plus follow `docs/TUTOR_PRIVACY.md`: no account or tutor under 13, a parent's email consent from 13 to 15, the learner's own consent from 16; the tutor gets no name, email or age, Stufe uploads no audio, and the server stores no conversation text. The tutor says it is an AI. *(Added 2026-12-07.)*
+10. **Learners under 18.** Accounts and Stufe Plus follow `docs/TUTOR_PRIVACY.md`: no account or tutor under 13, a parent's email consent from 13 to 15, the learner's own consent from 16; Stufe adds no name, email or age to the tutor's requests (what the learner types or says in the chat is sent as it is, and the tutor screen says so), Stufe uploads no audio, and the server stores no conversation text. The tutor says it is an AI. *(Added 2026-12-07.)*
 11. **НОИТ requirements** (`.claude/skills/noit-grader/references/`): GPL-3.0, full source, test accounts for every role (learner, Plus learner, Studio author, Studio reviewer/admin), and every online part reachable from 30.01 to 08.06.2027. *(Added 2026-12-07.)*
 
 ---

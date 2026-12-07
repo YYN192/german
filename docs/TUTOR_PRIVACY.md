@@ -30,15 +30,20 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
 ## The rules
 
 1. **One age rule for every country.** At sign-up the learner gives a
-   birth year, not a date. The server keeps only the age band: under
-   13, 13–15, 16–17, 18+. Sixteen is the highest Art. 8 age in the EU,
+   birth year, not a date. Where the year does not decide (the birthday
+   may not have come yet), Stufe takes the younger age: age = this year
+   minus the birth year minus one. The server keeps only the age band:
+   under 13, 13–15, 16–17, 18+. Sixteen is the highest Art. 8 age in the EU,
    so one rule covers every country.
 2. **Under 13:** no account and no Stufe Plus. The free app works fully
    without an account (offline-first), so nobody loses the course.
 3. **13 to 15:** an account and Stufe Plus need a parent's consent. The
    learner enters a parent's email; the parent gets a link that says in
    plain words what is stored and sent, and confirms. The server keeps
-   the time of the consent and a hash of the parent's email. This is
+   the time of the consent and a random consent id, never the parent's
+   email or a hash of it (a plain hash of an email can be reversed by
+   guessing). The email is used once to send the link, and the link in
+   it lets the parent withdraw consent later. This is
    the "reasonable effort" the law asks for, at no cost (Supabase sends
    the email).
 4. **16 and over:** the learner consents themselves.
@@ -51,10 +56,10 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
 
 | Sent to the AI provider for a session | Never sent, never stored for the tutor |
 |---|---|
-| Track, goal, exam month, level estimate, minutes a day, reason (chosen from a fixed list) | Name, email, birth year, age band, location, school |
+| Track, goal, exam month, level estimate, minutes a day, reason (chosen from a fixed list) | Stufe never adds the name, email, birth year, age band, location or school from the account |
 | Up to 20 items the learner gets wrong most often, as course words with the kind of mistake | Free-text answers from onboarding |
 | The current lesson's topic | Audio: Stufe never uploads audio. Speech is turned into text by the system recognizer (`speech_to_text`); it runs on the device where an offline model exists, otherwise the phone's recognizer service (for example Google's) may process it, as BRIEF §7.2 says and the privacy page must state. Replies are read by the phone's or Stufe's voices |
-| The conversation of this session, as text | The learner's database or review history |
+| The conversation of this session, as text. Whatever the learner says in it is sent too, so the tutor's first screen tells learners not to share their full name, address or school, and the tutor steers off such details | The learner's database or review history |
 
 - Requests carry a random session id, not the user id.
 - The server (a Supabase Edge Function) holds the AI key, counts

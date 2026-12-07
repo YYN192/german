@@ -63,8 +63,9 @@ closes.
 | 6 | Stufe Plus | Yavor + agents | 11.01–14.02 | stream 1 at C2, stream 2's profile | Edge Function with the AI key, limits, safeguards and moderation (`docs/TUTOR_PRIVACY.md`); text mode first, then voice; store purchase; jury account with Plus |
 | 7 | НОИТ deliverables | Yavor + Viktor | 08.12–01.03 | the others for screenshots | Registration 12.12, school defence 15.12; pilot 01.02–21.02 (C7); documentation (annex 1), user guide, presentation, poster and promo site, declarations (annexes 2–5) by 25.02; upload 01.03 |
 
-**Freeze 14.02.2027:** only fixes after it. The pilot and the НОИТ
-documents use the frozen build.
+**Freeze 14.02.2027:** only fixes after it. The pilot starts on
+01.02 with changing builds; from 14.02 testers switch to the frozen
+build, which the НОИТ documents describe.
 
 **What matters most** (the jury's scoring sheet, Приложение 6в: 20 general,
 25 design, 35 implementation, 20 defence):
