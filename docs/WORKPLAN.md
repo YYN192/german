@@ -41,11 +41,51 @@ upload (about 28.02.2027). The design is in `docs/CLOUD_DECISION.md`.
 *(Changed 2026-12-07, `docs/VISION.md`.)* The product vision sets the
 audience (two tracks to A2: Cambridge IGCSE German and the first stage
 toward TestDaF), Stufe Plus (a paid AI tutor) and the order of work to
-01.03.2027: onboarding, accounts and sync, a content system, a native
-iOS app, one ladder home screen, the AI tutor. This plan has not been
-re-planned around it yet: onboarding, iOS, the ladder home and the tutor
-have no phase, dates or hours below. The open points are in
-`docs/research/VISION_AUDIT.md`.
+01.03.2027. The plan below replaces the dates of the cloud plan.
+
+## Build plan to 01.03.2027 (2026-12-07)
+
+Seven workstreams that run **at the same time**. Each stream gets its
+own GitHub issues (and Linear twins), its own branches and its own
+Claude Code sessions, so agents can work on several streams in
+parallel; Viktor owns stream 3. A stream starts when the streams it
+needs have reached the step named in "Needs". Hours are estimates for
+the НОИТ plan, not measurements; log real hours here as each part
+closes.
+
+| # | Stream | Owner | Dates | Needs | Contents |
+|---|---|---|---|---|---|
+| 1 | Foundations | Yavor + agents | 08.12–17.01 | – | C1 local groundwork (schema v2, ids, `rev`), C2 Supabase and accounts (row-level security, sign-in, delete account, age band and parent consent per `docs/TUTOR_PRIVACY.md`), C3 sync between devices |
+| 2 | Onboarding | Yavor + agents | 08.12–10.01 | – (account step joins stream 1 at C2) | Spec from VISION §6 and BRIEF §3.7 by 14.12; questions, placement check, track and pace, the stored learner profile; account offer at the start and after lesson 1 |
+| 3 | Interface | Viktor | 08.12–07.02 | design approval for the font and palette | Ladder home merging Today and Learn (BRIEF §3.0), paper design system from `docs/marketing/BRAND_PLAN.md`, new logo and icon, no page titles; the onboarding and tutor screens |
+| 4 | Content system | Yavor + agents | 04.01–07.02 | stream 1 at C1 | C4 content packs, C5 Stufe Studio (author and reviewer roles), Claude drafts a lesson on a topic, a reviewer approves before learners see it |
+| 5 | Platforms | Yavor + agents | 04.01–07.02 | Apple Developer account (a parent enrols) | Native iOS build on TestFlight; the web version (C6: Drift on the web, speaking degrades); platform packages behind interfaces. Windows, macOS and Linux later |
+| 6 | Stufe Plus | Yavor + agents | 11.01–14.02 | stream 1 at C2, stream 2's profile | Edge Function with the AI key, limits, safeguards and moderation (`docs/TUTOR_PRIVACY.md`); text mode first, then voice; store purchase; jury account with Plus |
+| 7 | НОИТ deliverables | Yavor + Viktor | 08.12–01.03 | the others for screenshots | Registration 12.12, school defence 15.12; pilot 01.02–21.02 (C7); documentation (annex 1), user guide, presentation, poster and promo site, declarations (annexes 2–5) by 25.02; upload 01.03 |
+
+**Freeze 14.02.2027:** only fixes after it. The pilot and the НОИТ
+documents use the frozen build.
+
+**What matters most** (the jury's scoring sheet, Приложение 6в: 20 general,
+25 design, 35 implementation, 20 defence):
+
+1. A complete, stable app a juror can install and use from start to end:
+   onboarding → ladder → session → progress, on Android, iOS and the web.
+2. Visible quality: tests and CI, clean architecture, version history the
+   jury can read, security (row-level security, no keys in the app).
+3. The interface: the ladder home and the paper design.
+4. The innovation: FSRS with exercises, content packs from Studio, the
+   AI tutor.
+5. The defence package: documentation, user guide, promo materials.
+
+**If time runs short, cut in this order:** the tutor's voice mode (text
+stays), Claude lesson drafts in Studio (manual authoring stays), the web
+version, then friend features (already for the national round).
+
+**For the national round** (update allowed 17.04–08.05.2027): the
+Bulgarian TestDaF track, friend leaderboards, problem reports, the
+regional jury's feedback, then Windows and macOS builds if they are
+cheap by then.
 
 ## Milestones
 
@@ -116,10 +156,10 @@ Hours assume Claude Code writes most of the code and Yavor reviews and
 tests on the phone. They are estimates, not measurements; log the real
 hours per phase here as each one closes.
 
-*(Changed 2026-12-07, `docs/VISION.md`: not yet re-planned. VISION §4
-asks for a native iOS app by 01.03.2027, where C6 plans a web version
-for iPhones, and for Claude lesson drafts before the upload, where C8
-plans them after it. See `docs/research/VISION_AUDIT.md`.)*
+*(Changed 2026-12-07: the phase contents below still hold, but their
+dates are replaced by the streams in "Build plan to 01.03.2027" above.
+Claude lesson drafts move from C8 into stream 4, before the upload; the
+native iOS app joins the web version in stream 5.)*
 
 | Phase | Dates | Hours | Contents | Status |
 |---|---|---|---|---|

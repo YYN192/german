@@ -94,7 +94,8 @@ them; whether all of it fits is not yet known:
 3. **A content system before a full curriculum.** Stufe Studio (C4–C5):
    lessons and questions are added without an app update, and Claude
    drafts new lessons on a topic for review.
-4. **A native iOS app.** Needs the Apple Developer Program
+4. **A native iOS app, and the web version.** Windows, macOS and
+   Linux come later (decided 2026-12-07). iOS needs the Apple Developer Program
    ($99 a year), paid by Yavor's family.
 5. **One home screen.** Today and Learn become one screen that works
    as one: a path of steps with a climber going up a ladder. Due reviews

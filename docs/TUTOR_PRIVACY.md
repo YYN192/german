@@ -1,0 +1,91 @@
+# Stufe Plus: the AI tutor and learners under 18
+
+Designed 2026-12-07 with Claude Code, at Yavor's request, for the
+finding in `docs/research/VISION_AUDIT.md`: many learners are minors,
+and the tutor needs a profile and their usual mistakes, which go to an
+outside AI provider. Goal: a design that is legal and safe without
+expensive identity checks. It is a design, not legal advice; the
+school-approved privacy text (WORKPLAN, pilot) is still needed.
+
+## The facts it rests on (checked 2026-12-07)
+
+- **GDPR Art. 8:** an online service offered to a child needs a
+  parent's consent below the national age, and the service must make
+  "reasonable efforts" to verify it, "taking into consideration
+  available technology". Bulgaria sets the age at 14 (ЗЗЛД, amended
+  2019); other EU countries use 13 to 16. Source: law-firm guides
+  (White & Case, CMS); check the current Bulgarian text before launch.
+- **Anthropic:** a minor is anyone under 18. A product that lets minors
+  talk to the model must add its own safeguards (age checks, content
+  filtering, monitoring and reporting, guidance for minors), use
+  Anthropic's child-safety system prompt where offered, follow child
+  privacy law and say so publicly, and tell users they are talking to an
+  AI. Source: Claude Help Center, "Responsible Use of Anthropic's
+  Models: Guidelines for Organizations Serving Minors".
+- **Payments:** Google Play and the App Store take the payment, hold
+  the card and apply their own family controls (Family Link, Ask to
+  Buy). Stufe never sees a card number, so it cannot and does not use
+  the card to guess an age.
+
+## The rules
+
+1. **One age rule for every country.** At sign-up the learner gives a
+   birth year, not a date. The server keeps only the age band: under
+   13, 13–15, 16–17, 18+. Sixteen is the highest Art. 8 age in the EU,
+   so one rule covers every country.
+2. **Under 13:** no account and no Stufe Plus. The free app works fully
+   without an account (offline-first), so nobody loses the course.
+3. **13 to 15:** an account and Stufe Plus need a parent's consent. The
+   learner enters a parent's email; the parent gets a link that says in
+   plain words what is stored and sent, and confirms. The server keeps
+   the time of the consent and a hash of the parent's email. This is
+   the "reasonable effort" the law asks for, at no cost (Supabase sends
+   the email).
+4. **16 and over:** the learner consents themselves.
+5. **Plus is bought only in the app stores.** No payments on the web at
+   first, so Stufe runs no payment system of its own. Store developer
+   and merchant accounts need an adult: a parent holds them
+   (`needs-yavor`).
+
+## What the tutor gets, and what it never gets
+
+| Sent to the AI provider for a session | Never sent, never stored for the tutor |
+|---|---|
+| Track, goal, exam month, level estimate, minutes a day, reason (chosen from a fixed list) | Name, email, birth year, age band, location, school |
+| Up to 20 items the learner gets wrong most often, as course words with the kind of mistake | Free-text answers from onboarding |
+| The current lesson's topic | Audio: speech is turned into text on the phone (`speech_to_text`, on-device where available); the reply is read by the phone's or Stufe's voices |
+| The conversation of this session, as text | The learner's database or review history |
+
+- Requests carry a random session id, not the user id.
+- The server (a Supabase Edge Function) holds the AI key, counts
+  requests per day and month for the limits, and stores no conversation
+  text. Conversations stay on the device and can be cleared.
+- Deleting the account deletes the profile, the consent record and the
+  counters.
+- Under Anthropic's commercial terms API data is not used to train
+  models; the retention period is checked and written into the privacy
+  page before launch.
+
+## Safeguards for minors
+
+- The tutor says it is an AI, on its first screen and in its first
+  message.
+- Its instructions limit it to practising German and explaining the
+  course, and include Anthropic's child-safety prompt where offered.
+- A cheap moderation check on the server reads each turn; a flagged
+  turn ends the session with a short, neutral message.
+- Every reply has a "Report" button; reports go to Yavor's review
+  queue with the session text the learner chooses to send.
+- Daily and monthly limits, the same for every learner; no free trial.
+- The privacy page states the age rule, what is sent and that the
+  product follows GDPR (and COPPA's under-13 rule by not serving under
+  13s).
+
+## For НОИТ
+
+- The jury test account is an adult account with Plus unlocked.
+- Приложение 5 row "ИИ като част от функционалността": yes; card A
+  names the model, the Edge Function module and how to test without
+  personal keys.
+- The pilot with classes (February 2027) uses school accounts only
+  after the school approves the privacy text.

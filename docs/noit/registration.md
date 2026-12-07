@@ -17,11 +17,12 @@ so the description and plan fields carry the short version, and the
 full seven-part annotation below goes on the printout for the school
 commission. The description says „самоучител“ because the regulation
 names it as an example of „Софтуерни приложения“. Counts rechecked
-2026-12-07: 30, 287, 125, 298, 30. The description leads with the
+2026-12-07: 30, 285, 125, 282, 30. The description leads with the
 problem and explains the method in plain words; the jury may not know
 Anki or FSRS, so those names stay in the technologies field and the
 annotation. Platforms: Yavor asked on 2026-12-07 to name every Flutter
-target (Android, iOS, Windows, macOS, web).
+target; the same day he narrowed it to Android, iOS and the web,
+with Windows, macOS and Linux later.
 
 **Име на проекта** (до 50 символа):
 
@@ -31,7 +32,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **Кратко описание и целева потребителска група** (до 300):
 
-> Новите думи се забравят за дни. Stufe изчислява кога ученикът ще забрави всяка немска дума и я повтаря точно преди това, а кратки упражнения учат граматиката. За начинаещи от цял свят, които искат изпит: курсове до A2 за Cambridge IGCSE и първи етап към TestDaF. Телефон, компютър и уеб.
+> Новите думи се забравят за дни. Stufe изчислява кога ученикът ще забрави всяка немска дума и я повтаря точно преди това, а кратки упражнения учат граматиката. За начинаещи от цял свят, които искат изпит: курсове до A2 за Cambridge IGCSE и първи етап към TestDaF. За Android, iOS и уеб.
 
 **Технологии** (до 150):
 
@@ -39,7 +40,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **План за реализация** (до 300):
 
-> Готово: офлайн курс за Android, 29 вида упражнения, аудио, автоматични тестове. До 03.2027: въвеждащ процес, акаунти и синхронизация, Stufe Studio за съдържание, версии за iOS, Windows, macOS и уеб, начален екран „стълба“, AI учител (Stufe Plus). До 05.2027: курс на български, класации с приятели.
+> Готово: офлайн курс за Android, 29 вида упражнения, аудио, автоматични тестове. До 03.2027: въвеждащ процес, акаунти и синхронизация, Stufe Studio за съдържание, версии за iOS и уеб, начален екран „стълба“, AI учител (Stufe Plus). До 05.2027: курс на български, класации с приятели.
 
 **Възрастова група:** 8. – 10. клас
 
@@ -48,8 +49,10 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 **Брой участници:** двама (Явор Николов и Виктор Деванатан, съавтори).
 Viktor also needs his own edusoft profile.
 
-**Интернет адрес:** празно засега; попълва се, когато има публична
-страница (сайт на Stufe, Google Play или App Store).
+**Интернет адрес** (до 80): https://github.com/YYN192/german
+(the repository is private: the jury needs access before the upload,
+WORKPLAN → decisions waiting for Yavor; or leave the field empty until
+the web version has its address).
 
 **Ръководител** („име, длъжност“, до 100): Николай Иванов Палашев, учител
 (confirm his exact job title with him)
@@ -98,7 +101,10 @@ du и Sie и различава звуковете от курса.
 - Stufe Studio: уеб система за съдържание, в която нови уроци се
   добавят без обновяване на приложението; изкуственият интелект
   подготвя чернови, които се проверяват, преди да стигнат до учениците.
-- Версии за Android, iOS, Windows, macOS и уеб от общ код (Flutter).
+- Версии за Android, iOS и уеб от общ код (Flutter).
+- Сигурност и защита на личните данни: ключът към AI услугата е само на
+  сървъра, правила за достъп до всеки ред в базата, съгласие на родител
+  за ученици под 16 години (`docs/TUTOR_PRIVACY.md`).
 - AI учител (Stufe Plus), с когото ученикът разговаря на немски и който
   знае къде греши най-често; ключът към AI услугата е само на сървъра.
 - Автоматични тестове и проверки при всяка промяна.
@@ -146,7 +152,7 @@ TestDaF се води на английски, а по-късно и на бъл
   курса на първата единица, 29 вида упражнения, вградено аудио и
   автоматични тестове.
 - Декември 2026 г. – февруари 2027 г.: въвеждащ процес; акаунти и
-  синхронизация в Supabase; Stufe Studio; версии за iOS, Windows, macOS и уеб; начален екран
+  синхронизация в Supabase; Stufe Studio; версии за iOS и уеб; начален екран
   „стълба“ и нов дизайн; AI учител; пилот с ученици.
 - Март – май 2027 г.: курс към TestDaF на български език, класации с
   приятели, докладване на грешки във въпросите.

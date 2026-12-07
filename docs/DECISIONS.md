@@ -1364,3 +1364,23 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
   track's content format is designed.
 - **Not verified:** the AI tutor cost in VISION §3 is an estimate from
   list prices, not a measurement.
+
+## Tutor privacy, platforms and the parallel plan (2026-12-07)
+
+Yavor asked Claude Code to settle three points from
+`docs/research/VISION_AUDIT.md`:
+
+- **Learners under 18 and the AI tutor:** one age rule for every
+  country (no account or tutor under 13; a parent's email consent from
+  13 to 15; own consent from 16), store-only purchases, no name, email,
+  age or audio sent to the AI provider, no conversation text stored on
+  the server, Anthropic's safeguards for products serving minors.
+  `docs/TUTOR_PRIVACY.md`; BRIEF §1.10.
+- **Platforms:** Android, a native iOS app and the web by 01.03.2027.
+  Windows, macOS and Linux come later (Yavor, 2026-12-07). BRIEF §1.3.
+- **The plan:** seven parallel workstreams to 01.03.2027 replace the
+  dates of the cloud phases; Claude lesson drafts move before the
+  upload. `docs/WORKPLAN.md` → Build plan.
+- **BRIEF updated** for the vision: §0, §1, §3 (ladder home,
+  onboarding, accounts, Stufe Plus, friends, reports), §4.3, §4.5, §7,
+  §10, §12–§14. The engine, exercises, content and curriculum stay.
