@@ -86,7 +86,9 @@ are not in the repository (`tool/tts_research/README.md`).
   `docs/DECISIONS.md` → Source corrections.
 - **Licence of the handouts: unknown.** Their author and whether Stufe
   may use and redistribute content derived from them are not recorded
-  anywhere in the repository. See "Open problems".
+  anywhere in the repository. They were written by Yavor's German
+  teacher; a permission form for the teacher to sign was
+  drafted on 2026-12-07 and is kept offline until it is signed. See "Open problems".
 - Sentences added for the accusative and the Perfekt were written for
   Stufe (README → Course content; `docs/DECISIONS.md`). Words added
   beyond the course are marked `"added": true` in the JSON.
