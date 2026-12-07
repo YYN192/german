@@ -1388,3 +1388,20 @@ Yavor asked Claude Code to settle three points from
 - **BRIEF updated** for the vision: §0, §1, §3 (ladder home,
   onboarding, accounts, Stufe Plus, friends, reports), §4.3, §4.5, §7,
   §10, §12–§14. The engine, exercises, content and curriculum stay.
+
+## The НОИТ regulation as the central guideline (2026-12-07, #52)
+
+- **What.** Yavor made the НОИТ 2026–2027 regulation the guideline the
+  whole project is built around. The official PDF is kept in the repo
+  (`docs/noit/regulation-2026-27.pdf`, the same file as the one the
+  grader's text was extracted from, checked by SHA-1). A new read-only
+  subagent, `noit-judge`, judges the project or a proposed change against
+  every rule; `CLAUDE.md` tells every session to ask it before planning.
+- **Why.** The jury scores the project only against this regulation, and
+  one missed requirement disqualifies it. The existing `noit-grader`
+  skill scores the 100 points and `noit-fixer` fixes; neither answered
+  "does this decision help at НОИТ?" before work starts.
+- **Registration.** The idea project was registered on 2026-12-07 as
+  no. 221 (`docs/noit/registration.md`).
+- **Deviates from:** nothing; where a doc disagrees with the regulation,
+  the regulation now wins explicitly.

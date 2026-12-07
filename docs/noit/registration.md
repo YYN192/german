@@ -1,4 +1,12 @@
-# НОИТ 2026/27: регистрация на идеен проект (чернова)
+# НОИТ 2026/27: регистрация на идеен проект
+
+**Submitted 2026-12-07, registration no. 221.** Yavor entered the
+fields below on edusoft.fmi.uni-sofia.bg; the site confirmed the
+number, which identifies the project for the rest of the olympiad.
+Until registration closes, the data can be edited under „Участници /
+Редакция на проект“. Next: the school defence with the printed
+annotation by 15.12.2026.
+
 
 Draft for the edusoft.fmi.uni-sofia.bg form. Rewritten 2026-12-07 with
 Claude Code from the product vision Yavor set that day
@@ -183,6 +191,7 @@ TestDaF е на английски, а по-късно ще бъде и на б�
 - [ ] Yavor proofreads every Bulgarian line, or a fluent reader does.
 - [ ] Recheck the character counts after any change (Python `len`).
 - [x] Project name chosen (2026-12-07).
+- [x] Registration submitted: no. 221 (2026-12-07).
 - [ ] Check the claims in part 6 against each app's current version
       (written from general knowledge on 2026-12-07).
 - [ ] Each participant has an edusoft profile in Bulgarian: three names,
