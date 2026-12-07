@@ -17,7 +17,7 @@ so the description and plan fields carry the short version, and the
 full seven-part annotation below goes on the printout for the school
 commission. The description says „самоучител“ because the regulation
 names it as an example of „Софтуерни приложения“. Counts rechecked
-2026-12-07: 30, 291, 125, 298, 30. The description, the plan and
+2026-12-07: 30, 291, 136, 298, 30. The description, the plan and
 the annotation were reworded for natural Bulgarian with the bg-text rules (ИБЕ при БАН,
 BERON): "му я припомня точно навреме", "граматиката се учи",
 "първа стъпка към TestDaF"; the calque „въвеждащ процес“
@@ -40,7 +40,7 @@ Chosen by Yavor on 2026-12-07. In English: "Stufe: German, step by step".
 
 **Технологии** (до 150):
 
-> Flutter, Dart, BLoC, Drift (SQLite), FSRS, Supabase (PostgreSQL, Auth, Edge Functions), Claude API, Qwen3-TTS, GitHub Actions
+> Flutter и Dart, BLoC, SQLite (Drift), алгоритъм FSRS, Supabase (PostgreSQL, Auth, Edge Functions), Claude API, Qwen3-TTS, GitHub Actions
 
 **План за реализация** (до 300):
 
