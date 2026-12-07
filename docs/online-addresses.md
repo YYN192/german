@@ -16,19 +16,21 @@ phases C2–C7).
 
 | Part | Address | Signed-out check | Status |
 |---|---|---|---|
-| Source code (GitHub) | https://github.com/YYN192/german | – | **Private.** The jury needs access before the upload (see below) |
-| Releases with the APK | https://github.com/YYN192/german/releases | – | Private, like the repository |
+| Source code (GitHub) | https://github.com/YYN192/german | – | **Public** since 2026-12-07 (GPL-3.0); the jury can read it without an account |
+| Releases with the APK | https://github.com/YYN192/german/releases | – | Public, like the repository |
 | Google Play listing | none | – | Not published |
+| App Store listing | none | – | Not published; a native iOS app is planned by 01.03.2027 (`docs/VISION.md` §4) |
 | Supabase project (sync, sign-in) | none | – | Planned, phase C2 |
 | Stufe Studio (content management) | none | – | Planned, phase C5 |
 | Web version of the app | none | – | Planned, phase C6 |
-| Project or promotional site | none | – | Not planned in the workplan |
+| Project or promotional site | none | – | Planned for later, on its own domain (not chosen), hosted on Vercel for now (`docs/VISION.md` §4); not in the workplan |
 
 ## Test accounts
 
 | Role | What it can do | Login | Status |
 |---|---|---|---|
 | Learner | Sync its own progress | – | Not created: accounts do not exist yet |
+| Learner with Stufe Plus | Everything a learner can do, plus the AI tutor | – | Not created: the tutor is not built yet. The jury gets this account (`docs/VISION.md` §3) |
 | Reviewer | Read drafts in Studio, comment, approve or reject | – | Not created |
 | Admin | Everything in Studio: write, publish, retire, manage roles | – | Not created |
 

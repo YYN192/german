@@ -3,17 +3,21 @@
  "file": "2026-12-03_166fc8e2",
  "title": "cmux interface configuration",
  "start": "2026-12-03T13:56:13.474Z",
- "end": "2026-12-03T13:59:38.277Z",
+ "end": "2026-12-03T14:06:45.058Z",
  "models": [
   "claude-sonnet-5-5"
  ],
  "branches": [
   "main"
  ],
- "prompts": 2,
+ "prompts": 4,
  "files_changed": [
   ".cmux/cmux.json",
   "docs/HANDOFF.md"
  ],
- "commits_in_period": []
+ "commits_in_period": [
+  "5c57b90 Docs: refresh the AI log for the 2026-12-02 compliance session",
+  "e5476e5 Docs: refresh the AI log and keep its not-exported count",
+  "be68e62 Build: open the Stufe cmux workspace with New Workspace"
+ ]
 }

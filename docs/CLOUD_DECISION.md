@@ -4,6 +4,17 @@ Status: **approved by Yavor on 2026-10-23**. Written 2026-10-23 against
 commit `bac81d9`. The phased plan is in `docs/WORKPLAN.md` → Accounts, sync
 and Stufe Studio; the deviation from the brief is in `docs/DECISIONS.md`.
 
+> **Read with `docs/VISION.md` (2026-12-07).** Accounts, sync and
+> Studio stay as decided here. Two points are overtaken: VISION §4 asks
+> for a native iOS app by 1 March 2027, where this file plans only a
+> web version beside the Android app; and it puts Claude drafting new lessons in Studio
+> before the upload, where this file puts AI drafts after it and first in
+> line to be cut. The vision also adds Stufe Plus, an AI tutor whose key
+> lives in a Supabase Edge Function. Since 2026-12-07 the dates follow
+> the "Build plan to 01.03.2027" in `docs/WORKPLAN.md`, and the age and
+> consent rules follow `docs/TUTOR_PRIVACY.md` (BRIEF §1.10); the
+> budget for Plus is still open (`docs/research/VISION_AUDIT.md`).
+
 ## Summary
 
 Stufe gets optional accounts that sync a learner's progress across their
@@ -82,10 +93,11 @@ Every role has a test account in the НОИТ documentation.
   the data on the phone stays unless the learner also resets the app.
 - **Privacy page** in the app and on the web says what is stored, where
   (EU), for how long, and how to delete it.
-- **Minors.** Users under 14 need a parent's consent in Bulgaria; the
-  sign-up asks for the age band and blocks sign-up under 14 without
-  consent. The school is asked to approve the privacy text before the
-  pilot.
+- **Minors.** One rule for every country (`docs/TUTOR_PRIVACY.md`,
+  2026-12-07): sign-up asks for the birth year and keeps only the age
+  band; no account under 13; a parent's email consent from 13 to 15;
+  own consent from 16. The school is asked to approve the privacy text
+  before pilot testers get accounts.
 - **Keys.** The app ships only Supabase's public (anon) key; every table
   is protected by row-level security. The service key, the database
   password and any AI key live only in Supabase secrets, GitHub secrets
@@ -205,7 +217,7 @@ publish what the app would reject.
 | The free plan pauses or hits a limit | Daily ping; move to Pro for the НОИТ months |
 | Sync loses or duplicates progress | UUIDs, union of logs, tests that sync two simulated devices offline and back |
 | A bad pack | Validator against the last version, SHA-256, transaction, rollback |
-| Minors' data | Optional accounts, EU region, consent under 14, delete account |
+| Minors' data | Optional accounts, EU region, no account under 13, parent consent 13–15 (`docs/TUTOR_PRIVACY.md`), delete account |
 
 ## Sources
 

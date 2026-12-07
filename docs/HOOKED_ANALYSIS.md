@@ -8,6 +8,10 @@ our own words, says where each one already lives in Stufe, and says
 what changed, what was refused and why. It sits under BRIEF R10 as
 amended on 2026-12-01 (`docs/DECISIONS.md` → "Streak and XP").
 
+> **Note 2026-12-07** (`docs/VISION.md`): R10 now also allows
+> leaderboards for learners with accounts, among friends added by code
+> (row 13 below). Public leagues stay banned. Nothing here is built yet.
+
 ## The model in one paragraph
 
 Eyal describes a loop of four steps. A **trigger** (outside, like a

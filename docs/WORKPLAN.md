@@ -38,6 +38,60 @@ offline-first German course with optional accounts, sync across devices,
 content packs and Stufe Studio, piloted with real testers before the
 upload (about 28.02.2027). The design is in `docs/CLOUD_DECISION.md`.
 
+*(Changed 2026-12-07, `docs/VISION.md`.)* The product vision sets the
+audience (two tracks to A2: Cambridge IGCSE German and the first stage
+toward TestDaF), Stufe Plus (a paid AI tutor) and the order of work to
+01.03.2027. The plan below replaces the dates of the cloud plan.
+
+## Build plan to 01.03.2027 (2026-12-07)
+
+Seven workstreams that run **at the same time**. Each stream gets its
+own GitHub issues (and Linear twins), its own branches and its own
+Claude Code sessions, so agents can work on several streams in
+parallel; Viktor owns stream 3. A stream starts when the streams it
+needs have reached the step named in "Needs". Hours are estimates for
+the НОИТ plan, not measurements; log real hours here as each part
+closes.
+
+| # | Stream | Owner | Dates | Needs | Contents |
+|---|---|---|---|---|---|
+| 1 | Foundations | Yavor + agents | 08.12–17.01 | – | C1 local groundwork (schema v2, ids, `rev`), C2 Supabase and accounts (row-level security, sign-in, delete account, age band and parent consent per `docs/TUTOR_PRIVACY.md`), C3 sync between devices |
+| 2 | Onboarding | Yavor + agents | 08.12–10.01 | – (account step joins stream 1 at C2) | Spec from VISION §6 and BRIEF §3.7 by 14.12; questions, placement check, track and pace, the stored learner profile; account offer at the start and after lesson 1 |
+| 3 | Interface | Viktor | 08.12–07.02 | design approval for the font and palette | Ladder home merging Today and Learn (BRIEF §3.0), paper design system from `docs/marketing/BRAND_PLAN.md`, new logo and icon, no page titles; the onboarding and tutor screens |
+| 4 | Content system | Yavor + agents | 04.01–07.02 | stream 1 at C1 | C4 content packs, C5 Stufe Studio (author and reviewer roles), Claude drafts a lesson on a topic, a reviewer approves before learners see it |
+| 5 | Platforms | Yavor + agents | 04.01–07.02 | Apple Developer account (a parent enrols) | Native iOS build on TestFlight; the web version (C6: Drift on the web, speaking degrades); platform packages behind interfaces. Windows, macOS and Linux later |
+| 6 | Stufe Plus | Yavor + agents | 11.01–14.02 | stream 1 at C2, stream 2's profile | Edge Function with the AI key, limits, safeguards and moderation (`docs/TUTOR_PRIVACY.md`); text mode first, then voice; store purchase; jury account with Plus |
+| 7 | НОИТ deliverables | Yavor + Viktor | 08.12–01.03 | the others for screenshots | Registration 12.12, school defence 15.12; pilot 01.02–21.02 (C7); documentation (annex 1), user guide, presentation, poster and promo site, declarations (annexes 2–5) by 25.02; upload 01.03 |
+
+**Freeze 14.02.2027:** only fixes after it. The pilot starts on
+01.02 with changing builds; from 14.02 testers switch to the frozen
+build, which the НОИТ documents describe. Until the school approves
+the privacy text, pilot testers use the app without an account (it
+works fully offline) and without Plus; accounts, and Plus for testers
+aged 16 and over or with a parent's consent, follow the approval and
+stream 6 (14.02).
+
+**What matters most** (the jury's scoring sheet, Приложение 6в: 20 general,
+25 design, 35 implementation, 20 defence):
+
+1. A complete, stable app a juror can install and use from start to end:
+   onboarding → ladder → session → progress, on Android, iOS and the web.
+2. Visible quality: tests and CI, clean architecture, version history the
+   jury can read, security (row-level security, no keys in the app).
+3. The interface: the ladder home and the paper design.
+4. The innovation: FSRS with exercises, content packs from Studio, the
+   AI tutor.
+5. The defence package: documentation, user guide, promo materials.
+
+**If time runs short, cut in this order:** the tutor's voice mode (text
+stays), Claude lesson drafts in Studio (manual authoring stays), the web
+version, then friend features (already for the national round).
+
+**For the national round** (update allowed 17.04–08.05.2027): the
+Bulgarian TestDaF track, friend leaderboards, problem reports, the
+regional jury's feedback, then Windows and macOS builds if they are
+cheap by then.
+
 ## Milestones
 
 One table for every dated goal. GitHub milestones carry the due dates;
@@ -54,7 +108,7 @@ evening, so change dates on the milestone, not in the calendar.
 | 31.01.2027 | Lesson 2 | Lesson 2 (4) | #13; ships as the first content pack (C4) |
 | 07.02.2027 | Content packs and Studio | Content packs and Studio (13) | C4, C5, C6 |
 | 14.02.2027 | Feature freeze | none (a date) | Only fixes after this date |
-| 21.02.2027 | Pilot | Pilot (14) | C7 |
+| 21.02.2027 | Pilot | Pilot (14) | C7: 01.02–21.02 on Android, iOS (TestFlight) and the web; no accounts or Plus until the school approves the privacy text |
 | 21.02.2027 | НОИТ submission | NOIT: submission (9) | Documentation, presentation, install guide, Play listing, declarations |
 | 01.05.2027 | НОИТ national version | NOIT: national version (10) | Regional jury feedback, C8, final upload |
 
@@ -65,7 +119,7 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
 (the regulation allows up to two students per project). Both students'
-details go into the idea registration (~09.12.2026) and the signed
+details go into the idea registration (by 12.12.2026) and the signed
 declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
@@ -107,6 +161,11 @@ Hours assume Claude Code writes most of the code and Yavor reviews and
 tests on the phone. They are estimates, not measurements; log the real
 hours per phase here as each one closes.
 
+*(Changed 2026-12-07: the phase contents below still hold, but their
+dates are replaced by the streams in "Build plan to 01.03.2027" above.
+Claude lesson drafts move from C8 into stream 4, before the upload; the
+native iOS app joins the web version in stream 5.)*
+
 | Phase | Dates | Hours | Contents | Status |
 |---|---|---|---|---|
 | C0 Decision and docs | 23.10 | – | `CLOUD_DECISION.md`; BRIEF §1 amended; DECISIONS; CONTENT_GUIDE §7; this plan | done |
@@ -117,7 +176,7 @@ hours per phase here as each one closes.
 | C5 Stufe Studio v1 | 11.01–07.02 | 35–50 | Flutter web, admin and reviewer sign-in; parser and validator in a shared package; nouns, verbs, words, phrases, sentences; exercise preview; draft → approval → publish | todo |
 | C6 Web version | 25.01–07.02 | 20–30 | The app on the web for iPhones and laptops: Drift on the web, audio, speaking degrades as with no recognizer; tablet layouts | todo |
 | Feature freeze | 14.02 | – | Only fixes after this date | – |
-| C7 Pilot and hardening | 01.02–21.02 | 15–25 | Pilot with the classes (Android from 01.02, web from 08.02); school approves the privacy text first; security pass, sign-in rate limits; test accounts for the three roles; НОИТ documentation of the architecture; real usage numbers for the documentation | todo |
+| C7 Pilot and hardening | 01.02–21.02 | 15–25 | Pilot with the classes from 01.02 on Android, iOS (TestFlight) and the web; without accounts until the school approves the privacy text, Plus only after stream 6 (14.02); security pass, sign-in rate limits; test accounts for the three roles; НОИТ documentation of the architecture; real usage numbers for the documentation | todo |
 | C8 After the upload | 01.03–01.05 | 40–60 | AI lesson drafts with reviewer approval; the audio queue to the Mac; Windows, macOS and iPad builds; uptime check through the НОИТ window | todo |
 
 **Budget.** C1–C6 is 150–220 hours in the 16 weeks to the freeze, about
@@ -159,8 +218,9 @@ issues):
 
 - **Licence.** Decided 2026-12-02: GPL-3.0 in `LICENSE`. Viktor's
   agreement as co-author still has to be recorded.
-- **Jury access.** The repository is private. The jury needs access
-  before the upload, or the version history cannot be checked.
+- **Jury access.** Done 2026-12-07: the repository is public
+  (https://github.com/YYN192/german), so the jury can read the version
+  history.
 - **Viktor's НОИТ role.** Decided 2026-12-02: co-author. The
   registration says two participants, he needs his own edusoft
   profile, and he fills in and signs annexes 2/3, 4 and 5 too. His

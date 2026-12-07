@@ -14,6 +14,12 @@ rhythm).
 > bans on flames, freezes, repairs, gems, leagues, hearts, countdowns,
 > "at risk" labels and guilt copy still hold.
 
+> **Note 2026-12-07** (Yavor, `docs/VISION.md` §4–5): Today and Learn
+> are to become one home screen, a path of steps with a climber on a
+> ladder; due reviews appear as the climber's speech bubble. That screen
+> is not designed yet. Until it is, this contract describes the Today
+> page that ships.
+
 ## Summary
 
 Today becomes a dated page in a notebook. Its header is the page number

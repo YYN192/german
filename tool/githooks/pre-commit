@@ -4,7 +4,8 @@
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 
-gitleaks="$root/.git/tools/gitleaks"
+# --git-common-dir: in a worktree, .git is a file and the tools live in the main checkout.
+gitleaks="$(cd "$root" && git rev-parse --path-format=absolute --git-common-dir)/tools/gitleaks"
 if [[ -x "$gitleaks" ]]; then
   "$gitleaks" git --staged --no-banner --redact --log-level warn --config "$root/.gitleaks.toml" "$root" \
     || { echo "✗ gitleaks found a possible secret in the staged changes."; exit 1; }

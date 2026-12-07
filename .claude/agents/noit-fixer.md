@@ -36,7 +36,8 @@ a command and its output). Mark each `OK`, `FIXED`, `NEEDS-YAVOR` or
    signed-out at the documented addresses from 2027-01-30 (II.2) to at
    least 2027-06-08.
 4. Test accounts for every role (learner, reviewer, admin) are in the
-   documentation and work.
+   documentation and work; once the AI tutor ships, also a learner with
+   Stufe Plus unlocked (`docs/VISION.md` §3).
 5. GPL-3.0 licence: an unmodified `LICENSE`, and no dependency or asset
    whose licence forbids GPL-3.0 redistribution.
 6. The project has never been in a НОИТ national round.

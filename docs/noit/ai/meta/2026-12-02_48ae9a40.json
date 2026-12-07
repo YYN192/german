@@ -3,21 +3,47 @@
  "file": "2026-12-02_48ae9a40",
  "title": "MCP setup and AI tools research",
  "start": "2026-12-02T12:41:56.281Z",
- "end": "2026-12-02T12:58:10.910Z",
+ "end": "2026-12-03T18:08:29.945Z",
  "models": [
   "claude-opus-5-5"
  ],
  "branches": [
+  "ci/agent-contract",
+  "main",
   "ui/overhaul"
  ],
- "prompts": 3,
+ "prompts": 13,
  "files_changed": [
+  ".claude/hooks/contract.py",
+  ".claude/hooks/test_contract.py",
+  ".claude/settings.json",
   ".claude/skills/stufe-assets/SKILL.md",
+  ".claude/skills/stufe-session/SKILL.md",
   ".cmux/cmux.json",
+  ".github/workflows/ci.yml",
+  "AGENTS.md",
   "CLAUDE.md",
+  "CONTRIBUTING.md",
+  "GEMINI.md",
+  "docs/AI_SYSTEM.md",
   "docs/HANDOFF.md"
  ],
  "commits_in_period": [
+  "8c165e0 CI: fix the review findings on the agent contract",
+  "bc1facb Docs: refresh the AI log for the 2026-12-02 and 2026-12-03 sessions",
+  "23e8b43 Docs: check the emulator app through the Dart and Flutter MCP",
+  "86e5ef7 Docs: use free Pablooo for design references; stop blocking Mobbin",
+  "1bb15b8 CI: enforce the agent workflow with hooks and a PR links check",
+  "5c57b90 Docs: refresh the AI log for the 2026-12-02 compliance session",
+  "e5476e5 Docs: refresh the AI log and keep its not-exported count",
+  "be68e62 Build: open the Stufe cmux workspace with New Workspace",
+  "1bcfdb2 Docs: document the AI development system",
+  "dd10359 Docs: sync NOIT records, changelog and AI log after merges",
+  "58503c8 Merge branch 'test/unit-test-design' into ui/overhaul",
+  "dde6a24 Merge branch 'docs/viktor-contributor' into ui/overhaul",
+  "690146f Merge origin/main (PR #44 already in ancestor 6717610)",
+  "1567a69 Docs: НОИТ 2026-27 compliance, GPL-3.0 licence and AI log",
+  "c810dbb Practice: motion, sound, haptics and Tapworthy layout",
   "f414ac3 Learn: UI overhaul part 2 and free agent tooling"
  ]
 }

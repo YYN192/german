@@ -1,0 +1,36 @@
+{
+ "id": "82dacad8-250e-40d0-8b56-abf00560f0e4",
+ "file": "2026-12-07_82dacad8",
+ "title": "/advisor opus",
+ "start": "2026-12-07T17:15:22.598Z",
+ "end": "2026-12-07T19:05:34.516Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 16,
+ "files_changed": [],
+ "commits_in_period": [
+  "cc2bb96 Docs: fix the last review findings on the vision PR",
+  "6f1ba1f Build: find gitleaks from git worktrees in the pre-commit hook",
+  "01b557f Docs: make the registration technologies field clearer",
+  "670bc79 Docs: reword the registration plan and annotation in natural Bulgarian",
+  "bb4d8d7 Docs: record that the repository is public",
+  "3adb952 Docs: reword the registration description in more natural Bulgarian",
+  "1613971 Docs: fix the review findings on the vision PR",
+  "f07a17e CI: clear git variables before Flutter runs in the pre-push hook",
+  "cb4650f Docs: say what Stufe is in the registration and tighten privacy claims",
+  "f7cf998 Docs: update the brief, plan the streams and design tutor privacy",
+  "3d382c7 Docs: pitch the registration in plain words and name every platform",
+  "d3fd8ba Docs: fit the НОИТ registration to the real form fields",
+  "dab87ae Docs: bring the docs in line with the product vision",
+  "25fce1e Docs: add the brand plan, poster v2 and the vision-auditor agent",
+  "ba97eff Docs: record the product vision and rewrite the НОИТ registration",
+  "fc6ba36 Android deps: Bump the gradle group in /android with 3 updates (#33)",
+  "acdf796 CI deps: Bump the actions group across 1 directory with 3 updates (#40)",
+  "dcca17d Speech: replace 31 rejected clips and approve all 144 (#50)",
+  "96aba5a Speech: replace 31 rejected clips and approve all 144"
+ ]
+}

@@ -8,7 +8,8 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 
 | Question | File |
 |---|---|
-| What is next, and by when? | `docs/WORKPLAN.md` |
+| What is Stufe for, who is it for, and in what order is it built? | `docs/VISION.md` (2026-12-07) |
+| What is next, and by when? | `docs/WORKPLAN.md` → "Build plan to 01.03.2027" (seven parallel streams, 2026-12-07) |
 | How do accounts, sync, content packs and Studio work? | `docs/CLOUD_DECISION.md` |
 | What was the app built to? | `docs/BRIEF.md` (the original spec, amended in place) |
 | Why does something differ from the brief? | `docs/DECISIONS.md` (dated, by topic) |
@@ -17,7 +18,7 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 | How do I add or change German content? | `docs/CONTENT_GUIDE.md` (§7: changing published content) |
 | What was measured? | `docs/PERF_LOG.md`; per release: `docs/VERSIONS.md` |
 | Issues, branches, CI, releases | `CONTRIBUTING.md` |
-| Setting up a new contributor | `docs/ONBOARDING.md`, `docs/prompts/` |
+| Setting up a new contributor | `docs/ONBOARDING.md` |
 | AI workspace, tools and session contract | `docs/AI_SYSTEM.md`; start every Claude session with the `stufe-session` skill |
 | The Today page and the audio | `docs/TODAY_DECISION.md`, `docs/TTS_DECISION.md` (each with its research file) |
 | Finished prompts and old plans | `docs/archive/` |

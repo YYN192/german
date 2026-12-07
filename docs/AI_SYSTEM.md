@@ -2,7 +2,9 @@
 
 Stufe is built with human direction and review, using AI agents as
 development tools. The agents are not part of the released app: Stufe remains
-offline-first and contains no generative-AI feature.
+offline-first and contains no generative-AI feature yet. Stufe Plus, an
+optional paid AI tutor whose key lives only on the server, is planned
+(`docs/VISION.md` §3); it is a product feature, separate from these tools.
 
 ## Standard workspace
 

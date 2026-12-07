@@ -1,0 +1,32 @@
+{
+ "id": "c427c1a8-1611-4ea2-92e1-91b4a35b53d9",
+ "file": "2026-12-03_c427c1a8",
+ "title": "App roadmap",
+ "start": "2026-12-03T17:39:27.301Z",
+ "end": "2026-12-07T18:27:45.686Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 21,
+ "files_changed": [
+  ".github/workflows/ci.yml",
+  "build/tts-review/candidates.py",
+  "docs/noit/registration.md"
+ ],
+ "commits_in_period": [
+  "fc6ba36 Android deps: Bump the gradle group in /android with 3 updates (#33)",
+  "acdf796 CI deps: Bump the actions group across 1 directory with 3 updates (#40)",
+  "dcca17d Speech: replace 31 rejected clips and approve all 144 (#50)",
+  "96aba5a Speech: replace 31 rejected clips and approve all 144",
+  "50b4c04 Deps: Bump the pub-minor group across 1 directory with 4 updates",
+  "9aad6e9 CI deps: Bump the actions group across 1 directory with 3 updates",
+  "8c165e0 CI: fix the review findings on the agent contract",
+  "bc1facb Docs: refresh the AI log for the 2026-12-02 and 2026-12-03 sessions",
+  "23e8b43 Docs: check the emulator app through the Dart and Flutter MCP",
+  "86e5ef7 Docs: use free Pablooo for design references; stop blocking Mobbin",
+  "1bb15b8 CI: enforce the agent workflow with hooks and a PR links check"
+ ]
+}

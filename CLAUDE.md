@@ -1,8 +1,10 @@
 # Stufe: instructions for Claude Code
 
-Stufe is an Android-first Flutter app that teaches German through English:
-FSRS spaced repetition plus short targeted exercises, with every German
-word in JSON content. It is Yavor Nikolov's НОИТ 2026/27 project
+Stufe is a Flutter app that teaches German through English: FSRS spaced
+repetition plus short targeted exercises, with every German word in JSON
+content. It runs on Android today; a native iOS app, two exam tracks to
+A2 and a paid AI tutor are planned (`docs/VISION.md`, 2026-12-07).
+It is Yavor Nikolov's НОИТ 2026/27 project
 („Софтуерни приложения“, VIII–X), built with Viktor Devanathan. This file is
 shared by everyone's sessions; personal notes go in `CLAUDE.local.md`
 (gitignored).
@@ -26,7 +28,8 @@ documented in `docs/AI_SYSTEM.md`.
 | When | Read |
 |---|---|
 | Any task | `docs/HANDOFF.md` (status, map of the code, gotchas) |
-| Choosing what to do | `docs/WORKPLAN.md`: the cloud plan (phases C1–C8) is the main line of work since 2026-10-23 |
+| What Stufe is for, its tracks, the paid tier, priorities to 1 March | `docs/VISION.md` (2026-12-07) |
+| Choosing what to do | `docs/WORKPLAN.md`: the "Build plan to 01.03.2027" (seven parallel streams, 2026-12-07) is the main line of work; the cloud phases C1–C8 sit inside it |
 | Accounts, sync, Supabase, Studio, content packs | `docs/CLOUD_DECISION.md` |
 | A rule seems to block you | `docs/BRIEF.md` §1 (hard rules) and `docs/DECISIONS.md` (every deviation and why) |
 | How a screen should look, or why it looks that way | `docs/research/` (design sources, `RESEARCH_LEDGER.md`, `IMPLEMENTATION_AUDIT.md`) |
@@ -43,14 +46,16 @@ Never invent German. Use words from the course, or mark new ones
   (`tool/ci/check_release_apk.sh` fails it).
 - **Content is data.** No German words in Dart (apart from der/die/das and
   pronoun labels). New lessons are JSON only. UI text is English, in
-  `lib/core/l10n/strings.dart`; no Bulgarian anywhere in the UI.
+  `lib/core/l10n/strings.dart`; no Bulgarian in the UI until the
+  Bulgarian TestDaF track ships (`docs/VISION.md`, 2026-12-07).
 - **Architecture** (skill `flutter-bloc`): feature-first
   `lib/features/<f>/{domain,data,presentation}`. `domain/` imports neither
   Flutter nor drift. Repositories return `Result` (`lib/core/result/`) and
   never throw. Presentation logic lives in Cubits/BLoCs, not widgets.
   `package:fsrs` is imported only by the FSRS adapter in `features/srs`.
 - **Learning rules.** Speaking (`speech_to_text`) never changes the FSRS
-  schedule. No leagues, hearts, gems or guilt wording; the streak and XP
+  schedule. No leagues, hearts, gems or guilt wording (friend
+  leaderboards for account holders are allowed, `docs/VISION.md`); the streak and XP
   follow BRIEF R10 as amended 2026-12-01 (one forgiven rest day a week,
   XP only for first attempts, never in reminders).
 - **Stable content ids.** Progress is keyed on item ids. Never reuse or
@@ -97,8 +102,9 @@ the end.
   `db/schema-v2`), open a PR with the template, `Closes #N`. Squash merge
   only; `CI result` is the gate.
 - Only Yavor pushes to `main` directly or runs `tool/release.sh`. This is
-  a project rule kept by review, not something GitHub enforces (the Free
-  plan cannot protect a private branch). For Claude sessions, the hook
+  a project rule kept by review, not something GitHub enforces yet (the
+  repo is public since 2026-12-07, so branch protection is now possible;
+  turning it on is Yavor's decision). For Claude sessions, the hook
   `.claude/hooks/guard.py` blocks both in any checkout without the
   gitignored marker `.claude/maintainer.local`; it only sees Claude's
   Bash calls, not a person's own terminal.
@@ -141,7 +147,7 @@ The project's docs are its memory, and the НОИТ jury reads them.
   `flutter-distinctive-design` (visuals), `flutter-android-perf`
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
-  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-session`
+  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-book` (apply a book to the app), `stufe-session`
   (mandatory session entry point), and `stufe-assets` (free local image
   generation in the house style).
 - Tools around Claude (set up 2026-12-02, all free): Playwright MCP for

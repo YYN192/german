@@ -6,8 +6,6 @@ loaded.
 
 | File | Who runs it | When |
 |---|---|---|
-| `first-session.md` | A new contributor (Viktor) | The very first session in a fresh clone |
-| `add-contributor.md` | Yavor | To give a new person access (GitHub, docs, Claude workflows) |
 | `task.md` | Anyone | Template for a feature or fix that has no issue yet |
 
 For an existing issue, use the skill instead: `/stufe-issue 42`. For a

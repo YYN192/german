@@ -13,7 +13,9 @@ description: >-
 > **In Stufe:** fonts are bundled assets (Noto Sans and Fraunces in `assets/fonts/`); never add
 > `google_fonts` or fetch fonts at runtime (BRIEF §1.2). Where this skill shows `GoogleFonts.*`, use
 > the bundled families through the theme in `lib/core/theme/` instead. The project docs win over
-> this skill wherever they disagree.
+> this skill wherever they disagree. Fraunces and the current palette are not final: VISION §7
+> (2026-12-07) asks for a new bundled font that covers German and Cyrillic, a paper look and a
+> new logo, each in its own issue.
 
 # Flutter Distinctive Design (anti-"AI slop")
 

@@ -51,7 +51,7 @@ requirements this adds":
   content.
 - Rate limits on sign-in.
 - Delete account removes every server row of that user.
-- Under-14 sign-up needs a parent's consent.
+- No account under 13; sign-up from 13 to 15 needs a parent's consent (`docs/TUTOR_PRIVACY.md`).
 
 None of this exists yet. When it lands, the threat table above must
 gain rows for authentication, row-level security and the Studio web app,

@@ -1,13 +1,18 @@
-# BUILD BRIEF — "Stufe": an offline German-learning app (Flutter · BLoC · Clean Architecture)
+# BUILD BRIEF — "Stufe: German, step by step", an offline-first German course (Flutter · BLoC · Clean Architecture)
 
-> **Status (2026-10-26).** This is the original specification. Milestones
-> M0–M7 were built to it by 2026-09-30. It is amended in place where a
-> decision changed it: §0, §1 and §6.1 for optional accounts and sync
-> (marked *(Amended 2026-10-23 …)*, `docs/CLOUD_DECISION.md`); R10 and the
-> rewritten §3.1 for the Today page (2026-10-06, `docs/TODAY_DECISION.md`); R10 again
-> for a streak and XP (2026-12-01, `docs/DECISIONS.md`). Every
-> other deviation is in `docs/DECISIONS.md`; the current plan is
-> `docs/WORKPLAN.md`.
+> **Status (2026-12-07).** Updated for the product vision Yavor set on
+> 2026-12-07 (`docs/VISION.md`): the audience and tracks (§0), the hard
+> constraints (§1), the screens (§3, with onboarding, accounts, Stufe
+> Plus and friends), review-first sessions (§4.3, §4.5), platforms and
+> audio (§1, §7), the design direction (§10) and the plan (§12–§14).
+> The learning engine (§4), the exercises (§5), the content system (§8)
+> and the Unit 1 curriculum (§9) were built to this brief by 2026-09-30
+> and stay as they are. Older amendments keep their dated notes:
+> accounts and sync (2026-10-23, `docs/CLOUD_DECISION.md`), the Today
+> page (2026-10-06, `docs/TODAY_DECISION.md`), the streak and XP
+> (2026-12-01). Every other deviation is in `docs/DECISIONS.md`; the
+> plan is `docs/WORKPLAN.md`; the tutor's privacy design is
+> `docs/TUTOR_PRIVACY.md`.
 
 > **For Fable:** this is a complete build brief. Read all of it before writing any code. It is long on purpose: every section settles a decision so you don't have to guess. Where it says **MUST**, treat it as a requirement. Where it says **SHOULD**, deviate only if you record why in `docs/DECISIONS.md`. Where something is truly ambiguous, choose the simplest option that keeps the architecture clean, write it down in `docs/DECISIONS.md`, and keep going. Don't stop to ask unless you are genuinely blocked.
 
@@ -15,7 +20,7 @@
 
 ## 0. Mission in one paragraph
 
-Build **Stufe** (German *die Stufe* = "step, level", a word from Lesson 3). It's an Android-first Flutter app that teaches **German through English** to one learner (Yavor, a CS student in Sofia; native Bulgarian, fluent English). It starts with his course's first unit: **(1) the alphabet, (2) letters and sounds, (3) nouns and the definite article der/die/das, (4) personal pronouns and du/Sie, (5) present-tense verb conjugation.** The whole curriculum is in §9, already translated from the Bulgarian originals into English and corrected. The app pairs a **real spaced-repetition flashcard system (FSRS)** with a **catalogue of short, targeted exercises (§5), each chosen for one specific thing to learn**. It must be **free, offline, private and extensible**. More lessons will be added later as content files, without touching code. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`: Stufe now serves at least 100 testers. It stays free and offline-first; optional accounts sync progress across devices, and lessons are published from Stufe Studio as content packs.)*
+Build **Stufe** (German *die Stufe* = "step, level", a word from Lesson 3). It is a Flutter app that takes **beginners anywhere in the world, international students first, to level A2 in German**, taught through English. Each learner chooses a track in onboarding: **Cambridge IGCSE German** (taught in English) or **the first stage on the road to TestDaF** (taught in English, and later in Bulgarian; TestDaF itself is B2–C1, so the claim is never "TestDaF preparation" at A2). B1 and B2 come later. The first unit covers **(1) the alphabet, (2) letters and sounds, (3) nouns and the definite article der/die/das, (4) personal pronouns and du/Sie, (5) present-tense verb conjugation**, plus the accusative and the Perfekt. The whole Unit 1 curriculum is in §9, translated from the Bulgarian originals into English and corrected. The app pairs a **real spaced-repetition flashcard system (FSRS)** with a **catalogue of short, targeted exercises (§5), each chosen for one specific thing to learn**. It is **free and offline-first**: every course, exercise and review is free and works without an account. Optional accounts sync progress across devices, lessons arrive as content packs from Stufe Studio without an app update, and the one paid feature is **Stufe Plus**, an AI tutor for speaking and explanations (§3.9). It runs on Android, iOS and the web from one codebase. *(Rewritten 2026-12-07, `docs/VISION.md`. Until then: one learner, Unit 1, Android first.)*
 
 **Quality bar:** a learner who uses Stufe for 15 minutes a day for three weeks should be able to:
 - say the article and plural of every noun in the unit
@@ -30,15 +35,17 @@ This is not an app that looks busy but teaches nothing.
 
 ## 1. Hard constraints (non-negotiable)
 
-1. **Free for learners; accounts are optional.** The app works fully without an account. Signing in syncs progress across devices through Supabase Cloud (free plan, EU region); Stufe Studio publishes content through the same server. No analytics, no ads, no tracking. The app ships only Supabase's public key, every table is protected by row-level security, and no other key or secret is ever in the app or the repo. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`; until then: zero accounts, no backend.)*
+1. **Free for learners; accounts are optional.** The app works fully without an account. Signing in syncs progress across devices through Supabase Cloud (free plan, EU region); Stufe Studio publishes content through the same server. No analytics, no ads, no tracking. The app ships only Supabase's public key, every table is protected by row-level security, and no other key or secret is ever in the app or the repo. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`; until then: zero accounts, no backend.)* *(Amended 2026-12-07 by Yavor, `docs/VISION.md`: everything stays free except one paid feature, Stufe Plus, an AI tutor. Its AI key lives only on the server (a Supabase Edge Function); the app still ships only the public key. Plus is bought only through Google Play and the App Store. No ads.)*
 2. **Offline-first.** Every screen works with no network; the device's Drift database is the source of truth and the server is a copy to sync with. Content ships as bundled JSON assets, and newer content packs are downloaded on top. Fonts ship as bundled assets: do **not** use `google_fonts` runtime fetching. Until phase C2 of the cloud plan, the release Android manifest MUST NOT request `INTERNET`. From C2 on, it requests only the network permissions sync needs (`INTERNET`, plus `ACCESS_NETWORK_STATE` if the connectivity check needs it). Debug builds get `INTERNET` automatically for hot reload, and that's fine. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`.)*
-3. **Platform:** Android first. That means a physical Xiaomi 17 on HyperOS plus the Android emulator. A web build follows for iPhones and laptops (phase C6), then Windows, macOS and iPad later. Keep the code platform-agnostic. *(Amended 2026-10-23, `docs/CLOUD_DECISION.md`.)*
-4. **Interface language: English.** The German content has English translations. No Bulgarian appears anywhere in the UI.
+3. **Platforms:** Android, a native iOS app and the web, from one Flutter codebase, by 01.03.2027. Android is tested on a physical Xiaomi 17 (HyperOS) and the emulator; iOS on the simulator and TestFlight; the web in a desktop and a phone browser. Windows, macOS and Linux come later; keep the code platform-agnostic and put every platform-specific package behind a domain interface so a desktop build needs no feature changes. *(Amended 2026-12-07, `docs/VISION.md`; before: Android first, a web build for iPhones, desktop later.)*
+4. **Interface language: English.** The German content has English translations. No Bulgarian appears anywhere in the UI. *(Amended 2026-12-07 by Yavor, `docs/VISION.md`: the TestDaF track may be taught in English or Bulgarian, planned for the national round. Until that ships, the UI stays English.)*
 5. **Architecture: Clean Architecture + BLoC**, feature-first, following the local skills `flutter-bloc` (architecture, responsive layout) and `flutter-distinctive-design` (visual design) in `~/.claude/skills/`. **Load both skills before you write Dart.** For tests, `flutter-tester` exists, but its examples use Riverpod and Mockito. Translate them to `bloc_test` + `mocktail`.
-6. **Audio uses only the device's own engines:** the Android system TTS through `flutter_tts` and the Android system speech recognizer through `speech_to_text`. No recorded audio files are needed.
+6. **Audio:** the device's own TTS (`flutter_tts`) and speech recognizer (`speech_to_text`), plus the optional bundled Stufe voices (pre-rendered clips, shipped 2026-10-03, `docs/TTS_DECISION.md`). The system voices are to be dropped once the Stufe voices cover all content. Speech is recognised on the device where possible; Stufe never uploads audio itself. *(Amended 2026-12-07.)*
 7. **Local persistence:** SQLite through `drift`. Backup/restore is a single JSON export/import file, and it keeps working without an account. Sync and content packs follow the rules in `docs/CLOUD_DECISION.md`. *(Amended 2026-10-23.)*
 8. **Extensible content:** adding "Lesson 6" later means adding JSON files and nothing else. No exercise may hard-code German words. Exercises get their data from content.
 9. **applicationId:** don't use `com.example.*` (it blocks a Play release). Use `dev.yyn192.stufe`.
+10. **Learners under 18.** Accounts and Stufe Plus follow `docs/TUTOR_PRIVACY.md`: no account or tutor under 13, a parent's email consent from 13 to 15, the learner's own consent from 16; Stufe adds no name, email or age to the tutor's requests (what the learner types or says in the chat is sent as it is, and the tutor screen says so), Stufe uploads no audio, and the server stores no conversation text. The tutor says it is an AI. *(Added 2026-12-07.)*
+11. **НОИТ requirements** (`.claude/skills/noit-grader/references/`): GPL-3.0, full source, test accounts for every role (learner, Plus learner, Studio author, Studio reviewer/admin), and every online part reachable from 30.01 to 08.06.2027. *(Added 2026-12-07.)*
 
 ---
 
@@ -57,7 +64,7 @@ This section is short on purpose. It explains *why* the exercise catalogue in §
 | R7 | **High-Variability Phonetic Training** (identifying minimal pairs spoken by *many different voices*) improves L2 sound perception (g ≈ 0.92 pre/post, 79 studies). The gains last and generalise. **The number of talkers** is one of the key factors. | Uchihara, Karas & Thomson 2025, *SSLA* 47(3) | Minimal-pair training rotates across **all installed German TTS voices** and several speech rates (§7). |
 | R8 | **Interleaving helps conjugation, but only after some blocked practice and across multiple sessions.** In Pan et al.'s experiments, interleaving beat blocking once training spanned two sessions. The authors recommend a hybrid: block first, then interleave. | Pan, Tajran, Lovelett, Osuna & Rickard 2019, *J. Educ. Psych.* | New verb patterns are first practised **blocked** in a topic lesson. Scheduled reviews then **interleave** across verb groups, pronouns and nouns (§4.5). |
 | R9 | **Rules plus lots of practice leads to automatic use.** Explicit declarative knowledge becomes proceduralised through practice that stays meaningful, and speeds up with repetition. | DeKeyser, Skill Acquisition Theory (DeKeyser & Criado 2013) | Each grammar topic has a short **explicit guide**, then many fast, varied production items. Response time is logged so you can show the move from "correct but slow" to "fast". |
-| R10 | **Gamified apps mostly measure recognition, and streaks reward showing up over learning.** Streaks, XP and leagues increase use but encourage shallow speed-running; engagement falls when a streak breaks; engagement-contingent rewards undermine intrinsic motivation. Monitoring progress toward a chosen goal helps, and goals with built-in slack keep people going after a miss. One missed day doesn't harm habit formation. *(Amended 2026-10-06, `docs/TODAY_DECISION.md`.)* | Shortt et al. 2023, *CALL*; Bjork & Bjork 2011; Silverman & Barasch 2023, *JCR* 49(6); Deci, Koestner & Ryan 1999, *Psych. Bull.* 125(6); Harkin et al. 2016, *Psych. Bull.* 142(2); Sharif & Shu 2017, *JMR*, and 2021, *OBHDP* 163; Lally et al. 2010, *EJSP* 40(6) | *(Amended 2026-12-01 by Yavor, `docs/DECISIONS.md` → "Streak and XP".)* **Allowed since 2026-12-01:** (d) a consecutive-day streak of days that count (below), with one rest day each Monday–Sunday week forgiven automatically but never two missed days in a row, computed and never bought, shown with a neutral calendar icon; (e) XP earned only by graded first attempts, weighted by the result (correct 10, almost 5; wrong, "Don't know" or "I knew it" 2), so retries, practice-only answers and opening the app earn nothing, and "I knew it" earns no more than a wrong answer. **Still banned: leagues, lives/hearts, gems, timers-as-pressure, flames, bought or paid freezes and repairs, "at risk" badges, countdowns, and guilt wording anywhere, notifications included** (reminders never mention the streak). Also allowed: (a) a weekly rhythm, the days studied this week against a number of days the learner chooses (3–7), restarting every Monday, never carried over and never shown as lost or broken; (b) a count of days studied that only grows; (c) honest stats. A day counts only for real practice (a finished session or at least 10 answers), never for opening the app. Nothing is taken away for a missed day except the streak, which resets after two missed days in a row or a second missed day in one week; the week, XP and the days studied never go down. Friction that aids learning (typing, recall) is kept on purpose. |
+| R10 | **Gamified apps mostly measure recognition, and streaks reward showing up over learning.** Streaks, XP and leagues increase use but encourage shallow speed-running; engagement falls when a streak breaks; engagement-contingent rewards undermine intrinsic motivation. Monitoring progress toward a chosen goal helps, and goals with built-in slack keep people going after a miss. One missed day doesn't harm habit formation. *(Amended 2026-10-06, `docs/TODAY_DECISION.md`.)* | Shortt et al. 2023, *CALL*; Bjork & Bjork 2011; Silverman & Barasch 2023, *JCR* 49(6); Deci, Koestner & Ryan 1999, *Psych. Bull.* 125(6); Harkin et al. 2016, *Psych. Bull.* 142(2); Sharif & Shu 2017, *JMR*, and 2021, *OBHDP* 163; Lally et al. 2010, *EJSP* 40(6) | *(Amended 2026-12-01 by Yavor, `docs/DECISIONS.md` → "Streak and XP".)* **Allowed since 2026-12-01:** (d) a consecutive-day streak of days that count (below), with one rest day each Monday–Sunday week forgiven automatically but never two missed days in a row, computed and never bought, shown with a neutral calendar icon; (e) XP earned only by graded first attempts, weighted by the result (correct 10, almost 5; wrong, "Don't know" or "I knew it" 2), so retries, practice-only answers and opening the app earn nothing, and "I knew it" earns no more than a wrong answer. *(Amended again 2026-12-07 by Yavor, `docs/VISION.md`: leaderboards are allowed for learners with accounts, among friends added by code. Public leagues with promotion and demotion stay banned.)* **Still banned: leagues, lives/hearts, gems, timers-as-pressure, flames, bought or paid freezes and repairs, "at risk" badges, countdowns, and guilt wording anywhere, notifications included** (reminders never mention the streak). Also allowed: (a) a weekly rhythm, the days studied this week against a number of days the learner chooses (3–7), restarting every Monday, never carried over and never shown as lost or broken; (b) a count of days studied that only grows; (c) honest stats. A day counts only for real practice (a finished session or at least 10 answers), never for opening the app. Nothing is taken away for a missed day except the streak, which resets after two missed days in a row or a second missed day in one week; the week, XP and the days studied never go down. Friction that aids learning (typing, recall) is kept on purpose. |
 | R11 | **Guessing before instruction helps**, even if the guess is wrong, as long as feedback follows. | Pretesting / errorful generation literature (Kornell, Hays & Bjork 2009; Richland et al. 2009) | Each grammar guide opens with **1–2 "try first" questions** before the rule is explained. |
 
 ### Anti-patterns: MUST NOT build these
@@ -76,9 +83,21 @@ This section is short on purpose. It explains *why* the exercise catalogue in §
 
 ## 3. Product: screens and flows
 
-Bottom navigation has 4 tabs: **Today · Learn · Library · Progress**. Settings lives in the Today app bar.
+**Target (2026-12-07, `docs/VISION.md`):** a first run through onboarding (§3.7), then three destinations, **Home · Library · Progress**. Home is the ladder (§3.0), which merges Today and Learn into one screen. No page titles in the top bar: the bottom bar already names the page. Settings and the account open from Home. The tutor (§3.9) opens from Home and from the session summary.
 
-### 3.1 Today (home)
+**As built (until the ladder ships):** 4 tabs, **Today · Learn · Library · Progress**, with Settings in the Today app bar (§3.1–§3.2).
+
+### 3.0 Home: the ladder (target)
+One screen that says what today holds and where the learner is in the course. Viktor designs the visuals; the behaviour is fixed here.
+- **The ladder:** the course as a path of steps (topics, then lessons), with a paper climber on the current step. Steps done look done; the next step is one tap away; later steps are visible but quiet.
+- **The speech bubble:** the climber says what is due, e.g. "12 words to review first, then today's new step", with one **Continue** button that starts the daily session (§4.5: reviews first, then new). A second action, **Reviews only**, runs a short review session.
+- **Nothing locks.** Any open step can be started; reviews are strongly recommended, never a wall (VISION §5, R10).
+- Everything §3.1 does today moves here: the plan sentence and estimate, the catch-up plan after a break, the week, the streak and XP chips, slipping words, the TTS banner and the launcher shortcut.
+- Accessibility: the ladder is a list to TalkBack ("Step 7 of 19, Which nouns are die, in progress"), and every step is a 48 dp target.
+
+
+
+### 3.1 Today (as built; merges into §3.0)
 A dated page in a notebook that says what today holds and starts it in
 one tap. The contract is `docs/TODAY_DECISION.md`; the research is
 `docs/TODAY_RESEARCH.md`.
@@ -114,7 +133,7 @@ one tap. The contract is `docs/TODAY_DECISION.md`; the research is
   the week, course and slipping words on the right.
 - A launcher shortcut (long-press the icon) offers **Just 5 minutes**.
 
-### 3.2 Learn (the course)
+### 3.2 Learn (as built; merges into §3.0)
 - A list of **Lessons**. Each lesson → **Topics**. Each topic card shows a mastery ring. Mastery = the share of the topic's facets in FSRS `Review` state with stability ≥ 7 days.
 - A topic page has three parts:
   1. **Guide**: 3–8 swipeable explanation cards (English text, German examples with tap-to-hear audio, tables), opened by 1–2 "try first" questions (R11).
@@ -178,6 +197,31 @@ one tap. The contract is `docs/TODAY_DECISION.md`; the research is
 - Days a week (3–7, default 5): the weekly rhythm Today shows (R10)
 - **Export backup** (JSON file through the share sheet / save dialog), **Import backup**, **Reset progress** (double confirmation)
 - About / licences
+- *(Added 2026-12-07.)* **Account** (sign in, sign out, delete account), **Stufe Plus** (status, limits, restore purchase), **Track** (change the track chosen in onboarding)
+
+### 3.7 Onboarding (first run)
+Top priority of the 2026-12-07 plan (VISION §6). It says how long it takes and keeps to it.
+- **Account offer** at the start ("Save your progress on every device") with a clear **Continue without an account**. Offered once more after the first lesson. Sign-up follows the age rule in §1.10.
+- **Questions** (one per screen, about 2 minutes): goal and track (IGCSE or the road to TestDaF), exam date if any, what the learner already knows, minutes a day, why they are learning (a fixed list).
+- **A short placement check** instead of a self-rating when the learner says they know some German: a few items from the course, graded like any exercise, which mark known topics as done.
+- **The result:** the track and pace are set, the first session starts, and the answers become the tutor's learner profile (only the fields `docs/TUTOR_PRIVACY.md` lists).
+- No fake social proof, no countdown offers, no paywall in onboarding.
+
+### 3.8 Accounts and sync
+As designed in `docs/CLOUD_DECISION.md`: optional email or Google sign-in, sync of progress across devices, the device database as the source of truth, delete account in Settings. Accounts are needed for sync, friends and Stufe Plus, never for learning.
+
+### 3.9 Stufe Plus: the AI tutor
+- **Voice mode (main):** a spoken conversation at the learner's level about the course's topics, to practise speaking and listening. Speech is recognised on the device; replies are spoken by the device or Stufe voices.
+- **Text mode:** the learner asks for a topic or a mistake to be explained.
+- The tutor knows the learner profile and up to 20 most frequent mistakes. It **never changes the FSRS schedule** (like every speaking feature, R4).
+- Bought in the app stores; daily and monthly limits; no free trial. Privacy and safeguards: `docs/TUTOR_PRIVACY.md`.
+- The jury test account has Plus unlocked.
+
+### 3.10 Friends (for the national round)
+Learners with accounts can add friends by code and see a weekly leaderboard among friends only (R10 as amended 2026-12-07). What it ranks is still open (`docs/research/VISION_AUDIT.md`); it must reward learning, not opening the app. No public leagues.
+
+### 3.11 Reporting a problem (for the national round)
+A "Report" action on every exercise and tutor reply: the learner says what is wrong; the report reaches the review queue with the item id and `rev`. Later, trusted reporters' reports may get an AI-drafted fix as a pull request (VISION §4).
 
 ---
 
@@ -206,6 +250,7 @@ one tap. The contract is `docs/TODAY_DECISION.md`; the research is
 
 ### 4.3 New-item pacing
 - The daily cap is on new **items**, not facets; the default is 10. Facets unlock by the rules above and are then scheduled; unlocked facets **don't** count against the new cap. This is deliberate: the load grows as knowledge grows.
+- *(Added 2026-12-07, VISION §5.)* **New items shrink with the review load:** when many reviews are due, the daily session brings fewer new items, so a day stays at 10–15 minutes and a backlog cannot grow. The exact rule (how many new items for how many due reviews) is set and tested before the ladder ships; until then the cap and the catch-up plan in §3.1 apply.
 - Within Learn → Practice topic, new items come in **sets of 5**. Each new item gets an **introduction card**: the German word with its article badge, plural, audio (auto-played), English, an example sentence DE + EN, and the rule tag, plus an optional "add a mnemonic" field. Its first retrieval attempt happens **after 2–3 other items**, never right away.
 
 ### 4.4 The ladder: which exercise type a facet gets
@@ -227,6 +272,8 @@ Speaking (E12) can be inserted **after** a correct answer to a noun/verb product
 4. **Sibling burying:** don't show two facets of the same item within 5 positions of each other. (If the `gender` card of *das Kind* appears, the `plural` card of *das Kind* is pushed further back.)
 5. **Retry queue:** failed exercises go back in 3–5 positions later. They don't re-rate FSRS.
 6. **Session end:** the queue is empty, or the learner taps "Finish" (progress already graded is kept).
+7. *(Added 2026-12-07, VISION §5.)* **One daily session, reviews first:** the Home **Continue** button builds steps 1–5 with every due card from every unit learned so far first, then the next step's new items. Anki does the same by default.
+8. *(Added 2026-12-07.)* **Inside a lesson:** a short warm-up first brings back two or three earlier items the lesson builds on, if they are due or nearly due; a mixed check at the end puts the new items next to a few old ones. Both are graded like any review, so the schedule stays correct.
 
 ### 4.6 Grading (evaluator rules; one pure function per answer kind, each with unit tests)
 - **Normalisation:** trim, collapse internal whitespace, normalise Unicode to NFC, strip trailing punctuation for single words, and treat `’`/`'` the same.
@@ -717,7 +764,9 @@ In the Library, "**＋ My card**" lets the learner add a noun (article, singular
 
 ---
 
-## 7. Audio: TTS and STT on Android (free, on-device)
+## 7. Audio: TTS and STT (free, on-device)
+
+*(Note 2026-12-07.)* The details below were written for Android. On iOS and the web the same domain interfaces (§7.3) get platform implementations: the system voices and recognizer on iOS, the browser's speech APIs or none on the web (speaking then degrades as with no recognizer). The bundled Stufe voices work everywhere.
 
 ### 7.1 Text-to-speech (`flutter_tts`)
 - On startup, `SpeechAvailabilityCubit` checks: `await tts.isLanguageAvailable('de-DE')` and `getVoices`, filtered to `locale` starting with `de`.
@@ -1855,6 +1904,8 @@ Write the guides from the explanations above. Don't invent grammar beyond the un
 
 Load and follow `~/.claude/skills/flutter-distinctive-design/SKILL.md`. On top of it, this app has these requirements:
 
+*(Design direction 2026-12-07, VISION §7.)* **Paper:** the app should feel like paper, with cut-paper shapes and a paper climber on the ladder, which is also the brand and the logo idea. Fraunces and the current palette are not final: a proposal (index cards, 5 mm squared paper, school-blue ink, the Jost font, which covers German and Cyrillic) is in `docs/marketing/BRAND_PLAN.md` and reaches the app only after Yavor approves it, as a bundled font. A new, higher-quality logo follows. No page titles in the top bar. Viktor Devanathan leads the interface and visual design. The rules below (gender colours with badges, tokens, motion limits, accessibility) stay.
+
 - **Mood:** calm, clear, study-desk. Think "good paper notebook", not "casino". **Clarity over decoration.** Every visual element must help reading, deciding or remembering.
 - **Typography:** bundle 2 families as assets (no runtime fetching).
   - **(a)** A highly legible text face with full **Latin Extended + IPA Extensions** coverage. IPA symbols like ʃ ç ʁ ɐ ø œ ʏ ɛ ː must render with no tofu boxes. *Noto Sans* is the safe choice for IPA. If you pick something else for body text, render IPA in Noto Sans.
@@ -1918,6 +1969,13 @@ Use `bloc_test` + `mocktail`. Adapt the `flutter-tester` skill's Riverpod exampl
 
 ## 12. Build plan: milestones with acceptance criteria
 
+> *(Note 2026-12-07.)* M0–M7 below are history: they were built by
+> 2026-09-30, and their working rules (project path, "only Android",
+> "no remote") are out of date. The plan to 01.03.2027 is
+> `docs/WORKPLAN.md` → "Build plan to 01.03.2027": seven workstreams
+> that run in parallel (foundations, onboarding, interface, content
+> system, platforms, Stufe Plus, НОИТ deliverables).
+
 **Working rules for the whole build:**
 - The project lives at **`~/StudioProjects/stufe`**. Create it with `flutter create --org dev.yyn192 --project-name stufe --platforms android,ios,macos stufe`. Only Android is exercised now; iOS/macOS are kept compiling if cheap.
 - `git init` on day 0. **Commit after every coherent unit of work**, with a message explaining *why*, and at least once per milestone step. Never one giant commit at the end. Don't push anywhere unless asked (no remote exists yet).
@@ -1980,6 +2038,7 @@ Use `bloc_test` + `mocktail`. Adapt the `flutter-tester` skill's Riverpod exampl
 - [ ] Light and dark themes; TalkBack labels; 1.6× text scale.
 - [ ] `docs/DECISIONS.md` (incl. the §9.0 corrections and any deviations), `docs/RESEARCH.md` (the §2 table with links), `docs/CONTENT_GUIDE.md` and `docs/HANDOFF.md` are all current.
 - [ ] A release APK is built: `flutter build apk --release`. Tell the user the path and how to sideload it on the Xiaomi (enable "Install via USB", or copy the APK and open it).
+- [ ] *(Added 2026-12-07, for 01.03.2027.)* Onboarding sets the track and pace; the ladder home replaces Today and Learn; accounts and sync work across two devices; a content pack published from Stufe Studio reaches the app without an update; the iOS build runs on TestFlight and the web build in a phone browser; Stufe Plus works in text mode at least, with every safeguard in `docs/TUTOR_PRIVACY.md`; test accounts exist for every role; the server is reachable from 30.01.2027.
 
 ---
 
@@ -1993,7 +2052,7 @@ Use `bloc_test` + `mocktail`. Adapt the `flutter-tester` skill's Riverpod exampl
   
   A small app that teaches correctly beats a big one that teaches wrong German.
 - **Never invent German.** If you need a word or sentence that isn't in §9, use one from §9 instead. If you truly must add one, mark it `"added": true` in the JSON and list it in `docs/DECISIONS.md` for the learner to verify. Keep German simple and standard (Duden spelling, *ß* per the 1996 reform).
-- **Never show Bulgarian.** Don't show Anki/Duolingo brand names or logos either.
+- **No Bulgarian in the UI** until the Bulgarian TestDaF track ships (§1.4 as amended). Don't show Anki/Duolingo brand names or logos in the app either.
 - When a decision isn't covered here, choose the option that better serves **retrieval, feedback, spacing, and clarity**, in that order.
 - At the end, give the user:
   1. the APK path

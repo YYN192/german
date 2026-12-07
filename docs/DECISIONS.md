@@ -1337,3 +1337,54 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
     build.
 - **Not verified:** one-handed use on the Xiaomi. No slip rates were
   measured.
+
+## Product vision (2026-12-07, `docs/VISION.md`, #49)
+
+- **What.** Yavor set the product direction in a planning session:
+  - Two tracks to A2: Cambridge IGCSE German (taught in English) and the
+    first stage toward TestDaF (taught in English or Bulgarian).
+  - The app stays free; Stufe Plus, an AI tutor, is the one paid feature,
+    with no free trial.
+  - Friend leaderboards for learners with accounts.
+  - A native iOS app by 1 March 2027.
+  - Onboarding first; a content system before a full curriculum; Today
+    and Learn become one ladder home screen; a paper look.
+- **Why.** The НОИТ jury and future users should see a product with a
+  clear audience and a way to pay for itself. The AI tutor is the only
+  part with a running cost, so it is the only part that is paid.
+- **Deviates from:**
+  - BRIEF §1.1 (free, no paid features): amended for Stufe Plus.
+  - BRIEF §1.4 (no Bulgarian in the UI): amended for the TestDaF track,
+    planned for the national round.
+  - BRIEF R10 (no leagues): amended for friend leaderboards. Public
+    leagues stay banned.
+  - CLAUDE.md and `.greptile/config.json` were updated to match.
+- **Not changed yet:** `test/content/content_integrity_test.dart` still
+  fails on Cyrillic in content files. It changes when the Bulgarian
+  track's content format is designed.
+- **Not verified:** the AI tutor cost in VISION §3 is an estimate from
+  list prices, not a measurement.
+
+## Tutor privacy, platforms and the parallel plan (2026-12-07)
+
+Yavor asked Claude Code to settle three points from
+`docs/research/VISION_AUDIT.md`:
+
+- **Learners under 18 and the AI tutor:** one age rule for every
+  country (no account or tutor under 13; a parent's email consent from
+  13 to 15; own consent from 16), store-only purchases, no name, email,
+  age or audio sent to the AI provider, no conversation text stored on
+  the server except reported turns (deleted after review, at most 90
+  days), moderation by a small Claude model so no second provider gets
+  the text, Anthropic's safeguards for products serving minors. The
+  pilot runs without accounts or Plus until the school approves the
+  privacy text.
+  `docs/TUTOR_PRIVACY.md`; BRIEF §1.10.
+- **Platforms:** Android, a native iOS app and the web by 01.03.2027.
+  Windows, macOS and Linux come later (Yavor, 2026-12-07). BRIEF §1.3.
+- **The plan:** seven parallel workstreams to 01.03.2027 replace the
+  dates of the cloud phases; Claude lesson drafts move before the
+  upload. `docs/WORKPLAN.md` → Build plan.
+- **BRIEF updated** for the vision: §0, §1, §3 (ladder home,
+  onboarding, accounts, Stufe Plus, friends, reports), §4.3, §4.5, §7,
+  §10, §12–§14. The engine, exercises, content and curriculum stay.
