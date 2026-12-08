@@ -236,7 +236,7 @@ the address the phone actually announces.
 ├── lib/
 │   ├── main.dart               # DI → bootstrap → runApp
 │   ├── app/                    # GetIt setup, bootstrap, go_router, shell, StufeApp
-│   ├── core/                   # shared by every feature, depends on none
+│   ├── core/                   # shared by every feature; only the gender badge uses a content entity
 │   │   ├── events/             # ProgressChanges: "stored progress changed" signal
 │   │   ├── l10n/strings.dart   # every English UI string
 │   │   ├── random/ result/ time/   # Rng, Result/Failure, Clock
