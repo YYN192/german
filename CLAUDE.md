@@ -13,6 +13,29 @@ At the beginning of every new session, use the `stufe-session` skill before
 editing files. It is the mandatory entry point for the AI development system
 documented in `docs/AI_SYSTEM.md`.
 
+## The НОИТ regulation is the central guideline
+
+Stufe is built to the НОИТ 2026–2027 regulation (official PDF
+`docs/noit/regulation-2026-27.pdf`, full text in
+`.claude/skills/noit-grader/references/regulation-2026-27.txt`). Where any
+doc, including this file and the brief, disagrees with it, the
+regulation wins. Idea-project registration no. 221 was submitted on
+2026-12-07; dates are in `.claude/skills/noit-grader/references/schedule.md`.
+
+- Before planning a feature, a design or a release, ask the subagent
+  `noit-judge` (`.claude/agents/`) whether it helps at НОИТ: it is
+  read-only and judges the project or a proposed change against every
+  rule (the seven disqualifiers, each round's deliverables, Приложение 1
+  and the 100 points of Приложение 6в).
+- `noit-docs` owns only the НОИТ structure and documentation (the
+  Приложение 1 archive, `221.pdf`, the declarations, the user guide and
+  defence material); it never touches app code.
+- `noit-fixer` then fixes what it may; the `noit-grader` skill gives a
+  strict points-only score.
+- Never trade a disqualifier (copyright, source code, online
+  availability, test accounts, GPL-3.0, the Приложение 5 AI declaration)
+  for a feature.
+
 ## People and who decides
 
 - **Yavor** (GitHub `YYN192`) owns the project and decides scope, the
@@ -163,6 +186,10 @@ The project's docs are its memory, and the НОИТ jury reads them.
   with the НОИТ 2026–2027 regulation (full text in
   `.claude/skills/noit-grader/references/regulation-2026-27.txt`) and
   lists what only Yavor can do.
+- Subagent `noit-judge` (`.claude/agents/`) judges the project or a
+  planned change against the whole regulation; read-only.
+- Subagent `noit-docs` (`.claude/agents/`) keeps the НОИТ documentation
+  and archive structure in line with the regulation; it edits docs only.
 - Hooks (`.claude/settings.json`): `guard.py` blocks commands that would
   delete phone data, read signing files, or push to `main` from a
   non-maintainer checkout. It catches common mistakes in Claude's Bash

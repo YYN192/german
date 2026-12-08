@@ -61,7 +61,7 @@ closes.
 | 4 | Content system | Yavor + agents | 04.01–07.02 | stream 1 at C1 | C4 content packs, C5 Stufe Studio (author and reviewer roles), Claude drafts a lesson on a topic, a reviewer approves before learners see it |
 | 5 | Platforms | Yavor + agents | 04.01–07.02 | Apple Developer account (a parent enrols) | Native iOS build on TestFlight; the web version (C6: Drift on the web, speaking degrades); platform packages behind interfaces. Windows, macOS and Linux later |
 | 6 | Stufe Plus | Yavor + agents | 11.01–14.02 | stream 1 at C2, stream 2's profile | Edge Function with the AI key, limits, safeguards and moderation (`docs/TUTOR_PRIVACY.md`); text mode first, then voice; store purchase; jury account with Plus |
-| 7 | НОИТ deliverables | Yavor + Viktor | 08.12–01.03 | the others for screenshots | Registration 12.12, school defence 15.12; pilot 01.02–21.02 (C7); documentation (annex 1), user guide, presentation, poster and promo site, declarations (annexes 2–5) by 25.02; upload 01.03 |
+| 7 | НОИТ deliverables | Yavor + Viktor | 08.12–01.03 | the others for screenshots | Registration done 07.12 (no. 221), school defence 15.12; pilot 01.02–21.02 (C7); documentation (annex 1), user guide, presentation, poster and promo site, declarations (annexes 2–5) by 25.02; upload 01.03 |
 
 **Freeze 14.02.2027:** only fixes after it. The pilot starts on
 01.02 with changing builds; from 14.02 testers switch to the frozen
@@ -119,7 +119,7 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
 (the regulation allows up to two students per project). Both students'
-details go into the idea registration (by 12.12.2026) and the signed
+details went into the idea registration (done 2026-12-07, no. 221) and the signed
 declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
@@ -130,7 +130,7 @@ The dates come from the official 2026/27 НОИТ regulation („График н
 
 | Date | НОИТ stage |
 |---|---|
-| by 12.12.2026 | Register the idea project on edusoft.fmi.uni-sofia.bg, in Bulgarian (name, supervisor, annotation, group, direction) |
+| by 12.12.2026 (done 2026-12-07, no. 221) | Register the idea project on edusoft.fmi.uni-sofia.bg, in Bulgarian (name, supervisor, annotation, group, direction) |
 | by 15.12.2026 | Municipal round: defend the idea before the school commission with the printed annotation |
 | 30.01.2027 | Electronic submission for the regional round opens; online parts must be reachable from here |
 | by 25.02.2027 | НОИТ documentation (annex 1) and declarations (annexes 2–4) on paper to the school commission |
