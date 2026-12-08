@@ -1,0 +1,26 @@
+[
+  {
+    "query": "Audit the project",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a full quality check of the repository",
+    "should_trigger": true
+  },
+  {
+    "query": "What's broken or missing in the whole project?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review PR 58",
+    "should_trigger": false
+  },
+  {
+    "query": "How would the jury score us out of 100?",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a test for the streak calculation",
+    "should_trigger": false
+  }
+]

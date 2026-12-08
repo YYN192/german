@@ -1,6 +1,6 @@
 ---
 name: noit-grader
-description: Grade a НОИТ (Bulgarian National Olympiad in Information Technologies) project against the official Приложение 6в criteria for „Софтуерни приложения", VIII–X class. Spawns an independent strict jury-simulation agent that scores all 100 points from evidence only. Use after every significant change — new feature, architecture change, schema change, security work, UI work, documentation — and at every gate close. Trigger on "grade the project", "NOIT score", "how would the jury score this", "оцени проекта", "check NOIT compliance", or /noit-grader.
+description: Grade a НОИТ (Bulgarian National Olympiad in Information Technologies) project against the official Приложение 6в criteria for „Софтуерни приложения", VIII–X class. Spawns an independent strict jury-simulation agent that scores all 100 points from evidence only. Use after every significant change — new feature, architecture change, schema change, security work, UI work, documentation — and at every gate close. Trigger on "grade the project", "NOIT score", "how would the jury score this", "оцени проекта", "full NOIT compliance score", or /noit-grader.
 ---
 
 # НОИТ project grader

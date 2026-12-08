@@ -1,0 +1,50 @@
+# НОИТ evidence index
+
+The files and checks that prove the rows of `traceability-matrix.md` (R-)
+and `assessment-matrix.md` (A-). Each entry says what it proves, how it
+was checked and when. "Checked" means someone ran the command or read the
+file on that date; an older date means the entry needs a fresh check
+before a submission.
+
+| ID | Evidence | Proves | How it was checked | Checked | Used by |
+|---|---|---|---|---|---|
+| E-01 | `LICENSE` | GPL-3.0, unmodified | `diff` against https://www.gnu.org/licenses/gpl-3.0.txt: identical | 2026-12-08 | R-GEN-05, R-DQ-05 |
+| E-02 | https://github.com/YYN192/german | Full source is public; version control | Signed-out `curl`: HTTP 200 | 2026-12-08 | R-DEF-03, R-DQ-02, A-IV2-2 |
+| E-03 | `README.md`, `CHANGELOG.md` | Archive root files of Приложение 1 | Files exist | 2026-12-08 | R-DOC-05 |
+| E-04 | https://github.com/YYN192/german/releases (v1.1.0, 2026-10-04) | A released, installable build | `gh release list`; signed-out `curl`: HTTP 200 | 2026-12-08 | R-DEF-01, A-04, A-18 |
+| E-05 | `integration_test/app_smoke_test.dart` | The app starts and a session runs end to end | File exists; runs only on the emulator (not run 2026-12-08) | 2026-12-08 | R-DEF-02 |
+| E-06 | `docs/installation.md` (install; "Uninstall" section) | Means to install and uninstall | Read | 2026-12-08 | R-DIR-02, A-18 |
+| E-07 | `docs/security.md` | Protection of data, offline design, supply chain | Read the headings | 2026-12-08 | R-DEF-06, A-10, A-15, A-19 |
+| E-08 | `docs/third-party-resources.md` | Licence inventory of dependencies and assets | Exists (315 non-empty lines); completeness not rechecked here (PR #55) | 2026-12-08 | R-GEN-03, R-GEN-04, R-DQ-01, R-DQ-05, R-REG-08 |
+| E-09 | `docs/noit/ai-declaration.md` | Приложение 5 draft | Exists; being completed in PR #57 | 2026-12-08 | R-DQ-07, R-AI-01 to R-AI-06 |
+| E-10 | `docs/noit/documentation.md` | Приложение 1 documentation draft | Exists; rechecked in PR #55 | 2026-12-08 | R-DEF-04, R-DOC-01, R-DOC-02, A-27 |
+| E-11 | `docs/user-guide.md` | User manual (Markdown) | Exists (183 non-empty lines) | 2026-12-08 | R-DEF-05, A-26 |
+| E-12 | `README.md` ("What it does", "The 29 exercise types") | What the product does | Read the headings | 2026-12-08 | R-DIR-01, A-01, A-03, A-06 |
+| E-13 | `flutter test` on this branch | Automatic tests pass | See "Gate results" below | 2026-12-08 | A-03, A-04, A-25, A-IV2-1 |
+| E-14 | `tool/ci/check_release_apk.sh` | Release APK has no `INTERNET` permission | Read the check (line 14) | 2026-12-08 | R-DEF-06, R-DIR-03, A-10 |
+| E-15 | `docs/online-addresses.md` | Every online address and its test accounts | Read; each listed address answered signed out | 2026-12-08 | R-DIR-03, R-DQ-03, R-DQ-04 |
+| E-16 | `docs/noit/ai/` and `tool/ai_log/` | Exported, redacted records of every Claude Code session | Folder exists; secret scan not re-run | 2026-12-08 | R-DQ-07, R-AI-04, R-AI-05, R-AI-07 |
+| E-17 | `docs/architecture.md`, `lib/features/` | Layers, modules, interactions | Read the headings; ten feature folders | 2026-12-08 | A-07, A-08, A-09 |
+| E-18 | `docs/testing.md` | Test strategy and results | Read the headings | 2026-12-08 | A-25, A-IV2-1 |
+| E-19 | `docs/PERF_LOG.md`, `docs/perf_report.html` | Measured performance on a device | Files exist; numbers not re-measured | 2026-12-08 | A-05, A-06, A-11, A-16, A-17 |
+| E-20 | `docs/noit/registration.md` | Registration no. 221, authors, annotation | Read | 2026-12-08 | R-GEN-01, R-DQ-06, R-DIR-01, R-REG-01, R-REG-02, A-02 |
+| E-21 | `.github/workflows/ci.yml`, `security.yml` | Format, analyze and test on every PR; gitleaks and OSV-Scanner | Read `security.yml` | 2026-12-08 | A-14, A-19, A-IV2-1 |
+| E-22 | `analysis_options.yaml`; `flutter analyze --fatal-infos` | Code standards | See "Gate results" below | 2026-12-08 | A-13, A-14, A-15 |
+| E-23 | `docs/screenshots/`; `lib/core/theme/` | UI layout, own components, light and dark themes | Files exist | 2026-12-08 | A-12, A-21, A-24 |
+| E-24 | `lib/core/l10n/strings.dart`; `.claude/agents/german-checker.md` | One place for UI text; German review | Files exist | 2026-12-08 | A-23 |
+| E-25 | `test/app/accessibility_test.dart` | Tap-target, label and contrast guidelines in both themes | Read | 2026-12-08 | A-22 |
+| E-26 | `docs/research/` | Design sources and the screen audit | Files exist | 2026-12-08 | A-12, A-21 |
+| E-27 | `docs/marketing/poster/stufe-poster-a3.pdf` | Promotional material | File exists | 2026-12-08 | A-28 |
+| E-28 | Git history; issues and PRs on GitHub | Use of version control | `git log` | 2026-12-08 | A-IV2-2 |
+| E-29 | `docs/VISION.md`, `docs/RESEARCH.md` | Goals and the reasoning behind the teaching method | Files exist | 2026-12-08 | A-01, A-02 |
+| E-30 | `pubspec.yaml`; `docs/DECISIONS.md` | Chosen technologies and why | Read the dependency list | 2026-12-08 | A-07 |
+| E-31 | `lib/core/result/` | Errors returned as `Result`, never thrown across a repository | Read | 2026-12-08 | A-09, A-10, A-20 |
+
+## Gate results
+
+Fresh results for E-13 and E-22 are written here by the
+`project-quality-audit` skill, with the commit they were run on.
+
+| Date | Commit | Format | Analyze | Test |
+|---|---|---|---|---|
+| 2026-12-08 | `d5e86db` (main; Mac, Flutter stable) | 252 files, 0 changed | 0 issues (`--fatal-infos`) | 1,031 passed, 4 skipped (benchmarks), 0 failed |

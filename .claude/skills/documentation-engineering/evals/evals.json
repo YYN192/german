@@ -1,0 +1,23 @@
+{
+  "skill_name": "documentation-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I added a new exercise type E30 (word order drag-and-drop). Which docs need updating?",
+      "expected_output": "Lists docs/user-guide.md with a screenshot, README 'The 29 exercise types' (count and list), docs/noit/documentation.md 4.6, and docs/testing.md if tests were added; says CHANGELOG is generated, not hand-written; checks claims against the code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Draw an architecture diagram for the today feature for docs/architecture.md.",
+      "expected_output": "Builds the Mermaid diagram from the real files and imports under lib/features/today (grep), not from memory; places it in docs/architecture.md; runs tool/ci/check_docs.py.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is the README still right about the release APK size?",
+      "expected_output": "Finds the stated size in README, looks for the measured value in docs/PERF_LOG.md or docs/VERSIONS.md with commit and date, and reports a mismatch or that it was not re-measured; never writes an unmeasured number.",
+      "files": []
+    }
+  ]
+}

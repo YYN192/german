@@ -10,6 +10,7 @@ and what trips people up. What to do next is in `docs/WORKPLAN.md`.
 |---|---|
 | What is Stufe for, who is it for, and in what order is it built? | `docs/VISION.md` (2026-12-07) |
 | What must the project meet? | The НОИТ 2026–2027 regulation, the central guideline: `docs/noit/regulation-2026-27.pdf`; judge with the `noit-judge` agent. Idea project registered as no. 221 (2026-12-07), `docs/noit/registration.md` |
+| Which rule does a change touch, and where is the proof? | `docs/compliance/` (traceability matrix, 6в assessment matrix, evidence index), kept current by the `noit-compliance` skill; `python3 tool/ci/check_docs.py` checks doc links and compliance ids |
 | What is next, and by when? | `docs/WORKPLAN.md` → "Build plan to 01.03.2027" (seven parallel streams, 2026-12-07) |
 | How do accounts, sync, content packs and Studio work? | `docs/CLOUD_DECISION.md` |
 | What was the app built to? | `docs/BRIEF.md` (the original spec, amended in place) |

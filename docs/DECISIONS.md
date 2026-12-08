@@ -1448,3 +1448,34 @@ Yavor asked Claude Code to settle three points from
   no. 221 (`docs/noit/registration.md`).
 - **Deviates from:** nothing; where a doc disagrees with the regulation,
   the regulation now wins explicitly.
+
+## НОИТ compliance knowledge base and three project skills (2026-12-08, #58)
+
+- **What.** `docs/compliance/` holds every rule of the regulation that
+  applies to Stufe, each with an id, the verbatim Bulgarian source and
+  page, our interpretation, the part of the project that meets it, how
+  it is checked, the evidence and a status; a separate assessment matrix
+  for Приложение 6в; and an evidence index with gate results. Three thin
+  skills use it: `noit-compliance` (maps a change to requirement ids and
+  keeps them current), `documentation-engineering` (which docs a change
+  makes wrong) and `project-quality-audit` (a repeatable whole-project
+  audit). Two path rules were added (`security.md`, `compliance.md`) and
+  a stdlib checker for doc links and compliance ids
+  (`tool/ci/check_docs.py`, with a self-test).
+- **Why.** The grader, judge, fixer and docs agents check the project at
+  milestones; nothing tied each rule to its proof during ordinary work.
+  The two PDFs Yavor supplied are byte-identical to
+  `docs/noit/regulation-2026-27.pdf` (SHA-256 `0fd871f4…`), so there is
+  one source.
+- **Kept as is.** The repository layout already matches Приложение 1
+  (flat `docs/*.md` names); a generic `docs/architecture/`,
+  `docs/requirements/` tree was not created, and `lib/` is not renamed
+  (the archive script maps it). No new plugins or skills were installed:
+  `skill-creator` is already available, Superpowers brings its own
+  session workflow and hooks that clash with `stufe-session`, and the
+  official review plugins duplicate `/code-review`, `stufe-review` and
+  Greptile. Installs need Yavor's approval (Yavor's own rule).
+- **Open questions** for Yavor are Q-01 to Q-05 in the traceability
+  matrix (version-control access, language norms with an English UI, the
+  online window, `src/` vs `lib/`, the user-guide PDF).
+- **Deviates from:** nothing.
