@@ -1,0 +1,26 @@
+[
+  {
+    "query": "Which docs need updating for this change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Document the new backup feature in the user guide",
+    "should_trigger": true
+  },
+  {
+    "query": "Is docs/security.md still accurate after the manifest change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Wrap up the session and hand off",
+    "should_trigger": false
+  },
+  {
+    "query": "Run the gates",
+    "should_trigger": false
+  },
+  {
+    "query": "Check the НОИТ archive structure against Приложение 1",
+    "should_trigger": false
+  }
+]

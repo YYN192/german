@@ -1,0 +1,23 @@
+{
+  "skill_name": "project-quality-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit the whole project before the regional deadline.",
+      "expected_output": "Records commit and date; runs gates, architecture greps, security checks, test counts, check_docs.py and the compliance deadline scan; reports PASS/FAIL/NOT RUN per check with evidence; ranks findings with disqualification risks first; does not award points.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How healthy is the repo right now? Be quick but honest.",
+      "expected_output": "Runs the checks it can and marks the rest NOT RUN with reasons; never reports an unrun check as PASS; gives a one-line summary with commit and counts.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What is missing before the НОИТ submission on 1 March?",
+      "expected_output": "Lists disqualifier rows not Verified or Not applicable, rows due within the schedule (R-REG-06, R-REG-07, R-DOC-01..06), and stale evidence, citing ids from docs/compliance/.",
+      "files": []
+    }
+  ]
+}

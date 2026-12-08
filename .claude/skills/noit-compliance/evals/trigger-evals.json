@@ -1,0 +1,26 @@
+[
+  {
+    "query": "Does switching TTS voices to a new model affect НОИТ?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which regulation rules does adding a web build touch?",
+    "should_trigger": true
+  },
+  {
+    "query": "Update the compliance matrix after this change",
+    "should_trigger": true
+  },
+  {
+    "query": "Grade the project like the НОИТ jury would",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the failing widget test in today_page_test.dart",
+    "should_trigger": false
+  },
+  {
+    "query": "Write release notes for v1.2.0",
+    "should_trigger": false
+  }
+]

@@ -34,6 +34,9 @@ regulation wins. Idea-project registration no. 221 was submitted on
   defence material); it never touches app code.
 - `noit-fixer` then fixes what it may; the `noit-grader` skill gives a
   strict points-only score.
+- While working, the `noit-compliance` skill maps each change to the
+  requirement ids in `docs/compliance/` (every rule with its page,
+  status and evidence) and keeps them current.
 - Never trade a disqualifier (copyright, source code, online
   availability, test accounts, GPL-3.0, the Приложение 5 AI declaration)
   for a feature.
@@ -59,6 +62,7 @@ regulation wins. Idea-project registration no. 221 was submitted on
 | A rule seems to block you | `docs/BRIEF.md` §1 (hard rules) and `docs/DECISIONS.md` (every deviation and why) |
 | How a screen should look, or why it looks that way | `docs/research/` (design sources, `RESEARCH_LEDGER.md`, `IMPLEMENTATION_AUDIT.md`) |
 | German content | `docs/CONTENT_GUIDE.md` (§7: changing published content) |
+| Which НОИТ rule a change touches, and its proof | `docs/compliance/` (traceability and assessment matrices, evidence index) |
 | Process: issues, labels, branches, CI | `CONTRIBUTING.md` |
 
 Never invent German. Use words from the course, or mark new ones
@@ -173,8 +177,10 @@ The project's docs are its memory, and the НОИТ jury reads them.
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
   `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-book` (apply a book to the app), `stufe-session`
-  (mandatory session entry point), and `stufe-assets` (free local image
-  generation in the house style).
+  (mandatory session entry point), `stufe-assets` (free local image
+  generation in the house style), `noit-compliance` (requirement ids
+  for a change), `documentation-engineering` (which docs a change makes
+  wrong) and `project-quality-audit` (whole-project audit).
 - Tools around Claude (set up 2026-12-02, all free): Playwright MCP for
   web pages such as Stufe Studio (not the Android app); the Dart and
   Flutter MCP (`dart`) for the app running on the emulator (screen,
@@ -183,17 +189,12 @@ The project's docs are its memory, and the НОИТ jury reads them.
   MCP (free) gives real app screens as design references. Mobbin, fal and
   Higgsfield are paid and not used.
 - Path rules (`.claude/rules/`) load when you touch their files: Dart
-  code, tests, content, the database, CI and tooling, docs.
-- Subagent `german-checker` (`.claude/agents/`) reviews German in content
-  diffs; use it before committing content changes.
-- Subagent `noit-fixer` (`.claude/agents/`) brings the project in line
-  with the НОИТ 2026–2027 regulation (full text in
-  `.claude/skills/noit-grader/references/regulation-2026-27.txt`) and
-  lists what only Yavor can do.
-- Subagent `noit-judge` (`.claude/agents/`) judges the project or a
-  planned change against the whole regulation; read-only.
-- Subagent `noit-docs` (`.claude/agents/`) keeps the НОИТ documentation
-  and archive structure in line with the regulation; it edits docs only.
+  code, tests, content, the database, CI and tooling, docs, security,
+  НОИТ compliance. `python3 tool/ci/check_docs.py` checks doc links and
+  compliance ids.
+- Subagents (`.claude/agents/`): `german-checker` reviews German in
+  content diffs before a commit; `noit-judge`, `noit-docs` and
+  `noit-fixer` as in the НОИТ section above.
 - Hooks (`.claude/settings.json`): `guard.py` blocks commands that would
   delete phone data, read signing files, or push to `main` from a
   non-maintainer checkout. It catches common mistakes in Claude's Bash

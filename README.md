@@ -236,7 +236,7 @@ the address the phone actually announces.
 ├── lib/
 │   ├── main.dart               # DI → bootstrap → runApp
 │   ├── app/                    # GetIt setup, bootstrap, go_router, shell, StufeApp
-│   ├── core/                   # shared by every feature, depends on none
+│   ├── core/                   # shared by every feature; only the gender badge uses a content entity
 │   │   ├── events/             # ProgressChanges: "stored progress changed" signal
 │   │   ├── l10n/strings.dart   # every English UI string
 │   │   ├── random/ result/ time/   # Rng, Result/Failure, Clock
@@ -568,6 +568,7 @@ How work is tracked and checked is in
 | [`docs/CLOUD_DECISION.md`](docs/CLOUD_DECISION.md) | Optional accounts, sync, content packs and Stufe Studio: the approved design |
 | [`docs/BRIEF.md`](docs/BRIEF.md) | The original build brief, amended where decisions changed it |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every deviation from the brief and every judgement call, dated |
+| [`docs/compliance/`](docs/compliance/traceability-matrix.md) | Every НОИТ 2026–2027 rule with its source page, status and evidence; the Приложение 6в assessment matrix; the evidence index |
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | The learning research behind the design, with sources |
 | [`docs/research/`](docs/research/README.md) | The design research library: every source read, the principle ledger, the screen-by-screen audit |
 | [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to add a lesson and how to change published content |

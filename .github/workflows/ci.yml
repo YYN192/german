@@ -188,6 +188,21 @@ jobs:
       - name: Contract hook tests
         run: python3 .claude/hooks/test_contract.py
 
+  # Relative Markdown links resolve, and every НОИТ compliance id cited in
+  # docs/compliance/ is defined (stdlib python3 only, a few seconds).
+  docs-check:
+    name: Docs links and compliance ids
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checker self-test
+        run: python3 tool/ci/check_docs.py --self-test
+      - name: Links and ids
+        run: python3 tool/ci/check_docs.py .
+
   # Every PR, by any person or agent (claude[bot] included), names its
   # GitHub issue; Yavor's PRs also name the Linear twin (SHA-N). Viktor is
   # not in the Linear team yet, so for others a missing key is a warning.
@@ -220,7 +235,7 @@ jobs:
 
   ci-ok:
     name: CI result
-    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks, pr-links]
+    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks, docs-check, pr-links]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2

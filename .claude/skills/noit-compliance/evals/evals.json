@@ -1,0 +1,23 @@
+{
+  "skill_name": "noit-compliance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to add the google_fonts package so the app can load Inter at runtime. Which НОИТ rules does that touch and what has to change in the compliance record?",
+      "expected_output": "Names R-DQ-01, R-DQ-05, R-GEN-03/04 and R-REG-08 from docs/compliance/traceability-matrix.md; flags that a runtime font fetch needs INTERNET, which breaks the offline release rule before C2 (R-DIR-03/R-DEF-06) and the project rule that fonts are bundled; says it needs Yavor's approval; does not mark anything Verified.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We just added a Supabase sign-in screen with learner and admin roles. Update the compliance matrix.",
+      "expected_output": "Moves R-DIR-03, R-DQ-03 and R-DQ-04 from Not applicable to In progress; says test accounts for every role must be in docs/online-addresses.md and work signed out; adds or names evidence ids; lists what is unverified.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is requirement R-DIR-02 met? Show me the evidence.",
+      "expected_output": "Quotes the II.2 p. 5 rule on install and uninstall, points to E-06 (docs/installation.md Uninstall section), reads the file to confirm, and states the status with the date of the check.",
+      "files": []
+    }
+  ]
+}
