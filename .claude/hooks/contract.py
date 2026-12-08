@@ -63,12 +63,15 @@ def project_dir() -> Path:
 
 
 def marker(session_id: str) -> Path:
-    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", session_id) or "unknown"
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", session_id)
     return project_dir() / ".claude" / "state" / "sessions" / safe
 
 
 def mark(payload: dict) -> None:
-    path = marker(str(payload.get("session_id", "")))
+    session = str(payload.get("session_id") or "")
+    if not session:
+        return  # no id: a shared marker would unlock every id-less session
+    path = marker(session)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"))
 
@@ -119,14 +122,19 @@ def prompt(payload: dict) -> int:
 
 def skill(payload: dict) -> int:
     name = str((payload.get("tool_input") or {}).get("skill", ""))
-    if name == SKILL or name.endswith(":" + SKILL):
+    response = payload.get("tool_response")
+    failed = isinstance(response, dict) and (response.get("is_error") or response.get("error"))
+    if (name == SKILL or name.endswith(":" + SKILL)) and not failed:
         mark(payload)
     return 0
 
 
 def pre_edit(payload: dict) -> int:
-    if payload.get("agent_id"):
-        return 0  # a subagent; its parent session already passed the gate
+    # A subagent's payload carries its parent's session_id, so it passes
+    # only if the parent ran the skill.
+    session = str(payload.get("session_id") or "")
+    if not session:
+        return 0  # fail open: without an id the edit cannot be tied to a session
     tool_input = payload.get("tool_input") or {}
     raw = tool_input.get("file_path") or tool_input.get("notebook_path")
     if not raw:
@@ -136,7 +144,7 @@ def pre_edit(payload: dict) -> int:
     target = (target if target.is_absolute() else root / target).resolve()
     if root not in target.parents:
         return 0  # memory, scratchpad, ~/.claude: not the repo
-    if marker(str(payload.get("session_id", ""))).exists():
+    if marker(session).exists():
         return 0
     print(
         "Blocked by the Stufe session contract: run the `stufe-session` skill "

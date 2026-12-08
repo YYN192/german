@@ -212,6 +212,7 @@ Work that is not part of a phase but must be done before the freeze.
 | UI overhaul, part 3 (2026-12-02): motion, vibration and sound (`animations`, `flutter_animate`, Android confirm/reject haptics, synthesised answer sounds with a Settings switch), BRIEF §10 amended; DECISIONS → "Motion, vibration and sound" | – | committed (`c810dbb`) – vibration and sound to check on the Xiaomi |
 | UI overhaul, part 4 (2026-12-02): *Tapworthy* (S14) read and applied: "Don't know" away from Check, choice options anchored at the bottom, full-width Continue, wider grade-button gaps, red destructive dialog buttons; `docs/research/STUFE_TAPWORTHY_*` | – | committed (`c810dbb`) – one-handed check on the Xiaomi |
 | The Today comparison above now also sees the streak (from 2026-12-01): compare only up to 2026-11-30, or read later weeks as "Today redesign plus streak" | – | needs Yavor |
+| Agent workflow enforced (2026-12-03, PR #47): `contract.py` gates repo edits on `stufe-session` (subagents through their parent's session), blocks paid generators; CI "PR links" checks `Closes #N` and the Linear key | – | in review (#47) |
 
 **Decisions waiting for Yavor** (label `needs-yavor` when they become
 issues):
