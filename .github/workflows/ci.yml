@@ -184,10 +184,43 @@ jobs:
       # data (stdlib python3 only; a clean checkout has no maintainer marker).
       - name: Guard hook tests
         run: python3 .claude/hooks/test_guard.py
+      # The session contract: edit gate, paid-tool block, session start.
+      - name: Contract hook tests
+        run: python3 .claude/hooks/test_contract.py
+
+  # Every PR, by any person or agent (claude[bot] included), names its
+  # GitHub issue; Yavor's PRs also name the Linear twin (SHA-N). Viktor is
+  # not in the Linear team yet, so for others a missing key is a warning.
+  # Only Dependabot is exempt. The body is fetched live, so after fixing
+  # it a re-run of this workflow sees the new text (an `edited` trigger
+  # would cancel the running CI).
+  pr-links:
+    name: PR links
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PR links tests
+        run: python3 tool/ci/test_pr_links.py
+      - name: Issue and Linear key in the PR body
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          PR_BODY=$(gh pr view "$PR" --repo "$REPO" --json body --jq .body) \
+            python3 tool/ci/pr_links.py
 
   ci-ok:
     name: CI result
-    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks]
+    needs: [changes, analyze, test, release-check, workflow-lint, claude-hooks, pr-links]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2

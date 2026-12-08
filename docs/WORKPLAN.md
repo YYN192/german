@@ -208,10 +208,11 @@ Work that is not part of a phase but must be done before the freeze.
 | UI overhaul, part 1 (2026-12-01, branch `ui/overhaul`): R10 amended for a streak and XP, new design tokens, Today, the session and Progress redesigned, five unused members removed | – | done (PR #44, `ddf38e6`) |
 | *Hooked* applied (2026-12-01, `docs/HOOKED_ANALYSIS.md`): reminder tap → session, milestones, memory-hook links, long-session note | – | done (PR #44, `ddf38e6`) |
 | *Designing Interfaces* applied (2026-12-01, `docs/DESIGNING_INTERFACES_ANALYSIS.md`): answer prompt, no exit dialog, optional leech sheet, items left, chart datatips, reading width | – | done (PR #44, `ddf38e6`) |
-| UI overhaul, part 2 (2026-12-02, `docs/research/`): design research library (12 sources, ledger, audit); Learn staircase with the next step, topic page with one primary action, Library, word page and Settings fixes, themed sliders and switches | – | committed (`f414ac3`) – needs push to `main` |
+| UI overhaul, part 2 (2026-12-02, `docs/research/`): design research library (12 sources, ledger, audit); Learn staircase with the next step, topic page with one primary action, Library, word page and Settings fixes, themed sliders and switches | – | done (`f414ac3`, on `main`) |
 | UI overhaul, part 3 (2026-12-02): motion, vibration and sound (`animations`, `flutter_animate`, Android confirm/reject haptics, synthesised answer sounds with a Settings switch), BRIEF §10 amended; DECISIONS → "Motion, vibration and sound" | – | committed (`c810dbb`) – vibration and sound to check on the Xiaomi |
 | UI overhaul, part 4 (2026-12-02): *Tapworthy* (S14) read and applied: "Don't know" away from Check, choice options anchored at the bottom, full-width Continue, wider grade-button gaps, red destructive dialog buttons; `docs/research/STUFE_TAPWORTHY_*` | – | committed (`c810dbb`) – one-handed check on the Xiaomi |
 | The Today comparison above now also sees the streak (from 2026-12-01): compare only up to 2026-11-30, or read later weeks as "Today redesign plus streak" | – | needs Yavor |
+| Agent workflow enforced (2026-12-03, PR #47): `contract.py` gates repo edits on `stufe-session` (subagents through their parent's session), blocks paid generators; CI "PR links" checks `Closes #N` and the Linear key | – | in review (#47) |
 
 **Decisions waiting for Yavor** (label `needs-yavor` when they become
 issues):

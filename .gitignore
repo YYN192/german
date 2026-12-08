@@ -53,3 +53,4 @@ CLAUDE.local.md
 .claude/settings.local.json
 .claude/maintainer.local
 .claude/worktrees/
+.claude/state/

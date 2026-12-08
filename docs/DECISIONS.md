@@ -588,7 +588,6 @@ police officers").
   for gender rules and sequences. The word page hides its speaker buttons
   for them, and a sequence intro no longer autoplays.
 
-
 ## Release build: stripping and crash traces (2026-10-04, #20)
 
 - **The shipped Dart code never contained DWARF.** gen_snapshot writes
@@ -1337,6 +1336,44 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
     build.
 - **Not verified:** one-handed use on the Xiaomi. No slip rates were
   measured.
+
+## Enforcing the agent workflow (2026-12-03)
+
+Yavor asked for rules that force every agent working on Stufe to use the
+tools from "Tools around Claude Code". Software can force only part of
+this, so `docs/AI_SYSTEM.md` names the layer behind each rule.
+
+- **Claude Code hooks** (`.claude/hooks/contract.py`): the contract is
+  printed at session start, repo edits are blocked until `stufe-session`
+  has run, and paid generation tools are blocked by name. They are off in
+  GitHub Actions and fail open on any error, so a hook bug cannot stop
+  work or the `@claude` workflows.
+- **CI for everyone:** the job "PR links" in `ci.yml`, part of `CI
+  result`, needs `Closes #N` in every PR except Dependabot's (`claude[bot]` included), and `SHA-N` in Yavor's. It reads the PR body live, so a re-run after a fix sees the new text.
+  Viktor is not in the Linear team (checked 2026-12-03), so his PRs get a
+  warning instead of a failure until he joins.
+- **No `edited` trigger.** Re-running CI when a PR body changes would
+  cancel the running CI through its concurrency group and could leave a
+  green `CI result` with skipped tests. After fixing a body, re-run CI.
+- **Other agents** (Gemini in Antigravity, Codex, Cursor) get `AGENTS.md`
+  and `GEMINI.md`, which point to `CLAUDE.md` and `AI_SYSTEM.md` instead
+  of repeating them. For them only CI and the git hooks enforce anything.
+- **cmux is not required.** Sessions in the Claude desktop app or on
+  Viktor's machine run outside cmux; the hook reports it and goes on.
+- **Mobbin unblocked, Pablooo added (2026-12-03).** Mobbin is a paid
+  reference library, not a generator, so the hook no longer blocks it; it
+  stays unused while it needs a paid plan. The free Pablooo MCP (about
+  8,000 real app screens, no account) is the design-reference step
+  instead. Its "free" status comes from directory listings, not an
+  independent source.
+- **Dart and Flutter MCP for the emulator (2026-12-03).** Playwright
+  drives browsers and cannot see a Flutter app on Android, so it stays
+  for web work such as Stufe Studio. The official Dart MCP server (free,
+  in the Flutter SDK, experimental) connects to the app on the emulator
+  to inspect the screen and widget tree, read runtime errors and
+  hot-reload. Taps still come from Flutter and integration tests. Its
+  `pub` tool does not override the rule that new dependencies need
+  Yavor's approval.
 
 ## Product vision (2026-12-07, `docs/VISION.md`, #49)
 

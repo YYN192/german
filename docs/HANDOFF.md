@@ -246,6 +246,11 @@ Tools around Claude Code (2026-12-02):
   one active developer). Rules: `.greptile/config.json`; context files:
   `.greptile/files.json`. It reviews when a PR opens, not on every push;
   comment `@greptileai` on a PR to ask for another review.
+- **Dart and Flutter MCP** (`dart`, user scope): with `flutter run -d
+  emulator-5554` running, Claude connects with `dtd` and can inspect the
+  screen (`widget_inspector`), read runtime errors and hot-reload.
+  Experimental; it cannot tap. **Playwright MCP** is for Stufe Studio and
+  other web pages, not the app.
 - **Images:** skill `stufe-assets` (FLUX.1-schnell via `mflux`, free,
   offline). Drafts go to `build/art/`; shipped art to `assets/images/`
   with a line in `assets/images/CREDITS.md`.
@@ -280,6 +285,10 @@ Tools around Claude Code (2026-12-02):
   `test/content/` (DECISIONS 2026-10-27).
 
 ## Gotchas
+
+- **"Blocked by the Stufe session contract"** on an edit: the session has not run
+  `stufe-session` yet. Run the skill (or type `/stufe-session`) and retry.
+  Markers are kept in the gitignored `.claude/state/sessions/` for 14 days.
 
 - `lib/db/app_database.g.dart` is generated and committed.
 - In widget tests, real file or DB I/O must run inside `tester.runAsync`

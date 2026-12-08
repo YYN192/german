@@ -37,6 +37,15 @@ record; PRs say `Closes #N`) and a matching issue in Linear (team
 Shavi-n) for planning. The Linear issue links the GitHub issue, its
 title starts with `#N`, and its status follows the GitHub one.
 
+A PR body names both: `Closes #N` and `Linear: SHA-N`. A PR that does
+not finish its issue (for example one of several stacked PRs) may say
+`Refs #N` instead; the check also accepts `Fixes` and `Resolves`. The CI job
+"PR links" fails a PR with no issue reference, and fails Yavor's PRs
+without a Linear key (for everyone else, until they join the Linear team,
+it is a warning and Yavor adds the twin). After fixing the body, re-run
+CI. How AI agents must work here is in `docs/AI_SYSTEM.md` and
+`AGENTS.md`.
+
 ### Pick the form
 
 | Form | Use it for |
