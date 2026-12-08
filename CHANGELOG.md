@@ -6,8 +6,9 @@ date. Releases are the tags `v1.0.0` and `v1.1.0`; everything after
 `v1.1.0` is unreleased. Per-release sizes and test counts are in
 [`docs/VERSIONS.md`](docs/VERSIONS.md).
 
-"Unreleased" follows the history of `ui/overhaul` (up to `58503c8`,
-2026-12-02), after merging `origin/main` (`ddf38e6`),
+"Unreleased" follows the history of `main` up to `9ea663c`
+(2026-12-07). Until `58503c8` (2026-12-02) that history came from
+`ui/overhaul`, after merging `origin/main` (`ddf38e6`),
 `docs/viktor-contributor` (`f5a0a9d`) and `test/unit-test-design`
 (`4048517`).
 
@@ -16,7 +17,7 @@ To refresh it after new commits:
 
 ## Unreleased
 
-63 non-merge commits, 2026-10-04 to 2026-12-02.
+74 non-merge commits, 2026-10-04 to 2026-12-07.
 
 ### Docs
 
@@ -36,6 +37,13 @@ To refresh it after new commits:
 - Designing Interfaces read in full and mapped, pattern by pattern (`4199013`, 2026-12-01)
 - Viktor Devanathan joins as contributor (`f5a0a9d`, 2026-10-27)
 - НОИТ 2026-27 compliance, GPL-3.0 licence and AI log (`1567a69`, 2026-12-02)
+- Sync NOIT records, changelog and AI log after merges (`dd10359`, 2026-12-02)
+- Document the AI development system (`1bcfdb2`, 2026-12-02)
+- Refresh the AI log and keep its not-exported count (`e5476e5`, 2026-12-03)
+- Refresh the AI log for the 2026-12-02 compliance session (`5c57b90`, 2026-12-03)
+- Record the product vision, update the brief and plan (#51) (`62afd81`, 2026-12-07)
+- Make the НОИТ regulation the central guideline (`be6b3d5`, 2026-12-07)
+- Add the noit-docs agent for the НОИТ structure and documentation (`9ea663c`, 2026-12-07)
 
 ### Today
 
@@ -111,6 +119,19 @@ To refresh it after new commits:
 ### CI deps
 
 - Bump the actions group across 1 directory with 4 updates (#26) (`6c24644`, 2026-10-27)
+- Bump the actions group across 1 directory with 3 updates (#40) (`acdf796`, 2026-12-07)
+
+### Android deps
+
+- Bump the gradle group in /android with 3 updates (#33) (`fc6ba36`, 2026-12-07)
+
+### Build
+
+- Open the Stufe cmux workspace with New Workspace (`be68e62`, 2026-12-03)
+
+### Speech
+
+- Replace 31 rejected clips and approve all 144 (#50) (`dcca17d`, 2026-12-07)
 
 ### Deps
 

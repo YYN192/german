@@ -8,7 +8,9 @@ General Public License, version 3 ([`../LICENSE`](../LICENSE)), as the
 licence allows redistribution inside a GPL-3.0 project.
 
 Checked on 2026-12-02 against `pubspec.lock` on branch `ui/overhaul`
-(175 packages: 167 from pub.dev, 8 from the Flutter SDK). Licences were
+(175 packages: 167 from pub.dev, 8 from the Flutter SDK). Rechecked
+2026-12-07 on `docs/noit-documentation` (`9ea663c`): `pubspec.lock` has
+not changed since 2026-12-02, so the list below still holds. Licences were
 read from each package's own `LICENSE` file in the local pub cache
 (`~/.pub-cache/hosted/pub.dev/<name>-<version>/`), not from pub.dev
 summaries. GPL compatibility follows the Free Software Foundation's list,
@@ -52,7 +54,7 @@ No photo, illustration or clip-art from another author is in the app.
 
 | Resource | Files | Source | Licence |
 |---|---|---|---|
-| "Stufe voices": 1,640 German clips (Ogg Opus), optional in the app | `assets/audio/de-m1/`, `assets/audio/de-f1/`, `assets/audio/manifest.json` | Generated on the maintainer's Mac with Qwen3-TTS (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` and `-Base`, package `qwen-tts` 0.1.1) by `tool/tts/render.sh`; checked with Whisper large-v3 (MLX) | The model is Apache-2.0 (Qwen team, Alibaba Cloud); it is not redistributed. The clips are AI-generated; see "Open problems". Credited in the app under About → Licences |
+| "Stufe voices": audio for 1,640 German words and phrases, 1,712 Ogg Opus files in two voices (1,640 Jonas, 72 Lena; `manifest.json`), optional in the app | `assets/audio/de-m1/`, `assets/audio/de-f1/`, `assets/audio/manifest.json` | Generated on the maintainer's Mac with Qwen3-TTS (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` and `-Base`, package `qwen-tts` 0.1.1) by `tool/tts/render.sh`; checked with Whisper large-v3 (MLX) | The model is Apache-2.0 (Qwen team, Alibaba Cloud); it is not redistributed. The clips are AI-generated; see "Open problems". Credited in the app under About → Licences |
 | Reference voices for the clips | `tool/tts/voices/de-m1.wav`, `de-f1.wav` | Generated with Qwen3-TTS VoiceDesign from text descriptions in `tool/tts/voices.json`; synthetic voices that imitate no real person | As above |
 | Answer sounds | `assets/sounds/*.wav` | Synthesised from sine tones by Stufe's own script `tool/make_ui_sounds.py` (standard library only) | Own work, GPL-3.0 (committed in `c810dbb`) |
 | Phone voice and speech recognition | – | The phone's own text-to-speech engine and speech recogniser, called through `flutter_tts` and `speech_to_text` | Not distributed with Stufe |
@@ -84,7 +86,9 @@ are not in the repository (`tool/tts_research/README.md`).
   `docs/DECISIONS.md` → Source corrections.
 - **Licence of the handouts: unknown.** Their author and whether Stufe
   may use and redistribute content derived from them are not recorded
-  anywhere in the repository. See "Open problems".
+  anywhere in the repository. They were written by Yavor's German
+  teacher; a permission form for the teacher to sign was
+  drafted on 2026-12-07 and is kept offline until it is signed. See "Open problems".
 - Sentences added for the accusative and the Perfekt were written for
   Stufe (README → Course content; `docs/DECISIONS.md`). Words added
   beyond the course are marked `"added": true` in the JSON.
@@ -341,7 +345,7 @@ are empty placeholder releases ("Not used anymore") pulled in by
    project, or a statement that they are Yavor's own work. Приложение 4
    asks for exactly this ("предоставени от техните автори с
    разрешение").
-2. **AI-generated audio.** The 1,640 clips were generated with
+2. **AI-generated audio.** The 1,712 clips were generated with
    Qwen3-TTS. The model's Apache-2.0 licence does not restrict its
    output, and the clips are declared in the AI declaration. Whether
    generated audio is protected by copyright at all is unsettled; they

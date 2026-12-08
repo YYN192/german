@@ -6,7 +6,7 @@ reachable at the addresses in this file, signed out, during the whole
 checking period, and test accounts for every role (Регламент 2026–2027,
 IV.1 and II.2 „Софтуерни приложения").
 
-## Status on 2026-12-02
+## Status on 2026-12-07
 
 Stufe has **no online part yet**. The app works fully offline, the
 release APK does not request `INTERNET`, and there are no accounts, so

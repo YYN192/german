@@ -11,7 +11,9 @@
 # archive matches that commit exactly and gitignored files (signing
 # configuration, local settings) can never be included. Generated binaries
 # that are usually not committed come from the working tree:
-#   docs/noit/<рег. №>.pdf, docs/user-guide.pdf, presentation/, demo/.
+#   docs/noit/<рег. №>.pdf, docs/user-guide.pdf, presentation/, demo/,
+#   and the signed APK that tool/release.sh leaves in build/ (Регламент
+#   I.2.1 asks for „изпълними кодове“). Build it from the same commit.
 #
 # Layout (Flutter needs lib/ and test/, so they are mapped, not renamed):
 #   README.md LICENSE CHANGELOG.md SECURITY.md
@@ -22,6 +24,7 @@
 #   docs/*.md            ← the Приложение 1 documents
 #   docs/noit/           ← <рег. №>.pdf, ai-declaration.md, ai/, ai-commits.txt
 #   presentation/, demo/
+#   bin/                 ← build/stufe-v*-arm64.apk and its .sha256 (newest)
 #   source/stufe-<commit>.zip   the complete repository at the commit (buildable)
 #   source/stufe.bundle         its full git history (git clone stufe.bundle)
 #
@@ -86,6 +89,14 @@ copy_wt docs/user-guide.pdf docs/user-guide.pdf
 copy_wt presentation/presentation.pptx presentation/presentation.pptx
 copy_wt presentation/presentation.pdf presentation/presentation.pdf
 copy_wt demo/demo-video.mp4 demo/demo-video.mp4
+# shortcut: takes the newest release APK in build/; it must match $SHA (checked by hand).
+apk="$(ls -t build/stufe-v*-arm64.apk 2>/dev/null | head -n 1 || true)"
+if [[ -n "$apk" ]]; then
+  copy_wt "$apk" "bin/$(basename "$apk")"
+  copy_wt "$apk.sha256" "bin/$(basename "$apk").sha256"
+else
+  missing+=("build/stufe-v*-arm64.apk (run tool/release.sh, or put the release APK there)")
+fi
 
 mkdir -p "$OUT/docs/noit"
 # Every commit with an AI co-author trailer, with the files it touched
