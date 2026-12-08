@@ -64,7 +64,7 @@ catches misses.
 | Start with `stufe-session` | Hook: edits to repo files are blocked until the skill runs in that session | Instruction (`AGENTS.md`) |
 | Contract in every session | Hook: SessionStart prints it, plus what the machine lacks (cmux, mflux, git hooks) | Instruction |
 | GitHub issue for every PR | CI job "PR links" | CI job "PR links" |
-| Linear twin (`SHA-N`) | CI for Yavor's PRs; the Linear MCP is in the contract | CI warning (Viktor is not in the Linear team yet) |
+| Linear twin (`SHA-N`) | CI for Yavor's PRs; the Linear MCP is in the contract | CI warning for everyone else, including bot PRs such as `claude[bot]` (Viktor is not in the Linear team yet; Yavor adds the twin) |
 | No paid generators (Higgsfield, fal) | Hook: every tool of a server named Higgsfield or fal, every tool of Yavor's Higgsfield connector (by its id), and any MCP tool named like a hosted generator (`generate_image`, `upscale_video`, …) is blocked. A new paid connector under another name is not caught until it is added | Instruction |
 | Gates before commit and push | Git hooks (format on commit, tests on push) and CI | Git hooks, if installed, and CI |
 | Playwright for web; emulator plus Dart MCP for the app | Instruction (in the session-start contract) | Instruction |

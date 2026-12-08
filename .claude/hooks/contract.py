@@ -52,7 +52,7 @@ CONTRACT = """\
 Stufe session contract (docs/AI_SYSTEM.md). Enforced by .claude/hooks/contract.py:
 1. Run the `stufe-session` skill before editing any file in this repo; edits are blocked until you do.
 2. Every task has a GitHub issue (the record, `Closes #N`) and a Linear twin in team SHA whose title starts with `#N`. Use the Linear MCP to find or create it, move it to In Progress when you start and to Done when the PR merges, and comment what changed. If Linear tools are missing, say so once and continue from GitHub.
-3. PRs need `Closes #N` and the Linear key (`SHA-N`) in the body; CI job "PR links" checks it.
+3. PRs need `Closes #N` and the Linear key (`SHA-N`) in the body; CI job "PR links" checks it (the key is an error on Yavor's PRs, a warning on others).
 4. Web surfaces (Stufe Studio, any page) are checked with the Playwright MCP. The Flutter app is checked with flutter test and on the emulator (-d emulator-5554) through the Dart MCP (`dart`): connect with `dtd`, then after a UI change inspect the screen with `widget_inspector` and check `get_runtime_errors`. Never use the Dart MCP `pub` tool to add packages without Yavor's approval.
 5. Design references come from the Pablooo MCP (free real app screens) and docs/research/. Custom images only through the `stufe-assets` skill (local FLUX). Paid generators (Higgsfield, fal) are blocked.
 6. Before a commit or PR run `stufe-gates`; after status or setup changes run `stufe-handoff`."""
