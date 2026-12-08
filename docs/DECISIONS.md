@@ -1397,6 +1397,12 @@ Yavor asked Claude Code to settle three points from
   grader's text was extracted from, checked by SHA-1). A new read-only
   subagent, `noit-judge`, judges the project or a proposed change against
   every rule; `CLAUDE.md` tells every session to ask it before planning.
+  A second subagent, `noit-docs`, keeps the НОИТ documentation and the
+  archive structure (Приложение 1) in line with the regulation. It may
+  edit only `docs/noit/**`, the documentation files the archive
+  requires, `README.md`, `CHANGELOG.md`, `presentation/**` and
+  `tool/noit_archive.sh`, never app code; its Bash is limited to reading
+  git, `bash -n` and the archive script.
 - **Why.** The jury scores the project only against this regulation, and
   one missed requirement disqualifies it. The existing `noit-grader`
   skill scores the 100 points and `noit-fixer` fixes; neither answered

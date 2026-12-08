@@ -46,7 +46,9 @@ wrong because the app is, report it; do not change the app.
    docs/user-guide.pdf, docs/architecture.md, docs/testing.md,
    docs/security.md, docs/online-addresses.md,
    docs/third-party-resources.md, presentation/ (pptx and pdf), demo/
-   (video). Map each to what the repo has (Flutter keeps code in `lib/`,
+   (video). `presentation/` and `demo/` do not exist yet (they are due
+   for the upload on 2027-03-01): report them as `NOT-YET-DUE` until
+   then, not as missing. Map each to what the repo has (Flutter keeps code in `lib/`,
    tests in `test/`: say how `tool/noit_archive.sh` maps them). Every
    folder present must hold files that are actually needed.
 2. **The documentation PDF (Приложение 1).** File `221.pdf`; A4, Times

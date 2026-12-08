@@ -119,7 +119,7 @@ The milestones *Performance report*, *Accusative*, *Perfekt* and
 
 Stufe is the НОИТ 2026/27 project of Yavor Nikolov and Viktor Devanathan
 (the regulation allows up to two students per project). Both students'
-details go into the idea registration (by 12.12.2026) and the signed
+details went into the idea registration (done 2026-12-07, no. 221) and the signed
 declarations (annexes 2–4).
 The NASA Space Apps Challenge is a separate event and has nothing to do
 with Stufe.
@@ -130,7 +130,7 @@ The dates come from the official 2026/27 НОИТ regulation („График н
 
 | Date | НОИТ stage |
 |---|---|
-| by 12.12.2026 | Register the idea project on edusoft.fmi.uni-sofia.bg, in Bulgarian (name, supervisor, annotation, group, direction) |
+| by 12.12.2026 (done 2026-12-07, no. 221) | Register the idea project on edusoft.fmi.uni-sofia.bg, in Bulgarian (name, supervisor, annotation, group, direction) |
 | by 15.12.2026 | Municipal round: defend the idea before the school commission with the printed annotation |
 | 30.01.2027 | Electronic submission for the regional round opens; online parts must be reachable from here |
 | by 25.02.2027 | НОИТ documentation (annex 1) and declarations (annexes 2–4) on paper to the school commission |
