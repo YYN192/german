@@ -15,9 +15,9 @@ before a submission.
 | E-05 | `integration_test/app_smoke_test.dart` | The app starts and a session runs end to end | File exists; runs only on the emulator (not run 2026-12-08) | 2026-12-08 | R-DEF-02 |
 | E-06 | `docs/installation.md` (install; "Uninstall" section) | Means to install and uninstall | Read | 2026-12-08 | R-DIR-02, A-18 |
 | E-07 | `docs/security.md` | Protection of data, offline design, supply chain | Read the headings | 2026-12-08 | R-DEF-06, A-10, A-15, A-19 |
-| E-08 | `docs/third-party-resources.md` | Licence inventory of dependencies and assets | Exists (315 non-empty lines); completeness not rechecked here (PR #55) | 2026-12-08 | R-GEN-03, R-GEN-04, R-DQ-01, R-DQ-05, R-REG-08 |
-| E-09 | `docs/noit/ai-declaration.md` | Приложение 5 draft | Exists; being completed in PR #57 | 2026-12-08 | R-DQ-07, R-AI-01 to R-AI-06 |
-| E-10 | `docs/noit/documentation.md` | Приложение 1 documentation draft | Exists; rechecked in PR #55 | 2026-12-08 | R-DEF-04, R-DOC-01, R-DOC-02, A-27 |
+| E-08 | `docs/third-party-resources.md` | Licence inventory of dependencies and assets | Exists; rechecked in #55 (merged 2026-12-08), completeness not re-verified here | 2026-12-08 | R-GEN-03, R-GEN-04, R-DQ-01, R-DQ-05, R-REG-08 |
+| E-09 | `docs/noit/ai-declaration.md` | Приложение 5 draft | Sections А, Б, В present (#57, merged 2026-12-08); unsigned | 2026-12-08 | R-DQ-07, R-AI-01 to R-AI-06 |
+| E-10 | `docs/noit/documentation.md` | Приложение 1 documentation draft | Exists; rechecked in #55 (merged 2026-12-08) | 2026-12-08 | R-DEF-04, R-DOC-01, R-DOC-02, A-27 |
 | E-11 | `docs/user-guide.md` | User manual (Markdown) | Exists (183 non-empty lines) | 2026-12-08 | R-DEF-05, A-26 |
 | E-12 | `README.md` ("What it does", "The 29 exercise types") | What the product does | Read the headings | 2026-12-08 | R-DIR-01, A-01, A-03, A-06 |
 | E-13 | `flutter test` on this branch | Automatic tests pass | See "Gate results" below | 2026-12-08 | A-03, A-04, A-25, A-IV2-1 |
@@ -39,6 +39,8 @@ before a submission.
 | E-29 | `docs/VISION.md`, `docs/RESEARCH.md` | Goals and the reasoning behind the teaching method | Files exist | 2026-12-08 | A-01, A-02 |
 | E-30 | `pubspec.yaml`; `docs/DECISIONS.md` | Chosen technologies and why | Read the dependency list | 2026-12-08 | A-07 |
 | E-31 | `lib/core/result/` | Errors returned as `Result`, never thrown across a repository | Read | 2026-12-08 | A-09, A-10, A-20 |
+| E-32 | `tool/noit_archive.sh` and its run `bash tool/noit_archive.sh 221 HEAD` | The Приложение 1 archive can be built; lists what is missing | Ran: built `build/noit/221.zip` (git bundle, `src/`, `tests/`, docs); reported 6 missing items | 2026-12-08 | R-DQ-02, R-DOC-04, R-DOC-05 |
+| E-33 | `docs/noit/declaration-appendix-4.md` | Приложение 4 draft | Exists (merged in #55) | 2026-12-08 | R-GEN-03, R-REG-08 |
 
 ## Gate results
 
