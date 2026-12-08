@@ -27,7 +27,7 @@ are in `evidence-index.md` (E-nn).
 |---|---|---|---|---|---|
 | A-01 | Оригиналност на избраната тема и/или на предложеното решение | FSRS spaced repetition joined to a catalogue of targeted exercises, chosen per word and skill; English-medium German for international students | E-12, E-29 | Evidence | Show in the defence what existing apps do not do (registration's „съществуващи решения“) |
 | A-02 | Яснота, комплексност и значимост на поставените цели | Goals and users in the registration and the vision | E-20, E-29 | Evidence | Keep the documentation's 4.1 in step with the registration |
-| A-03 | Пълнота на предоставената функционалност | Unit 1 complete: 29 exercise types, Library, Progress, Settings, backup, reminders | E-12, E-13 | Partial | Accounts, sync and Studio (C2–C8) are planned, not built |
+| A-03 | Пълнота на предоставената функционалност | Unit 1 complete: 32 exercise codes in `ExerciseType` (E01–E29 plus the variants E05b, E08b, E10b; README counts the 29 numbered types), Library, Progress, Settings, backup, reminders | E-12, E-13 | Partial | Accounts, sync and Studio (C2–C8) are planned, not built |
 | A-04 | Степен на завършеност, достоверност, актуалност | Released v1.1.0 (2026-10-04); every screen works offline | E-04, E-13 | Partial | A new release from the submitted commit |
 | A-05 | Приложимост | Used daily on a real phone with real progress | E-19, E-20 | Partial | Feedback from real learners other than the authors |
 | A-06 | Използват се нови технологии или по иновативен начин | FSRS (package `fsrs`), on-device speech recognition, bundled neural TTS voices | E-12, E-19 | Evidence | Explain the FSRS choice against SM-2 in 4.5 of the documentation |
@@ -41,7 +41,7 @@ are in `evidence-index.md` (E-nn).
 | A-09 | разделяне на визуализацията от бизнес логиката | Logic in Cubits/BLoCs; `domain/` imports neither Flutter nor drift (project rule) | E-17, E-31 | Partial | An automated import check would turn the rule into proof. Audit 2026-12-08: `lib/core/widgets/gender_badge.dart` imports a `features/content` entity, although README says `core/` depends on no feature |
 | A-10 | осигурява стабилност и сигурност | Repositories return `Result` and never throw; offline release with no `INTERNET` | E-07, E-14, E-31 | Evidence | – |
 | A-11 | използва се ефективно | SQL aggregates, isolates for backup, measured frame and start times | E-19 | Evidence | – |
-| A-12 | UI/UX: ясна навигация или откриване на нужната функционалност; естетическо оформление; взаимодействие с потребителя | Five tabs, one primary action per page; design sources and audit in `docs/research/` | E-23, E-26 | Evidence | Usability notes from someone outside the team |
+| A-12 | UI/UX: ясна навигация или откриване на нужната функционалност; естетическо оформление; взаимодействие с потребителя | Four tabs (Today, Learn, Library, Progress; `lib/app/shell_page.dart`), one primary action per page; design sources and audit in `docs/research/` | E-23, E-26 | Evidence | Usability notes from someone outside the team |
 
 ## Реализация (35 т.)
 

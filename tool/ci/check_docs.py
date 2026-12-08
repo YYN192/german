@@ -41,9 +41,10 @@ def unknown_ids(texts: dict[str, str]) -> list[str]:
 
 def main(root: Path) -> int:
     files = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "*.md"],
+        ["git", "-C", str(root), "ls-files", "-z", "*.md"],
         capture_output=True, text=True, check=True,
-    ).stdout.split()
+    ).stdout.split("\0")
+    files = [f for f in files if f]
     problems = []
     for rel in files:
         md = root / rel

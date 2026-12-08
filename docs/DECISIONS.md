@@ -1461,7 +1461,8 @@ Yavor asked Claude Code to settle three points from
   makes wrong) and `project-quality-audit` (a repeatable whole-project
   audit). Two path rules were added (`security.md`, `compliance.md`) and
   a stdlib checker for doc links and compliance ids
-  (`tool/ci/check_docs.py`, with a self-test).
+  (`tool/ci/check_docs.py`, with a self-test), run by the CI job
+  "Docs links and compliance ids" and counted in `CI result`.
 - **Why.** The grader, judge, fixer and docs agents check the project at
   milestones; nothing tied each rule to its proof during ordinary work.
   The two PDFs Yavor supplied are byte-identical to
