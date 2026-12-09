@@ -85,6 +85,7 @@ through a PR like code.
 4. Before you stop for the day: `/stufe-handoff`.
 
 Other skills: `/stufe-gates`, `/stufe-content` (German content),
+`/stufe-release` (prepare a release for Yavor to cut),
 `/stufe-db-change` (schema), `/stufe-phase C1` (the cloud plan),
 `/stufe-review <pr>` (review a PR against the rules), `/noit-grader`
 (how the jury would score the project). The `german-checker` agent

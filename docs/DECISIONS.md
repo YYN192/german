@@ -1480,3 +1480,50 @@ Yavor asked Claude Code to settle three points from
   matrix (version-control access, language norms with an English UI, the
   online window, `src/` vs `lib/`, the user-guide PDF).
 - **Deviates from:** nothing.
+
+## Automated releases: draft first, notes for learners (2026-12-09, #67)
+
+- **What.** A `v*` tag now makes a *draft* GitHub release, not a published
+  one. The Release workflow runs `tool/ci/release_preflight.sh` first (tag
+  = `pubspec.yaml`, on `main`, newer than the last tag), then writes the
+  notes with `tool/ci/release_notes.sh`: an optional highlights file
+  `docs/releases/vX.Y.Z.md`, then the commits grouped by area, learner-
+  visible areas first, the rest under a collapsed "Under the hood",
+  `Release:` commits left out, install and checksum lines at the end. It
+  creates one draft per tag or refreshes the notes of an existing draft
+  and never touches a published release. `tool/release.sh` attaches the
+  Mac-signed APK, compares GitHub's digest of the upload with its own
+  SHA-256 and only then publishes. `/stufe-release` prepares the version,
+  highlights and checklist for Yavor. A fixture test of both scripts runs
+  in the CI job "Workflow lint".
+- **Why.** Before, the tag published a release at once and the APK came
+  minutes later from the Mac. If the build failed there, a public release
+  had no APK. The notes were a raw commit list, including the `Release:`
+  commit, and nothing checked the tag against `pubspec.yaml`.
+- **Ideas taken from** release skills in public repositories, read on
+  2026-12-09: qmd `release` (notes for users; the release body comes from
+  the changelog; confirm before pushing), bagofwords `release-notes` (one
+  verb-first line per user-visible change), flutter_edge_ai `release`
+  (rules that refuse instead of advice; a checklist marked before
+  publishing), android-cicd (a pipeline driven by the tag), addyosmani
+  `git-workflow-and-versioning` (SemVer rule, Keep a Changelog groups) and
+  the terminalskills mobile release pipeline (notes cut from the
+  changelog; `contents: write` only in the release job).
+- **Not adopted.** Signing in CI: it needs the keystore as a secret, and the
+  key stays on the Mac (CI section, 2026-10). A release-PR bot such as
+  release-please: Actions cannot open PRs here (the setting is off) and
+  pushes made with `GITHUB_TOKEN` do not start CI, so `CI result` would
+  never pass. semantic-release and release actions from the marketplace:
+  not on the Actions allow-list. Pre-release tags (`-beta`): nobody asked,
+  and `release.sh` and the notes script assume `X.Y.Z`. Build-provenance
+  attestation: CI never sees the APK.
+- **Not tested.** The publish step of `tool/release.sh` has not run: CI
+  checks its syntax only. Its digest lookup was run against v1.1.0 (it
+  returns the same SHA-256 as the `.sha256` asset). The workflow first runs
+  on the next tag.
+- **Yavor's calls.** *Immutable releases* (Settings → General) fit this
+  order, because an immutable release cannot get files after it is
+  published; turning it on is his setting. Signing in CI stays a separate
+  decision.
+- **Deviates from:** nothing in the brief. It changes the 2026-10 line
+  "Releases": the tag no longer publishes at once.

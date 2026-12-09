@@ -176,7 +176,8 @@ The project's docs are its memory, and the НОИТ jury reads them.
   `flutter-distinctive-design` (visuals), `flutter-android-perf`
   (performance, release), `noit-grader` (jury simulation),
   `stufe-gates`, `stufe-issue`, `stufe-content`, `stufe-db-change`,
-  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-book` (apply a book to the app), `stufe-session`
+  `stufe-phase`, `stufe-handoff`, `stufe-review`, `stufe-book` (apply a book to the app), `stufe-release` (prepare a release for
+  Yavor to cut), `stufe-session`
   (mandatory session entry point), `stufe-assets` (free local image
   generation in the house style), `noit-compliance` (requirement ids
   for a change), `documentation-engineering` (which docs a change makes
