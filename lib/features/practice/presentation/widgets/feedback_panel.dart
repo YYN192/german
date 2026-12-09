@@ -114,6 +114,32 @@ class _Verdict extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
+    // From about 1.5x text the label, XP and two speakers no longer fit on
+    // one line (the label broke letter by letter): the trailing items drop
+    // to their own row.
+    final wide = MediaQuery.textScalerOf(context).scale(24) <= 24 * 1.5;
+    final lead = Row(
+      children: [
+        Icon(icon, color: color, size: 28),
+        const SizedBox(width: StufeTokens.sm),
+        Expanded(
+          child: Text(label, style: tt.headlineSmall?.copyWith(color: color)),
+        ),
+      ],
+    );
+    final trail = <Widget>[
+      if (xp > 0)
+        Padding(
+          padding: const EdgeInsets.only(right: StufeTokens.xs),
+          child: Text(
+            nb('+$xp ${S.xpLabel}'),
+            key: const Key('feedback-xp'),
+            style: tt.labelMedium?.copyWith(color: color),
+          ),
+        ),
+      if (speak != null) SpeakerButton(speak!),
+      if (speak != null) SpeakerButton(speak!, slow: true),
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         StufeTokens.lg,
@@ -121,26 +147,20 @@ class _Verdict extends StatelessWidget {
         StufeTokens.sm,
         StufeTokens.xs,
       ),
-      child: Row(
-        children: [
-          Icon(icon, color: color, size: 28),
-          const SizedBox(width: StufeTokens.sm),
-          Expanded(
-            child: Text(label, style: tt.headlineSmall?.copyWith(color: color)),
-          ),
-          if (xp > 0)
-            Padding(
-              padding: const EdgeInsets.only(right: StufeTokens.xs),
-              child: Text(
-                nb('+$xp ${S.xpLabel}'),
-                key: const Key('feedback-xp'),
-                style: tt.labelMedium?.copyWith(color: color),
-              ),
+      child: wide
+          ? Row(
+              children: [
+                Expanded(child: lead),
+                ...trail,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                lead,
+                Row(mainAxisAlignment: MainAxisAlignment.end, children: trail),
+              ],
             ),
-          if (speak != null) SpeakerButton(speak!),
-          if (speak != null) SpeakerButton(speak!, slow: true),
-        ],
-      ),
     );
   }
 }
