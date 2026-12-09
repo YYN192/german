@@ -2,13 +2,14 @@
 """Export Stufe's Claude cloud sessions from a claude.ai data export into
 docs/noit/ai/cloud/, redacted like the local session log (export.py).
 
-Usage: python3 tool/ai_log/export_cloud.py <export>/claude_code_cloud
-The folder is the unzipped `claude_code_cloud` part of the claude.ai export
+Usage: python3 tool/ai_log/export_cloud.py <export>/claude_code_cloud <YYYY-MM-DD>
+The date is the day of the download; it goes into every header. The folder is the unzipped `claude_code_cloud` part of the claude.ai export
 (Settings -> Privacy -> Export data). It is not committed: it holds other,
 personal sessions.
 """
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +23,8 @@ SESSIONS = {
     'cse_01UkUPE6mXZYLhEgCVE3P6U7': 'Routine "Daily app screenshots" (daily at 07:45 UTC)',
 }
 CLIP = 1500  # long tool inputs and outputs are cut; the export keeps them whole
+# Tools that post to the channel: their input is the answer itself, kept whole.
+WHOLE = {'reply', 'post_message', 'update_message'}
 
 
 def clip(text):
@@ -34,7 +37,12 @@ def block(c):
     if kind == 'text' and c.get('text'):
         return c['text']
     if kind == 'tool_use':
-        return f"**Tool `{c.get('name')}`:**\n```\n{clip(c.get('input') or '')}\n```"
+        body = c.get('input') or ''
+        if c.get('name') not in WHOLE:
+            body = clip(body)
+        elif not isinstance(body, str):
+            body = json.dumps(body, ensure_ascii=False)
+        return f"**Tool `{c.get('name')}`:**\n```\n{body}\n```"
     if kind == 'tool_result':
         body = c.get('content')
         if isinstance(body, list):
@@ -43,7 +51,7 @@ def block(c):
     return ''
 
 
-def main(folder):
+def main(folder, date):
     rows = json.load(open(os.path.join(folder, 'channel_session_transcripts.json')))['claude_code_cloud']
     routines = json.load(open(os.path.join(folder, 'routines.json')))['claude_code_cloud']
     prompt = next((r['prompt'] for r in routines if r['name'] == 'Daily app screenshots'), '')
@@ -56,7 +64,7 @@ def main(folder):
         lines = [f'# {title}', '',
                  f'Claude Code cloud session `{sid}`, {mine[0]["created_at"][:16]} to '
                  f'{mine[-1]["created_at"][:16]} UTC. Source: claude.ai data export of '
-                 '2026-12-03, exported with `tool/ai_log/export_cloud.py`. Personal data '
+                 f'{date}, exported with `tool/ai_log/export_cloud.py`. Personal data '
                  'and secrets are replaced by placeholders. The model is not in the export.', '']
         if 'Routine' in title and prompt:
             lines += ['Routine prompt:', '', '> ' + redact(prompt), '']
@@ -72,6 +80,6 @@ def main(folder):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3 or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', sys.argv[2]):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])
