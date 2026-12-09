@@ -11,6 +11,7 @@ import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/finders.dart';
 import '../helpers/pump.dart';
 
 void main() {
@@ -24,7 +25,7 @@ void main() {
     await tester.runAsync(setUpApp);
     await tester.pumpWidget(const StufeApp());
     await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
-    expect(find.textContaining('10 new letters'), findsOneWidget);
+    expect(findTextContaining('10 new letters'), findsOneWidget);
 
     await tester.tap(find.byKey(TodayPage.primaryKey));
     await pumpUntil(tester, find.text('Continue'));

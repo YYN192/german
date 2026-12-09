@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
 import 'package:stufe/app/di.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/features/library/presentation/pages/word_detail_page.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
 import 'package:stufe/features/srs/domain/repositories/study_repository.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/finders.dart';
 import '../helpers/pump.dart';
 
 Future<TestApp> openLibrary(
@@ -61,8 +63,8 @@ void main() {
     await openLibrary(tester);
     await tester.enterText(find.byType(TextField), 'Eltern');
     await tester.pump();
-    expect(find.text('1 entry'), findsOneWidget);
-    expect(find.text('1 entries'), findsNothing);
+    expect(findText('1 entry'), findsOneWidget);
+    expect(findText('1 entries'), findsNothing);
   });
 
   testWidgets('Given the filters sheet, when "der" is chosen, then only der '
@@ -73,8 +75,8 @@ void main() {
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'der'));
     await tester.tap(find.widgetWithText(ChoiceChip, 'der'));
     await tester.pump();
-    await tester.ensureVisible(find.textContaining('Show '));
-    await tester.tap(find.textContaining('Show '));
+    await tester.ensureVisible(findTextContaining('Show '));
+    await tester.tap(findTextContaining('Show '));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(InputChip, 'der'), findsOneWidget);
     expect(find.text('Kind'), findsNothing);
@@ -138,7 +140,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(tile);
-    await pumpUntil(tester, find.text('Pattern'));
+    await pumpUntil(tester, find.byType(WordDetailPage));
     await tester.scrollUntilVisible(
       find.text('Your cards'),
       300,
@@ -188,7 +190,7 @@ void main() {
       'train',
     );
     await tester.tap(find.text('Add card'));
-    await pumpUntil(tester, find.text('My cards · 1'));
+    await pumpUntil(tester, findText('My cards · 1'));
     expect(tester.takeException(), isNull);
 
     await tester.tap(find.text('Show'));
@@ -199,7 +201,7 @@ void main() {
     await pumpUntil(tester, find.text('Delete der Zug?'));
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await pumpUntil(tester, find.text('Nothing matches.'));
-    expect(find.text('My cards · 1'), findsNothing);
+    expect(findText('My cards · 1'), findsNothing);
   });
 
   testWidgets('Given typed input on the card form, when Back is pressed, '

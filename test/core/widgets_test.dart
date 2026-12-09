@@ -146,7 +146,7 @@ void main() {
       // A wrong first attempt still earns 2 XP (xpFor).
       expect(
         tester.widget<Text>(find.byKey(const Key('feedback-xp'))).data,
-        '+2 XP',
+        '+2\u00A0XP',
       );
       await tester.tap(find.text('I knew it'));
       expect(overridden, isTrue);

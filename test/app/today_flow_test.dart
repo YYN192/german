@@ -9,6 +9,7 @@ import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/finders.dart';
 import '../helpers/pump.dart';
 
 void main() {
@@ -21,7 +22,7 @@ void main() {
     await tester.runAsync(setUpApp);
     await tester.pumpWidget(const StufeApp());
     await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
-    expect(find.text(S.firstRunHero), findsOneWidget);
+    expect(findText(S.firstRunHero), findsOneWidget);
     expect(find.text(S.btnBegin), findsOneWidget);
 
     await tester.tap(find.byKey(TodayPage.primaryKey));
@@ -49,10 +50,10 @@ void main() {
     expect(bloc.state, isA<SessionDone>());
     await pumpUntil(tester, find.text(S.backToToday));
     await tester.tap(find.text(S.backToToday));
-    await pumpUntil(tester, find.text(S.finishedHero));
+    await pumpUntil(tester, findText(S.finishedHero));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text(S.firstRunHero), findsNothing);
+    expect(findText(S.firstRunHero), findsNothing);
     expect(find.textContaining('right the first time'), findsOneWidget);
     // Fresh items are in learning steps: some come back later today or
     // tomorrow, and Today says so instead of a dead end.
