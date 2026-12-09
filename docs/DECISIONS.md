@@ -93,6 +93,65 @@ bottom of each section.
   (2025), after which the reminder would drift by an hour at every
   daylight-saving change until the package is updated.
 
+### Typography v2: Source Serif 4 and Stufe Sans (2026-12-09, #69)
+
+Yavor asked for a typography change (`docs/TYPOGRAPHY_PROMPT.md`). The
+plan is in `docs/research/TYPOGRAPHY.md`.
+
+- **Lab first.** Three font sets were compared on the emulator (Today,
+  Library, word detail, session, Tables, Sound lab; light and dark) with
+  the new theme: baseline (Fraunces + Noto Sans, the app as it was),
+  **A** (Source Serif 4 + Source Sans 3) and **B** (Newsreader + Source
+  Sans 3, Newsreader sized ×1.12 to match x-height). Scored 0–3 on four
+  questions, by eye from screenshots (one reviewer, so a judgement, not a
+  measurement). The lab ran on the Phase 1 theme before any screen pass,
+  so Today and the session still had their old layout.
+
+  | Question | Baseline | A | B |
+  |---|---|---|---|
+  | 1. Squint test: can the first three reads be named? | 1 | 2 | 2 |
+  | 2. German stands out from the English gloss in Library | 0 | 3 | 2 |
+  | 3. 15sp English body is comfortable, light and dark | 2 | 3 | 3 |
+  | 4. ä ö ü ß and IPA look at home | 2 | 3 | 3 |
+  | **Total** | **5** | **11** | **10** |
+
+  **A wins.** B's Newsreader is lighter at 20sp and needs a size
+  correction, so its German reads closer to the gloss. Screenshots are in
+  the session scratch area, not the repo; `docs/screenshots/typography/`
+  gets the final set.
+- **Three Flutter family names for two design families** (against BRIEF
+  §1: "bundle 2 families"): `StufeSerifText` (Source Serif 4 at optical
+  size 18: 400, 400 italic, 600), `StufeSerifDisplay` (optical size 60:
+  500, 600) and `StufeSans` (400, 600, 400 italic). Variable fonts are not
+  bundled; static instances avoid depending on how Flutter maps
+  `FontWeight` to a variable axis (not tested).
+- **Source Sans 3 is renamed "Stufe Sans".** Its OFL names the Reserved
+  Font Name "Source", and a subset or instance is a modified version. Name
+  IDs 1, 3, 4, 6, 16, 25 are rewritten; copyright, licence and trademark
+  records are kept, and `OFL-SourceSans3.txt` starts with "Based on Source
+  Sans 3 by Adobe". Source Serif 4 has no reserved name and keeps it.
+- **Serif subset is German only** (U+0020-007E, U+00A0-017F, combining
+  marks, ẞ, punctuation, currency, minus). IPA, arrows and Cyrillic are set
+  in Stufe Sans, so Cyrillic typed into a German field falls back to the
+  system font. Stufe Sans keeps the old Noto ranges plus U+2190-21FF,
+  U+25B6 and U+2713. Layout features kept: `smcp c2sc onum lnum tnum pnum
+  case kern liga ss01`. Hinting off. Stufe Sans has no `tnum` tag; its
+  default figures are already tabular lining figures (not measured in
+  rendered output yet).
+- **Build.** `tool/fonts/build_fonts.py SRC OUT` (fonttools 4.69.1,
+  `varLib.instancer` then the subsetter) from the `google/fonts` files
+  `ofl/sourceserif4/SourceSerif4[opsz,wght].ttf` and `-Italic`,
+  `ofl/sourcesans3/SourceSans3[wght].ttf` and `-Italic`. The coverage
+  test measures: arrows, ≥, ▶ and ✓ are in Stufe Sans; only `⇄ ＋ 🎤 🐢`
+  still come from the system.
+- **Removed:** `NotoSans-*.ttf`, `Fraunces-*.ttf` and their licence files,
+  after the last reference (tests and the settings page text) was moved.
+  Bundled font bytes: 962,292 → 963,604 (measured with `cat | wc -c`).
+- **Lemma weight:** the `StufeText.lemma` role is 400. A 500 cut would add
+  about 100 KB and the lab did not show a need.
+- **Sizes moved from the table:** none so far (checked at 1.0 only; the
+  1.3× and 2.0 checks belong to the screen passes).
+
 ## Text handling
 
 - **NFC normalisation:** Dart has no Unicode normaliser in the SDK. `toNfc`
