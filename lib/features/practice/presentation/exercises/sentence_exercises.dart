@@ -117,7 +117,7 @@ class _SequenceOrderViewState extends State<SequenceOrderView> {
                     ),
                   ),
                   child: ListTile(
-                    title: GermanText(e.labels[i], style: tt.titleMedium),
+                    title: GermanText(e.labels[i], role: GermanRole.lemma),
                     trailing: widget.revealed
                         ? null
                         : Row(
@@ -259,7 +259,6 @@ class _CompassViewState extends State<CompassView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     const size = 264.0;
     const r = size / 2 - 28;
@@ -335,7 +334,7 @@ class _CompassViewState extends State<CompassView> {
             GermanText(
               e.answer.withArticle,
               textAlign: TextAlign.center,
-              style: tt.headlineMedium,
+              role: GermanRole.word,
             ),
           const SizedBox(height: StufeTokens.md),
           Center(child: rose),
@@ -374,7 +373,7 @@ class _RosePainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: 'N',
-        style: TextStyle(color: ink, fontWeight: FontWeight.w700),
+        style: TextStyle(color: ink, fontWeight: FontWeight.w600),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -413,7 +412,6 @@ class _CapitalisationViewState extends State<CapitalisationView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return ExerciseLayout(
       prompt: Column(
@@ -429,7 +427,7 @@ class _CapitalisationViewState extends State<CapitalisationView> {
                 FilterChip(
                   label: GermanText(
                     widget.revealed ? w : _shown(i, w),
-                    style: tt.titleLarge,
+                    role: GermanRole.lemma,
                   ),
                   showCheckmark: false,
                   selected: _selected.contains(i),
@@ -577,11 +575,7 @@ class _CountryChunkViewState extends State<CountryChunkView> {
       onSubmit: widget.onSubmit,
       label: 'Type the German sentence',
       children: [
-        Text(
-          e.chunk.english,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
+        Text(e.chunk.english, style: Theme.of(context).textTheme.headlineSmall),
       ],
     );
   }
@@ -616,11 +610,7 @@ class _SentenceBuilderViewState extends State<SentenceBuilderView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Instruction('Build the German sentence'),
-          Text(
-            e.sentence.en,
-            textAlign: TextAlign.center,
-            style: tt.headlineSmall,
-          ),
+          Text(e.sentence.en, style: tt.headlineSmall),
           const SizedBox(height: StufeTokens.lg),
           Container(
             constraints: const BoxConstraints(minHeight: 64),
@@ -635,7 +625,7 @@ class _SentenceBuilderViewState extends State<SentenceBuilderView> {
                 for (final (pos, i) in _placed.indexed)
                   InputChip(
                     key: ValueKey('placed-$i'),
-                    label: GermanText(e.tiles[i], style: tt.titleMedium),
+                    label: GermanText(e.tiles[i], role: GermanRole.lemma),
                     onPressed: widget.revealed
                         ? null
                         : () => setState(() => _placed.removeAt(pos)),
@@ -653,7 +643,7 @@ class _SentenceBuilderViewState extends State<SentenceBuilderView> {
                 if (!_placed.contains(i))
                   ActionChip(
                     key: ValueKey('tile-$i'),
-                    label: GermanText(w, style: tt.titleMedium),
+                    label: GermanText(w, role: GermanRole.lemma),
                     onPressed: widget.revealed
                         ? null
                         : () => setState(() => _placed.add(i)),
@@ -699,11 +689,7 @@ class _TranslateSentenceViewState extends State<TranslateSentenceView> {
       onSubmit: widget.onSubmit,
       label: 'Type the German sentence',
       children: [
-        Text(
-          e.sentence.en,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
+        Text(e.sentence.en, style: Theme.of(context).textTheme.headlineSmall),
       ],
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
@@ -87,16 +88,36 @@ class _IntroCardViewState extends State<IntroCardView> {
           ),
           const SizedBox(height: StufeTokens.md),
           if (item is Letter)
-            Text(
-              '${item.spokenName}  [${item.ipa}]  ${item.hint}',
+            Text.rich(
+              TextSpan(
+                style: tt.titleMedium,
+                children: [
+                  TextSpan(
+                    text: item.spokenName,
+                    style: germanStyle(context, GermanRole.lemma),
+                  ),
+                  TextSpan(
+                    text: ' [${item.ipa}] ',
+                    style: context.stufeText.ipa,
+                  ),
+                  TextSpan(text: item.hint),
+                ],
+              ),
               textAlign: TextAlign.center,
-              style: tt.titleMedium,
             )
           else if (item is SoundRule)
-            Text(
-              '[${item.ipa}]  ${item.hint}',
+            Text.rich(
+              TextSpan(
+                style: tt.titleMedium,
+                children: [
+                  TextSpan(
+                    text: '[${item.ipa}] ',
+                    style: context.stufeText.ipa,
+                  ),
+                  TextSpan(text: item.hint),
+                ],
+              ),
               textAlign: TextAlign.center,
-              style: tt.titleMedium,
             )
           else
             Text(
@@ -105,7 +126,7 @@ class _IntroCardViewState extends State<IntroCardView> {
               style: tt.headlineSmall,
             ),
           for (final d in details)
-            GermanText(d, textAlign: TextAlign.center, style: tt.bodyLarge),
+            GermanText(d, textAlign: TextAlign.center, role: GermanRole.body),
           if (item is SoundRule) ...[
             const SizedBox(height: StufeTokens.md),
             Wrap(
@@ -121,14 +142,14 @@ class _IntroCardViewState extends State<IntroCardView> {
                           text: ex.highlight,
                           style: TextStyle(
                             color: t.ending,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         TextSpan(text: ex.after),
                       ],
                     ),
                     locale: const Locale('de'),
-                    style: tt.titleLarge,
+                    style: germanStyle(context, GermanRole.lemma),
                   ),
               ],
             ),
@@ -143,19 +164,18 @@ class _IntroCardViewState extends State<IntroCardView> {
               GermanText(
                 widget.curriculum.item(id)?.display ?? id,
                 textAlign: TextAlign.center,
-                style: tt.titleMedium,
+                role: GermanRole.lemma,
               ),
           ],
           if (fb.example != null) ...[
             const SizedBox(height: StufeTokens.lg),
             GermanText(
               fb.example!.de,
-              textAlign: TextAlign.center,
-              style: tt.bodyLarge?.copyWith(fontStyle: FontStyle.italic),
+              role: GermanRole.body,
+              style: const TextStyle(fontStyle: FontStyle.italic),
             ),
             Text(
               fb.example!.en,
-              textAlign: TextAlign.center,
               style: tt.bodyMedium?.copyWith(color: t.inkMuted),
             ),
           ],

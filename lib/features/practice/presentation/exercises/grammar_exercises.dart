@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
@@ -88,7 +89,7 @@ class _MultiFieldAnswerState extends State<MultiFieldAnswer> {
                   SizedBox(
                     width: widget.labelWidth,
                     child: widget.germanLabels
-                        ? GermanText(label, style: tt.titleMedium)
+                        ? GermanText(label, role: GermanRole.lemma)
                         : Text(label, style: tt.titleMedium),
                   ),
                 Expanded(
@@ -104,7 +105,7 @@ class _MultiFieldAnswerState extends State<MultiFieldAnswer> {
                         : TextInputAction.next,
                     onSubmitted: (_) =>
                         i == last ? _check() : _focus[i + 1].requestFocus(),
-                    style: const TextStyle(fontSize: 18),
+                    style: context.stufeText.body,
                     decoration: InputDecoration(
                       isDense: true,
                       labelText: widget.labelWidth > 0 ? null : label,
@@ -167,7 +168,6 @@ class _GenderRuleViewState extends State<GenderRuleView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     final lemma = e.noun.lemma;
     final start = e.suffixStart;
@@ -181,7 +181,7 @@ class _GenderRuleViewState extends State<GenderRuleView> {
             excludeSemantics: true,
             child: Text.rich(
               TextSpan(
-                style: tt.displaySmall,
+                style: germanStyle(context, GermanRole.hero),
                 children: [
                   TextSpan(
                     text: start == null ? lemma : lemma.substring(0, start),
@@ -192,13 +192,15 @@ class _GenderRuleViewState extends State<GenderRuleView> {
                       style: TextStyle(
                         color: t.ending,
                         backgroundColor: t.endingTint,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                 ],
               ),
               locale: const Locale('de'),
               textAlign: TextAlign.center,
+              textScaler: MediaQuery.textScalerOf(context)
+                  .clamp(maxScaleFactor: 1.3),
             ),
           ),
           _Muted(e.noun.english),
@@ -264,7 +266,6 @@ class _ConjugationGridViewState extends State<ConjugationGridView> {
   @override
   Widget build(BuildContext context) {
     final v = widget.exercise.verb;
-    final tt = Theme.of(context).textTheme;
     return ExerciseLayout(
       prompt: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -273,7 +274,7 @@ class _ConjugationGridViewState extends State<ConjugationGridView> {
           GermanText(
             v.infinitive,
             textAlign: TextAlign.center,
-            style: tt.headlineMedium,
+            role: GermanRole.word,
           ),
           _Muted(v.english),
           const SizedBox(height: StufeTokens.lg),
@@ -311,7 +312,6 @@ class _QuickConjugateViewState extends State<QuickConjugateView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     return ExerciseLayout(
       prompt: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -320,7 +320,7 @@ class _QuickConjugateViewState extends State<QuickConjugateView> {
           GermanText(
             '${e.person.label} + ${e.verb.infinitive}',
             textAlign: TextAlign.center,
-            style: tt.headlineMedium,
+            role: GermanRole.word,
           ),
           _Muted(e.verb.english),
           if (widget.revealed) ...[
@@ -329,7 +329,7 @@ class _QuickConjugateViewState extends State<QuickConjugateView> {
               child: VerbFormText(
                 verb: e.verb,
                 person: e.person,
-                style: tt.headlineMedium,
+                style: context.stufeText.word,
               ),
             ),
           ],
@@ -381,7 +381,7 @@ class _VerbGroupSortViewState extends State<VerbGroupSortView> {
           GermanText(
             e.verb.infinitive,
             textAlign: TextAlign.center,
-            style: tt.headlineMedium,
+            role: GermanRole.word,
           ),
           _Muted(e.verb.english),
           const SizedBox(height: StufeTokens.lg),
@@ -403,7 +403,7 @@ class _VerbGroupSortViewState extends State<VerbGroupSortView> {
             GermanText(
               '${e.person.label} + ${e.verb.infinitive}',
               textAlign: TextAlign.center,
-              style: tt.titleLarge,
+              role: GermanRole.lemma,
             ),
           ],
           if (widget.revealed) ...[
@@ -412,7 +412,7 @@ class _VerbGroupSortViewState extends State<VerbGroupSortView> {
               child: VerbFormText(
                 verb: e.verb,
                 person: e.person,
-                style: tt.headlineMedium,
+                style: context.stufeText.word,
               ),
             ),
           ],
@@ -452,7 +452,6 @@ class _SpotErrorViewState extends State<SpotErrorView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     final wrong = e.wrongIndex;
     return ExerciseLayout(
@@ -471,7 +470,7 @@ class _SpotErrorViewState extends State<SpotErrorView> {
             children: [
               for (final (i, w) in e.tokens.indexed)
                 ChoiceChip(
-                  label: GermanText(w, style: tt.titleLarge),
+                  label: GermanText(w, role: GermanRole.lemma),
                   selected: _token == i,
                   showCheckmark: false,
                   side: widget.revealed && i == wrong
@@ -488,7 +487,8 @@ class _SpotErrorViewState extends State<SpotErrorView> {
             GermanText(
               e.entry.corrected,
               textAlign: TextAlign.center,
-              style: tt.titleLarge?.copyWith(color: t.correct),
+              role: GermanRole.lemma,
+              style: TextStyle(color: t.correct),
             ),
           ],
           const SizedBox(height: StufeTokens.lg),
@@ -537,7 +537,6 @@ class _PronounSwapViewState extends State<PronounSwapView> {
   @override
   Widget build(BuildContext context) {
     final s = widget.exercise.swap;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return ExerciseLayout(
       prompt: Column(
@@ -546,29 +545,26 @@ class _PronounSwapViewState extends State<PronounSwapView> {
           const Instruction('Replace the highlighted subject with a pronoun'),
           Text.rich(
             TextSpan(
-              style: tt.headlineSmall,
+              style: germanStyle(context, GermanRole.lemma),
               children: [
                 TextSpan(
                   text: s.subject,
                   style: TextStyle(
                     color: t.ending,
                     backgroundColor: t.endingTint,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 TextSpan(text: ' ${s.rest}'),
               ],
             ),
             locale: const Locale('de'),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: StufeTokens.md),
           GermanText(
             widget.revealed ? '${s.answer} ${s.rest}' : '_____ ${s.rest}',
-            textAlign: TextAlign.center,
-            style: tt.titleLarge?.copyWith(
-              color: widget.revealed ? t.correct : t.inkMuted,
-            ),
+            role: GermanRole.lemma,
+            style: TextStyle(color: widget.revealed ? t.correct : t.inkMuted),
           ),
         ],
       ),
@@ -625,7 +621,7 @@ class _WhoCouldItBeViewState extends State<WhoCouldItBeView> {
                 GermanText(
                   c.sentence,
                   textAlign: TextAlign.center,
-                  style: tt.headlineSmall,
+                  role: GermanRole.lemma,
                 ),
                 SpeakerButton(c.sentence),
               ],
@@ -659,7 +655,6 @@ class _WhoCouldItBeViewState extends State<WhoCouldItBeView> {
   }
 
   Widget _subjects(BuildContext context, WhoCouldItBeExercise e) {
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     final correct = e.correctSubjects;
     return ExerciseLayout(
@@ -670,7 +665,7 @@ class _WhoCouldItBeViewState extends State<WhoCouldItBeView> {
           GermanText(
             e.form!,
             textAlign: TextAlign.center,
-            style: tt.displaySmall,
+            role: GermanRole.hero,
           ),
           _Muted(e.verb!.infinitive),
           const SizedBox(height: StufeTokens.lg),
@@ -681,7 +676,7 @@ class _WhoCouldItBeViewState extends State<WhoCouldItBeView> {
             children: [
               for (final s in Subject.values)
                 FilterChip(
-                  label: GermanText(s.label, style: tt.titleMedium),
+                  label: GermanText(s.label, role: GermanRole.lemma),
                   selected: _selected.contains(s.index),
                   side: widget.revealed && correct.contains(s.index)
                       ? BorderSide(color: t.correct, width: 2)
@@ -741,11 +736,7 @@ class _RegisterViewState extends State<RegisterView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Instruction('How do you address them?'),
-            Text(
-              e.situation!.situation,
-              textAlign: TextAlign.center,
-              style: tt.headlineSmall,
-            ),
+            Text(e.situation!.situation, style: tt.headlineSmall),
           ],
         ),
         bottom: Row(
@@ -767,7 +758,7 @@ class _RegisterViewState extends State<RegisterView> {
                             setState(() => _picked = i);
                             widget.onSubmit(ChoiceAnswer(i));
                           },
-                    child: GermanText(o, style: tt.titleLarge),
+                    child: GermanText(o, role: GermanRole.lemma),
                   ),
                 ),
               ),
@@ -789,7 +780,7 @@ class _RegisterViewState extends State<RegisterView> {
                 GermanText(
                   e.from!.german,
                   textAlign: TextAlign.center,
-                  style: tt.headlineSmall,
+                  role: GermanRole.lemma,
                 ),
                 SpeakerButton(e.from!.german),
               ],
@@ -841,35 +832,33 @@ class _AccusativeViewState extends State<AccusativeView> {
             label: '${e.before} blank ${e.after}',
             child: Text.rich(
               TextSpan(
-                style: tt.headlineSmall,
+                style: germanStyle(context, GermanRole.lemma),
                 children: [
                   TextSpan(text: e.before),
                   TextSpan(
                     text: widget.revealed ? e.answer : '_____',
                     style: TextStyle(
                       color: widget.revealed ? t.correct : t.ending,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   TextSpan(text: e.after),
                 ],
               ),
               locale: const Locale('de'),
-              textAlign: TextAlign.center,
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(top: StufeTokens.sm),
             child: GermanText(
               '(${e.hint})',
-              textAlign: TextAlign.center,
-              style: tt.bodyLarge?.copyWith(color: t.inkMuted),
+              role: GermanRole.body,
+              style: TextStyle(color: t.inkMuted),
             ),
           ),
           const SizedBox(height: StufeTokens.md),
           Text(
             e.sentence.en,
-            textAlign: TextAlign.center,
             style: tt.bodyMedium?.copyWith(color: t.inkMuted),
           ),
         ],
@@ -892,7 +881,7 @@ class _AccusativeViewState extends State<AccusativeView> {
                             setState(() => _picked = i);
                             widget.onSubmit(ChoiceAnswer(i));
                           },
-                    child: GermanText(o, style: tt.titleLarge),
+                    child: GermanText(o, role: GermanRole.lemma),
                   ),
               ],
             )
@@ -927,7 +916,6 @@ class _PerfektViewState extends State<PerfektView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return ExerciseLayout(
       prompt: Column(
@@ -937,7 +925,7 @@ class _PerfektViewState extends State<PerfektView> {
           GermanText(
             '${e.person.shortPronoun} · ${e.verb.infinitive}',
             textAlign: TextAlign.center,
-            style: tt.headlineMedium,
+            role: GermanRole.word,
           ),
           _Muted(e.verb.english),
           if (e.choice) ...[
@@ -948,9 +936,8 @@ class _PerfektViewState extends State<PerfektView> {
                 '${e.person.shortPronoun} '
                 '${widget.revealed ? e.auxiliary : '_____'} ${e.participle}',
                 textAlign: TextAlign.center,
-                style: tt.headlineSmall?.copyWith(
-                  color: widget.revealed ? t.correct : null,
-                ),
+                role: GermanRole.lemma,
+                style: TextStyle(color: widget.revealed ? t.correct : null),
               ),
             ),
           ] else ...[
@@ -984,7 +971,7 @@ class _PerfektViewState extends State<PerfektView> {
                                 setState(() => _picked = i);
                                 widget.onSubmit(ChoiceAnswer(i));
                               },
-                        child: GermanText(o, style: tt.titleLarge),
+                        child: GermanText(o, role: GermanRole.lemma),
                       ),
                     ),
                   ),

@@ -8,6 +8,8 @@ import 'package:stufe/app/router.dart';
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/app_theme.dart';
+import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
@@ -131,31 +133,39 @@ class ContentErrorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xFFB3261E),
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  S.contentError,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  message,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              ],
-            ),
-          ),
+      // The real theme may not exist yet; the type scale does not need it.
+      theme: ThemeData(
+        textTheme: StufeTypeScale.textTheme(
+          StufeTokens.light,
+          Brightness.light,
         ),
+      ),
+      home: Builder(
+        builder: (context) {
+          final tt = Theme.of(context).textTheme;
+          return Scaffold(
+            backgroundColor: const Color(0xFFB3261E),
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      S.contentError,
+                      style: tt.headlineMedium?.copyWith(color: Colors.white),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      message,
+                      style: tt.bodyLarge?.copyWith(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

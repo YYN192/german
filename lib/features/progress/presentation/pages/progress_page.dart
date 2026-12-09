@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/stat_chip.dart';
@@ -20,16 +21,20 @@ class ProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(S.progress)),
-      body: BlocBuilder<ProgressCubit, ProgressState>(
-        builder: (context, state) => switch (state) {
-          ProgressLoading() => const Center(child: CircularProgressIndicator()),
-          ProgressFailed(:final message) => Center(child: Text(message)),
-          final ProgressReady s => RefreshIndicator(
-            onRefresh: () => context.read<ProgressCubit>().load(),
-            child: _ProgressList(s),
-          ),
-        },
+      body: SafeArea(
+        bottom: false,
+        child: BlocBuilder<ProgressCubit, ProgressState>(
+          builder: (context, state) => switch (state) {
+            ProgressLoading() => const Center(
+              child: CircularProgressIndicator(),
+            ),
+            ProgressFailed(:final message) => Center(child: Text(message)),
+            final ProgressReady s => RefreshIndicator(
+              onRefresh: () => context.read<ProgressCubit>().load(),
+              child: _ProgressList(s),
+            ),
+          },
+        ),
       ),
     );
   }
@@ -56,7 +61,7 @@ class _Section extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
-                  note!,
+                  nb(note!),
                   style: tt.bodySmall?.copyWith(color: context.tokens.inkMuted),
                 ),
               ),
@@ -75,7 +80,7 @@ class _ProgressList extends StatelessWidget {
 
   Widget _itemTile(BuildContext context, ItemStat i) => ListTile(
     contentPadding: EdgeInsets.zero,
-    title: GermanText(i.display),
+    title: GermanText(i.display, role: GermanRole.lemma),
     subtitle: Text(i.detail),
     trailing: const Icon(Icons.chevron_right),
     onTap: () => context.push(Routes.word(i.itemId)),
@@ -91,6 +96,10 @@ class _ProgressList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(StufeTokens.lg),
       children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: StufeTokens.md),
+          child: Text(S.progress, style: tt.headlineMedium),
+        ),
         Padding(
           padding: const EdgeInsets.only(bottom: StufeTokens.lg),
           child: Wrap(
@@ -151,13 +160,15 @@ class _ProgressList extends StatelessWidget {
           children: [
             Text(
               retention.total == 0 ? '–' : '${(retention.rate * 100).round()}%',
-              style: tt.displaySmall,
+              style: tt.headlineMedium,
             ),
             Text(
               retention.total == 0
                   ? 'Shows up once cards reach review.'
-                  : '${retention.correct} of ${retention.total} '
-                        '${S.plural(retention.total, 'answer')}',
+                  : nb(
+                      '${retention.correct} of ${retention.total} '
+                      '${S.plural(retention.total, 'answer')}',
+                    ),
               style: tt.bodyMedium?.copyWith(color: t.inkMuted),
             ),
           ],
@@ -212,7 +223,7 @@ class _ProgressList extends StatelessWidget {
                           child: Text(
                             '${(m.share * 100).round()}%',
                             textAlign: TextAlign.end,
-                            style: tt.bodySmall,
+                            style: tt.labelMedium?.copyWith(color: t.inkMuted),
                           ),
                         ),
                       ],
@@ -252,7 +263,9 @@ class _ProgressList extends StatelessWidget {
             note: 'Understood by the recogniser; not a pronunciation grade.',
             children: [
               Text(
-                '${s.speaking.matched} of ${s.speaking.attempts} understood',
+                nb(
+                  '${s.speaking.matched} of ${s.speaking.attempts} understood',
+                ),
                 style: tt.bodyLarge,
               ),
             ],

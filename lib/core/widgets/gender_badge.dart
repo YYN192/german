@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 
 /// The article badge used wherever a noun appears (§10): colour **and**
@@ -203,7 +204,7 @@ class NounLabel extends StatelessWidget {
       spacing: 8,
       children: [
         GenderBadge(gender: gender, plural: plural, size: badgeSize),
-        Text(lemma, locale: const Locale('de'), style: style),
+        GermanText(lemma, style: style),
       ],
     );
   }

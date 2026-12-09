@@ -53,8 +53,8 @@ class _Header extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: Theme.of(context).textTheme.labelLarge
-          ?.copyWith(color: context.tokens.inkMuted),
+      // Eyebrow: real small caps from the font, not upper-cased text.
+      style: Theme.of(context).textTheme.labelSmall,
     ),
   );
 }
@@ -428,8 +428,8 @@ class _SliderTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: tt.titleMedium)),
-              Text(label, style: tt.titleMedium),
+              Expanded(child: Text(title, style: tt.titleSmall)),
+              Text(label, textAlign: TextAlign.end, style: tt.titleSmall),
             ],
           ),
           if (subtitle != null)
@@ -568,9 +568,27 @@ class GlyphTestPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
+          // A font specimen: it names families and sizes on purpose, so it
+          // is the one place `fontFamily` and `fontSize` literals stay.
           Text('Stufe Sans', style: tt.titleMedium),
-          const Text(letters, style: TextStyle(fontSize: 28)),
-          Text(ipa, style: const TextStyle(fontSize: 22)),
+          const Text(
+            letters,
+            style: TextStyle(fontFamily: StufeFonts.sans, fontSize: 28),
+          ),
+          Text(
+            ipa,
+            style: const TextStyle(fontFamily: StufeFonts.sans, fontSize: 22),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Source Serif 4 (text)', style: tt.titleMedium),
+          const Text(
+            letters,
+            style: TextStyle(fontFamily: StufeFonts.serifText, fontSize: 24),
+          ),
+          const Text(
+            'Übung Schöne Größe',
+            style: TextStyle(fontFamily: StufeFonts.serifText, fontSize: 18),
+          ),
           const SizedBox(height: StufeTokens.lg),
           Text('Source Serif 4 (display)', style: tt.titleMedium),
           const Text(
@@ -580,6 +598,28 @@ class GlyphTestPage extends StatelessWidget {
           const Text(
             'Übung Schöne Größe',
             style: TextStyle(fontFamily: StufeFonts.serifDisplay, fontSize: 28),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Small caps (smcp, c2sc)', style: tt.titleMedium),
+          const Text(
+            'Stufe Sans Study Speech 2026',
+            key: Key('glyph-small-caps'),
+            style: TextStyle(
+              fontFamily: StufeFonts.sans,
+              fontSize: 20,
+              fontFeatures: smallCaps,
+            ),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Tabular figures (tnum, serif)', style: tt.titleMedium),
+          const Text(
+            '1111\n8888',
+            key: Key('glyph-tabular'),
+            style: TextStyle(
+              fontFamily: StufeFonts.serifText,
+              fontSize: 20,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
           ),
         ],
       ),
@@ -650,7 +690,7 @@ class ReminderTiles extends StatelessWidget {
           enabled: settings.reminderEnabled,
           trailing: Text(
             formatMinutes(context, settings.reminderMinutes),
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.titleSmall,
           ),
           onTap: () => _pickTime(context),
         ),

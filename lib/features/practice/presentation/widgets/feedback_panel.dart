@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/diff_text.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
@@ -130,9 +132,9 @@ class _Verdict extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: StufeTokens.xs),
               child: Text(
-                '+$xp ${S.xpLabel}',
+                nb('+$xp ${S.xpLabel}'),
                 key: const Key('feedback-xp'),
-                style: tt.labelLarge?.copyWith(color: color),
+                style: tt.labelMedium?.copyWith(color: color),
               ),
             ),
           if (speak != null) SpeakerButton(speak!),
@@ -171,13 +173,16 @@ class _Details extends StatelessWidget {
         children: [
           if (e.expected.isNotEmpty)
             e is Correct || e.diff.isEmpty || pending.overridden
-                ? GermanText(e.expected, style: tt.headlineSmall)
+                ? GermanText(e.expected, role: GermanRole.word)
                 // The learner's mistake shakes once, after the panel has
                 // slid in, to point at it (DECISIONS: motion).
                 : ShakeWhen(
                     active: e is Wrong,
                     delay: StufeTokens.normal,
-                    child: DiffText(diff: e.diff, style: tt.headlineSmall),
+                    child: DiffText(
+                      diff: e.diff,
+                      style: context.stufeText.word,
+                    ),
                   ),
           if (e.reason != null && !pending.overridden) ...[
             gap,
@@ -188,7 +193,12 @@ class _Details extends StatelessWidget {
             Text(fb.ruleText!, style: muted),
           ],
           if (fb.note != null) ...[gap, Text(fb.note!, style: tt.bodyMedium)],
-          for (final r in fb.related) GermanText(r, style: muted),
+          for (final r in fb.related)
+            GermanText(
+              r,
+              role: GermanRole.small,
+              style: TextStyle(color: t.inkMuted),
+            ),
           if (e.parts.isNotEmpty) ...[
             gap,
             for (final p in e.parts) _PartLine(part: p),
@@ -204,13 +214,12 @@ class _Details extends StatelessWidget {
                     children: [
                       GermanText(
                         ex.de,
-                        style: tt.bodyLarge?.copyWith(
-                          fontStyle: FontStyle.italic,
-                        ),
+                        role: GermanRole.body,
+                        style: const TextStyle(fontStyle: FontStyle.italic),
                       ),
                       Text(
                         ex.en,
-                        style: tt.bodySmall?.copyWith(color: t.inkMuted),
+                        style: tt.bodyMedium?.copyWith(color: t.inkMuted),
                       ),
                     ],
                   ),
@@ -325,13 +334,15 @@ class _PartLine extends StatelessWidget {
               children: [
                 GermanText(
                   part.expected,
-                  style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+                  role: GermanRole.body,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 if (part.verdict != PartVerdict.correct &&
                     part.given.isNotEmpty)
                   GermanText(
                     'you: ${part.given}',
-                    style: tt.bodySmall?.copyWith(color: color),
+                    role: GermanRole.small,
+                    style: TextStyle(color: color),
                   ),
                 if (part.reason != null)
                   Text(part.reason!, style: tt.bodySmall),

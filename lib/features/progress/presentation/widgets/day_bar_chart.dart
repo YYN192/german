@@ -29,7 +29,10 @@ class DayBarChart extends StatelessWidget {
 
   static Size _labelSize(BuildContext context, String text) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: Theme.of(context).textTheme.labelSmall),
+      text: TextSpan(
+        text: text,
+        style: Theme.of(context).textTheme.labelMedium,
+      ),
       textScaler: MediaQuery.textScalerOf(context),
       textDirection: Directionality.of(context),
     )..layout();
@@ -85,7 +88,10 @@ class DayBarChart extends StatelessWidget {
                   maxIncluded: false,
                   getTitlesWidget: (v, meta) => SideTitleWidget(
                     meta: meta,
-                    child: Text('${v.toInt()}', style: tt.labelSmall),
+                    child: Text(
+                      '${v.toInt()}',
+                      style: tt.labelMedium?.copyWith(color: t.inkMuted),
+                    ),
                   ),
                 ),
               ),
@@ -102,7 +108,7 @@ class DayBarChart extends StatelessWidget {
                       meta: meta,
                       child: Text(
                         show ? fmt.format(days[i].day) : '',
-                        style: tt.labelSmall,
+                        style: tt.labelMedium?.copyWith(color: t.inkMuted),
                       ),
                     );
                   },
