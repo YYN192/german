@@ -1,5 +1,6 @@
-# Categories for GitHub's generated release notes (pull requests only;
-# commits pushed straight to main are listed by tool/ci/release_notes.sh).
+# Categories for the "Generate release notes" button in the GitHub UI. The
+# Release workflow does not use it: it writes the notes with
+# tool/ci/release_notes.sh.
 changelog:
   exclude:
     labels: ["resolution:invalid", "resolution:duplicate", "resolution:wontfix"]

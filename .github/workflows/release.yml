@@ -1,33 +1,63 @@
-# A tag vX.Y.Z (made by tool/release.sh) becomes a GitHub release whose notes
-# list every commit since the previous tag, grouped by area, plus the PRs
-# GitHub groups by label (.github/release.yml). The signed APK is attached
-# by tool/release.sh from Yavor's Mac: the signing key never enters CI.
+# A tag vX.Y.Z (made by tool/release.sh on Yavor's Mac) becomes a DRAFT
+# GitHub release, so nobody sees a release without its APK:
+#   1. preflight: the tag matches pubspec.yaml and is on main;
+#   2. notes: tool/ci/release_notes.sh (grouped for learners);
+#   3. one draft per tag: created, or its notes refreshed if it is a draft.
+# tool/release.sh then attaches the Mac-signed APK, checks its digest and
+# publishes the draft. The signing key never enters CI. A published release
+# is never touched. To redo the draft of an existing tag by hand:
+#   gh workflow run release.yml -f tag=v1.2.0
 name: Release
 
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag, vX.Y.Z
+        required: true
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   release:
+    name: Draft release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Release notes
-        env:
-          TAG: ${{ github.ref_name }}
-        run: bash tool/ci/release_notes.sh "$TAG" > notes.md
-      - name: Create the release
+      - name: Preflight
+        run: bash tool/ci/release_preflight.sh "$TAG"
+      - name: Draft release with notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" --verify-tag --title "Stufe $TAG" --notes-file notes.md --generate-notes
+        run: |
+          set -euo pipefail
+          bash tool/ci/release_notes.sh "$TAG" > notes.md
+          # The REST list shows drafts too, whatever the gh version; several
+          # drafts can share a tag name, so never create blindly.
+          row="$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq '.[] | select(.tag_name == env.TAG) | "\(.id) \(.draft)"' | sed -n 1p)"
+          if [[ -z "$row" ]]; then
+            gh release create "$TAG" --verify-tag --draft --title "Stufe $TAG" --notes-file notes.md
+            echo "Created the draft $TAG." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [[ "${row#* }" == true ]]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/${row%% *}" \
+              -f name="Stufe $TAG" -F body=@notes.md > /dev/null
+            echo "Refreshed the notes of the draft $TAG." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$TAG is already published; left as it is." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

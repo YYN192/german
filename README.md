@@ -551,8 +551,9 @@ How work is tracked and checked is in
   - rates every push to `main` (needs the `CLAUDE_CODE_OAUTH_TOKEN`
     secret).
 - **Releases:** `tool/release.sh X.Y.Z` bumps the version, tags it and
-  builds the signed APK on the Mac. The tag publishes release notes
-  grouped by area.
+  builds the signed APK on the Mac. The tag makes a draft release with
+  notes grouped for learners; the script publishes it once the APK is
+  attached and checked.
 - **Local hooks** (`bash tool/githooks/install.sh` once):
   - secret scan and format check before every commit;
   - analyze and tests before every push.

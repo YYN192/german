@@ -158,7 +158,7 @@ Areas in use: `Content`, `Practice`, `SRS`, `Speech`, `Settings`, `Library`,
 | **Commit rating** | after CI on every push to main | scores the pushed commits (correctness, tests, architecture, constraints, docs, message) as a commit comment; a real defect becomes an issue |
 | **Dependabot auto-merge** | after CI on a Dependabot PR | squash-merges the weekly *patch* group when every check is green |
 | **Labels** | `.github/labels.yml` changes | makes the repo's labels match the file |
-| **Release** | a `v*` tag | GitHub release with notes grouped by area |
+| **Release** | a `v*` tag, or by hand for an existing tag | preflight (tag = `pubspec.yaml`, on `main`), then a **draft** GitHub release with notes grouped for learners; `tool/release.sh` attaches the APK and publishes it |
 
 The Claude workflows need the repository secret `CLAUDE_CODE_OAUTH_TOKEN`
 (Yavor: `claude setup-token`, then Settings → Secrets → Actions). Without
@@ -166,19 +166,39 @@ it they skip.
 
 ## Releases
 
+Claude prepares a release (`/stufe-release`: preview of the notes, the
+version, a short highlights file, a checklist). Yavor cuts it:
+
 ```bash
-tool/release.sh 1.1.0
+tool/release.sh 1.2.0
 ```
 
-Checks a clean `main`, bumps `pubspec.yaml` (`1.1.0+<build+1>`), runs the
-gates, commits `Release 1.1.0`, tags `v1.1.0`, pushes, builds the signed
-APK on the Mac (keys never leave it) and attaches it to the release as
-`stufe-v1.1.0-arm64.apk` with its SHA-256. The tag publishes the release
-notes. Every APK installed on the phone should come from a tag;
-keep `build/symbols/v1.1.0` to de-obfuscate its crash traces. Last, it
-appends the release to `docs/VERSIONS.md` (APK and `libapp.so` size,
-audio, content version, test count, the commits since the previous tag)
-and commits that as `Release: log 1.1.0`: the record the final
+The script checks a clean `main`, bumps `pubspec.yaml`
+(`1.2.0+<build+1>`), runs the gates, commits `Release: 1.2.0 (...)`, tags
+`v1.2.0`, pushes and builds the signed APK on the Mac (keys never leave
+it). The tag starts the **Release** workflow:
+
+1. Preflight (`tool/ci/release_preflight.sh`) refuses a tag that does not
+   match `pubspec.yaml`, is not on `main` or is not newer than the last.
+2. Notes (`tool/ci/release_notes.sh`): the highlights file
+   `docs/releases/v1.2.0.md` if there is one, then the commits since the
+   previous tag grouped by area. Areas a learner can see come first; Docs,
+   CI, Deps and subjects without an area sit in a collapsed "Under the
+   hood" list; `Release:` commits are left out.
+3. One **draft** release per tag. Re-running only refreshes a draft's
+   notes; a published release is never touched.
+
+The script then calls `tool/ci/release_publish.sh`, which attaches
+`stufe-v1.2.0-arm64.apk` and its SHA-256 to the draft, compares GitHub's
+digest of the upload with the file it built, and only then publishes. Any
+failure leaves a draft, never a public release without its APK. After a
+failure, fix the cause and run `bash tool/ci/release_publish.sh v1.2.0`
+again; it needs no rebuild. If the draft itself is missing, redo it first
+with `gh workflow run release.yml -f tag=v1.2.0`. Every APK installed on the phone should come from a tag;
+keep `build/symbols/v1.2.0` to de-obfuscate its crash traces. Last, the
+script appends the release to `docs/VERSIONS.md` (APK and `libapp.so`
+size, audio, content version, test count, the commits since the previous
+tag) and commits that as `Release: log 1.2.0`: the record the final
 performance report is built from.
 
 ## Dependencies
