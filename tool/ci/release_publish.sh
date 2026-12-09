@@ -4,7 +4,8 @@
 # here. Called by tool/release.sh. Safe to re-run without rebuilding, for
 # example after the Release workflow failed and was fixed:
 #   bash tool/ci/release_publish.sh v1.2.0
-# Fails closed: on any problem the release stays a draft.
+# Fails closed: on any problem the release stays a draft, and a release that
+# is already published is never touched.
 # gh finds a draft by its tag from v2.102.0 on (release view, upload and edit
 # all use FetchRelease, which looks up drafts by pending tag name).
 set -euo pipefail
@@ -29,6 +30,13 @@ done
   exit 1
 }
 
+# --clobber deletes an asset before it uploads the new one, so never run it
+# on a published release: a failed upload would leave learners without the APK.
+state="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)"
+[[ "$state" == true ]] || {
+  echo "$tag is not a draft (isDraft: ${state:-unknown}); its files are left as they are." >&2
+  exit 1
+}
 gh release upload "$tag" "$asset" "$asset.sha256" --clobber
 
 # Publish only if GitHub holds exactly the file built here. The digest can

@@ -75,6 +75,7 @@ echo "gh $*" >>"$STUB_LOG"
 case "$1 $2" in
   "release view")
     if [[ " $* " == *" --json assets "* ]]; then [[ -z "${STUB_FAIL:-}" ]] || exit 1; echo "${STUB_DIGEST:-}"; exit 0; fi
+    if [[ " $* " == *" --json isDraft "* ]]; then echo "${STUB_DRAFT:-true}"; exit 0; fi
     if [[ " $* " == *" --json url "* ]]; then echo "https://example.test/release"; exit 0; fi
     [[ "${STUB_RELEASE:-1}" == 1 ]] ;;
 esac
@@ -84,10 +85,10 @@ echo apk >build/stufe-v1.1.0-arm64.apk
 (cd build && { shasum -a 256 stufe-v1.1.0-arm64.apk || sha256sum stufe-v1.1.0-arm64.apk; } >stufe-v1.1.0-arm64.apk.sha256)
 good="sha256:$(cut -d' ' -f1 build/stufe-v1.1.0-arm64.apk.sha256)"
 pub="$here/release_publish.sh"
-publish() { # publish DIGEST [STUB_RELEASE]: runs the script, leaves the gh calls in log
+publish() { # publish DIGEST [STUB_RELEASE [STUB_DRAFT]]: runs the script, leaves the gh calls in log
   : >log
   env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_DIGEST="$1" STUB_RELEASE="${2:-1}" \
-    WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0
+    STUB_DRAFT="${3:-true}" WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0
 }
 published() { grep -q "release edit v1.1.0 --draft=false" log; }
 uploaded() { grep -q "release upload v1.1.0" log; }
@@ -99,6 +100,9 @@ check "publish: no digest stays a draft" refuses publish ""
 check "publish: no digest never publishes" refuses published
 check "publish: no release uploads nothing" refuses publish "$good" 0
 check "publish: no release never uploads" refuses uploaded
+check "publish: a published release is refused" refuses publish "$good" 1 false
+check "publish: a published release is never clobbered" refuses uploaded
+check "publish: a published release is never edited" refuses published
 msg="$(env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_FAIL=1 WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0 2>&1 || true)"
 check "publish: a failing digest lookup still says it stays a draft" grep -q "stays a draft" <<<"$msg"
 mv build/stufe-v1.1.0-arm64.apk build/gone.apk
