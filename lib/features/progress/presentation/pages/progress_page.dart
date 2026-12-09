@@ -104,7 +104,10 @@ class _ProgressList extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: StufeTokens.md),
-          child: Text(S.progress, style: tt.headlineMedium),
+          child: Semantics(
+            header: true,
+            child: Text(S.progress, style: tt.headlineMedium),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: StufeTokens.lg),

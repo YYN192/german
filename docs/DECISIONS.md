@@ -175,6 +175,17 @@ plan is in `docs/research/TYPOGRAPHY.md`.
     icon or border pairs at 3:1. Light accent on accentContainer is 4.22:1,
     used only for icons and borders, so it is in the 3:1 list; no token
     was changed.
+  - *Scale clamp.* `GermanText` stops the `hero` and `headword` roles at
+    1.3x text scale (and the exercise hero text does the same). BRIEF asks
+    for text up to 1.6x without clipping. These roles are already 44sp or
+    more, so at 1.3x they are at least 57sp; the rest of the screen still
+    scales to 1.6x and beyond. A deviation from the brief's wording, not
+    from its aim. `text_scale_test.dart` checks 1.0, 1.3 and 2.0.
+  - *Screen-reader titles.* Library and Progress no longer have an app
+    bar, so their titles carry `Semantics(header: true)` like Today's.
+    Not tested with TalkBack (BRIEF 13 pass still open, issue #10).
+  - *Faux styles.* Only upright 400 and 600 and italic 400 are bundled.
+    Bold inside an italic sentence is synthesised by Flutter. Cosmetic.
   - *Known gaps.* "XP" and "TTS" in running text are not small-capped.
     Straight quotes remain in some course hints under `assets/content/`,
     which this branch does not edit. The intro card shows the hint in the

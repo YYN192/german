@@ -45,9 +45,12 @@ class LibraryPage extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(bottom: StufeTokens.md),
-                      child: Text(
-                        S.library,
-                        style: Theme.of(context).textTheme.headlineMedium,
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          S.library,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
                       ),
                     ),
                     const _Shortcuts(),
