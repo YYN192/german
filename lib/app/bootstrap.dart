@@ -17,7 +17,10 @@ import 'package:stufe/features/today/domain/usecases/refresh_reminders.dart';
 void registerFontLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final (family, file) in [
-      ('Source Serif 4', 'assets/fonts/OFL-SourceSerif4.txt'),
+      (
+        'Stufe Serif (from Source Serif 4)',
+        'assets/fonts/OFL-SourceSerif4.txt',
+      ),
       ('Stufe Sans (Source Sans 3)', 'assets/fonts/OFL-SourceSans3.txt'),
     ]) {
       final text = await rootBundle.loadString(file);

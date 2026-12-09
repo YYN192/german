@@ -30,8 +30,8 @@ void main() {
     curriculum = await loadRealCurriculum();
     await _font('StufeSans', ['StufeSans-Regular', 'StufeSans-SemiBold']);
     await _font('StufeSerifDisplay', [
-      'SourceSerif4Display-Medium',
-      'SourceSerif4Display-SemiBold',
+      'StufeSerifDisplay-Medium',
+      'StufeSerifDisplay-SemiBold',
     ]);
   });
 

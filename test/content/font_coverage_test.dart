@@ -153,10 +153,10 @@ void main() {
     ..._marks.runes,
   };
   for (final style in _serif) {
-    test('Given SourceSerif4$style, then it has the German letters and the '
+    test('Given StufeSerif$style, then it has the German letters and the '
         'typographic marks', () {
       final cmap = _cmap(
-        File('assets/fonts/SourceSerif4$style.ttf').readAsBytesSync(),
+        File('assets/fonts/StufeSerif$style.ttf').readAsBytesSync(),
       );
       final missing = germanNeeds.difference(cmap);
       expect(missing, isEmpty, reason: 'missing: ${_describe(missing)}');
@@ -170,11 +170,11 @@ void main() {
     for (final f in [
       for (final s in _sans.where((s) => s != 'Italic')) 'StufeSans-$s',
       for (final s in _serif.where((s) => !s.contains('Italic')))
-        'SourceSerif4$s',
+        'StufeSerif$s',
     ]) {
       final tags = _gsubFeatures(File('assets/fonts/$f.ttf').readAsBytesSync());
       expect(tags, containsAll(['smcp', 'c2sc', 'case']), reason: f);
-      if (f.startsWith('SourceSerif4')) {
+      if (f.startsWith('StufeSerif')) {
         expect(tags, contains('tnum'), reason: f);
       }
     }

@@ -6,8 +6,10 @@ Usage: .venv/bin/python tool/fonts/build_fonts.py SRC_DIR OUT_DIR [serif|newsrea
 SRC_DIR holds SourceSerif4[opsz,wght].ttf, SourceSerif4-Italic[opsz,wght].ttf,
 SourceSans3[wght].ttf and SourceSans3-Italic[wght].ttf (from google/fonts,
 ofl/). Needs fonttools (see docs/research/TYPOGRAPHY.md for the exact version).
-Source Sans 3 carries the Reserved Font Name "Source", so its instances are
-renamed "Stufe Sans" (OFL 1.1, section 3).
+Adobe's Source Sans 3 and Source Serif 4 both carry the Reserved Font Name
+"Source" (it is in the name table of each file). Instanced and subset files are
+modified versions, so they are renamed "Stufe Sans" and "Stufe Serif" (OFL 1.1,
+section 3).
 """
 import sys
 from pathlib import Path
@@ -76,12 +78,13 @@ def main():
         pre = "Newsreader"
     else:
         up, it = src / "sourceserif4_SourceSerif4[opsz,wght].ttf", src / "sourceserif4_SourceSerif4-Italic[opsz,wght].ttf"
-        pre = "SourceSerif4"
-    build(up, {"wght": 400, "opsz": 18}, out / f"{pre}Text-Regular.ttf", unicodes=SERIF_UNICODES)
-    build(it, {"wght": 400, "opsz": 18}, out / f"{pre}Text-Italic.ttf", unicodes=SERIF_UNICODES)
-    build(up, {"wght": 600, "opsz": 18}, out / f"{pre}Text-SemiBold.ttf", unicodes=SERIF_UNICODES)
-    build(up, {"wght": 500, "opsz": 60}, out / f"{pre}Display-Medium.ttf", unicodes=SERIF_UNICODES)
-    build(up, {"wght": 600, "opsz": 60}, out / f"{pre}Display-SemiBold.ttf", unicodes=SERIF_UNICODES)
+        pre = "StufeSerif"
+    name = None if serif == "newsreader" else "Stufe Serif"
+    build(up, {"wght": 400, "opsz": 18}, out / f"{pre}Text-Regular.ttf", name, SERIF_UNICODES)
+    build(it, {"wght": 400, "opsz": 18}, out / f"{pre}Text-Italic.ttf", name, SERIF_UNICODES)
+    build(up, {"wght": 600, "opsz": 18}, out / f"{pre}Text-SemiBold.ttf", name, SERIF_UNICODES)
+    build(up, {"wght": 500, "opsz": 60}, out / f"{pre}Display-Medium.ttf", name, SERIF_UNICODES)
+    build(up, {"wght": 600, "opsz": 60}, out / f"{pre}Display-SemiBold.ttf", name, SERIF_UNICODES)
     if serif != "newsreader":
         s = src / "sourcesans3_SourceSans3[wght].ttf"
         si = src / "sourcesans3_SourceSans3-Italic[wght].ttf"

@@ -1,3 +1,6 @@
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Based on Source Serif 4 by Adobe; the bundled files are modified (instanced, subset) and renamed "Stufe Serif".
+
 Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
