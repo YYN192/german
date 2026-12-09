@@ -118,7 +118,11 @@ class TodayHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: _greetingIsGerman
-                  ? GermanText(_greeting, role: GermanRole.small, style: muted)
+                  ? GermanText(
+                      _greeting,
+                      role: GermanRole.small,
+                      style: TextStyle(color: t.inkMuted),
+                    )
                   : Text(_greeting, style: muted),
             ),
           const SizedBox(height: StufeTokens.md),

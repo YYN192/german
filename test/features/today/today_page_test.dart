@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/text/text_helpers.dart';
@@ -10,29 +7,15 @@ import 'package:stufe/features/today/presentation/cubit/today_cubit.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../../helpers/content_fixture.dart';
+import '../../helpers/fonts.dart';
 import 'today_page_fixtures.dart';
-
-/// The real fonts, so overflow is checked at the shipped metrics. The
-/// contrast guideline is in today_page_a11y_test.dart, without them.
-Future<void> _font(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  for (final f in files) {
-    final bytes = File('assets/fonts/$f.ttf').readAsBytesSync();
-    loader.addFont(Future.value(ByteData.sublistView(bytes)));
-  }
-  await loader.load();
-}
 
 void main() {
   late Curriculum curriculum;
 
   setUpAll(() async {
     curriculum = await loadRealCurriculum();
-    await _font('StufeSans', ['StufeSans-Regular', 'StufeSans-SemiBold']);
-    await _font('StufeSerifDisplay', [
-      'StufeSerifDisplay-Medium',
-      'StufeSerifDisplay-SemiBold',
-    ]);
+    await loadStufeFonts();
   });
 
   Future<void> pumpState(

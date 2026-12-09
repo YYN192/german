@@ -12,12 +12,15 @@ import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/fonts.dart';
 import '../helpers/pump.dart';
 
 /// A 360 dp phone at 1.0, 1.3 and 2.0 text scale, both themes: the four tab
 /// pages, a word, Tables and a session screen must lay out without a
 /// RenderFlex overflow (Flutter reports it as an exception in tests).
 void main() {
+  setUpAll(loadStufeFonts);
+
   for (final dark in [false, true]) {
     for (final scale in [1.0, 1.3, 2.0]) {
       final mode = '${dark ? 'dark' : 'light'} at $scale×';
