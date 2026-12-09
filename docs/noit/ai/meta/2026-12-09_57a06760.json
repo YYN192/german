@@ -1,0 +1,18 @@
+{
+ "id": "57a06760-0cff-4c83-bfd7-07f8ba03686c",
+ "file": "2026-12-09_57a06760",
+ "title": "Docs: export the Stufe cloud sessions into the AI log",
+ "start": "2026-12-09T09:09:24.371Z",
+ "end": "2026-12-09T09:12:05.039Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 5,
+ "files_changed": [],
+ "commits_in_period": [
+  "3f1da05 Docs: keep channel replies whole and take the export date as an argument"
+ ]
+}

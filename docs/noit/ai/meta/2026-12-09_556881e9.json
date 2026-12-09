@@ -1,0 +1,42 @@
+{
+ "id": "556881e9-c0cf-479a-ad89-d71f5642c737",
+ "file": "2026-12-09_556881e9",
+ "title": "Squash and merge pull requests",
+ "start": "2026-12-09T09:16:08.024Z",
+ "end": "2026-12-09T11:37:54.625Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract",
+  "ui/typography-v2"
+ ],
+ "prompts": 9,
+ "files_changed": [],
+ "commits_in_period": [
+  "8c4471a CI: never clobber the files of a published release (#70)",
+  "2970a56 Library: alphabet tile height follows each line's own text scale",
+  "97a0507 CI: test that an unreadable release state never uploads or publishes",
+  "17ff4dc Practice: feedback verdict wraps at large text; type system tests",
+  "be911bc Library: part-of-speech tags in strings, serif German in delete title",
+  "0a181ed Docs: fix eight tests that read the old text and nbsp",
+  "c23b192 Practice: serif German in every exercise, feedback and summary roles",
+  "386e3f5 Today: large date title, serif German, small-caps eyebrows",
+  "95d83f4 Library: German serif rows, word-page dictionary layout, tab title",
+  "63c1465 CI: never clobber the files of a published release",
+  "afedc44 CI: draft-first releases with learner notes and a verified publish (#68)",
+  "dd9f7d7 Docs: record the typography lab, the font build and the APK size",
+  "b4d860c Settings: nine-step type scale, StufeText and the German serif rule",
+  "1b8b626 Build: bundle Source Serif 4 and Stufe Sans, drop Noto and Fraunces",
+  "e6527e4 Docs: list the typography books as sources and add the type-system prompt",
+  "c0dea99 CI: publish draft releases through a re-runnable, tested script",
+  "080fb52 CI: draft-first releases with learner notes and a verified publish",
+  "d7275d3 Docs: say the test result predates the later doc-only commits",
+  "c6188c7 Docs: name the commit and host for the build_runner test result",
+  "947c9f4 Docs: record why build_runner is held back",
+  "c41c8e8 Deps: Bump the pub-minor group across 1 directory with 2 updates",
+  "3a52f7f Deps: Hold back build_runner at 2.16.1 and merge main",
+  "f15d6c7 Deps: Bump equatable from 2.1.0 to 3.0.0 (#37)",
+  "3329b22 Docs: export the Stufe cloud sessions into the AI log (#62)"
+ ]
+}
