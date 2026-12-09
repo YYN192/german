@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
@@ -54,7 +55,7 @@ class _Title extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: StufeTokens.md),
     child: Text(
-      text,
+      balanceTail(text),
       style: Theme.of(context).textTheme.headlineSmall,
       semanticsLabel: text,
     ),
@@ -78,10 +79,12 @@ class _ExampleRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                GermanText(de, style: tt.bodyLarge),
+                GermanText(de, role: GermanRole.body),
                 Text(
                   en,
-                  style: tt.bodySmall?.copyWith(color: context.tokens.inkMuted),
+                  style: tt.bodyMedium?.copyWith(
+                    color: context.tokens.inkMuted,
+                  ),
                 ),
               ],
             ),
@@ -111,10 +114,7 @@ class _TryFirstViewState extends State<_TryFirstView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'Try first',
-          style: tt.labelLarge?.copyWith(color: t.accent, letterSpacing: 1),
-        ),
+        Text('Try first', style: tt.labelSmall),
         const SizedBox(height: StufeTokens.sm),
         Text(c.prompt, style: tt.titleLarge),
         if (c.audio != null)
@@ -151,7 +151,7 @@ class _TryFirstViewState extends State<_TryFirstView> {
                         );
                       }
                     },
-              child: GermanText(c.options[i], style: tt.titleMedium),
+              child: GermanText(c.options[i], role: GermanRole.lemma),
             ),
           ),
         if (_picked != null) ...[
@@ -217,7 +217,7 @@ class _TableCardView extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Text(
                       h,
-                      style: tt.labelLarge?.copyWith(color: t.inkMuted),
+                      style: tt.labelMedium?.copyWith(color: t.inkMuted),
                     ),
                   ),
               ],
@@ -234,7 +234,7 @@ class _TableCardView extends StatelessWidget {
                                 vertical: 8,
                                 horizontal: 2,
                               ),
-                              child: GermanText(cell, style: tt.bodyLarge),
+                              child: GermanText(cell, role: GermanRole.body),
                             ),
                           )
                         : Padding(
@@ -275,10 +275,7 @@ class _ReferenceView extends StatelessWidget {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
     final speech = context.read<SpeechAvailabilityCubit>();
-    final ipaStyle = tt.bodyMedium?.copyWith(
-      fontFamily: StufeFonts.sans,
-      color: t.inkMuted,
-    );
+    final ipaStyle = context.stufeText.ipa;
     final rows = <Widget>[];
     switch (card.kind) {
       case ReferenceKind.letters:
@@ -288,15 +285,10 @@ class _ReferenceView extends StatelessWidget {
               dense: true,
               onTap: () => speech.speak(l.spokenName),
               leading: SizedBox(
-                width: 40,
-                child: Text(
-                  l.glyph,
-                  style: tt.headlineSmall?.copyWith(
-                    fontFamily: StufeFonts.serifDisplay,
-                  ),
-                ),
+                width: 48,
+                child: GermanText(l.glyph, role: GermanRole.word),
               ),
-              title: GermanText(l.spokenName, style: tt.titleMedium),
+              title: GermanText(l.spokenName, role: GermanRole.lemma),
               subtitle: Text('[${l.ipa}]  ${l.hint}', style: ipaStyle),
               trailing: const Icon(Icons.volume_up_outlined, size: 20),
             ),
@@ -307,7 +299,18 @@ class _ReferenceView extends StatelessWidget {
           rows.add(
             ListTile(
               dense: true,
-              title: Text('${r.spelling}  [${r.ipa}]', style: tt.titleSmall),
+              title: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: r.spelling,
+                      style: context.stufeText.lemma,
+                      locale: const Locale('de'),
+                    ),
+                    TextSpan(text: '  [${r.ipa}]', style: ipaStyle),
+                  ],
+                ),
+              ),
               subtitle: Wrap(
                 spacing: 8,
                 children: [
@@ -323,14 +326,14 @@ class _ReferenceView extends StatelessWidget {
                               text: ex.highlight,
                               style: TextStyle(
                                 color: t.ending,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             TextSpan(text: ex.after),
                           ],
                         ),
                         locale: const Locale('de'),
-                        style: tt.bodyMedium,
+                        style: context.stufeText.small,
                       ),
                     ),
                 ],
@@ -368,20 +371,26 @@ class _ReferenceView extends StatelessWidget {
                       Expanded(child: Text(r.english, style: tt.titleSmall)),
                     ],
                   ),
-                  Text(
-                    r.reliability.label,
-                    style: tt.labelSmall?.copyWith(color: t.inkMuted),
-                  ),
+                  Text(r.reliability.label, style: tt.labelSmall),
                   if (examples.isNotEmpty)
                     GermanText(
                       examples.map((n) => n.withArticle).join(', '),
-                      style: tt.bodyMedium,
+                      role: GermanRole.small,
                     ),
                   if (exceptions.isNotEmpty)
-                    GermanText(
-                      'Exceptions: '
-                      '${exceptions.map((n) => n.withArticle).join(', ')}',
-                      style: tt.bodyMedium?.copyWith(color: t.almost),
+                    Wrap(
+                      spacing: StufeTokens.xs,
+                      children: [
+                        Text(
+                          'Exceptions:',
+                          style: tt.bodyMedium?.copyWith(color: t.almost),
+                        ),
+                        GermanText(
+                          exceptions.map((n) => n.withArticle).join(', '),
+                          role: GermanRole.small,
+                          style: TextStyle(color: t.almost),
+                        ),
+                      ],
                     ),
                 ],
               ),
@@ -398,7 +407,7 @@ class _ReferenceView extends StatelessWidget {
             ListTile(
               dense: true,
               onTap: () => speech.speak(v.infinitive),
-              title: GermanText(v.infinitive, style: tt.titleMedium),
+              title: GermanText(v.infinitive, role: GermanRole.lemma),
               subtitle: Text(v.english),
               trailing: const Icon(Icons.volume_up_outlined, size: 20),
             ),

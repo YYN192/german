@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/today/presentation/cubit/today_cubit.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
@@ -66,7 +67,18 @@ void main() {
               dark: dark,
             );
             expect(tester.takeException(), isNull);
-            expect(find.textContaining(phrase), findsWidgets);
+            // Copy carries no-break spaces (nb, balanceTail): compare without.
+            expect(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is RichText &&
+                    w.text
+                        .toPlainText()
+                        .replaceAll('\u00a0', ' ')
+                        .contains(phrase),
+              ),
+              findsWidgets,
+            );
           });
         }
       }
@@ -99,7 +111,10 @@ void main() {
     await pumpState(tester, todayStates[7].$2);
     expect(find.textContaining('0 min'), findsNothing);
     expect(find.byKey(TodayPage.primaryKey), findsNothing);
-    expect(find.textContaining('Tomorrow: about 18 reviews'), findsOneWidget);
+    expect(
+      find.textContaining(nb('Tomorrow: about 18 reviews')),
+      findsOneWidget,
+    );
     expect(find.text(S.ifYouWantMore), findsOneWidget);
     expect(find.text(S.practiseSlipping(1)), findsOneWidget);
   });
@@ -130,7 +145,7 @@ void main() {
     final labels = [
       for (final n in tester.semantics.simulatedAccessibilityTraversal())
         if (n.label.isNotEmpty || n.tooltip.isNotEmpty)
-          '${n.label}${n.tooltip}',
+          '${n.label}${n.tooltip}'.replaceAll('\u00a0', ' '),
     ];
     int at(String part) => labels.indexWhere((l) => l.contains(part));
     // The app bar (Today, settings) comes first, as on every tab.

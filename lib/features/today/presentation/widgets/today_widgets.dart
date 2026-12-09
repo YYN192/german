@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
-import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/stat_chip.dart';
@@ -78,12 +78,6 @@ class TodayHeader extends StatelessWidget {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
     final large = MediaQuery.textScalerOf(context).scale(10) >= 16;
-    final dateStyle = TextStyle(
-      fontFamily: StufeFonts.serifDisplay,
-      fontSize: 23,
-      height: 1.2,
-      color: t.ink,
-    );
     final muted = tt.bodyMedium?.copyWith(color: t.inkMuted);
     final german = surface.germanDate;
     final date = german ?? DateFormat('EEEE, d MMMM').format(today);
@@ -96,9 +90,13 @@ class TodayHeader extends StatelessWidget {
           Row(
             children: [
               Flexible(
-                child: german != null
-                    ? GermanText(german, style: dateStyle)
-                    : Text(date, style: dateStyle),
+                // The page's large title (the tab has no app-bar title).
+                child: Semantics(
+                  header: true,
+                  child: german != null
+                      ? GermanText(german, role: GermanRole.word)
+                      : Text(date, style: tt.headlineMedium),
+                ),
               ),
               if (surface.anyGerman && canSpeak)
                 IconButton(
@@ -112,7 +110,7 @@ class TodayHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: _greetingIsGerman
-                  ? GermanText(_greeting, style: muted)
+                  ? GermanText(_greeting, role: GermanRole.small, style: muted)
                   : Text(_greeting, style: muted),
             ),
           const SizedBox(height: StufeTokens.md),
@@ -142,7 +140,7 @@ class TodayHeader extends StatelessWidget {
   }
 }
 
-/// The hero sentence (Fraunces) and the line under it.
+/// The hero sentence and the line under it.
 class TodayHeroText extends StatelessWidget {
   const TodayHeroText({
     required this.title,
@@ -169,26 +167,16 @@ class TodayHeroText extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            title,
-            style: TextStyle(
-              fontFamily: StufeFonts.serifDisplay,
-              fontWeight: FontWeight.w600,
-              fontSize: wide ? 40 : 30,
-              height: 1.12,
-              letterSpacing: -0.3,
-              color: t.ink,
-            ),
+            balanceTail(nb(title)),
+            style: wide ? tt.headlineLarge : tt.headlineMedium,
           ),
         ),
         if (sub != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              sub!,
-              style: tt.bodyLarge?.copyWith(
-                color: subInk ? t.ink : t.inkMuted,
-                height: 1.45,
-              ),
+              nb(sub!),
+              style: tt.bodyLarge?.copyWith(color: subInk ? t.ink : t.inkMuted),
             ),
           ),
       ],
@@ -251,10 +239,9 @@ class PlanLineView extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   children: [
                     Text(
-                      _text,
+                      nb(_text),
                       style: tt.bodyLarge?.copyWith(
                         color: Color.lerp(t.ink, t.inkMuted, p),
-                        height: 1.3,
                       ),
                     ),
                     if (p > 0)
@@ -305,10 +292,7 @@ class WeekStrip extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        ),
+        Text(nb(title), style: tt.labelSmall),
         const SizedBox(height: StufeTokens.sm),
         Semantics(
           container: true,
@@ -416,12 +400,7 @@ class CourseStepView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Expanded(
-                  child: Text(
-                    heading,
-                    style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                  ),
-                ),
+                Expanded(child: Text(nb(heading), style: tt.labelSmall)),
                 Text(
                   S.courseSecure(percent),
                   style: tt.bodyMedium?.copyWith(color: t.inkMuted),
@@ -568,15 +547,10 @@ class SlippingWords extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(
-                S.slippingTitle,
-                style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ),
+            Expanded(child: Text(S.slippingTitle, style: tt.titleSmall)),
             Text(
               '${spots.length}',
-              style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+              style: tt.labelMedium?.copyWith(color: t.inkMuted),
             ),
           ],
         ),
@@ -598,7 +572,7 @@ class SlippingWords extends StatelessWidget {
                       ),
                       const SizedBox(width: StufeTokens.sm - 2),
                     ],
-                    GermanText(w.lemma ?? w.display),
+                    GermanText(w.lemma ?? w.display, role: GermanRole.small),
                   ],
                 ),
                 onPressed: () => onWord(w.itemId),
