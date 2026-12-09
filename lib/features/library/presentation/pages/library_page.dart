@@ -34,9 +34,10 @@ class LibraryPage extends StatelessWidget {
           builder: (context, state) => CustomScrollView(
             slivers: [
               SliverPadding(
+                // 12 dp: the title sits where Learn's app-bar title does.
                 padding: const EdgeInsets.fromLTRB(
                   StufeTokens.lg,
-                  StufeTokens.sm,
+                  StufeTokens.md,
                   StufeTokens.lg,
                   0,
                 ),

@@ -90,12 +90,20 @@ class TodayHeader extends StatelessWidget {
           Row(
             children: [
               Flexible(
-                // The page's large title (the tab has no app-bar title).
+                // The page's title, but quieter than the 28sp sentence below
+                // it: two 28sp lines did not separate (DECISIONS 2026-12-09).
                 child: Semantics(
                   header: true,
                   child: german != null
-                      ? GermanText(german, role: GermanRole.word)
-                      : Text(date, style: tt.headlineMedium),
+                      ? GermanText(
+                          german,
+                          role: GermanRole.lemma,
+                          style: TextStyle(color: t.inkMuted),
+                        )
+                      : Text(
+                          date,
+                          style: tt.titleLarge?.copyWith(color: t.inkMuted),
+                        ),
                 ),
               ),
               if (surface.anyGerman && canSpeak)

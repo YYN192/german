@@ -61,6 +61,10 @@ class _TablesAppBar extends StatelessWidget implements PreferredSizeWidget {
 void _say(BuildContext context, String text) =>
     context.read<SpeechAvailabilityCubit>().speak(text);
 
+/// The height of one line of [style] at the current text scale.
+double _line(BuildContext context, TextStyle style) =>
+    MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+
 class _Alphabet extends StatelessWidget {
   const _Alphabet();
 
@@ -74,12 +78,18 @@ class _Alphabet extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return GridView.builder(
       padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
-      // Cell height follows the text size, so 1.6× text still fits.
+      // Cell height follows the text size: the three lines, each scaled on
+      // its own (Android 14 scales large text less than small), plus padding.
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 120,
         mainAxisSpacing: StufeTokens.sm,
         crossAxisSpacing: StufeTokens.sm,
-        mainAxisExtent: MediaQuery.textScalerOf(context).scale(88) + 20,
+        mainAxisExtent:
+            _line(context, tt.displaySmall!) +
+            _line(context, context.stufeText.small) +
+            _line(context, context.stufeText.ipa) +
+            2 * StufeTokens.xs +
+            StufeTokens.sm,
       ),
       itemCount: letters.length,
       itemBuilder: (context, i) {

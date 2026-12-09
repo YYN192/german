@@ -94,7 +94,13 @@ class _ProgressList extends StatelessWidget {
     final dueToday = s.forecast.first.count;
     final dueWeek = s.forecast.take(7).fold(0, (a, d) => a + d.count);
     return ListView(
-      padding: const EdgeInsets.all(StufeTokens.lg),
+      // Top 12 dp: the title sits where Learn's app-bar title does.
+      padding: const EdgeInsets.fromLTRB(
+        StufeTokens.lg,
+        StufeTokens.md,
+        StufeTokens.lg,
+        StufeTokens.lg,
+      ),
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: StufeTokens.md),
