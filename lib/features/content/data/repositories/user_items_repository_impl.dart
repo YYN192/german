@@ -85,6 +85,10 @@ final class UserItemsRepositoryImpl implements UserItemsRepository {
             ),
           );
       return const Ok(null);
+    } on ArgumentError catch (e) {
+      // toJson rejects item kinds learners cannot make; an Error, not an
+      // Exception, so it needs its own clause to stay inside the Result.
+      return Err(ContentFailure('${e.message}'));
     } on Exception catch (e) {
       return Err(StorageFailure(e.toString()));
     }
