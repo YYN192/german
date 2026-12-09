@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'package:stufe/core/l10n/strings.dart';
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/stat_chip.dart';
@@ -80,7 +79,7 @@ class TodayHeader extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final large = MediaQuery.textScalerOf(context).scale(10) >= 16;
     final dateStyle = TextStyle(
-      fontFamily: StufeFonts.display,
+      fontFamily: StufeFonts.serifDisplay,
       fontSize: 23,
       height: 1.2,
       color: t.ink,
@@ -172,7 +171,7 @@ class TodayHeroText extends StatelessWidget {
           child: Text(
             title,
             style: TextStyle(
-              fontFamily: StufeFonts.display,
+              fontFamily: StufeFonts.serifDisplay,
               fontWeight: FontWeight.w600,
               fontSize: wide ? 40 : 30,
               height: 1.12,

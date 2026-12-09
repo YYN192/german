@@ -28,10 +28,10 @@ class WordDetailPage extends StatelessWidget {
     return BlocBuilder<WordDetailCubit, WordDetailState>(
       builder: (context, state) => Scaffold(
         appBar: AppBar(
-          title: Text(switch (state) {
+          title: GermanText(switch (state) {
             WordDetailReady(:final item) => item.display,
             _ => '',
-          }),
+          }, style: Theme.of(context).textTheme.titleLarge),
           actions: [
             if (state case WordDetailReady(:final item) when _isOwn(item)) ...[
               IconButton(

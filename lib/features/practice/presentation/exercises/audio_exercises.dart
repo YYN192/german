@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:stufe/core/l10n/strings.dart';
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
@@ -246,7 +245,9 @@ class _LetterNameViewState extends State<LetterNameView> {
           Text(
             e.letter.glyph,
             textAlign: TextAlign.center,
-            style: tt.displayLarge?.copyWith(fontFamily: StufeFonts.display),
+            style: tt.displayLarge?.copyWith(
+              fontFamily: StufeFonts.serifDisplay,
+            ),
           ),
         ],
       ),
@@ -395,7 +396,7 @@ class _SoundRuleViewState extends State<SoundRuleView> {
                     child: Text(
                       '[${e.options[i].ipa}]',
                       style: tt.titleLarge?.copyWith(
-                        fontFamily: StufeFonts.text,
+                        fontFamily: StufeFonts.sans,
                       ),
                     ),
                   ),

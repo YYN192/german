@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-
 import 'package:stufe/core/text/diff.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 
 /// The correct answer with what the learner missed highlighted, and the
 /// learner's answer with what was extra struck through (§3.3).
@@ -14,7 +14,9 @@ class DiffText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final base = style ?? DefaultTextStyle.of(context).style;
+    final plain = style ?? DefaultTextStyle.of(context).style;
+    // Both lines are the learner's German: always the serif.
+    final base = plain.merge(GermanText.resolve(context, style: plain));
     final expected = expectedView(diff);
     final actual = actualView(diff);
     final showActual = actual.isNotEmpty;
@@ -31,10 +33,8 @@ class DiffText extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: 'You: ',
-                    style: base.copyWith(
-                      color: t.inkMuted,
-                      fontSize: (base.fontSize ?? 16) * 0.8,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: t.inkMuted),
                   ),
                   for (final s in actual)
                     TextSpan(
@@ -63,7 +63,7 @@ class DiffText extends StatelessWidget {
                       ? base.copyWith(
                           color: t.correct,
                           backgroundColor: t.correctContainer,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
                           decorationColor: t.correct,
                         )

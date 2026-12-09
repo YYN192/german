@@ -32,17 +32,17 @@ Future<void> _pumpChart(
 
 /// The real text font: the test font's lines are exactly the font size
 /// tall, so 2x labels would fit by coincidence.
-Future<void> _loadNotoSans() async {
-  final loader = FontLoader('NotoSans');
-  for (final style in ['Regular', 'Italic', 'SemiBold', 'Bold']) {
-    final bytes = File('assets/fonts/NotoSans-$style.ttf').readAsBytesSync();
+Future<void> _loadSans() async {
+  final loader = FontLoader('StufeSans');
+  for (final style in ['Regular', 'Italic', 'SemiBold']) {
+    final bytes = File('assets/fonts/StufeSans-$style.ttf').readAsBytesSync();
     loader.addFont(Future.value(ByteData.sublistView(bytes)));
   }
   await loader.load();
 }
 
 void main() {
-  setUpAll(_loadNotoSans);
+  setUpAll(_loadSans);
 
   testWidgets('Given a peak of 3, then the y-axis labels 0, 1, 2 and 3 once '
       'each (the axis top, 3.45, gets no second "3")', (tester) async {

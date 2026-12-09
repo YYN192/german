@@ -42,7 +42,7 @@ class GenderBadge extends StatelessWidget {
   }) {
     final font = _fontSize(size);
     final text = MediaQuery.textScalerOf(context).scale(font);
-    // "das" is the widest article: about 1.8 em in bold Noto Sans.
+    // "das" is the widest article: about 1.8 em in semibold Stufe Sans.
     return _padding(size).horizontal +
         font * _pointWidth +
         2 * _borderWidth +
@@ -117,11 +117,13 @@ class GenderBadge extends StatelessWidget {
           locale: const Locale('de'),
           maxLines: 1,
           softWrap: false,
-          style: TextStyle(
+          // Explicit, so a ListTile's eyebrow style (small caps) is not inherited.
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
             color: fg,
             fontSize: fontSize,
-            fontWeight: FontWeight.w700,
             height: 1.1,
+            letterSpacing: 0,
+            fontFeatures: const [],
           ),
         ),
       ),

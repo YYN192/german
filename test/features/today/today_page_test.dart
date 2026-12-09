@@ -27,12 +27,11 @@ void main() {
 
   setUpAll(() async {
     curriculum = await loadRealCurriculum();
-    await _font('NotoSans', [
-      'NotoSans-Regular',
-      'NotoSans-SemiBold',
-      'NotoSans-Bold',
+    await _font('StufeSans', ['StufeSans-Regular', 'StufeSans-SemiBold']);
+    await _font('StufeSerifDisplay', [
+      'SourceSerif4Display-Medium',
+      'SourceSerif4Display-SemiBold',
     ]);
-    await _font('Fraunces', ['Fraunces-Regular', 'Fraunces-SemiBold']);
   });
 
   Future<void> pumpState(

@@ -9,10 +9,10 @@ import 'package:stufe/features/content/domain/entities/enums.dart';
 
 /// Layout with the real text font: the default test font gives every
 /// glyph a 1 em square, so widths would be meaningless.
-Future<void> _loadNotoSans() async {
-  final loader = FontLoader('NotoSans');
-  for (final style in ['Regular', 'Italic', 'SemiBold', 'Bold']) {
-    final bytes = File('assets/fonts/NotoSans-$style.ttf').readAsBytesSync();
+Future<void> _loadSans() async {
+  final loader = FontLoader('StufeSans');
+  for (final style in ['Regular', 'Italic', 'SemiBold']) {
+    final bytes = File('assets/fonts/StufeSans-$style.ttf').readAsBytesSync();
     loader.addFont(Future.value(ByteData.sublistView(bytes)));
   }
   await loader.load();
@@ -51,7 +51,7 @@ Future<(Size, double)> _measure(
 }
 
 void main() {
-  setUpAll(_loadNotoSans);
+  setUpAll(_loadSans);
 
   for (final scale in [1.0, 1.3, 1.6, 2.0]) {
     testWidgets('Given ${scale}x text, then der, die and das fit the list '

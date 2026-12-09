@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
@@ -277,7 +276,7 @@ class _ReferenceView extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final speech = context.read<SpeechAvailabilityCubit>();
     final ipaStyle = tt.bodyMedium?.copyWith(
-      fontFamily: StufeFonts.text,
+      fontFamily: StufeFonts.sans,
       color: t.inkMuted,
     );
     final rows = <Widget>[];
@@ -293,7 +292,7 @@ class _ReferenceView extends StatelessWidget {
                 child: Text(
                   l.glyph,
                   style: tt.headlineSmall?.copyWith(
-                    fontFamily: StufeFonts.display,
+                    fontFamily: StufeFonts.serifDisplay,
                   ),
                 ),
               ),
@@ -471,7 +470,7 @@ class _PractiseView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Title("What you'll practise"),
+        const _Title('What you’ll practise'),
         for (final code in card.exerciseCodes)
           ListTile(
             dense: true,

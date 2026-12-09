@@ -5,11 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/backup/presentation/widgets/backup_section.dart';
@@ -83,7 +82,7 @@ class SettingsPage extends StatelessWidget {
       RecognizerStatus.unavailable =>
         'No speech recogniser was found on this device.',
       _ =>
-        'Optional "Say it" steps. They check what a recogniser understands, '
+        'Optional “Say it” steps. They check what a recogniser understands, '
             'never your schedule.',
     };
 
@@ -172,7 +171,7 @@ class SettingsPage extends StatelessWidget {
                 'ae/oe/ue/ss and typos count as wrong.',
               TypingStrictness.normal =>
                 'A one-letter typo in a longer word, or ae for ä, counts '
-                    'as "almost". Articles and endings are always strict.',
+                    'as “almost”. Articles and endings are always strict.',
               TypingStrictness.lenient =>
                 'Also allows two typos in words of 8+ letters. Articles '
                     'and endings are always strict.',
@@ -487,7 +486,7 @@ class AboutPage extends StatelessWidget {
             '• Your progress stays on this device. Backups are files you '
             'save or share yourself.\n'
             '• Audio uses your phone\'s own text-to-speech engine, or, if '
-            'you choose "Stufe voices", recordings built into the app.\n'
+            'you choose “Stufe voices”, recordings built into the app.\n'
             '• Speaking steps use your phone\'s speech recogniser. Stufe asks '
             'for on-device recognition and sends nothing anywhere itself. If '
             'no offline German model is installed, the system recogniser may '
@@ -496,7 +495,7 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: StufeTokens.xl),
           Text('Fonts', style: tt.titleLarge),
           const Text(
-            'Noto Sans and Fraunces, both under the SIL Open Font License.',
+            'Source Serif 4 and Stufe Sans (from Source Sans 3), both under the SIL Open Font License.',
           ),
         ],
       ),
@@ -569,18 +568,18 @@ class GlyphTestPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
-          Text('Noto Sans', style: tt.titleMedium),
+          Text('Stufe Sans', style: tt.titleMedium),
           const Text(letters, style: TextStyle(fontSize: 28)),
           Text(ipa, style: const TextStyle(fontSize: 22)),
           const SizedBox(height: StufeTokens.lg),
-          Text('Fraunces (display)', style: tt.titleMedium),
+          Text('Source Serif 4 (display)', style: tt.titleMedium),
           const Text(
             letters,
-            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+            style: TextStyle(fontFamily: StufeFonts.serifDisplay, fontSize: 28),
           ),
           const Text(
             'Übung Schöne Größe',
-            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+            style: TextStyle(fontFamily: StufeFonts.serifDisplay, fontSize: 28),
           ),
         ],
       ),
