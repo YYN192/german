@@ -79,9 +79,72 @@ rules are taken from the notes as written.
 
 ## Lab
 
-Baseline, A and B on the Phase 1 theme: see `DECISIONS.md`, "Typography v2".
-A (Source Serif 4 + Source Sans 3) won 11 to 10 to 5.
+Three font sets on the Phase 1 theme, scored 0-3 by eye from emulator
+screenshots (one reviewer, a judgement, not a measurement):
+
+| Question | Baseline (Fraunces + Noto Sans) | A (Source Serif 4 + Source Sans 3) | B (Newsreader + Source Sans 3) |
+|---|---|---|---|
+| 1. Squint test: first three reads nameable | 1 | 2 | 2 |
+| 2. German stands out from the English gloss | 0 | 3 | 2 |
+| 3. 15sp body comfortable, light and dark | 2 | 3 | 3 |
+| 4. ä ö ü ß and IPA look at home | 2 | 3 | 3 |
+| Total | 5 | 11 | 10 |
+
+A won. Details and the reasons are in `DECISIONS.md`, "Typography v2".
+
+## Emulator check, 2026-12-09
+
+Emulator-5554, debug build of the branch tip before the final docs commits.
+Light and dark at font scale 1.0 and 1.6: Today, Learn, topic, guide,
+Library, word detail, Tables, Sound lab, My card, Progress, a session and
+its summary. Light at 2.0: Today, Learn, Library, Progress. Result: no
+clipped or overlapping text after two fixes (the feedback verdict at 2.0
+and the alphabet tiles at 1.6). `adb logcat` showed no `RenderFlex
+overflowed` line during the run (the log was cleared at its start; I did not check how far the
+buffer reaches back, so this is weak evidence).
+
+Not checked on the emulator: the session at 2.0 (the driving script left
+the app; `test/app/text_scale_test.dart` covers it at 2.0 with the test
+font), dark at 2.0, Sound lab and Tables at 2.0, and the Dart MCP
+`get_runtime_errors` (the app was started with `monkey`, not
+`flutter run`). Before and after images (360 px wide, light, 1.0):
+`docs/screenshots/typography/before/` and `after/`.
+
+### Squint test (25% size, blurred)
+
+| Screen | First read | Second | Third |
+|---|---|---|---|
+| Today | "You've done 6 today. 19 to go." | the Continue button | the date line and the chips |
+| Library | the "Library" title | the Tables and Sound lab tiles | the German headwords with their article badges |
+| Word detail | the headword "Abend" with its badge | "die Abende" | the German example sentence |
+| Session (article card) | the German word "Gans" with its badge | the English gloss | the four rating buttons |
+
+On Library the two tiles are as heavy as the list. They are not changed
+here; this is a note for a later pass.
 
 ## Moved from the table
 
-Nothing so far.
+No role size or line height moved by the +-1sp / +-2 allowance. The only
+value outside the nine steps is `de.body` at 18sp (in the prompt's role
+table). Dark `de.body` height is 1.464 (see `DECISIONS.md`).
+
+## Not checked
+
+Frame time and cold start on the phone: not measured. The Xiaomi was not
+used in this work.
+
+## How to add a style
+
+1. Add the role to `StufeTypeScale` (English) or `StufeText` (German) in
+   `lib/core/theme/stufe_type.dart`, with a size from `StufeScale`.
+2. Use it through `Theme.of(context).textTheme` or `context.stufeText`.
+   German goes through `GermanText`.
+3. Add it to the lists in `type_scale_test.dart` if it is a new role.
+4. Run `flutter test test/core`. The stray-type and German-rule tests fail
+   on any literal size, family or `w700`.
+
+## Font build commands
+
+`.venv/bin/python tool/fonts/build_fonts.py SRC OUT` with fonttools 4.69.1;
+SRC holds the four `google/fonts` variable files named in the script.
+Check the result with `du -ch assets/fonts/*.ttf`.
