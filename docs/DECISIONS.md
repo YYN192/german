@@ -1542,9 +1542,10 @@ Yavor asked Claude Code to settle three points from
 - **Why.** `flutter pub get` failed in CI on Dependabot's group PR #48:
   "stufe depends on both build_runner ^2.17.1 and bloc_test ^10.0.0,
   version solving failed". Dependabot's replacement PR #64 fails the
-  same way. Measured on 2026-12-09 at commit `947c9f4` (the PR head),
-  on a Mac (macOS 26.6.2, arm64) with Flutter 3.47.5: `flutter test`
-  ran on the host VM, no device, and 1032 passed and 4 skipped.
+  same way. Measured on 2026-12-09 at commit `947c9f4`; later commits
+  on this branch change only this file. The Mac was macOS 26.6.2, arm64,
+  with Flutter 3.47.5: `flutter test` ran on the host VM, no device,
+  and 1032 passed and 4 skipped.
   `dart format` changed 0 files and `flutter analyze --fatal-infos`
   found 0 issues.
 - **Revisit.** When a `bloc_test` release resolves together with a newer
