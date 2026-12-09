@@ -66,4 +66,43 @@ git add docs/releases; commit "Docs: highlights"; git tag -f -a v1.1.0 -m v1.1.0
 check "notes put the highlights file first" bash -c "bash '$notes' v1.1.0 | grep -q 'rest day'"
 check "preview works on a branch" bash -c "bash '$notes' main | grep -q Preview"
 
+# release_publish.sh against a stub gh. STUB_RELEASE=1: the draft exists;
+# STUB_DIGEST: what GitHub reports for the uploaded APK; STUB_LOG: calls.
+mkdir -p bin build
+cat >bin/gh <<'STUB'
+#!/usr/bin/env bash
+echo "gh $*" >>"$STUB_LOG"
+case "$1 $2" in
+  "release view")
+    if [[ " $* " == *" --json assets "* ]]; then [[ -z "${STUB_FAIL:-}" ]] || exit 1; echo "${STUB_DIGEST:-}"; exit 0; fi
+    if [[ " $* " == *" --json url "* ]]; then echo "https://example.test/release"; exit 0; fi
+    [[ "${STUB_RELEASE:-1}" == 1 ]] ;;
+esac
+STUB
+chmod +x bin/gh
+echo apk >build/stufe-v1.1.0-arm64.apk
+(cd build && { shasum -a 256 stufe-v1.1.0-arm64.apk || sha256sum stufe-v1.1.0-arm64.apk; } >stufe-v1.1.0-arm64.apk.sha256)
+good="sha256:$(cut -d' ' -f1 build/stufe-v1.1.0-arm64.apk.sha256)"
+pub="$here/release_publish.sh"
+publish() { # publish DIGEST [STUB_RELEASE]: runs the script, leaves the gh calls in log
+  : >log
+  env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_DIGEST="$1" STUB_RELEASE="${2:-1}" \
+    WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0
+}
+published() { grep -q "release edit v1.1.0 --draft=false" log; }
+uploaded() { grep -q "release upload v1.1.0" log; }
+check "publish: matching digest publishes" publish "$good"
+check "publish: it uploaded before it published" bash -c "grep 'release upload\|release edit' log | head -1 | grep -q upload"
+check "publish: wrong digest stays a draft" refuses publish "sha256:0000"
+check "publish: wrong digest never publishes" refuses published
+check "publish: no digest stays a draft" refuses publish ""
+check "publish: no digest never publishes" refuses published
+check "publish: no release uploads nothing" refuses publish "$good" 0
+check "publish: no release never uploads" refuses uploaded
+msg="$(env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_FAIL=1 WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0 2>&1 || true)"
+check "publish: a failing digest lookup still says it stays a draft" grep -q "stays a draft" <<<"$msg"
+mv build/stufe-v1.1.0-arm64.apk build/gone.apk
+check "publish: a missing APK stops" refuses publish "$good"
+mv build/gone.apk build/stufe-v1.1.0-arm64.apk
+
 echo "release scripts: $ok checks passed"

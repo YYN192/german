@@ -54,5 +54,7 @@ attaches the signed APK and its SHA-256, checks GitHub's digest, then
    isDraft,assets,url` must show `isDraft: false`, the APK and its
    `.sha256`, and an APK digest equal to the number in the `.sha256` file.
    Then `stufe-handoff`, and comment on the issue. A release stuck as a
-   draft: ask Yavor before `gh workflow run release.yml -f tag=vX.Y.Z`
-   (it only refreshes a draft's notes; published releases are untouched).
+   draft: the cause is in the script's message. Yavor re-runs
+   `bash tool/ci/release_publish.sh vX.Y.Z` (no rebuild). If the draft is
+   missing, ask him before `gh workflow run release.yml -f tag=vX.Y.Z`
+   (it creates or refreshes a draft; published releases are untouched).

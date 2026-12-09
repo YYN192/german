@@ -1491,9 +1491,10 @@ Yavor asked Claude Code to settle three points from
   visible areas first, the rest under a collapsed "Under the hood",
   `Release:` commits left out, install and checksum lines at the end. It
   creates one draft per tag or refreshes the notes of an existing draft
-  and never touches a published release. `tool/release.sh` attaches the
-  Mac-signed APK, compares GitHub's digest of the upload with its own
-  SHA-256 and only then publishes. `/stufe-release` prepares the version,
+  and never touches a published release. `tool/release.sh` calls
+  `tool/ci/release_publish.sh`, which attaches the Mac-signed APK,
+  compares GitHub's digest of the upload with its own SHA-256 and only
+  then publishes. It can be re-run without rebuilding. `/stufe-release` prepares the version,
   highlights and checklist for Yavor. A fixture test of both scripts runs
   in the CI job "Workflow lint".
 - **Why.** Before, the tag published a release at once and the APK came
@@ -1517,10 +1518,15 @@ Yavor asked Claude Code to settle three points from
   not on the Actions allow-list. Pre-release tags (`-beta`): nobody asked,
   and `release.sh` and the notes script assume `X.Y.Z`. Build-provenance
   attestation: CI never sees the APK.
-- **Not tested.** The publish step of `tool/release.sh` has not run: CI
-  checks its syntax only. Its digest lookup was run against v1.1.0 (it
-  returns the same SHA-256 as the `.sha256` asset). The workflow first runs
-  on the next tag.
+- **Tested, and not.** `release_publish.sh` runs in CI against a stub `gh`:
+  it publishes only on a matching digest and leaves a draft on a wrong or
+  missing digest, a failed lookup, a missing draft or a missing APK. The
+  real upload and publish have not run. Two facts were checked in the `gh`
+  source at v2.102.0, the version on the Mac: `release view`, `upload` and
+  `edit` find a draft by its tag (`FetchRelease` looks up drafts by
+  pending tag name), and `--draft=false` publishes it. The digest lookup
+  was run against v1.1.0 and returns the same SHA-256 as the `.sha256`
+  asset. The workflow first runs on the next tag.
 - **Yavor's calls.** *Immutable releases* (Settings → General) fit this
   order, because an immutable release cannot get files after it is
   published; turning it on is his setting. Signing in CI stays a separate

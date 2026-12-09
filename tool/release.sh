@@ -44,28 +44,13 @@ cp build/app/outputs/flutter-apk/app-release.apk "$asset"
 (cd build && shasum -a 256 "stufe-v$new-arm64.apk" > "stufe-v$new-arm64.apk.sha256")
 
 if [[ "${2:-}" != "--no-push" ]]; then
-  # The Release workflow creates the draft from the tag; wait for it.
-  for _ in $(seq 1 36); do gh release view "v$new" >/dev/null 2>&1 && break; sleep 5; done
-  gh release view "v$new" >/dev/null 2>&1 || {
-    echo "No release for v$new after 3 minutes. Look at: gh run list --workflow=release.yml"
-    echo "Then: gh workflow run release.yml -f tag=v$new, and run this script's upload and publish steps by hand:"
-    echo "  gh release upload v$new $asset $asset.sha256 && gh release edit v$new --draft=false"
+  # Waits for the Release workflow's draft, attaches the APK, checks the
+  # digest and publishes. Re-runnable without rebuilding.
+  bash tool/ci/release_publish.sh "v$new" || {
+    echo "v$new is still a draft. Fix the cause, then: bash tool/ci/release_publish.sh v$new" >&2
+    echo "and log it: python3 tool/release_log.py $new $asset ${passed:-0} ${skipped:-0}, then commit docs/VERSIONS.md." >&2
     exit 1
   }
-  gh release upload "v$new" "$asset" "$asset.sha256" --clobber
-  # Publish only if GitHub holds exactly the file built here.
-  want="$(cut -d' ' -f1 "$asset.sha256")"
-  for _ in 1 2 3 4 5 6; do
-    got="$(gh release view "v$new" --json assets --jq ".assets[] | select(.name == \"$(basename "$asset")\") | .digest")"
-    [[ -n "$got" ]] && break
-    sleep 5
-  done
-  [[ "$got" == "sha256:$want" ]] || {
-    echo "GitHub has $got for $(basename "$asset"), built here: sha256:$want. v$new stays a draft."
-    exit 1
-  }
-  gh release edit "v$new" --draft=false
-  echo "Published $(gh release view "v$new" --json url --jq .url)"
 fi
 
 # Per-version record for the final performance report (docs/VERSIONS.md).
