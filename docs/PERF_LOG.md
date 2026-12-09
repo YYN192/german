@@ -425,7 +425,9 @@ phone with `tool/perf_screens.py` before quoting a number.
 | 2026-12-09 | e6527e4 | Mac build | release arm64, unobfuscated, debug-signed | APK size | 29,394,762 B | before: Noto Sans ×4 + Fraunces ×3 |
 | 2026-12-09 | b4d860c | Mac build | release arm64, unobfuscated, debug-signed | APK size | **29,265,242 B** (−129,520 B, −0.4%) | after: Source Serif 4 ×5 + Stufe Sans ×3 |
 | 2026-12-09 | e6527e4 → b4d860c | Mac | – | bundled font bytes | 962,292 → 963,604 B | the serif subset is German-only; Noto's Cyrillic is kept only in Stufe Sans |
+| 2026-12-09 | 4927cf5 | Mac build | release arm64, unobfuscated, debug-signed | APK size | **29,265,242 B** (−129,520 B vs e6527e4; ±0 vs b4d860c) | final branch tip of this work; same byte count as b4d860c although Dart code changed (cause not investigated); `libapp.so` 9,503,624 B |
+| 2026-12-09 | 4927cf5 | Mac | – | bundled font bytes (`cat assets/fonts/*.ttf \| wc -c`; `du -ch`: 964K) | 963,604 B | unchanged since b4d860c |
 
-Both APKs were built in clean git worktrees (no `android/key.properties`,
+All three APKs were built in clean git worktrees (no `android/key.properties`,
 so the debug key signed them). Frame time and cold start on the phone:
 not measured.
