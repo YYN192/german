@@ -191,8 +191,8 @@ it). The tag starts the **Release** workflow:
 The script then calls `tool/ci/release_publish.sh`, which attaches
 `stufe-v1.2.0-arm64.apk` and its SHA-256 to the draft, compares GitHub's
 digest of the upload with the file it built, and only then publishes. Any
-failure leaves a draft, never a public release without its APK. After a
-failure, fix the cause and run `bash tool/ci/release_publish.sh v1.2.0`
+failure leaves a draft, never a public release without its APK, and a
+release that is already published is never touched. After a failure, fix the cause and run `bash tool/ci/release_publish.sh v1.2.0`
 again; it needs no rebuild. If the draft itself is missing, redo it first
 with `gh workflow run release.yml -f tag=v1.2.0`. Every APK installed on the phone should come from a tag;
 keep `build/symbols/v1.2.0` to de-obfuscate its crash traces. Last, the

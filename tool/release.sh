@@ -47,7 +47,7 @@ if [[ "${2:-}" != "--no-push" ]]; then
   # Waits for the Release workflow's draft, attaches the APK, checks the
   # digest and publishes. Re-runnable without rebuilding.
   bash tool/ci/release_publish.sh "v$new" || {
-    echo "v$new is still a draft. Fix the cause, then: bash tool/ci/release_publish.sh v$new" >&2
+    echo "v$new was not published by this run (see above). Fix the cause, then: bash tool/ci/release_publish.sh v$new" >&2
     echo "and log it: python3 tool/release_log.py $new $asset ${passed:-0} ${skipped:-0}, then commit docs/VERSIONS.md." >&2
     exit 1
   }

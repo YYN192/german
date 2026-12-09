@@ -67,7 +67,9 @@ check "notes put the highlights file first" bash -c "bash '$notes' v1.1.0 | grep
 check "preview works on a branch" bash -c "bash '$notes' main | grep -q Preview"
 
 # release_publish.sh against a stub gh. STUB_RELEASE=1: the draft exists;
-# STUB_DIGEST: what GitHub reports for the uploaded APK; STUB_LOG: calls.
+# STUB_DIGEST: what GitHub reports for the uploaded APK; STUB_DRAFT: what
+# "isDraft" answers (unset = true, empty stays empty); STUB_DRAFT_FAIL: the
+# isDraft lookup exits 1; STUB_LOG: calls.
 mkdir -p bin build
 cat >bin/gh <<'STUB'
 #!/usr/bin/env bash
@@ -75,6 +77,7 @@ echo "gh $*" >>"$STUB_LOG"
 case "$1 $2" in
   "release view")
     if [[ " $* " == *" --json assets "* ]]; then [[ -z "${STUB_FAIL:-}" ]] || exit 1; echo "${STUB_DIGEST:-}"; exit 0; fi
+    if [[ " $* " == *" --json isDraft "* ]]; then [[ -z "${STUB_DRAFT_FAIL:-}" ]] || exit 1; echo "${STUB_DRAFT-true}"; exit 0; fi
     if [[ " $* " == *" --json url "* ]]; then echo "https://example.test/release"; exit 0; fi
     [[ "${STUB_RELEASE:-1}" == 1 ]] ;;
 esac
@@ -84,10 +87,10 @@ echo apk >build/stufe-v1.1.0-arm64.apk
 (cd build && { shasum -a 256 stufe-v1.1.0-arm64.apk || sha256sum stufe-v1.1.0-arm64.apk; } >stufe-v1.1.0-arm64.apk.sha256)
 good="sha256:$(cut -d' ' -f1 build/stufe-v1.1.0-arm64.apk.sha256)"
 pub="$here/release_publish.sh"
-publish() { # publish DIGEST [STUB_RELEASE]: runs the script, leaves the gh calls in log
+publish() { # publish DIGEST [STUB_RELEASE [STUB_DRAFT [STUB_DRAFT_FAIL]]]: gh calls go to ./log, stderr to ./err
   : >log
   env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_DIGEST="$1" STUB_RELEASE="${2:-1}" \
-    WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0
+    STUB_DRAFT="${3-true}" STUB_DRAFT_FAIL="${4:-}" WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0 2>err
 }
 published() { grep -q "release edit v1.1.0 --draft=false" log; }
 uploaded() { grep -q "release upload v1.1.0" log; }
@@ -99,6 +102,17 @@ check "publish: no digest stays a draft" refuses publish ""
 check "publish: no digest never publishes" refuses published
 check "publish: no release uploads nothing" refuses publish "$good" 0
 check "publish: no release never uploads" refuses uploaded
+check "publish: a published release is refused" refuses publish "$good" 1 false
+check "publish: a published release is never clobbered" refuses uploaded
+check "publish: a published release is never edited" refuses published
+check "publish: an empty draft state is refused" refuses publish "$good" 1 ""
+check "publish: an empty draft state is reported as unknown" grep -q "not a draft (isDraft: unknown)" err
+check "publish: an empty draft state never uploads" refuses uploaded
+check "publish: an empty draft state never publishes" refuses published
+check "publish: a failing draft lookup is refused" refuses publish "$good" 1 true 1
+check "publish: a failing draft lookup is reported as unknown" grep -q "not a draft (isDraft: unknown)" err
+check "publish: a failing draft lookup never uploads" refuses uploaded
+check "publish: a failing draft lookup never publishes" refuses published
 msg="$(env PATH="$PWD/bin:$PATH" STUB_LOG="$PWD/log" STUB_FAIL=1 WAIT_TRIES=2 WAIT_SECS=0 bash "$pub" v1.1.0 2>&1 || true)"
 check "publish: a failing digest lookup still says it stays a draft" grep -q "stays a draft" <<<"$msg"
 mv build/stufe-v1.1.0-arm64.apk build/gone.apk
