@@ -1673,3 +1673,12 @@ Yavor asked Claude Code to settle three points from
   records stay. `tool/fonts/build_fonts.py` does the renaming.
 - **Not claimed.** This is a reading of the licence, not legal advice. The glyphs,
   sizes and APK size are unchanged apart from a few bytes in the name table.
+
+### German sample text on the Glyph test page (2026-12-09, #69)
+
+- The font specimen page in Settings (About, Glyph test) shows `ä ö ü ß Ä Ö Ü ẞ`
+  and a short German test string in Dart. It is a developer specimen of the
+  fonts, not learner content, and it predates this work. The typography change
+  added the same strings at a second size. Reading them from content would
+  hide which glyphs the font is being tested on, so they stay as a recorded
+  exception to "no German in Dart".
