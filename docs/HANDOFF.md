@@ -302,12 +302,24 @@ Tools around Claude Code (2026-12-02):
   generators with a seeded one.
 - The test font makes every glyph a 1 em square with line height 1.0, so
   widths and heights in widget tests are not real. Layout tests that
-  matter load Noto Sans with a `FontLoader` (see
+  matter load Stufe Sans with a `FontLoader` (see
   `gender_badge_layout_test.dart`, `day_bar_chart_test.dart`). Keep the
   contrast guideline (`textContrastGuideline`) in files that do **not**
   load real fonts: with real fonts it passes on macOS and fails on Linux
   CI (DECISIONS 2026-10-23).
 - Tests find Today's button by `TodayPage.primaryKey`, never by its text.
+- **Type (2026-12-09, `docs/research/TYPOGRAPHY.md`).** Every German
+  string is Source Serif 4, everything else Stufe Sans (Source Sans 3,
+  renamed). Use `Theme.of(context).textTheme` for English and
+  `context.stufeText` for German; render German with `GermanText`
+  (`lib/core/widgets/markup_text.dart`). Never set `fontSize:`,
+  `fontFamily:` or `w700` in a widget: `test/core/no_stray_type_test.dart`
+  and `german_rule_test.dart` fail. Font files are built by
+  `tool/fonts/build_fonts.py` (fonttools in the ignored `.venv`; commands
+  in DECISIONS → Typography v2).
+- `nb()` and `balanceTail()` put U+00A0 in visible strings, so
+  `find.text('10 XP')` does not match. Use `findText` and
+  `findTextContaining` from `test/helpers/finders.dart`.
 - Scroll views with their own `padding` on pages pushed over the tabs
   need `.withBottomInset(context)`, or their end sits under the system
   navigation bar (edge to edge).

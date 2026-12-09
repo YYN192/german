@@ -149,8 +149,36 @@ plan is in `docs/research/TYPOGRAPHY.md`.
   Bundled font bytes: 962,292 → 963,604 (measured with `cat | wc -c`).
 - **Lemma weight:** the `StufeText.lemma` role is 400. A 500 cut would add
   about 100 KB and the lab did not show a need.
-- **Sizes moved from the table:** none so far (checked at 1.0 only; the
-  1.3× and 2.0 checks belong to the screen passes).
+- **Sizes moved from the table:** none. The one table value outside the
+  nine steps is `de.body` at 18sp; `type_scale_test.dart` allows it for
+  that role only. In dark mode `de.body` line height is 26/18 + 0.02 =
+  1.464, a little over the 1.45 ceiling, so the test allows 1.45 + 0.021
+  there. The +0.02 height and +0.1 body tracking for dark are a
+  convention taken from the books notes, not something measured.
+- **Phase 3 (2026-12-09).**
+  - *Large titles.* Tab pages Library, Progress and Learn show a 28sp
+    page title; Today shows a large date. Library and Progress top
+    padding is now 12 dp (`StufeTokens.md`) so their titles sit where
+    Learn's app-bar title does. Today keeps its app bar (the settings
+    gear) above the date: a judged exception, since the gear row is not a
+    title.
+  - *Today's date.* Two 28sp lines (date and "You've done N today") did
+    not separate in the squint test, so the date is now 20sp
+    (`lemma`/`titleLarge`) in the muted ink.
+  - *Feedback verdict.* From 1.5x text the XP and speaker buttons drop to
+    their own row. At 2.0x the old single row broke the label letter by
+    letter and overflowed by 184 px (found by `text_scale_test.dart`).
+  - *Alphabet tiles.* Tile height is the sum of the three lines, each
+    scaled separately; the old single guess clipped the IPA line by 5.7 px
+    at 1.6x.
+  - *Contrast.* `contrast_test.dart` checks text pairs at 4.5:1 and
+    icon or border pairs at 3:1. Light accent on accentContainer is 4.22:1,
+    used only for icons and borders, so it is in the 3:1 list; no token
+    was changed.
+  - *Known gaps.* "XP" and "TTS" in running text are not small-capped.
+    Straight quotes remain in some course hints under `assets/content/`,
+    which this branch does not edit. The intro card shows the hint in the
+    name line and again in "Say it like".
 
 ## Text handling
 

@@ -29,7 +29,7 @@ paths:
 - Real file or DB I/O in a widget test must run in `tester.runAsync` or
   `setUpAll`, or it never completes under the fake clock.
 - The test font draws every glyph as a 1 em square. Layout tests that
-  need real metrics load Noto Sans with a `FontLoader`, but keep
+  need real metrics load Stufe Sans with a `FontLoader`, but keep
   `meetsGuideline(textContrastGuideline)` in files that do **not** load
   real fonts: with real fonts the pixel check differs between macOS and
   Linux CI (DECISIONS 2026-10-23).

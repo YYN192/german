@@ -196,6 +196,7 @@ Work that is not part of a phase but must be done before the freeze.
 | Item | Issue | Status |
 |---|---|---|
 | Listen to and approve the letter and minimal-pair clips in both voices | #7 | done – 2026-12-07: Yavor approved all 144 clips; 31 rejected clips replaced by takes he picked; Tier/Teer and Zoo/so stay on the phone voice |
+| Typography v2: Source Serif 4 and Stufe Sans, nine-step scale, German-serif rule, tests, emulator check at 1.0, 1.6 and 2.0 text (`docs/research/TYPOGRAPHY.md`) | #69 | done on `ui/typography-v2` 2026-12-09 – phone not checked, frame time and cold start not measured |
 | Render Stufe-voice clips for the 319 strings in `tool/tts/pending.txt` (the accusative, Perfekt and Today sentences); until then they use the phone voice | – | needs Mac – `tool/tts/render.sh` |
 | Microphone permission and offline recognition on the Xiaomi | #9 | needs Yavor |
 | TalkBack through a full session on the phone | #10 | needs Yavor |
