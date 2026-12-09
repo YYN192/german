@@ -32,10 +32,10 @@ https://www.gnu.org/licenses/license-list.en.html (read 2026-12-02).
 
 | Font | Files | Source | Licence | GPL-3.0 |
 |---|---|---|---|---|
-| Source Serif 4 (Text: Regular, Italic, SemiBold; Display: Medium, SemiBold), instances at optical size 18 and 60, subset | `assets/fonts/SourceSerif4*.ttf` | https://github.com/google/fonts (`ofl/sourceserif4`); upstream https://github.com/adobe-fonts/source-serif; font version 4.004 | SIL OFL 1.1, `assets/fonts/OFL-SourceSerif4.txt` | Compatible (FSF: OFL 1.1). The licence declares no Reserved Font Name, so the instances keep the name |
+| Stufe Serif, from Source Serif 4 by Adobe (Text: Regular, Italic, SemiBold; Display: Medium, SemiBold), instances at optical size 18 and 60, subset | `assets/fonts/StufeSerif*.ttf` | https://github.com/google/fonts (`ofl/sourceserif4`); upstream https://github.com/adobe-fonts/source-serif; font version 4.004 | SIL OFL 1.1, `assets/fonts/OFL-SourceSerif4.txt` | Compatible (FSF: OFL 1.1). The name table of the original reserves "Source" (Adobe's licence; Google's `OFL.txt` copy omits the line), so the modified instances are renamed "Stufe Serif" |
 | Stufe Sans (Regular, Italic, SemiBold), from Source Sans 3 by Adobe, subset | `assets/fonts/StufeSans-*.ttf` | https://github.com/google/fonts (`ofl/sourcesans3`); upstream https://github.com/adobe-fonts/source-sans; font version 3.052 | SIL OFL 1.1, `assets/fonts/OFL-SourceSans3.txt` (starts with "Based on Source Sans 3 by Adobe") | Compatible. The licence reserves the name "Source", so the modified instances are renamed "Stufe Sans" |
 
-Noto Sans and Fraunces were removed on 2026-12-09 (commit 1b8b626).
+Noto Sans and Fraunces were removed on 2026-12-09 (PR #71).
 
 Both licences are shown in the app under Settings → About → Licences
 (`registerFontLicenses()` in `lib/app/bootstrap.dart`). The font build

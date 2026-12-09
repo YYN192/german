@@ -129,7 +129,7 @@ plan is in `docs/research/TYPOGRAPHY.md`.
   Font Name "Source", and a subset or instance is a modified version. Name
   IDs 1, 3, 4, 6, 16, 25 are rewritten; copyright, licence and trademark
   records are kept, and `OFL-SourceSans3.txt` starts with "Based on Source
-  Sans 3 by Adobe". Source Serif 4 has no reserved name and keeps it.
+  Sans 3 by Adobe". Correction below (2026-12-09): Source Serif 4 also reserves "Source".
 - **Serif subset is German only** (U+0020-007E, U+00A0-017F, combining
   marks, ẞ, punctuation, currency, minus). IPA, arrows and Cyrillic are set
   in Stufe Sans, so Cyrillic typed into a German field falls back to the
@@ -1656,3 +1656,20 @@ Yavor asked Claude Code to settle three points from
 - **Open for Yavor.** The PDFs of S1, S16 and S17 are local copies of
   unknown origin. The entries link to the official sale pages. Buying or
   borrowing a legitimate copy is Yavor's decision.
+
+### The serif is renamed Stufe Serif (2026-12-09, #69)
+
+- **What was wrong.** The first typography commits said Source Serif 4 has no
+  Reserved Font Name and kept its name. The NOIT judge check found that
+  the name table of every instance says "with Reserved Font Name 'Source'"
+  (name ID 0). I confirmed it with fontTools on the bundled files. Google's
+  `OFL.txt` copy omits the line, but Adobe's upstream licence has it. Our
+  files are instanced and subset, so they are modified versions.
+- **Decision.** Under OFL 1.1 section 3 a modified version must not use the
+  reserved name. The five serif instances are now named "Stufe Serif"
+  (family, full name and PostScript name rewritten, as for Stufe Sans), and
+  the files are `StufeSerif{Text,Display}-*.ttf`. The Flutter family names
+  (`StufeSerifText`, `StufeSerifDisplay`) do not change. Copyright and licence
+  records stay. `tool/fonts/build_fonts.py` does the renaming.
+- **Not claimed.** This is a reading of the licence, not legal advice. The glyphs,
+  sizes and APK size are unchanged apart from a few bytes in the name table.

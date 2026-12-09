@@ -7,7 +7,7 @@ phone has not been checked (see "Not checked").
 
 ## The idea
 
-German is the specimen: every German string is set in Source Serif 4. The
+German is the specimen: every German string is set in Stufe Serif (Adobe's Source Serif 4, renamed because of the Reserved Font Name). The
 rest is apparatus: Stufe Sans (Source Sans 3), a quiet humanist sans for
 English, buttons, labels, numbers and IPA. Exceptions: the der/die/das
 badge labels and pronoun labels are interface labels (sans).

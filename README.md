@@ -253,7 +253,7 @@ the address the phone actually announces.
 │       └── speech/             # TTS and speech recognition
 ├── assets/
 │   ├── content/                # all German: course.json + lesson01/*.json
-│   ├── fonts/                  # Noto Sans, Fraunces (SIL OFL)
+│   ├── fonts/                  # Stufe Serif, Stufe Sans (SIL OFL)
 │   └── icon/
 ├── test/                       # mirrors lib/; helpers in test/helpers/
 ├── integration_test/           # on-device smoke test and frame benchmark
@@ -330,7 +330,7 @@ in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 | Bloc | `test/features/practice/` | session flow, the leech flow, cross-event concurrency (a gated repository holds a save open) |
 | Widget / app flows | `test/app/` | Today → session → summary, Library, Settings, backup round trip with identical due dates |
 | Accessibility | `test/app/accessibility_test.dart`, `test/features/today/today_page_a11y_test.dart` | every screen in light and dark at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
-| Layout with real fonts | `test/core/gender_badge_layout_test.dart` | article badges at 1.0–2.0× text with the real Noto Sans |
+| Layout with real fonts | `test/core/gender_badge_layout_test.dart` | article badges at 1.0–2.0× text with the real Stufe Sans |
 | On device | `integration_test/` | fresh install → session → summary → Progress → backup; frame and per-screen benchmarks |
 
 ```bash
@@ -458,7 +458,7 @@ if a plugin declares it. Debug and profile builds keep it for hot reload.
 Release signing comes from `android/key.properties` (gitignored); without
 it the build is signed with the local debug key, which is fine for
 sideloading. Creating the key and moving a phone over to it is described
-in [`docs/HANDOFF.md`](docs/HANDOFF.md#signing). The Noto Sans fonts are
+in [`docs/HANDOFF.md`](docs/HANDOFF.md#signing). The bundled fonts are
 subset to what the app shows and what a learner may type, checked by
 `test/content/font_coverage_test.dart`.
 
@@ -494,7 +494,7 @@ optional Stufe voices cover the new German.
 
 | Area | Choice |
 |---|---|
-| UI | Flutter 3.47, Material 3, Noto Sans + Fraunces |
+| UI | Flutter 3.47, Material 3, Stufe Serif + Stufe Sans |
 | State | `flutter_bloc` 9, `bloc_concurrency`, `equatable` |
 | DI and routing | `get_it`, `go_router` |
 | Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |
@@ -625,7 +625,7 @@ Stufe is free software under the GNU General Public License, version 3
 ([`LICENSE`](LICENSE)), as the НОИТ regulation requires. Every
 third-party library, font and asset, with its source and licence, is
 listed in [`docs/third-party-resources.md`](docs/third-party-resources.md).
-The bundled fonts, Noto Sans and Fraunces, are under the SIL Open Font
+The bundled fonts, Stufe Serif (from Adobe's Source Serif 4) and Stufe Sans (from Source Sans 3), are under the SIL Open Font
 License 1.1 ([`assets/fonts/`](assets/fonts/)) and appear in the app
 under About → Licences. The Stufe voices were rendered with Qwen3-TTS (Apache-2.0),
 credited there as well; see

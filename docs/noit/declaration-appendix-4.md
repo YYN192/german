@@ -50,8 +50,8 @@ Trial версии на програмните продукти:
   [NEEDS-YAVOR: авторът на материалите и писменото му разрешение; ако
   разрешение няма, това поле не се отбелязва и въпросът се решава
   преди предаването];
-- ☒ свободно разпространяващи се: шрифтът Noto Sans (SIL Open Font
-  License 1.1), иконите Material (Apache-2.0), 167 библиотеки от
+- ☒ свободно разпространяващи се: шрифтовете Stufe Serif (по Source Serif 4) и
+  Stufe Sans (по Source Sans 3) на Adobe (SIL Open Font License 1.1), иконите Material (Apache-2.0), 167 библиотеки от
   pub.dev и 8 от Flutter SDK със свободни лицензи, съвместими с GNU GPL
   v3; пълният списък с лицензите е в `docs/third-party-resources.md`.
 

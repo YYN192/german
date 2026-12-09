@@ -5,7 +5,7 @@ These are my own short notes, not quotes. The sources stay on Yavor's Mac and ar
 
 | Source | Where it is | How I read it |
 |---|---|---|
-| *Refactoring UI*, Wathan and Schoger | `~/Downloads/Refactoring UI (Adam Wathan, Steve Schoger) (Z-Library)-1.pdf` | text extracted with `pdftotext`; read "Hierarchy is Everything" and "Designing Text" (the two chapters that apply here) |
+| *Refactoring UI*, Wathan and Schoger | local PDF copy (outside the repo) | text extracted with `pdftotext`; read "Hierarchy is Everything" and "Designing Text" (the two chapters that apply here) |
 | *Practical Typography*, Matthew Butterick | `~/Downloads/typography-books/practical-txt/` (156 chapters, saved from practicaltypography.com on 2026-12-09) | read the summary, the ten-minute page, point size, line spacing, line length, headings, small caps, all caps, letterspacing, bold or italic, quotes, non-breaking spaces, OpenType features, figures, mixing fonts, tables, screen reading. The font-review and document chapters (Word, résumés, business cards) were not read: they are about print documents. |
 | *Detail in Typography*, Jost Hochuli | `~/Downloads/typography-books/hochuli-detail-in-typography.pdf` | the PDF is a scan. I ran macOS Vision OCR (text at `.../scratchpad/hochuli.txt`, may hold OCR errors) and read letters, words, lines, figures, emphasis and linespacing. |
 | *Thinking with Type*, Ellen Lupton | `~/Downloads/typography-books/lupton-thinking-with-type.pdf` | text extracted with `pdftotext`; read the hierarchy, scale and text-size sections. The grid and history chapters were skimmed only. |
