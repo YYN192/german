@@ -1533,3 +1533,28 @@ Yavor asked Claude Code to settle three points from
   decision.
 - **Deviates from:** nothing in the brief. It changes the 2026-10 line
   "Releases": the tag no longer publishes at once.
+
+## Typography sources listed and applied (2026-12-09)
+
+- **Decided.** Four books are recorded as sources for the typography
+  redesign: *Practical Typography* (Butterick), *Detail in Typography*
+  (Hochuli), *Thinking with Type* (Lupton) and *Refactoring UI* (already
+  S1). They are S15–S17 in `docs/research/README.md`, with their status
+  ("Partial": named chapters only), their official source and the
+  chapters used. The rules are restated in our own words in
+  `docs/research/TYPOGRAPHY_BOOKS_NOTES.md`.
+- **Why.** The НОИТ regulation requires respect for copyright (IV) and
+  a rationale for the literature used (documentation 4.5), and the
+  jury reads these files. The project already lists books this way (S14,
+  *Hooked*, *Designing Interfaces*).
+- **No copied text.** No passage, figure or PDF is in the repo. The
+  Hochuli book was a scan, read through OCR, so the notes may hold small
+  errors. Where a rule rests on that scan, `TYPOGRAPHY_BOOKS_NOTES.md`
+  names the chapter.
+- **Fonts.** When the new fonts are bundled, they are added to
+  `docs/third-party-resources.md` with their source, version and OFL
+  licence text, and the old ones are removed there only after the last
+  reference is gone.
+- **Open for Yavor.** The PDFs of S1, S16 and S17 are local copies of
+  unknown origin. The entries link to the official sale pages. Buying or
+  borrowing a legitimate copy is Yavor's decision.

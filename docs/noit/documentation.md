@@ -279,6 +279,11 @@ Architecture), а състоянието на всеки екран се упр�
 - Lally et al. (2010); Deci, Koestner & Ryan (1999) — навици и мотивация;
 - N. Eyal, *Hooked*; J. Tidwell, *Designing Interfaces* — дизайн на
   интерфейса.
+- M. Butterick, *Practical Typography*; J. Hochuli, *Detail in
+  Typography* (Hyphen Press, 2008); E. Lupton, *Thinking with Type*
+  (Princeton Architectural Press, 2010); A. Wathan и S. Schoger,
+  *Refactoring UI* — типографията на приложението (прочетени частично;
+  правилата са преразказани в `docs/research/TYPOGRAPHY_BOOKS_NOTES.md`).
 
 **Програмни средства.** Android Studio, Flutter SDK, Git и GitHub,
 Python (скриптове за иконата, аудиото и измерванията), Claude Code,
