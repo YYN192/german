@@ -261,6 +261,13 @@ abstract final class S {
 
   // Library
   static String libraryCount(int n) => '$n ${plural(n, 'entry', 'entries')}';
+  // Part-of-speech tags on Library rows (eyebrows).
+  static const posAdjective = 'adj';
+  static const posAdverb = 'adv';
+  static const posNumber = 'num';
+  static const posPronoun = 'pron';
+  static const posFunction = 'func';
+  static const posInterjection = 'interj';
   static const discardCardTitle = 'Discard this card?';
   static const discardCardBody = 'What you typed will be lost.';
   static const keepEditing = 'Keep editing';

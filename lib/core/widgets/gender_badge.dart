@@ -187,6 +187,7 @@ class NounLabel extends StatelessWidget {
     required this.gender,
     this.plural = false,
     this.style,
+    this.role,
     this.badgeSize = GenderBadgeSize.medium,
     super.key,
   });
@@ -195,6 +196,9 @@ class NounLabel extends StatelessWidget {
   final Gender? gender;
   final bool plural;
   final TextStyle? style;
+
+  /// A German role; `hero` and `headword` stop growing at 1.3x text scale.
+  final GermanRole? role;
   final GenderBadgeSize badgeSize;
 
   @override
@@ -204,7 +208,7 @@ class NounLabel extends StatelessWidget {
       spacing: 8,
       children: [
         GenderBadge(gender: gender, plural: plural, size: badgeSize),
-        GermanText(lemma, style: style),
+        GermanText(lemma, style: style, role: role),
       ],
     );
   }

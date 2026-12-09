@@ -97,7 +97,19 @@ Future<void> _confirmDelete(BuildContext context, ContentItem item) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text('Delete ${item.display}?'),
+      // The German word is set in the serif, the rest of the title in sans.
+      title: Text.rich(
+        TextSpan(
+          children: [
+            const TextSpan(text: 'Delete '),
+            TextSpan(
+              text: item.display,
+              style: GermanText.resolve(context, role: GermanRole.lemma),
+            ),
+            const TextSpan(text: '?'),
+          ],
+        ),
+      ),
       content: const Text(
         'The card leaves your sessions. Your past answers stay in the '
         'statistics.',

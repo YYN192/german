@@ -527,10 +527,10 @@ class _EntryTile extends StatelessWidget {
 
 /// Short part-of-speech tags for the Library rows.
 String _posTag(WordPos pos) => switch (pos) {
-  WordPos.adjective => 'adj',
-  WordPos.adverb => 'adv',
-  WordPos.number => 'num',
-  WordPos.pronoun => 'pron',
-  WordPos.function => 'func',
-  WordPos.interjection => 'interj',
+  WordPos.adjective => S.posAdjective,
+  WordPos.adverb => S.posAdverb,
+  WordPos.number => S.posNumber,
+  WordPos.pronoun => S.posPronoun,
+  WordPos.function => S.posFunction,
+  WordPos.interjection => S.posInterjection,
 };

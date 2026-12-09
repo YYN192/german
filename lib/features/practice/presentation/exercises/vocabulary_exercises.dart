@@ -483,7 +483,7 @@ class _PluralViewState extends State<PluralView> {
             child: NounLabel(
               lemma: e.noun.lemma,
               gender: e.noun.gender,
-              style: context.stufeText.hero,
+              role: GermanRole.hero,
               badgeSize: GenderBadgeSize.large,
             ),
           ),
@@ -567,7 +567,7 @@ class _NumberCheckViewState extends State<NumberCheckView> {
               lemma: e.noun.lemma,
               gender: e.noun.gender,
               plural: e.noun.isPluralOnly,
-              style: context.stufeText.hero,
+              role: GermanRole.hero,
               badgeSize: GenderBadgeSize.large,
             ),
           ),
