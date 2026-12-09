@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
@@ -35,18 +36,26 @@ class _TablesAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 48);
 
   @override
-  Widget build(BuildContext context) => AppBar(
-    title: const Text('Tables'),
-    bottom: const TabBar(
-      isScrollable: true,
-      tabs: [
-        Tab(text: 'Alphabet'),
-        Tab(text: 'Sounds'),
-        Tab(text: 'Verbs'),
-        Tab(text: 'Pronouns'),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final label = Theme.of(context).textTheme.labelLarge;
+    return AppBar(
+      title: const Text('Tables'),
+      bottom: TabBar(
+        isScrollable: true,
+        // Same weight in both states; ink against muted shows the choice.
+        labelStyle: label,
+        unselectedLabelStyle: label,
+        labelColor: context.tokens.ink,
+        unselectedLabelColor: context.tokens.inkMuted,
+        tabs: const [
+          Tab(text: 'Alphabet'),
+          Tab(text: 'Sounds'),
+          Tab(text: 'Verbs'),
+          Tab(text: 'Pronouns'),
+        ],
+      ),
+    );
+  }
 }
 
 void _say(BuildContext context, String text) =>
@@ -63,7 +72,6 @@ class _Alphabet extends StatelessWidget {
         .itemsOfType<Letter>()
         .toList();
     final tt = Theme.of(context).textTheme;
-    final t = context.tokens;
     return GridView.builder(
       padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       // Cell height follows the text size, so 1.6× text still fits.
@@ -90,15 +98,12 @@ class _Alphabet extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    GermanText(l.glyph, style: tt.headlineMedium),
+                    GermanText(l.glyph, style: tt.displaySmall),
                     FittedBox(
-                      child: GermanText(l.spokenName, style: tt.titleSmall),
+                      child: GermanText(l.spokenName, role: GermanRole.small),
                     ),
                     FittedBox(
-                      child: Text(
-                        '[${l.ipa}]',
-                        style: tt.bodySmall?.copyWith(color: t.inkMuted),
-                      ),
+                      child: Text('[${l.ipa}]', style: context.stufeText.ipa),
                     ),
                   ],
                 ),
@@ -123,6 +128,7 @@ class _Sounds extends StatelessWidget {
         .toList();
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
+    final de = context.stufeText;
     return ListView.separated(
       padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       itemCount: rules.length,
@@ -138,8 +144,14 @@ class _Sounds extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    TextSpan(text: r.spelling, style: tt.titleLarge),
-                    TextSpan(text: '   [${r.ipa}]', style: tt.titleMedium),
+                    TextSpan(
+                      text: r.spelling,
+                      style: GermanText.resolve(
+                        context,
+                        role: GermanRole.lemma,
+                      ),
+                    ),
+                    TextSpan(text: '  [${r.ipa}]', style: de.ipa),
                   ],
                 ),
                 locale: const Locale('de'),
@@ -153,7 +165,7 @@ class _Sounds extends StatelessWidget {
                   for (final w in r.examples)
                     ActionChip(
                       avatar: const Icon(Icons.volume_up_outlined, size: 18),
-                      label: MarkedWordText(w, style: tt.bodyLarge),
+                      label: MarkedWordText(w, style: de.lemma),
                       tooltip: 'Play ${w.text}',
                       onPressed: () => _say(context, w.text),
                     ),
@@ -199,7 +211,6 @@ class _Pronouns extends StatelessWidget {
         .current
         .itemsOfType<PronounItem>()
         .toList();
-    final tt = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       children: [
@@ -207,7 +218,7 @@ class _Pronouns extends StatelessWidget {
           ListTile(
             leading: SizedBox(
               width: 64,
-              child: GermanText(p.pronoun, style: tt.titleLarge),
+              child: GermanText(p.pronoun, role: GermanRole.lemma),
             ),
             title: Text(p.english),
             subtitle: Text('verb form: ${p.person.label}'),

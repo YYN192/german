@@ -5,7 +5,9 @@ import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/system_insets.dart';
@@ -130,9 +132,9 @@ class _Header extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
-          alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: StufeTokens.md,
           children: [
@@ -143,51 +145,46 @@ class _Header extends StatelessWidget {
                 size: GenderBadgeSize.large,
               ),
             // The badge already says the article (once is enough).
-            GermanText(
-              switch (item) {
-                Noun(:final lemma) => lemma,
-                _ => item.display,
-              },
-              textAlign: TextAlign.center,
-              style: tt.displaySmall,
-            ),
+            GermanText(switch (item) {
+              Noun(:final lemma) => lemma,
+              _ => item.display,
+            }, role: GermanRole.headword),
             if (item.hasGermanSpeech) ...[
               SpeakerButton(item.spoken),
               SpeakerButton(item.spoken, slow: true, label: 'Play slowly'),
             ],
           ],
         ),
+        if (item case Letter(:final ipa))
+          Text('[$ipa]', style: context.stufeText.ipa),
         const SizedBox(height: StufeTokens.xs),
         Text(
           item.allEnglish.join(', '),
-          textAlign: TextAlign.center,
-          style: tt.titleMedium?.copyWith(color: t.inkMuted),
+          style: tt.bodyLarge?.copyWith(color: t.inkMuted),
         ),
       ],
     );
   }
 }
 
+/// A fact. A label is a last resort: pass one only where a reader scans
+/// for it; it is then a quiet eyebrow above the value.
 class _Line extends StatelessWidget {
-  const _Line(this.label, this.child);
-  final String label;
+  const _Line(this.child, {this.label});
+  final String? label;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: StufeTokens.sm),
-    child: Row(
+    padding: const EdgeInsets.only(bottom: StufeTokens.md),
+    child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 96,
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge
-                ?.copyWith(color: context.tokens.inkMuted),
-          ),
-        ),
-        Expanded(child: child),
+        if (label case final l?) ...[
+          Text(l, style: Theme.of(context).textTheme.labelSmall),
+          const SizedBox(height: StufeTokens.xs),
+        ],
+        child,
       ],
     ),
   );
@@ -203,6 +200,7 @@ class _Facts extends StatelessWidget {
     final fb = FeedbackFactory(c);
     final example = fb.exampleFor(item);
     final tt = Theme.of(context).textTheme;
+    final muted = tt.bodyMedium?.copyWith(color: context.tokens.inkMuted);
     final topics = [
       for (final id in item.topicIds)
         if (c.topic(id) case final t?) t.title,
@@ -212,16 +210,18 @@ class _Facts extends StatelessWidget {
       children: [
         if (item case final Noun n) ...[
           _Line(
-            'Plural',
             n.isPluralOnly
-                ? const Text('Plural only (always die)')
+                ? Text('Plural only (always die)', style: muted)
                 : n.plural == null
-                ? const Text('No plural')
+                ? Text('No plural', style: muted)
                 : Wrap(
                     spacing: StufeTokens.sm,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      GermanText('die ${n.allPlurals.join(' / die ')}'),
+                      GermanText(
+                        'die ${n.allPlurals.join(' / die ')}',
+                        role: GermanRole.lemma,
+                      ),
                       Chip(
                         label: Text(n.pluralPattern.chip),
                         visualDensity: VisualDensity.compact,
@@ -229,19 +229,21 @@ class _Facts extends StatelessWidget {
                     ],
                   ),
           ),
-          if (fb.genderReason(n) case final why?) _Line('Gender', Text(why)),
+          if (fb.genderReason(n) case final why?) _Line(Text(why)),
         ],
         if (item case final Verb v) ...[
-          _Line('Pattern', Text(v.group.rule)),
+          _Line(Text(v.group.rule)),
           if (v.principalParts case final p?)
             _Line(
-              'Past',
-              GermanText('${p.praeteritum} · ${p.auxiliary} ${p.partizip2}'),
+              label: 'Past',
+              GermanText(
+                '${p.praeteritum} · ${p.auxiliary} ${p.partizip2}',
+                role: GermanRole.lemma,
+              ),
             ),
         ],
         if (example != null)
           _Line(
-            'Example',
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -249,13 +251,8 @@ class _Facts extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      GermanText(example.de, style: tt.bodyLarge),
-                      Text(
-                        example.en,
-                        style: tt.bodyMedium?.copyWith(
-                          color: context.tokens.inkMuted,
-                        ),
-                      ),
+                      GermanText(example.de, role: GermanRole.body),
+                      Text(example.en, style: muted),
                     ],
                   ),
                 ),
@@ -269,8 +266,14 @@ class _Facts extends StatelessWidget {
               _ => null,
             }
             case final note?)
-          _Line('Note', MarkupText(note)),
-        if (topics.isNotEmpty) _Line('Topic', Text(topics.join(', '))),
+          _Line(MarkupText(note, style: tt.bodyMedium)),
+        if (topics.isNotEmpty)
+          _Line(
+            Text(
+              topics.join(', '),
+              style: tt.bodySmall?.copyWith(color: context.tokens.inkMuted),
+            ),
+          ),
         if (item case final Verb v when !v.meaningOnly) ...[
           const SizedBox(height: StufeTokens.sm),
           ConjugationTable(
@@ -325,7 +328,11 @@ class _MnemonicEditorState extends State<_MnemonicEditor> {
         Row(
           children: [
             if (widget.saved && !_changed)
-              Text('Saved.', style: TextStyle(color: context.tokens.correct)),
+              Text(
+                'Saved.',
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: context.tokens.correct),
+              ),
             const Spacer(),
             FilledButton.tonal(
               onPressed: _changed
@@ -383,13 +390,15 @@ class _CardStats extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               title: Text(c.facet.label),
               subtitle: Text(
-                [
-                  stateLabel(c),
-                  if (!c.suspended) dueText(c, now),
-                  if (c.stability != null)
-                    'stability ${c.stabilityDays.toStringAsFixed(1)} d',
-                  '${c.lapses} ${S.plural(c.lapses, 'lapse')}',
-                ].join(' · '),
+                nb(
+                  [
+                    stateLabel(c),
+                    if (!c.suspended) dueText(c, now),
+                    if (c.stability != null)
+                      'stability ${c.stabilityDays.toStringAsFixed(1)} d',
+                    '${c.lapses} ${S.plural(c.lapses, 'lapse')}',
+                  ].join(' · '),
+                ),
               ),
               secondary: c.isLeech
                   ? Tooltip(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/content/domain/services/conjugation.dart';
@@ -24,7 +26,8 @@ class VerbFormText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final base = style ?? DefaultTextStyle.of(context).style;
+    // The German rule: forms are always set in the serif.
+    final base = GermanText.resolve(context, style: style);
     final a = analyseForm(verb, person, form);
     final spans = <InlineSpan>[];
     final stem = a.stemPart;
@@ -39,7 +42,7 @@ class VerbFormText extends StatelessWidget {
             style: base.copyWith(
               color: t.vowelChange,
               backgroundColor: t.vowelChangeTint,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
           ),
         )
@@ -54,7 +57,7 @@ class VerbFormText extends StatelessWidget {
           style: base.copyWith(
             color: t.ending,
             backgroundColor: t.endingTint,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             decoration: TextDecoration.underline,
             decorationColor: t.ending,
           ),
@@ -85,28 +88,28 @@ class ConjugationTable extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(
+            GermanText(
               verb.infinitive,
-              locale: const Locale('de'),
-              style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              role: GermanRole.lemma,
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: StufeTokens.sm),
             Flexible(
               child: Text(
                 verb.english,
-                style: tt.bodySmall?.copyWith(color: t.inkMuted),
+                style: tt.bodyMedium?.copyWith(color: t.inkMuted),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: StufeTokens.xs),
         for (final p in Person.values)
           InkWell(
             onTap: onSpeak == null
                 ? null
                 : () => onSpeak!('${p.shortPronoun} ${verb.form(p)}'),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: const EdgeInsets.symmetric(vertical: StufeTokens.xs / 2),
               child: Row(
                 children: [
                   SizedBox(
@@ -118,15 +121,19 @@ class ConjugationTable extends StatelessWidget {
                   ),
                   Expanded(
                     child: Wrap(
-                      spacing: 6,
+                      spacing: StufeTokens.xs,
                       children: [
                         for (final (i, f) in verb.accepted(p).indexed) ...[
-                          if (i > 0) Text(' / ', style: tt.bodyLarge),
+                          if (i > 0)
+                            Text(
+                              '/',
+                              style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                            ),
                           VerbFormText(
                             verb: verb,
                             person: p,
                             form: f,
-                            style: tt.bodyLarge,
+                            style: context.stufeText.lemma,
                           ),
                         ],
                       ],

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
@@ -177,6 +178,9 @@ class _MyCardPageState extends State<MyCardPage> {
       child: TextField(
         controller: c,
         focusNode: german ? _nodeOf(c) : null,
+        // German input uses the German body style; cursor and keyboard
+        // behaviour are unchanged.
+        style: german ? context.stufeText.body : null,
         autocorrect: !german,
         enableSuggestions: !german,
         minLines: 1,
@@ -258,7 +262,7 @@ class _MyCardPageState extends State<MyCardPage> {
                   const SizedBox(height: StufeTokens.lg),
                 ],
                 if (_kind == _Kind.noun) ...[
-                  Text('Article', style: tt.titleSmall),
+                  Text('Article', style: tt.labelSmall),
                   const SizedBox(height: StufeTokens.xs),
                   Wrap(
                     spacing: StufeTokens.sm,
@@ -323,7 +327,7 @@ class _MyCardPageState extends State<MyCardPage> {
                       german: true,
                     ),
                   _field(_english, 'Meaning in English', error: e['english']),
-                  Text('Example (optional)', style: tt.titleSmall),
+                  Text('Example (optional)', style: tt.labelSmall),
                   const SizedBox(height: StufeTokens.sm),
                   _field(
                     _exampleDe,

@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
+import 'package:stufe/features/content/domain/entities/enums.dart';
 import 'package:stufe/features/library/domain/library_search.dart';
 import 'package:stufe/features/library/presentation/cubit/library_cubit.dart';
 
@@ -20,80 +22,93 @@ class LibraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(S.library)),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
         label: const Text('My card'),
         tooltip: 'Add your own card',
         onPressed: () => context.push(Routes.myCard),
       ),
-      body: BlocBuilder<LibraryCubit, LibraryState>(
-        builder: (context, state) => CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                StufeTokens.lg,
-                StufeTokens.sm,
-                StufeTokens.lg,
-                0,
-              ),
-              sliver: SliverList.list(
-                children: [
-                  const _Shortcuts(),
-                  _MyCardsRow(
-                    count: context
-                        .read<CurriculumStore>()
-                        .current
-                        .itemsInTopic(myCardsTopicId)
-                        .length,
-                  ),
-                  const SizedBox(height: StufeTokens.lg),
-                  _SearchField(initial: state.filter.query),
-                  const SizedBox(height: StufeTokens.sm),
-                  _FilterBar(filter: state.filter),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: StufeTokens.sm,
-                    ),
-                    child: Text(
-                      state.loading ? '' : S.libraryCount(state.entries.length),
-                      style: Theme.of(context).textTheme.labelMedium
-                          ?.copyWith(color: context.tokens.inkMuted),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (!state.loading && state.entries.isEmpty)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(StufeTokens.xl),
-                  child: Column(
-                    children: [
-                      const Text('Nothing matches.'),
-                      const SizedBox(height: StufeTokens.xs),
-                      Text(
-                        S.noMatchesHint,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: context.tokens.inkMuted),
+      body: SafeArea(
+        bottom: false,
+        child: BlocBuilder<LibraryCubit, LibraryState>(
+          builder: (context, state) => CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  StufeTokens.lg,
+                  StufeTokens.sm,
+                  StufeTokens.lg,
+                  0,
+                ),
+                sliver: SliverList.list(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: StufeTokens.md),
+                      child: Text(
+                        S.library,
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      const SizedBox(height: StufeTokens.sm),
-                      TextButton(
-                        onPressed: context.read<LibraryCubit>().clear,
-                        child: const Text('Clear search and filters'),
+                    ),
+                    const _Shortcuts(),
+                    _MyCardsRow(
+                      count: context
+                          .read<CurriculumStore>()
+                          .current
+                          .itemsInTopic(myCardsTopicId)
+                          .length,
+                    ),
+                    const SizedBox(height: StufeTokens.lg),
+                    _SearchField(initial: state.filter.query),
+                    const SizedBox(height: StufeTokens.sm),
+                    _FilterBar(filter: state.filter),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: StufeTokens.sm,
                       ),
-                    ],
-                  ),
+                      child: Text(
+                        state.loading
+                            ? ''
+                            : nb(S.libraryCount(state.entries.length)),
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            SliverList.builder(
-              itemCount: state.entries.length,
-              itemBuilder: (context, i) => _EntryTile(state.entries[i]),
-            ),
-            // Room for the "My card" button.
-            const SliverToBoxAdapter(child: SizedBox(height: 88)),
-          ],
+              if (!state.loading && state.entries.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(StufeTokens.xl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nothing matches.',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: StufeTokens.xs),
+                        Text(
+                          S.noMatchesHint,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: context.tokens.inkMuted),
+                        ),
+                        const SizedBox(height: StufeTokens.sm),
+                        TextButton(
+                          onPressed: context.read<LibraryCubit>().clear,
+                          child: const Text('Clear search and filters'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              SliverList.builder(
+                itemCount: state.entries.length,
+                itemBuilder: (context, i) => _EntryTile(state.entries[i]),
+              ),
+              // Room for the "My card" button.
+              const SliverToBoxAdapter(child: SizedBox(height: 88)),
+            ],
+          ),
         ),
       ),
     );
@@ -119,7 +134,7 @@ class _Shortcuts extends StatelessWidget {
                   children: [
                     Icon(icon),
                     const SizedBox(height: StufeTokens.sm),
-                    Text(title, style: Theme.of(context).textTheme.titleSmall),
+                    Text(title, style: Theme.of(context).textTheme.titleMedium),
                     Text(
                       sub,
                       style: Theme.of(context).textTheme.bodySmall
@@ -181,8 +196,8 @@ class _MyCardsRow extends StatelessWidget {
             alignment: WrapAlignment.spaceBetween,
             children: [
               Text(
-                'My cards · $count',
-                style: Theme.of(context).textTheme.titleSmall,
+                nb('My cards · $count'),
+                style: Theme.of(context).textTheme.titleMedium,
               ),
               Wrap(
                 children: [
@@ -352,7 +367,7 @@ class _FilterSheet extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: tt.titleSmall),
+              Text(title, style: tt.labelSmall),
               const SizedBox(height: StufeTokens.xs),
               Wrap(
                 spacing: StufeTokens.sm,
@@ -434,7 +449,7 @@ class _FilterSheet extends StatelessWidget {
                     ),
                     FilledButton(
                       onPressed: () => Navigator.pop(context),
-                      child: Text('Show ${state.entries.length}'),
+                      child: Text(nb('Show ${state.entries.length}')),
                     ),
                   ],
                 ),
@@ -465,6 +480,11 @@ class _EntryTile extends StatelessWidget {
       Phrase() ||
       Chunk() ||
       FreeCard() => Icon(Icons.chat_bubble_outline, color: t.inkMuted),
+      // Words carry a part of speech: an eyebrow tag instead of the icon.
+      Word(:final pos) => Text(
+        _posTag(pos),
+        style: Theme.of(context).textTheme.labelSmall,
+      ),
       _ => Icon(Icons.text_fields, color: t.inkMuted),
     };
     final cards = entry.cards;
@@ -486,9 +506,11 @@ class _EntryTile extends StatelessWidget {
         width: GenderBadge.slotWidth(context),
         child: FittedBox(fit: BoxFit.scaleDown, child: leading),
       ),
-      title: GermanText(title),
+      title: GermanText(title, role: GermanRole.lemma),
       subtitle: Text(
         item.english,
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: t.inkMuted),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -502,3 +524,13 @@ class _EntryTile extends StatelessWidget {
     );
   }
 }
+
+/// Short part-of-speech tags for the Library rows.
+String _posTag(WordPos pos) => switch (pos) {
+  WordPos.adjective => 'adj',
+  WordPos.adverb => 'adv',
+  WordPos.number => 'num',
+  WordPos.pronoun => 'pron',
+  WordPos.function => 'func',
+  WordPos.interjection => 'interj',
+};
