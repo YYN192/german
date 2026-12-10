@@ -147,15 +147,15 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           await _complete(
             emit,
             emptyReason: value.newCapReached
-                ? "You're all caught up, and today's new items are done."
-                : "You're all caught up. Nothing is due right now.",
+                ? 'You’re all caught up, and today’s new items are done.'
+                : 'You’re all caught up. Nothing is due right now.',
           );
           return;
         }
         await _showNext(
           emit,
           notice: value.newCapReached
-              ? "Today's new items are done; this session is reviews only."
+              ? 'Today’s new items are done; this session is reviews only.'
               : null,
         );
     }

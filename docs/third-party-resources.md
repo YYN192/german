@@ -10,7 +10,9 @@ licence allows redistribution inside a GPL-3.0 project.
 Checked on 2026-12-02 against `pubspec.lock` on branch `ui/overhaul`
 (175 packages: 167 from pub.dev, 8 from the Flutter SDK). Rechecked
 2026-12-07 on `docs/noit-documentation` (`9ea663c`): `pubspec.lock` has
-not changed since 2026-12-02, so the list below still holds. Licences were
+not changed since 2026-12-02, so the list below still holds. The fonts section was updated on
+2026-12-09 (Source Serif 4 and Stufe Sans replace Noto Sans and Fraunces).
+Licences were
 read from each package's own `LICENSE` file in the local pub cache
 (`~/.pub-cache/hosted/pub.dev/<name>-<version>/`), not from pub.dev
 summaries. GPL compatibility follows the Free Software Foundation's list,
@@ -30,12 +32,14 @@ https://www.gnu.org/licenses/license-list.en.html (read 2026-12-02).
 
 | Font | Files | Source | Licence | GPL-3.0 |
 |---|---|---|---|---|
-| Noto Sans (Regular, Italic, SemiBold, Bold), subset | `assets/fonts/NotoSans-*.ttf` | npm `@expo-google-fonts/noto-sans`; upstream https://github.com/notofonts/latin-greek-cyrillic | SIL Open Font License 1.1, `assets/fonts/OFL-NotoSans.txt` ("Copyright 2022 The Noto Project Authors") | Compatible (FSF: OFL 1.1). The subset is a modified version, which OFL allows; the shipped licence text declares no Reserved Font Name, so the name may stay |
-| Fraunces (Regular, Italic, SemiBold) | `assets/fonts/Fraunces-*.ttf` | npm `@expo-google-fonts/fraunces`; upstream https://github.com/undercasetype/Fraunces | SIL OFL 1.1, `assets/fonts/OFL-Fraunces.txt` ("Copyright 2018 The Fraunces Project Authors") | Compatible |
+| Stufe Serif, from Source Serif 4 by Adobe (Text: Regular, Italic, SemiBold; Display: Medium, SemiBold), instances at optical size 18 and 60, subset | `assets/fonts/StufeSerif*.ttf` | https://github.com/google/fonts (`ofl/sourceserif4`); upstream https://github.com/adobe-fonts/source-serif; font version 4.004 | SIL OFL 1.1, `assets/fonts/OFL-SourceSerif4.txt` | Compatible (FSF: OFL 1.1). The name table of the original reserves "Source" (Adobe's licence; Google's `OFL.txt` copy omits the line), so the modified instances are renamed "Stufe Serif" |
+| Stufe Sans (Regular, Italic, SemiBold), from Source Sans 3 by Adobe, subset | `assets/fonts/StufeSans-*.ttf` | https://github.com/google/fonts (`ofl/sourcesans3`); upstream https://github.com/adobe-fonts/source-sans; font version 3.052 | SIL OFL 1.1, `assets/fonts/OFL-SourceSans3.txt` (starts with "Based on Source Sans 3 by Adobe") | Compatible. The licence reserves the name "Source", so the modified instances are renamed "Stufe Sans" |
+
+Noto Sans and Fraunces were removed on 2026-12-09 (PR #71).
 
 Both licences are shown in the app under Settings → About → Licences
-(`registerFontLicenses()` in `lib/app/bootstrap.dart`). The subsetting
-command is recorded in `docs/DECISIONS.md` → Fonts.
+(`registerFontLicenses()` in `lib/app/bootstrap.dart`). The font build
+commands are recorded in `docs/DECISIONS.md` → Typography v2.
 
 ## Images and icons
 

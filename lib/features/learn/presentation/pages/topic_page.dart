@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/curriculum_store.dart';
@@ -73,10 +74,7 @@ class TopicPage extends StatelessWidget {
                     style: tt.bodySmall?.copyWith(color: t.inkMuted),
                   ),
                   const SizedBox(height: StufeTokens.xxl),
-                  Text(
-                    S.topicItems,
-                    style: tt.labelLarge?.copyWith(color: t.inkMuted),
-                  ),
+                  Text(S.topicItems, style: tt.labelSmall),
                   const SizedBox(height: StufeTokens.xs),
                   for (final item in items)
                     _ItemRow(
@@ -156,15 +154,16 @@ class _ItemRow extends StatelessWidget {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
     final label = itemStateLabel(cards);
+    final lemmaStyle = context.stufeText.lemma;
     final Widget title = switch (item) {
       Noun(:final lemma, :final gender, :final isPluralOnly) => NounLabel(
         lemma: lemma,
         gender: gender,
         plural: isPluralOnly,
-        style: tt.titleMedium,
+        style: lemmaStyle,
         badgeSize: GenderBadgeSize.small,
       ),
-      _ => GermanText(item.display, style: tt.titleMedium),
+      _ => GermanText(item.display, role: GermanRole.lemma),
     };
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -173,10 +172,15 @@ class _ItemRow extends StatelessWidget {
       // Letters are their own "translation" (A = A); say it once.
       subtitle: item.english == item.display
           ? null
-          : Text(item.english, maxLines: 1, overflow: TextOverflow.ellipsis),
+          : Text(
+              item.english,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+            ),
       trailing: Text(
         label,
-        style: tt.labelSmall?.copyWith(
+        style: tt.labelMedium?.copyWith(
           color: label == 'mastered' ? t.correct : t.inkMuted,
         ),
       ),

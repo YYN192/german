@@ -5,11 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/system_insets.dart';
 import 'package:stufe/features/backup/presentation/widgets/backup_section.dart';
@@ -54,8 +53,8 @@ class _Header extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: Theme.of(context).textTheme.labelLarge
-          ?.copyWith(color: context.tokens.inkMuted),
+      // Eyebrow: real small caps from the font, not upper-cased text.
+      style: Theme.of(context).textTheme.labelSmall,
     ),
   );
 }
@@ -83,7 +82,7 @@ class SettingsPage extends StatelessWidget {
       RecognizerStatus.unavailable =>
         'No speech recogniser was found on this device.',
       _ =>
-        'Optional "Say it" steps. They check what a recogniser understands, '
+        'Optional “Say it” steps. They check what a recogniser understands, '
             'never your schedule.',
     };
 
@@ -172,7 +171,7 @@ class SettingsPage extends StatelessWidget {
                 'ae/oe/ue/ss and typos count as wrong.',
               TypingStrictness.normal =>
                 'A one-letter typo in a longer word, or ae for ä, counts '
-                    'as "almost". Articles and endings are always strict.',
+                    'as “almost”. Articles and endings are always strict.',
               TypingStrictness.lenient =>
                 'Also allows two typos in words of 8+ letters. Articles '
                     'and endings are always strict.',
@@ -429,8 +428,8 @@ class _SliderTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: tt.titleMedium)),
-              Text(label, style: tt.titleMedium),
+              Expanded(child: Text(title, style: tt.titleSmall)),
+              Text(label, textAlign: TextAlign.end, style: tt.titleSmall),
             ],
           ),
           if (subtitle != null)
@@ -487,7 +486,7 @@ class AboutPage extends StatelessWidget {
             '• Your progress stays on this device. Backups are files you '
             'save or share yourself.\n'
             '• Audio uses your phone\'s own text-to-speech engine, or, if '
-            'you choose "Stufe voices", recordings built into the app.\n'
+            'you choose “Stufe voices”, recordings built into the app.\n'
             '• Speaking steps use your phone\'s speech recogniser. Stufe asks '
             'for on-device recognition and sends nothing anywhere itself. If '
             'no offline German model is installed, the system recogniser may '
@@ -496,7 +495,7 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: StufeTokens.xl),
           Text('Fonts', style: tt.titleLarge),
           const Text(
-            'Noto Sans and Fraunces, both under the SIL Open Font License.',
+            'Source Serif 4 and Stufe Sans (from Source Sans 3), both under the SIL Open Font License.',
           ),
         ],
       ),
@@ -569,18 +568,58 @@ class GlyphTestPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
-          Text('Noto Sans', style: tt.titleMedium),
-          const Text(letters, style: TextStyle(fontSize: 28)),
-          Text(ipa, style: const TextStyle(fontSize: 22)),
-          const SizedBox(height: StufeTokens.lg),
-          Text('Fraunces (display)', style: tt.titleMedium),
+          // A font specimen: it names families and sizes on purpose, so it
+          // is the one place `fontFamily` and `fontSize` literals stay.
+          Text('Stufe Sans', style: tt.titleMedium),
           const Text(
             letters,
-            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+            style: TextStyle(fontFamily: StufeFonts.sans, fontSize: 28),
+          ),
+          Text(
+            ipa,
+            style: const TextStyle(fontFamily: StufeFonts.sans, fontSize: 22),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Source Serif 4 (text)', style: tt.titleMedium),
+          const Text(
+            letters,
+            style: TextStyle(fontFamily: StufeFonts.serifText, fontSize: 24),
           ),
           const Text(
             'Übung Schöne Größe',
-            style: TextStyle(fontFamily: StufeFonts.display, fontSize: 28),
+            style: TextStyle(fontFamily: StufeFonts.serifText, fontSize: 18),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Source Serif 4 (display)', style: tt.titleMedium),
+          const Text(
+            letters,
+            style: TextStyle(fontFamily: StufeFonts.serifDisplay, fontSize: 28),
+          ),
+          const Text(
+            'Übung Schöne Größe',
+            style: TextStyle(fontFamily: StufeFonts.serifDisplay, fontSize: 28),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Small caps (smcp, c2sc)', style: tt.titleMedium),
+          const Text(
+            'Stufe Sans Study Speech 2026',
+            key: Key('glyph-small-caps'),
+            style: TextStyle(
+              fontFamily: StufeFonts.sans,
+              fontSize: 20,
+              fontFeatures: smallCaps,
+            ),
+          ),
+          const SizedBox(height: StufeTokens.lg),
+          Text('Tabular figures (tnum, serif)', style: tt.titleMedium),
+          const Text(
+            '1111\n8888',
+            key: Key('glyph-tabular'),
+            style: TextStyle(
+              fontFamily: StufeFonts.serifText,
+              fontSize: 20,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
           ),
         ],
       ),
@@ -651,7 +690,7 @@ class ReminderTiles extends StatelessWidget {
           enabled: settings.reminderEnabled,
           trailing: Text(
             formatMinutes(context, settings.reminderMinutes),
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.titleSmall,
           ),
           onTap: () => _pickTime(context),
         ),

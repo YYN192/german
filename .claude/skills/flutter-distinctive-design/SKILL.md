@@ -10,7 +10,7 @@ description: >-
   architecture + responsive layout); this skill owns how it looks.
 ---
 
-> **In Stufe:** fonts are bundled assets (Noto Sans and Fraunces in `assets/fonts/`); never add
+> **In Stufe:** fonts are bundled assets (Source Serif 4 and Stufe Sans in `assets/fonts/`); never add
 > `google_fonts` or fetch fonts at runtime (BRIEF §1.2). Where this skill shows `GoogleFonts.*`, use
 > the bundled families through the theme in `lib/core/theme/` instead. The project docs win over
 > this skill wherever they disagree. Fraunces and the current palette are not final: VISION §7
@@ -59,32 +59,31 @@ sharp accent ≈10%. Extend each with tints/shades — don't introduce new hues.
 semantic colors (success/warning/error/info) separate from brand hues. Always
 define **both** `Brightness.light` and `.dark` schemes.
 
-## 2. Typography — intentional pairing, not Inter-everywhere
+## 2. Typography — one rule, roles, no ad-hoc styles
 
-Use the `google_fonts` package. Pair a **distinctive display face** with a
-**readable body face**, and commit to a weight scale. Examples of pairings that
-don't read as default (pick one and apply consistently):
+**In Stufe the pairing is fixed** (`docs/research/TYPOGRAPHY.md`): every
+German string is set in Source Serif 4 (`StufeSerifText` up to 27sp,
+`StufeSerifDisplay` from 28sp); everything else is Stufe Sans, a renamed
+Source Sans 3. No `google_fonts`, no other family, no runtime fetching. Do
+not pick a new pairing for a screen.
 
-| Vibe | Display / headings | Body |
-|---|---|---|
-| Editorial / serious | `Fraunces` or `Playfair Display` | `Inter` (body only) |
-| Modern geometric | `Space Grotesk` | `IBM Plex Sans` |
-| Warm / human | `Bricolage Grotesque` | `Source Sans 3` |
-| Technical / mono-accent | `Space Mono` (labels) | `Manrope` |
+- **Roles, not values.** Use `Theme.of(context).textTheme` for English and
+  `context.stufeText` (hero, headword, word, lemma, body, small, ipa) for
+  German. Render German with `GermanText`, never a plain `Text`
+  (`test/core/german_rule_test.dart`).
+- **No literals.** No `fontSize:`, `fontFamily:` or `FontWeight.w700` outside
+  `lib/core/theme/` (`test/core/no_stray_type_test.dart`). Sizes come from
+  the nine steps in `StufeScale`; weights are 400 and 600.
+- **Eyebrows** are `labelSmall` (real small caps from the font), never
+  `toUpperCase()`. Sentence case everywhere. No justified text.
+- **Details.** `nb()` between a number and its label, `balanceTail()` on
+  headlines, curly quotes. Display and hero roles stop at 1.3x text scale.
+- **A new style** is a new role in `stufe_type.dart` plus an entry in
+  `TYPOGRAPHY.md`, not a `copyWith` on a screen.
 
-```dart
-// core/theme/typography.dart
-final TextTheme _textTheme = TextTheme(
-  displayLarge:  GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700, letterSpacing: -1.0),
-  headlineSmall: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w600),
-  bodyLarge:     GoogleFonts.ibmPlexSans(height: 1.5),
-  labelLarge:    GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w600, letterSpacing: 0.3),
-);
-```
-
-Rules: set `letterSpacing`/`height` deliberately (tight on large display, generous
-line-height on body); establish a clear type scale (don't leave everything at
-14–16px); respect `MediaQuery.textScalerOf` for accessibility.
+General guidance that still holds: set `letterSpacing`/`height` deliberately
+(tight on large display, 1.20-1.45 line height on body), keep a clear type scale,
+and respect `MediaQuery.textScalerOf`.
 
 ## 3. Design tokens via `ThemeExtension` — one source of truth
 

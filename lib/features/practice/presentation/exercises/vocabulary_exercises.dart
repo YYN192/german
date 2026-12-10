@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
@@ -71,22 +72,19 @@ class _FlashcardViewState extends State<FlashcardView> {
                             padding: const EdgeInsets.only(top: 6),
                             child: GermanText(
                               d,
+                              role: GermanRole.body,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyLarge,
                             ),
                           ),
                         if (fb.example != null) ...[
                           const SizedBox(height: StufeTokens.lg),
                           GermanText(
                             fb.example!.de,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontStyle: FontStyle.italic,
-                            ),
+                            role: GermanRole.body,
+                            style: const TextStyle(fontStyle: FontStyle.italic),
                           ),
                           Text(
                             fb.example!.en,
-                            textAlign: TextAlign.center,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: t.inkMuted,
                             ),
@@ -94,11 +92,7 @@ class _FlashcardViewState extends State<FlashcardView> {
                         ],
                         if (fb.ruleText != null) ...[
                           const SizedBox(height: StufeTokens.md),
-                          Text(
-                            fb.ruleText!,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyMedium,
-                          ),
+                          Text(fb.ruleText!, style: theme.textTheme.bodyMedium),
                         ],
                         if (fb.mnemonic != null) ...[
                           const SizedBox(height: StufeTokens.md),
@@ -166,12 +160,13 @@ class _RatingButtons extends StatelessWidget {
                   children: [
                     Text(
                       labels[r]!,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                      style: Theme.of(context).textTheme.labelLarge,
                     ),
                     if (previews[r] != null)
                       Text(
                         previews[r]!,
-                        style: TextStyle(fontSize: 12, color: t.inkMuted),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: t.inkMuted),
                       ),
                   ],
                 ),
@@ -183,7 +178,7 @@ class _RatingButtons extends StatelessWidget {
   }
 }
 
-Widget _optionLabel(ChoiceOption o, TextTheme tt) {
+Widget _optionLabel(BuildContext context, ChoiceOption o, TextTheme tt) {
   if (o.german && (o.gender != null || o.plural)) {
     final space = o.text.indexOf(' ');
     final rest = space > 0 ? o.text.substring(space + 1) : o.text;
@@ -191,11 +186,11 @@ Widget _optionLabel(ChoiceOption o, TextTheme tt) {
       lemma: rest,
       gender: o.gender,
       plural: o.plural,
-      style: tt.titleLarge,
+      style: context.stufeText.lemma,
     );
   }
   return o.german
-      ? GermanText(o.text, style: tt.titleLarge)
+      ? GermanText(o.text, role: GermanRole.lemma)
       : Text(o.text, style: tt.titleMedium);
 }
 
@@ -249,8 +244,8 @@ class _MeaningChoiceViewState extends State<MeaningChoiceView> {
               padding: const EdgeInsets.only(top: StufeTokens.sm),
               child: GermanText(
                 e.prompt,
+                role: GermanRole.word,
                 textAlign: TextAlign.center,
-                style: tt.headlineSmall,
               ),
             ),
         ],
@@ -273,7 +268,7 @@ class _MeaningChoiceViewState extends State<MeaningChoiceView> {
                       setState(() => _picked = i);
                       widget.onSubmit(ChoiceAnswer(i));
                     },
-              child: _optionLabel(e.options[i], tt),
+              child: _optionLabel(context, e.options[i], tt),
             ),
         ],
       ),
@@ -365,8 +360,8 @@ class _ArticleViewState extends State<ArticleView> {
           Instruction(e.sprint ? 'Article sprint' : S.pickArticle),
           GermanText(
             e.noun.lemma,
+            role: GermanRole.hero,
             textAlign: TextAlign.center,
-            style: tt.displaySmall,
           ),
           const SizedBox(height: StufeTokens.xs),
           Text(
@@ -488,7 +483,7 @@ class _PluralViewState extends State<PluralView> {
             child: NounLabel(
               lemma: e.noun.lemma,
               gender: e.noun.gender,
-              style: tt.displaySmall,
+              role: GermanRole.hero,
               badgeSize: GenderBadgeSize.large,
             ),
           ),
@@ -524,7 +519,7 @@ class _PluralViewState extends State<PluralView> {
                       lemma: e.options[i],
                       gender: null,
                       plural: true,
-                      style: tt.titleLarge,
+                      style: context.stufeText.lemma,
                     ),
                   ),
               ],
@@ -572,7 +567,7 @@ class _NumberCheckViewState extends State<NumberCheckView> {
               lemma: e.noun.lemma,
               gender: e.noun.gender,
               plural: e.noun.isPluralOnly,
-              style: tt.displaySmall,
+              role: GermanRole.hero,
               badgeSize: GenderBadgeSize.large,
             ),
           ),
@@ -638,21 +633,20 @@ class _ClozeViewState extends State<ClozeView> {
             label: '${e.before} blank ${e.after}',
             child: Text.rich(
               TextSpan(
-                style: tt.headlineSmall,
+                style: germanStyle(context, GermanRole.lemma),
                 children: [
                   TextSpan(text: e.before),
                   TextSpan(
                     text: widget.revealed ? e.answer : gap,
                     style: TextStyle(
                       color: widget.revealed ? t.correct : t.ending,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   TextSpan(text: e.after),
                 ],
               ),
               locale: const Locale('de'),
-              textAlign: TextAlign.center,
             ),
           ),
           if (e.hint != null)
@@ -660,16 +654,11 @@ class _ClozeViewState extends State<ClozeView> {
               padding: const EdgeInsets.only(top: StufeTokens.sm),
               child: Text(
                 e.hint!,
-                textAlign: TextAlign.center,
                 style: tt.bodyLarge?.copyWith(color: t.inkMuted),
               ),
             ),
           const SizedBox(height: StufeTokens.md),
-          Text(
-            e.english,
-            textAlign: TextAlign.center,
-            style: tt.bodyMedium?.copyWith(color: t.inkMuted),
-          ),
+          Text(e.english, style: tt.bodyMedium?.copyWith(color: t.inkMuted)),
         ],
       ),
       bottom: widget.revealed

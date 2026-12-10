@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
 
@@ -17,7 +18,9 @@ class CoursePage extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
     return Scaffold(
-      appBar: AppBar(title: const Text(S.learn)),
+      // Fallback from the spec: keep the app bar, set its title to the large
+      // title role (the router and the tab tests rely on it).
+      appBar: AppBar(title: Text(S.learn, style: tt.headlineMedium)),
       body: BlocBuilder<CourseCubit, CourseState>(
         builder: (context, state) => switch (state) {
           CourseLoading() => const Center(child: CircularProgressIndicator()),
@@ -75,10 +78,12 @@ class CoursePage extends StatelessWidget {
 /// (Refactoring UI, RUI-13); no percentage until something is secure.
 String topicProgressLine(TopicInfo info) {
   final percent = (info.mastery * 100).floor();
-  return [
-    S.topicStarted(info.introduced, info.itemCount),
-    if (percent > 0) S.courseSecure(percent),
-  ].join(' · ');
+  return nb(
+    [
+      S.topicStarted(info.introduced, info.itemCount),
+      if (percent > 0) S.courseSecure(percent),
+    ].join(' · '),
+  );
 }
 
 /// One step of the staircase. The next step sits in a shaded well with an
@@ -133,7 +138,7 @@ class TopicCard extends StatelessWidget {
                                 text: '${S.learnNext} · ',
                                 style: TextStyle(
                                   color: t.ink,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             TextSpan(text: topicProgressLine(info)),
@@ -196,7 +201,6 @@ class _StepMarker extends StatelessWidget {
           : Text(
               '$step',
               style: tt.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
                 color: started || isNext ? t.ink : t.inkMuted,
               ),
             ),

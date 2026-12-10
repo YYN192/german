@@ -1,15 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
-
-/// Bundled font families (see pubspec.yaml; no runtime fetching).
-abstract final class StufeFonts {
-  /// Body text and IPA: Noto Sans covers Latin Extended + IPA Extensions.
-  static const text = 'NotoSans';
-
-  /// Display face for the big German prompt word.
-  static const display = 'Fraunces';
-}
+import 'package:stufe/core/theme/stufe_type.dart';
 
 abstract final class AppTheme {
   static ThemeData light({bool genderColors = true}) => _build(
@@ -45,53 +37,13 @@ abstract final class AppTheme {
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: StufeFonts.text,
+      fontFamily: StufeFonts.sans,
       scaffoldBackgroundColor: tokens.paper,
-      extensions: [tokens],
+      extensions: [tokens, StufeText.build(tokens, brightness)],
     );
-    final text = base.textTheme.apply(
-      bodyColor: tokens.ink,
-      displayColor: tokens.ink,
-    );
+    final text = StufeTypeScale.textTheme(tokens, brightness);
     return base.copyWith(
-      textTheme: text.copyWith(
-        displayLarge: text.displayLarge?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -1.5,
-          height: 1.05,
-        ),
-        displayMedium: text.displayMedium?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -1,
-          height: 1.1,
-        ),
-        displaySmall: text.displaySmall?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-        ),
-        headlineLarge: text.headlineLarge?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.5,
-        ),
-        headlineMedium: text.headlineMedium?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-        ),
-        headlineSmall: text.headlineSmall?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-        ),
-        titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-        bodyLarge: text.bodyLarge?.copyWith(height: 1.5),
-        bodyMedium: text.bodyMedium?.copyWith(height: 1.45),
-        labelLarge: text.labelLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.2,
-        ),
-      ),
+      textTheme: text,
       appBarTheme: AppBarTheme(
         backgroundColor: tokens.paper,
         foregroundColor: tokens.ink,
@@ -99,11 +51,7 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: text.titleLarge?.copyWith(
-          fontFamily: StufeFonts.display,
-          fontWeight: FontWeight.w600,
-          color: tokens.ink,
-        ),
+        titleTextStyle: text.titleLarge,
       ),
       cardTheme: CardThemeData(
         color: tokens.paperShade,
@@ -121,10 +69,11 @@ abstract final class AppTheme {
         indicatorColor: tokens.accentContainer,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
+          // Colour and the indicator show the state, so labels never shift.
           (s) => text.labelMedium?.copyWith(
-            fontWeight: s.contains(WidgetState.selected)
-                ? FontWeight.w700
-                : FontWeight.w500,
+            color: s.contains(WidgetState.selected)
+                ? tokens.ink
+                : tokens.inkMuted,
           ),
         ),
       ),
@@ -144,12 +93,7 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(StufeTokens.radiusLg),
           ),
-          textStyle: const TextStyle(
-            fontFamily: StufeFonts.text,
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
-            letterSpacing: 0.2,
-          ),
+          textStyle: text.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -159,14 +103,18 @@ abstract final class AppTheme {
             borderRadius: BorderRadius.circular(StufeTokens.radiusLg),
           ),
           side: BorderSide(color: tokens.rule, width: 1.5),
+          textStyle: text.labelLarge,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
+          textStyle: text.labelLarge,
           minimumSize: const Size(48, StufeTokens.tapTarget),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
+        labelStyle: text.bodyMedium?.copyWith(color: tokens.inkMuted),
+        hintStyle: text.bodyMedium?.copyWith(color: tokens.inkMuted),
         filled: true,
         fillColor: tokens.paperRaised,
         border: OutlineInputBorder(
@@ -182,7 +130,14 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: scheme.primary, width: 2),
         ),
       ),
+      tabBarTheme: TabBarThemeData(
+        labelStyle: text.labelLarge,
+        unselectedLabelStyle: text.labelLarge,
+        labelColor: tokens.ink,
+        unselectedLabelColor: tokens.inkMuted,
+      ),
       chipTheme: base.chipTheme.copyWith(
+        labelStyle: text.labelMedium,
         side: BorderSide(color: tokens.rule),
         backgroundColor: tokens.paperRaised,
       ),
@@ -201,7 +156,9 @@ abstract final class AppTheme {
         inactiveTickMarkColor: tokens.inkMuted,
         overlayColor: tokens.ink.withValues(alpha: 0.12),
         valueIndicatorColor: tokens.ink,
-        valueIndicatorTextStyle: TextStyle(color: tokens.paper),
+        valueIndicatorTextStyle: text.labelMedium?.copyWith(
+          color: tokens.paper,
+        ),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(

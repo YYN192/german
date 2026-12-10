@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
@@ -28,9 +29,8 @@ class TodayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // The same bar as the other tabs: the tab's name, its actions right.
+      // No title: the date below is the page's large title; actions right.
       appBar: AppBar(
-        title: const Text(S.today),
         actions: [
           IconButton(
             tooltip: S.settings,
@@ -380,8 +380,6 @@ class _Actions extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(StufeTokens.radiusMd + 4),
               ),
-              textStyle: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             onPressed: () => _run(context, primary),
             child: Text(_label, textAlign: TextAlign.center),
@@ -442,10 +440,7 @@ class _Extras extends StatelessWidget {
             Semantics(
               container: true,
               header: true,
-              child: Text(
-                S.ifYouWantMore,
-                style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-              ),
+              child: Text(S.ifYouWantMore, style: tt.labelSmall),
             ),
             const SizedBox(height: StufeTokens.sm),
             for (final e in extras)
@@ -528,7 +523,7 @@ class _Muted extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.only(top: StufeTokens.sm),
       child: Text(
-        text,
+        nb(text),
         style: Theme.of(context).textTheme.bodyMedium
             ?.copyWith(color: context.tokens.inkMuted),
       ),
@@ -545,7 +540,7 @@ class _Ink extends StatelessWidget {
     container: true,
     child: Padding(
       padding: const EdgeInsets.only(top: StufeTokens.md),
-      child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+      child: Text(nb(text), style: Theme.of(context).textTheme.bodyLarge),
     ),
   );
 }
@@ -646,7 +641,6 @@ class _Failed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(StufeTokens.lg),
@@ -657,7 +651,7 @@ class _Failed extends StatelessWidget {
         FilledButton(
           key: TodayPage.primaryKey,
           onPressed: () => context.read<TodayCubit>().load(),
-          child: Text(S.btnRetry, style: tt.titleMedium),
+          child: const Text(S.btnRetry),
         ),
       ],
     );

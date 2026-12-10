@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
 import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
@@ -134,10 +135,10 @@ class _SayItButtonState extends State<SayItButton> {
             if (_listening && _partial.isNotEmpty) ...[
               const SizedBox(width: StufeTokens.sm),
               Flexible(
-                child: Text(
+                child: GermanText(
                   _partial,
-                  locale: const Locale('de'),
-                  style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                  role: GermanRole.small,
+                  style: TextStyle(color: t.inkMuted),
                 ),
               ),
             ],
@@ -155,14 +156,28 @@ class _SayItButtonState extends State<SayItButton> {
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(
-                    _transcript!.isEmpty
-                        ? 'Nothing heard.'
-                        : _matched!
-                        ? S.understoodAs(_transcript!)
-                        : S.heard(_transcript!),
-                    locale: const Locale('de'),
-                  ),
+                  child: _transcript!.isEmpty
+                      ? const Text('Nothing heard.')
+                      : Text.rich(
+                          TextSpan(
+                            children: [
+                              // The label is English, the transcript German.
+                              TextSpan(
+                                text: _matched!
+                                    ? S.understoodAs('')
+                                    : S.heard(''),
+                              ),
+                              TextSpan(
+                                text: _transcript,
+                                locale: const Locale('de'),
+                                style: GermanText.resolve(
+                                  context,
+                                  role: GermanRole.small,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                 ),
               ],
             ),

@@ -1910,6 +1910,7 @@ Load and follow `~/.claude/skills/flutter-distinctive-design/SKILL.md`. On top o
 - **Typography:** bundle 2 families as assets (no runtime fetching).
   - **(a)** A highly legible text face with full **Latin Extended + IPA Extensions** coverage. IPA symbols like ʃ ç ʁ ɐ ø œ ʏ ɛ ː must render with no tofu boxes. *Noto Sans* is the safe choice for IPA. If you pick something else for body text, render IPA in Noto Sans.
   - **(b)** A distinctive display face for German prompt words (the big word on a card).
+  - *(Amended 2026-12-09, #69: the text face is now Stufe Sans (Source Sans 3) and German is set in Stufe Serif (Source Serif 4); Noto Sans and Fraunces are gone. See `docs/DECISIONS.md`, "Typography v2".)*
   - Verify on-device that ä ö ü ß Ä Ö Ü ẞ and all the IPA in §9.3 render. Keep a debug-only "Glyph test" screen.
 - **Gender system (used everywhere a noun appears):**
   - der = blue family, die = red family, das = green family. Use the conventional German classroom colours, tuned for WCAG AA contrast on both light and dark surfaces.

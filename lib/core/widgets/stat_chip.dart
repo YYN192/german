@@ -46,19 +46,17 @@ class StatChip extends StatelessWidget {
                 const SizedBox(width: StufeTokens.xs + 2),
                 SettleOnChange(
                   value: value,
-                  child: Text(
-                    value,
-                    style: tt.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  child: Text(value, style: tt.labelMedium),
                 ),
                 const SizedBox(width: StufeTokens.xs),
                 Flexible(
                   child: Text(
                     label,
                     overflow: TextOverflow.ellipsis,
-                    style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                    style: tt.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: t.inkMuted,
+                    ),
                   ),
                 ),
               ],

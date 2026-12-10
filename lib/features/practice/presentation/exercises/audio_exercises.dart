@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:stufe/core/l10n/strings.dart';
-import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/content_item.dart';
 import 'package:stufe/features/practice/domain/entities/answer.dart';
@@ -107,7 +106,7 @@ class _DictationViewState extends State<DictationView> {
               child: GermanText(
                 e.text,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
+                role: GermanRole.lemma,
               ),
             ),
         ],
@@ -173,7 +172,7 @@ class _SpellingDictationViewState extends State<SpellingDictationView> {
               child: GermanText(
                 '${e.word}  ·  ${e.letterNames.join(' – ')}',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge,
+                role: GermanRole.lemma,
               ),
             ),
         ],
@@ -222,10 +221,10 @@ class _LetterNameViewState extends State<LetterNameView> {
             const Instruction('Which letter is this?'),
             _ListenButtons(onPlay: () => speech.speak(e.letter.spokenName)),
             if (widget.revealed)
-              Text(
+              GermanText(
                 '${e.letter.glyph} = ${e.letter.spokenName}',
+                role: GermanRole.word,
                 textAlign: TextAlign.center,
-                style: tt.headlineMedium,
               ),
           ],
         ),
@@ -243,10 +242,10 @@ class _LetterNameViewState extends State<LetterNameView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Instruction('Which button says its German name?'),
-          Text(
+          GermanText(
             e.letter.glyph,
+            role: GermanRole.hero,
             textAlign: TextAlign.center,
-            style: tt.displayLarge?.copyWith(fontFamily: StufeFonts.display),
           ),
         ],
       ),
@@ -285,10 +284,11 @@ class _LetterNameViewState extends State<LetterNameView> {
                       }
                     },
                   ),
-                  Text('Option ${i + 1}', style: tt.titleMedium),
+                  Expanded(
+                    child: Text('Option ${i + 1}', style: tt.titleMedium),
+                  ),
                   if (widget.revealed) ...[
-                    const Spacer(),
-                    GermanText(e.options[i].spokenName, style: tt.titleMedium),
+                    GermanText(e.options[i].spokenName, role: GermanRole.lemma),
                   ],
                 ],
               ),
@@ -313,7 +313,7 @@ class MarkedWordText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final base = style ?? Theme.of(context).textTheme.displaySmall;
+    final base = style ?? germanStyle(context, GermanRole.hero);
     return Text.rich(
       TextSpan(
         style: base,
@@ -324,7 +324,7 @@ class MarkedWordText extends StatelessWidget {
             style: TextStyle(
               color: t.ending,
               backgroundColor: t.endingTint,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               decoration: TextDecoration.underline,
               decorationColor: t.ending,
             ),
@@ -334,6 +334,7 @@ class MarkedWordText extends StatelessWidget {
       ),
       locale: const Locale('de'),
       textAlign: TextAlign.center,
+      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
       semanticsLabel: '${word.text}, highlighted ${word.highlight}',
     );
   }
@@ -394,9 +395,7 @@ class _SoundRuleViewState extends State<SoundRuleView> {
                     width: 72,
                     child: Text(
                       '[${e.options[i].ipa}]',
-                      style: tt.titleLarge?.copyWith(
-                        fontFamily: StufeFonts.text,
-                      ),
+                      style: context.stufeText.ipa,
                     ),
                   ),
                   Expanded(
@@ -573,7 +572,7 @@ class _MinimalPairViewState extends State<MinimalPairView> {
                       GermanText(
                         e.options[i],
                         textAlign: TextAlign.center,
-                        style: tt.headlineSmall,
+                        role: GermanRole.lemma,
                       ),
                       if (widget.revealed)
                         Text(
@@ -661,11 +660,15 @@ class _SayItViewState extends State<SayItView> {
               : GermanText(
                   e.prompt,
                   textAlign: TextAlign.center,
-                  style: tt.displaySmall,
+                  role: GermanRole.hero,
                 ),
           const SizedBox(height: StufeTokens.xl),
           if (_listening && _partial.isNotEmpty)
-            GermanText(_partial, textAlign: TextAlign.center),
+            GermanText(
+              _partial,
+              role: GermanRole.body,
+              textAlign: TextAlign.center,
+            ),
           if (_problem != null) Text(_problem!, textAlign: TextAlign.center),
           const SizedBox(height: StufeTokens.md),
           const MarkupText(S.sayItNote),

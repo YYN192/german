@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
 
 /// The article badge used wherever a noun appears (§10): colour **and**
@@ -42,7 +43,7 @@ class GenderBadge extends StatelessWidget {
   }) {
     final font = _fontSize(size);
     final text = MediaQuery.textScalerOf(context).scale(font);
-    // "das" is the widest article: about 1.8 em in bold Noto Sans.
+    // "das" is the widest article: about 1.8 em in semibold Stufe Sans.
     return _padding(size).horizontal +
         font * _pointWidth +
         2 * _borderWidth +
@@ -117,11 +118,13 @@ class GenderBadge extends StatelessWidget {
           locale: const Locale('de'),
           maxLines: 1,
           softWrap: false,
-          style: TextStyle(
+          // Explicit, so a ListTile's eyebrow style (small caps) is not inherited.
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
             color: fg,
             fontSize: fontSize,
-            fontWeight: FontWeight.w700,
             height: 1.1,
+            letterSpacing: 0,
+            fontFeatures: const [],
           ),
         ),
       ),
@@ -184,6 +187,7 @@ class NounLabel extends StatelessWidget {
     required this.gender,
     this.plural = false,
     this.style,
+    this.role,
     this.badgeSize = GenderBadgeSize.medium,
     super.key,
   });
@@ -192,6 +196,9 @@ class NounLabel extends StatelessWidget {
   final Gender? gender;
   final bool plural;
   final TextStyle? style;
+
+  /// A German role; `hero` and `headword` stop growing at 1.3x text scale.
+  final GermanRole? role;
   final GenderBadgeSize badgeSize;
 
   @override
@@ -201,7 +208,7 @@ class NounLabel extends StatelessWidget {
       spacing: 8,
       children: [
         GenderBadge(gender: gender, plural: plural, size: badgeSize),
-        Text(lemma, locale: const Locale('de'), style: style),
+        GermanText(lemma, style: style, role: role),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import 'package:stufe/app/routes.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -48,7 +49,7 @@ class _LeechSheetState extends State<LeechSheet> {
         children: [
           Text(S.makeItStick, style: tt.headlineSmall),
           const SizedBox(height: StufeTokens.sm),
-          GermanText(p.display, style: tt.titleLarge),
+          GermanText(p.display, role: GermanRole.lemma),
           const SizedBox(height: StufeTokens.sm),
           Text(S.leechBody, style: tt.bodyMedium),
           if (p.ruleText != null) ...[
@@ -60,7 +61,7 @@ class _LeechSheetState extends State<LeechSheet> {
           ],
           if (p.relatedPair != null) ...[
             const SizedBox(height: StufeTokens.sm),
-            GermanText('Listen for: ${p.relatedPair}', style: tt.bodyMedium),
+            GermanText('Listen for: ${p.relatedPair}', role: GermanRole.small),
           ],
           const SizedBox(height: StufeTokens.md),
           TextField(
@@ -148,7 +149,7 @@ class SessionSummaryView extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: tt.bodyLarge)),
-          Text(value, style: tt.titleLarge),
+          Text(nb(value), textAlign: TextAlign.end, style: tt.titleLarge),
         ],
       ),
     );
@@ -214,17 +215,17 @@ class SessionSummaryView extends StatelessWidget {
             if (summary.sprintMedianMs case final ms?)
               stat(
                 'Article sprint: median time',
-                '${(ms / 1000).toStringAsFixed(1)} s',
+                nb('${(ms / 1000).toStringAsFixed(1)} s'),
               ),
             Divider(color: t.rule),
             if (summary.newLearned.isNotEmpty) ...[
               Text(S.newWords, style: tt.titleMedium),
               const SizedBox(height: 4),
-              GermanText(summary.newLearned.join(' · '), style: tt.bodyLarge),
+              GermanText(summary.newLearned.join(' · '), role: GermanRole.body),
               const SizedBox(height: StufeTokens.md),
             ],
             if (summary.toWatch.isNotEmpty) ...[
-              Text(S.toWatch, style: tt.titleMedium),
+              Text(S.toWatch, style: tt.labelSmall?.copyWith(color: t.almost)),
               Text(
                 S.addHookHint,
                 style: tt.bodySmall?.copyWith(color: t.inkMuted),
@@ -238,7 +239,8 @@ class SessionSummaryView extends StatelessWidget {
                       onPressed: () => context.push(Routes.word(w.id)),
                       child: GermanText(
                         w.display,
-                        style: tt.bodyLarge?.copyWith(
+                        role: GermanRole.body,
+                        style: TextStyle(
                           color: t.almost,
                           decoration: TextDecoration.underline,
                           decorationColor: t.almost,

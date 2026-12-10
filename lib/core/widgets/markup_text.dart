@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:stufe/core/theme/stufe_type.dart';
+
 /// Renders the guide's light markup: `**bold**` and `*italic*`.
 List<InlineSpan> parseMarkup(String text, TextStyle base) {
   final spans = <InlineSpan>[];
@@ -13,7 +15,7 @@ List<InlineSpan> parseMarkup(String text, TextStyle base) {
       spans.add(
         TextSpan(
           text: m.group(1),
-          style: base.copyWith(fontWeight: FontWeight.w700),
+          style: base.copyWith(fontWeight: FontWeight.w600),
         ),
       );
     } else {
@@ -51,27 +53,81 @@ class MarkupText extends StatelessWidget {
   }
 }
 
-/// German text: sets the locale so TalkBack uses a German voice (§10).
+/// The German roles of `StufeText`.
+enum GermanRole { hero, headword, word, lemma, body, small }
+
+/// German text. Every German string in the app goes through this widget:
+/// it sets the serif family (the "German rule", docs/research/TYPOGRAPHY.md)
+/// and the locale, so TalkBack uses a German voice (§10).
+///
+/// With [role] the style comes from `StufeText`. Without it the family is
+/// derived from the passed style: 28sp and up use the display cut, the rest
+/// the text cut. Size, colour and height are kept.
 class GermanText extends StatelessWidget {
   const GermanText(
     this.text, {
     this.style,
+    this.role,
     this.textAlign,
     this.maxLines,
+    this.overflow,
+    this.softWrap,
     super.key,
   });
 
   final String text;
   final TextStyle? style;
+  final GermanRole? role;
   final TextAlign? textAlign;
   final int? maxLines;
+  final TextOverflow? overflow;
+  final bool? softWrap;
+
+  /// The style a German string gets in [context].
+  static TextStyle resolve(
+    BuildContext context, {
+    TextStyle? style,
+    GermanRole? role,
+  }) {
+    if (role != null) {
+      final t = context.stufeText;
+      final base = switch (role) {
+        GermanRole.hero => t.hero,
+        GermanRole.headword => t.headword,
+        GermanRole.word => t.word,
+        GermanRole.lemma => t.lemma,
+        GermanRole.body => t.body,
+        GermanRole.small => t.small,
+      };
+      return style == null ? base : base.merge(style);
+    }
+    final merged = DefaultTextStyle.of(context).style.merge(style);
+    final size = merged.fontSize ?? 14;
+    final w = merged.fontWeight?.value ?? 400;
+    final display = size >= 28;
+    return (style ?? const TextStyle()).copyWith(
+      fontFamily: display ? StufeFonts.serifDisplay : StufeFonts.serifText,
+      fontWeight: display
+          ? (w <= 500 ? FontWeight.w500 : FontWeight.w600)
+          : (w >= 600 ? FontWeight.w600 : FontWeight.w400),
+    );
+  }
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    locale: const Locale('de'),
-    style: style,
-    textAlign: textAlign,
-    maxLines: maxLines,
-  );
+  Widget build(BuildContext context) {
+    final big = role == GermanRole.hero || role == GermanRole.headword;
+    return Text(
+      text,
+      locale: const Locale('de'),
+      style: resolve(context, style: style, role: role),
+      textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow,
+      softWrap: softWrap,
+      // Display sizes stop growing at 1.3x so they stay on one screen.
+      textScaler: big
+          ? MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3)
+          : null,
+    );
+  }
 }

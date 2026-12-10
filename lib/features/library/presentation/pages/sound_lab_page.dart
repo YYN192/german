@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/system_insets.dart';
@@ -156,7 +157,7 @@ class _Results extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
       children: [
-        Text('${r.right} of ${r.total} right', style: tt.headlineMedium),
+        Text(nb('${r.right} of ${r.total} right'), style: tt.headlineMedium),
         const SizedBox(height: StufeTokens.xs),
         const Text('By contrast, weakest first:'),
         const SizedBox(height: StufeTokens.md),
@@ -165,7 +166,10 @@ class _Results extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: StufeTokens.sm),
             child: Row(
               children: [
-                Expanded(flex: 5, child: GermanText(s.contrast)),
+                Expanded(
+                  flex: 5,
+                  child: GermanText(s.contrast, role: GermanRole.lemma),
+                ),
                 Expanded(
                   flex: 4,
                   child: LinearProgressIndicator(
@@ -179,6 +183,9 @@ class _Results extends StatelessWidget {
                   child: Text(
                     '${s.right}/${s.total}',
                     textAlign: TextAlign.end,
+                    style: const TextStyle(
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ),
               ],
@@ -267,7 +274,7 @@ class _SpellerState extends State<_Speller> {
             ),
             if (_names case final names?) ...[
               const SizedBox(height: StufeTokens.md),
-              GermanText(names.join(' – '), style: tt.titleMedium),
+              GermanText(names.join(' – '), role: GermanRole.lemma),
             ],
           ],
         ),

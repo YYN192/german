@@ -39,7 +39,7 @@ abstract final class S {
   static const greetMorning = 'Good morning.';
   static const greetDay = 'Hello.';
   static const greetEvening = 'Good evening.';
-  static const greetLate = "It's late.";
+  static const greetLate = 'It’s late.';
   static const welcomeBack = 'Welcome back.';
   static const hearInGerman = 'Hear it in German';
   static String planBoth(int r, int n) =>
@@ -47,35 +47,35 @@ abstract final class S {
   static String planReviews(int r) => '$r ${plural(r, 'review')} today.';
   static String planNew(int n) => '$n new today.';
   static String minutes(int m) => 'About $m ${plural(m, 'minute')}.';
-  static String capReached(int cap) => "You've had today's $cap new.";
+  static String capReached(int cap) => 'You’ve had today’s $cap new.';
   static const courseIntroduced = 'Everything in the course is introduced.';
   static String newOnlySub(String topic) =>
       'From $topic. Nothing to review yet.';
   static String continuing(int done, int left) =>
-      "You've done $done today. $left to go.";
+      'You’ve done $done today. $left to go.';
   static String lineReviews(int r) => '$r ${plural(r, 'review')}';
   static String lineNew(int n, String? topic) =>
       topic == null ? '$n new' : '$n new · $topic';
   static String lineCatchUp(int take, int due) =>
       '$take of the $due waiting reviews';
   static const catchUpNote =
-      "Starting with the ones you're most likely to still know.";
+      'Starting with the ones you’re most likely to still know.';
   static String overloadedHero(int take, int due) =>
       '$take of $due reviews today.';
   static const overloadedSub =
-      "That's more than one sitting should hold, so today takes the ones "
-      "you're most likely to still know.";
+      'That’s more than one sitting should hold, so today takes the ones '
+      'you’re most likely to still know.';
   static String paceLine(int days) =>
-      "At this pace you're caught up in about $days days. New material "
+      'At this pace you’re caught up in about $days days. New material '
       'waits until then.';
   static const paceLong =
       'This will take a while at your usual pace. New material waits until '
-      "you've caught up.";
+      'you’ve caught up.';
   static const recallAll =
-      "Almost all of it is still there: you'd likely recall nearly every "
+      'Almost all of it is still there: you’d likely recall nearly every '
       'word.';
   static String recallHigh(int n) =>
-      "Most of it is still there: you'd likely recall about $n in 10 of "
+      'Most of it is still there: you’d likely recall about $n in 10 of '
       'your words.';
   static String recallLow(int n) =>
       'About $n in 10 of your words are still within reach. The rest come '
@@ -84,10 +84,10 @@ abstract final class S {
   static String firstRunSub(String topic, int n, String noun, int m) =>
       'Start with the first step, $topic: $n new $noun. ${minutes(m)}';
   static const firstRunExplainer =
-      "Each day, Stufe asks you to recall what you've learned just before "
-      "you'd forget it, and adds a few new things. This page tells you what "
+      'Each day, Stufe asks you to recall what you’ve learned just before '
+      'you’d forget it, and adds a few new things. This page tells you what '
       'today holds.';
-  static const finishedHero = "Today's page is done.";
+  static const finishedHero = 'Today’s page is done.';
 
   /// Under a minute of practice shows no time rather than rounding up.
   static String finishedStats(int answers, int correct, int min) =>
@@ -105,7 +105,7 @@ abstract final class S {
       'Practise $n slipping ${plural(n, 'word')}';
   static String readGuide(String topic) => 'Read the guide: $topic';
   static String practiseStep(String topic) => 'Practise the step: $topic';
-  static const allForToday = "That's all for today.";
+  static const allForToday = 'That’s all for today.';
   static const lateNote =
       'Five minutes now and the rest tomorrow works well. Sleep between '
       'sessions helps you keep what you practise.';
@@ -154,19 +154,19 @@ abstract final class S {
   static const slippingTitle = 'Words that keep slipping';
   static String practiseThese(int n) =>
       n == 1 ? 'Practise this one' : 'Practise these $n';
-  static const loadFailed = "Today's page couldn't be loaded.";
+  static const loadFailed = 'Today’s page couldn’t be loaded.';
   static String reminderOffer(String time) =>
       'Want a reminder at $time each day? You can turn it off in Settings.';
   static const reminderSet = 'Set reminder';
   static String reminderReviews(int n, int m) =>
       '$n ${plural(n, 'review')} ready. About $m ${plural(m, 'minute')}.';
   static String reminderBacklog(int n, int m) =>
-      "$n reviews are waiting. Today's part takes about $m "
+      '$n reviews are waiting. Today’s part takes about $m '
       '${plural(m, 'minute')}.';
   static String reminderNew(int m) =>
       'New material is ready. About $m ${plural(m, 'minute')}.';
   static const reminderSubtitle =
-      "One quiet notification a day with what's due. It stops if you don't "
+      'One quiet notification a day with what’s due. It stops if you don’t '
       'open Stufe for a week.';
   static const reminderNo = 'No thanks';
   static const settingsWeeklyTarget = 'Days a week';
@@ -185,17 +185,17 @@ abstract final class S {
   static const voiceSourcePhone = 'Phone voice';
   static const voiceSourceBundled = 'Stufe voices';
   static const voiceSourcePhoneHint =
-      "Your phone's own text-to-speech engine speaks everything.";
+      'Your phone’s own text-to-speech engine speaks everything.';
   static const voiceSourceBundledHint =
       'Recordings built into Stufe speak the course: two voices, offline. '
-      "Your own cards still use the phone's voice.";
+      'Your own cards still use the phone’s voice.';
   static const phoneVoiceForOwnCards = 'Phone voice (your own cards)';
   static const dismiss = 'Dismiss';
 
   // Session
   static const check = 'Check';
   static const typeAnswerPrompt = 'Type your answer';
-  static const dontKnow = "Don't know";
+  static const dontKnow = 'Don’t know';
   static String itemsLeft(int n) => '$n left';
   static const continueLabel = 'Continue';
   static const finish = 'Finish';
@@ -261,6 +261,13 @@ abstract final class S {
 
   // Library
   static String libraryCount(int n) => '$n ${plural(n, 'entry', 'entries')}';
+  // Part-of-speech tags on Library rows (eyebrows).
+  static const posAdjective = 'adj';
+  static const posAdverb = 'adv';
+  static const posNumber = 'num';
+  static const posPronoun = 'pron';
+  static const posFunction = 'func';
+  static const posInterjection = 'interj';
   static const discardCardTitle = 'Discard this card?';
   static const discardCardBody = 'What you typed will be lost.';
   static const keepEditing = 'Keep editing';

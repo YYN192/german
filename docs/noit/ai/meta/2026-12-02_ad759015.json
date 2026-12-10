@@ -25,6 +25,7 @@
   "5c57b90 Docs: refresh the AI log for the 2026-12-02 compliance session",
   "e5476e5 Docs: refresh the AI log and keep its not-exported count",
   "be68e62 Build: open the Stufe cmux workspace with New Workspace",
+  "b1f7e71 Deps: Bump the pub-minor group across 1 directory with 4 updates",
   "1bcfdb2 Docs: document the AI development system",
   "dd10359 Docs: sync NOIT records, changelog and AI log after merges",
   "58503c8 Merge branch 'test/unit-test-design' into ui/overhaul",

@@ -93,6 +93,104 @@ bottom of each section.
   (2025), after which the reminder would drift by an hour at every
   daylight-saving change until the package is updated.
 
+### Typography v2: Source Serif 4 and Stufe Sans (2026-12-09, #69)
+
+Yavor asked for a typography change (`docs/TYPOGRAPHY_PROMPT.md`). The
+plan is in `docs/research/TYPOGRAPHY.md`.
+
+- **Lab first.** Three font sets were compared on the emulator (Today,
+  Library, word detail, session, Tables, Sound lab; light and dark) with
+  the new theme: baseline (Fraunces + Noto Sans, the app as it was),
+  **A** (Source Serif 4 + Source Sans 3) and **B** (Newsreader + Source
+  Sans 3, Newsreader sized ×1.12 to match x-height). Scored 0–3 on four
+  questions, by eye from screenshots (one reviewer, so a judgement, not a
+  measurement). The lab ran on the Phase 1 theme before any screen pass,
+  so Today and the session still had their old layout.
+
+  | Question | Baseline | A | B |
+  |---|---|---|---|
+  | 1. Squint test: can the first three reads be named? | 1 | 2 | 2 |
+  | 2. German stands out from the English gloss in Library | 0 | 3 | 2 |
+  | 3. 15sp English body is comfortable, light and dark | 2 | 3 | 3 |
+  | 4. ä ö ü ß and IPA look at home | 2 | 3 | 3 |
+  | **Total** | **5** | **11** | **10** |
+
+  **A wins.** B's Newsreader is lighter at 20sp and needs a size
+  correction, so its German reads closer to the gloss. Screenshots are in
+  the session scratch area, not the repo; `docs/screenshots/typography/`
+  gets the final set.
+- **Three Flutter family names for two design families** (against BRIEF
+  §1: "bundle 2 families"): `StufeSerifText` (Source Serif 4 at optical
+  size 18: 400, 400 italic, 600), `StufeSerifDisplay` (optical size 60:
+  500, 600) and `StufeSans` (400, 600, 400 italic). Variable fonts are not
+  bundled; static instances avoid depending on how Flutter maps
+  `FontWeight` to a variable axis (not tested).
+- **Source Sans 3 is renamed "Stufe Sans".** Its OFL names the Reserved
+  Font Name "Source", and a subset or instance is a modified version. Name
+  IDs 1, 3, 4, 6, 16, 25 are rewritten; copyright, licence and trademark
+  records are kept, and `OFL-SourceSans3.txt` starts with "Based on Source
+  Sans 3 by Adobe". Correction below (2026-12-09): Source Serif 4 also reserves "Source".
+- **Serif subset is German only** (U+0020-007E, U+00A0-017F, combining
+  marks, ẞ, punctuation, currency, minus). IPA, arrows and Cyrillic are set
+  in Stufe Sans, so Cyrillic typed into a German field falls back to the
+  system font. Stufe Sans keeps the old Noto ranges plus U+2190-21FF,
+  U+25B6 and U+2713. Layout features kept: `smcp c2sc onum lnum tnum pnum
+  case kern liga ss01`. Hinting off. Stufe Sans has no `tnum` tag; its
+  default figures are already tabular lining figures (not measured in
+  rendered output yet).
+- **Build.** `tool/fonts/build_fonts.py SRC OUT` (fonttools 4.69.1,
+  `varLib.instancer` then the subsetter) from the `google/fonts` files
+  `ofl/sourceserif4/SourceSerif4[opsz,wght].ttf` and `-Italic`,
+  `ofl/sourcesans3/SourceSans3[wght].ttf` and `-Italic`. The coverage
+  test measures: arrows, ≥, ▶ and ✓ are in Stufe Sans; only `⇄ ＋ 🎤 🐢`
+  still come from the system.
+- **Removed:** `NotoSans-*.ttf`, `Fraunces-*.ttf` and their licence files,
+  after the last reference (tests and the settings page text) was moved.
+  Bundled font bytes: 962,292 → 963,604 (measured with `cat | wc -c`).
+- **Lemma weight:** the `StufeText.lemma` role is 400. A 500 cut would add
+  about 100 KB and the lab did not show a need.
+- **Sizes moved from the table:** none. The one table value outside the
+  nine steps is `de.body` at 18sp; `type_scale_test.dart` allows it for
+  that role only. In dark mode `de.body` line height is 26/18 + 0.02 =
+  1.464, a little over the 1.45 ceiling, so the test allows 1.45 + 0.021
+  there. The +0.02 height and +0.1 body tracking for dark are a
+  convention taken from the books notes, not something measured.
+- **Phase 3 (2026-12-09).**
+  - *Large titles.* Tab pages Library, Progress and Learn show a 28sp
+    page title; Today shows a large date. Library and Progress top
+    padding is now 12 dp (`StufeTokens.md`) so their titles sit where
+    Learn's app-bar title does. Today keeps its app bar (the settings
+    gear) above the date: a judged exception, since the gear row is not a
+    title.
+  - *Today's date.* Two 28sp lines (date and "You've done N today") did
+    not separate in the squint test, so the date is now 20sp
+    (`lemma`/`titleLarge`) in the muted ink.
+  - *Feedback verdict.* From 1.5x text the XP and speaker buttons drop to
+    their own row. At 2.0x the old single row broke the label letter by
+    letter and overflowed by 184 px (found by `text_scale_test.dart`).
+  - *Alphabet tiles.* Tile height is the sum of the three lines, each
+    scaled separately; the old single guess clipped the IPA line by 5.7 px
+    at 1.6x.
+  - *Contrast.* `contrast_test.dart` checks text pairs at 4.5:1 and
+    icon or border pairs at 3:1. Light accent on accentContainer is 4.22:1,
+    used only for icons and borders, so it is in the 3:1 list; no token
+    was changed.
+  - *Scale clamp.* `GermanText` stops the `hero` and `headword` roles at
+    1.3x text scale (and the exercise hero text does the same). BRIEF asks
+    for text up to 1.6x without clipping. These roles are already 44sp or
+    more, so at 1.3x they are at least 57sp; the rest of the screen still
+    scales to 1.6x and beyond. A deviation from the brief's wording, not
+    from its aim. `text_scale_test.dart` checks 1.0, 1.3 and 2.0.
+  - *Screen-reader titles.* Library and Progress no longer have an app
+    bar, so their titles carry `Semantics(header: true)` like Today's.
+    Not tested with TalkBack (BRIEF 13 pass still open, issue #10).
+  - *Faux styles.* Only upright 400 and 600 and italic 400 are bundled.
+    Bold inside an italic sentence is synthesised by Flutter. Cosmetic.
+  - *Known gaps.* "XP" and "TTS" in running text are not small-capped.
+    Straight quotes remain in some course hints under `assets/content/`,
+    which this branch does not edit. The intro card shows the hint in the
+    name line and again in "Say it like".
+
 ## Text handling
 
 - **NFC normalisation:** Dart has no Unicode normaliser in the SDK. `toNfc`
@@ -1533,6 +1631,57 @@ Yavor asked Claude Code to settle three points from
   decision.
 - **Deviates from:** nothing in the brief. It changes the 2026-10 line
   "Releases": the tag no longer publishes at once.
+
+## Typography sources listed and applied (2026-12-09)
+
+- **Decided.** Four books are recorded as sources for the typography
+  redesign: *Practical Typography* (Butterick), *Detail in Typography*
+  (Hochuli), *Thinking with Type* (Lupton) and *Refactoring UI* (already
+  S1). They are S15–S17 in `docs/research/README.md`, with their status
+  ("Partial": named chapters only), their official source and the
+  chapters used. The rules are restated in our own words in
+  `docs/research/TYPOGRAPHY_BOOKS_NOTES.md`.
+- **Why.** The НОИТ regulation requires respect for copyright (IV) and
+  a rationale for the literature used (documentation 4.5), and the
+  jury reads these files. The project already lists books this way (S14,
+  *Hooked*, *Designing Interfaces*).
+- **No copied text.** No passage, figure or PDF is in the repo. The
+  Hochuli book was a scan, read through OCR, so the notes may hold small
+  errors. Where a rule rests on that scan, `TYPOGRAPHY_BOOKS_NOTES.md`
+  names the chapter.
+- **Fonts.** When the new fonts are bundled, they are added to
+  `docs/third-party-resources.md` with their source, version and OFL
+  licence text, and the old ones are removed there only after the last
+  reference is gone.
+- **Open for Yavor.** The PDFs of S1, S16 and S17 are local copies of
+  unknown origin. The entries link to the official sale pages. Buying or
+  borrowing a legitimate copy is Yavor's decision.
+
+### The serif is renamed Stufe Serif (2026-12-09, #69)
+
+- **What was wrong.** The first typography commits said Source Serif 4 has no
+  Reserved Font Name and kept its name. The NOIT judge check found that
+  the name table of every instance says "with Reserved Font Name 'Source'"
+  (name ID 0). I confirmed it with fontTools on the bundled files. Google's
+  `OFL.txt` copy omits the line, but Adobe's upstream licence has it. Our
+  files are instanced and subset, so they are modified versions.
+- **Decision.** Under OFL 1.1 section 3 a modified version must not use the
+  reserved name. The five serif instances are now named "Stufe Serif"
+  (family, full name and PostScript name rewritten, as for Stufe Sans), and
+  the files are `StufeSerif{Text,Display}-*.ttf`. The Flutter family names
+  (`StufeSerifText`, `StufeSerifDisplay`) do not change. Copyright and licence
+  records stay. `tool/fonts/build_fonts.py` does the renaming.
+- **Not claimed.** This is a reading of the licence, not legal advice. The glyphs,
+  sizes and APK size are unchanged apart from a few bytes in the name table.
+
+### German sample text on the Glyph test page (2026-12-09, #69)
+
+- The font specimen page in Settings (About, Glyph test) shows `ä ö ü ß Ä Ö Ü ẞ`
+  and a short German test string in Dart. It is a developer specimen of the
+  fonts, not learner content, and it predates this work. The typography change
+  added the same strings at a second size. Reading them from content would
+  hide which glyphs the font is being tested on, so they stay as a recorded
+  exception to "no German in Dart".
 
 ## Hold back build_runner while bloc_test is at 10 (2026-12-09, #65)
 

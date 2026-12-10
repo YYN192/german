@@ -3,12 +3,15 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The bundled Noto Sans files are subset (docs/DECISIONS.md, "Fonts"):
-/// this checks that nothing the app shows went missing.
+/// The bundled fonts are subset (docs/DECISIONS.md, "Fonts"): this checks
+/// that nothing the app shows went missing.
 
-/// Used by the UI but absent from Noto Sans even before subsetting:
-/// Android draws them with a system font, as it always has.
-const _systemFallback = '←↑→↓↔⇄≥▶✓＋🎤🐢';
+/// Used by the UI but absent from Stufe Sans: Android draws them with a
+/// system font. (Measured 2026-12-09: arrows, ≥, ▶ and ✓ are present.)
+const _systemFallback = '⇄＋🎤🐢';
+
+/// The typographic marks the UI uses (docs/research/TYPOGRAPHY.md).
+const _marks = '„“‚‘’–—·…';
 
 /// What a learner may type into their own cards: ASCII, accented Latin,
 /// German, and Cyrillic (Yavor's own language).
@@ -94,17 +97,86 @@ String _describe(Iterable<int> points) => [
         '${String.fromCharCode(p)}',
 ].join(', ');
 
+/// The OpenType feature tags in a font's GSUB table.
+Set<String> _gsubFeatures(Uint8List bytes) {
+  final d = ByteData.sublistView(bytes);
+  final numTables = d.getUint16(4);
+  for (var i = 0; i < numTables; i++) {
+    final rec = 12 + 16 * i;
+    if (String.fromCharCodes(bytes.sublist(rec, rec + 4)) == 'GSUB') {
+      final gsub = d.getUint32(rec + 8);
+      final list = gsub + d.getUint16(gsub + 6);
+      return {
+        for (var f = 0; f < d.getUint16(list); f++)
+          String.fromCharCodes(
+            bytes.sublist(list + 2 + 6 * f, list + 6 + 6 * f),
+          ),
+      };
+    }
+  }
+  return {};
+}
+
+const _sans = ['Regular', 'SemiBold', 'Italic'];
+const _serif = [
+  'Text-Regular',
+  'Text-Italic',
+  'Text-SemiBold',
+  'Display-Medium',
+  'Display-SemiBold',
+];
+
 void main() {
   final used = _usedCodePoints();
 
-  for (final style in ['Regular', 'Italic', 'SemiBold', 'Bold']) {
-    test('Given the subset NotoSans-$style, then it has every character '
-        'the content and UI use, and what a learner may type', () {
+  for (final style in _sans) {
+    test('Given the subset StufeSans-$style, then it has every character '
+        'the content and UI use, the typographic marks, and what a learner '
+        'may type', () {
       final cmap = _cmap(
-        File('assets/fonts/NotoSans-$style.ttf').readAsBytesSync(),
+        File('assets/fonts/StufeSans-$style.ttf').readAsBytesSync(),
       );
-      final missing = {...used, ..._typedByLearner}.difference(cmap);
+      final missing = {
+        ...used,
+        ..._typedByLearner,
+        ..._marks.runes,
+      }.difference(cmap);
       expect(missing, isEmpty, reason: 'missing: ${_describe(missing)}');
     });
   }
+
+  // The serif sets German only (IPA, arrows and Cyrillic come from the sans).
+  final germanNeeds = {
+    for (var c = 0x20; c <= 0x7E; c++) c,
+    ...'ÄÖÜäöüß'.runes,
+    0x1E9E,
+    ..._marks.runes,
+  };
+  for (final style in _serif) {
+    test('Given StufeSerif$style, then it has the German letters and the '
+        'typographic marks', () {
+      final cmap = _cmap(
+        File('assets/fonts/StufeSerif$style.ttf').readAsBytesSync(),
+      );
+      final missing = germanNeeds.difference(cmap);
+      expect(missing, isEmpty, reason: 'missing: ${_describe(missing)}');
+    });
+  }
+
+  test('Given the upright serif and sans files, then they carry the '
+      'features the type system uses (small caps, figures, case)', () {
+    // Stufe Sans has no tnum tag: its default figures are already tabular
+    // lining figures. The serif has tnum for aligned numbers.
+    for (final f in [
+      for (final s in _sans.where((s) => s != 'Italic')) 'StufeSans-$s',
+      for (final s in _serif.where((s) => !s.contains('Italic')))
+        'StufeSerif$s',
+    ]) {
+      final tags = _gsubFeatures(File('assets/fonts/$f.ttf').readAsBytesSync());
+      expect(tags, containsAll(['smcp', 'c2sc', 'case']), reason: f);
+      if (f.startsWith('StufeSerif')) {
+        expect(tags, contains('tnum'), reason: f);
+      }
+    }
+  });
 }

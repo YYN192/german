@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/motion.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
@@ -38,13 +39,22 @@ class Instruction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: StufeTokens.md),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.titleSmall
-          ?.copyWith(color: context.tokens.inkMuted),
-    ),
+    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
   );
 }
+
+/// A German style for rich text and input fields, which cannot use
+/// `GermanText`: the role's serif, with optional colour and weight.
+TextStyle germanStyle(
+  BuildContext context,
+  GermanRole role, {
+  Color? color,
+  FontWeight? weight,
+}) => GermanText.resolve(
+  context,
+  role: role,
+  style: TextStyle(color: color, fontWeight: weight),
+);
 
 /// The big German prompt word, with its article badge and ▶.
 class PromptWord extends StatelessWidget {
@@ -84,8 +94,8 @@ class PromptWord extends StatelessWidget {
               ),
             GermanText(
               text,
+              role: GermanRole.hero,
               textAlign: TextAlign.center,
-              style: theme.textTheme.displaySmall,
             ),
             if (speak != null) SpeakerButton(speak!),
           ],
@@ -240,8 +250,9 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
               label: 'Hint: ${widget.hintMask}',
               child: GermanText(
                 widget.hintMask!,
+                role: GermanRole.lemma,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                style: TextStyle(
                   letterSpacing: 3,
                   color: context.tokens.inkMuted,
                 ),
@@ -267,7 +278,7 @@ class _TypedAnswerBarState extends State<TypedAnswerBar> {
           textCapitalization: TextCapitalization.none,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _check(),
-          style: const TextStyle(fontSize: 20),
+          style: context.stufeText.body,
           decoration: InputDecoration(
             labelText: widget.label,
             // Says what to do where the user looks (Designing Interfaces,

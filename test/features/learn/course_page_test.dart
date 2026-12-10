@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/text/text_helpers.dart';
 import 'package:stufe/features/content/domain/entities/course.dart';
 import 'package:stufe/features/learn/presentation/cubit/course_cubit.dart';
 import 'package:stufe/features/learn/presentation/pages/course_page.dart';
@@ -44,7 +45,10 @@ void main() {
     tester,
   ) async {
     await pumpCard(tester, _info(introduced: 3), isNext: true);
-    expect(find.text('${S.learnNext} · 3 of 30 started'), findsOneWidget);
+    expect(
+      find.text('${S.learnNext} · ${nb('3 of 30 started')}'),
+      findsOneWidget,
+    );
     expect(find.text('3'), findsOneWidget);
   });
 
@@ -52,7 +56,7 @@ void main() {
     tester,
   ) async {
     await pumpCard(tester, _info());
-    expect(find.text('0 of 30 started'), findsOneWidget);
+    expect(find.text(nb('0 of 30 started')), findsOneWidget);
     expect(find.textContaining('%'), findsNothing);
     expect(find.textContaining(S.learnNext), findsNothing);
   });
@@ -62,6 +66,6 @@ void main() {
   ) async {
     await pumpCard(tester, _info(mastery: 1, introduced: 30));
     expect(find.byIcon(Icons.check), findsOneWidget);
-    expect(find.text('30 of 30 started · 100% secure'), findsOneWidget);
+    expect(find.text(nb('30 of 30 started · 100% secure')), findsOneWidget);
   });
 }

@@ -1,0 +1,56 @@
+{
+ "id": "7baf0479-dc9b-4cfe-9c34-a578e1317ca5",
+ "file": "2026-12-09_7baf0479",
+ "title": "GitHub releases automation workflow",
+ "start": "2026-12-09T09:35:45.513Z",
+ "end": "2026-12-09T12:07:39.617Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "HEAD",
+  "ci/agent-contract",
+  "ci/publish-draft-only",
+  "ci/release-drafts"
+ ],
+ "prompts": 11,
+ "files_changed": [
+  ".claude/worktrees/release-drafts/.claude/skills/stufe-release/SKILL.md",
+  ".claude/worktrees/release-drafts/.github/workflows/ci.yml",
+  ".claude/worktrees/release-drafts/.github/workflows/release.yml",
+  ".claude/worktrees/release-drafts/tool/ci/release_notes.sh",
+  ".claude/worktrees/release-drafts/tool/ci/release_preflight.sh",
+  ".claude/worktrees/release-drafts/tool/ci/release_publish.sh",
+  ".claude/worktrees/release-drafts/tool/ci/test_release_scripts.sh"
+ ],
+ "commits_in_period": [
+  "55112d1 Docs: record the final APK size and font bytes",
+  "4927cf5 Library: screen-reader headers on tab titles; record the 1.3x clamp",
+  "2aadbc4 Docs: typography emulator check, squint test, before and after images",
+  "ce85154 Docs: say the test result predates the later doc-only commits",
+  "9930115 Docs: name the commit and host for the build_runner test result",
+  "6bb12e7 Docs: record why build_runner is held back",
+  "f8fbee3 Deps: Hold back build_runner at 2.16.1",
+  "6aed1f9 Docs: typography write-up, ledger S15-S17, fonts list, handoff",
+  "e0354ae Deps: Bump the pub-minor group across 1 directory with 4 updates",
+  "8c4471a CI: never clobber the files of a published release (#70)",
+  "2970a56 Library: alphabet tile height follows each line's own text scale",
+  "97a0507 CI: test that an unreadable release state never uploads or publishes",
+  "17ff4dc Practice: feedback verdict wraps at large text; type system tests",
+  "be911bc Library: part-of-speech tags in strings, serif German in delete title",
+  "0a181ed Docs: fix eight tests that read the old text and nbsp",
+  "c23b192 Practice: serif German in every exercise, feedback and summary roles",
+  "386e3f5 Today: large date title, serif German, small-caps eyebrows",
+  "95d83f4 Library: German serif rows, word-page dictionary layout, tab title",
+  "63c1465 CI: never clobber the files of a published release",
+  "afedc44 CI: draft-first releases with learner notes and a verified publish (#68)",
+  "dd9f7d7 Docs: record the typography lab, the font build and the APK size",
+  "b4d860c Settings: nine-step type scale, StufeText and the German serif rule",
+  "1b8b626 Build: bundle Source Serif 4 and Stufe Sans, drop Noto and Fraunces",
+  "e6527e4 Docs: list the typography books as sources and add the type-system prompt",
+  "c0dea99 CI: publish draft releases through a re-runnable, tested script",
+  "080fb52 CI: draft-first releases with learner notes and a verified publish",
+  "d7275d3 Docs: say the test result predates the later doc-only commits",
+  "c6188c7 Docs: name the commit and host for the build_runner test result"
+ ]
+}
