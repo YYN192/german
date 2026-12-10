@@ -5,7 +5,7 @@
 Stufe teaches German through English, a few minutes a day. It asks you
 to recall words and forms just before you would forget them, and adds a
 few new things each day. This guide is for learners. It describes the
-app as it is on 2026-12-02. (Source for `user-guide.pdf`; the screenshots
+app as it is on 2026-12-10. (Source for `user-guide.pdf`; the screenshots
 are in `docs/screenshots/`.)
 
 ## Contents
@@ -25,6 +25,10 @@ are in `docs/screenshots/`.)
 Install Stufe as described in [`installation.md`](installation.md). You
 do not need an account or an internet connection: everything happens on
 your phone.
+
+In Stufe, German is set in a serif face and everything else (English,
+buttons, numbers, pronunciation) in a sans-serif, so you can always tell
+which words are the ones to learn.
 
 Stufe has four tabs at the bottom: **Today**, **Learn**, **Library** and
 **Progress**. **Settings** opens from the gear icon at the top of Today.
@@ -159,7 +163,8 @@ The Library is for reference. Practice always happens in sessions.
 - **Tables**: alphabet, sounds, verbs and pronouns.
 - **Sound lab**: minimal pairs to hear the difference, and spelling:
   hear any word or your name spelled the German way.
-- **My cards**: add your own nouns or flashcards with the **+** button.
+- **My cards**: add your own nouns or flashcards with the **My card**
+  button.
   Stufe checks them the same way as the course and practises them in
   your sessions ("Added. It comes up in your next session.").
 
