@@ -41,6 +41,7 @@ before a submission.
 | E-31 | `lib/core/result/` | Errors returned as `Result`, never thrown across a repository | Read | 2026-12-08 | A-09, A-10, A-20 |
 | E-32 | `tool/noit_archive.sh` and its run `bash tool/noit_archive.sh 221 HEAD` | The Приложение 1 archive can be built; lists what is missing | Ran: built `build/noit/221.zip` (git bundle, `src/`, `tests/`, docs); reported 6 missing items | 2026-12-08 | R-DQ-02, R-DOC-04, R-DOC-05 |
 | E-33 | `docs/noit/declaration-appendix-4.md` | Приложение 4 draft | Exists (merged in #55) | 2026-12-08 | R-GEN-03, R-REG-08 |
+| E-34 | `docs/noit/jury-guide.md`, `docs/README.md` | A Bulgarian entry point for the jury, and a map of `docs/`; they add no new claim, only links to the evidence above | `python3 tool/ci/check_docs.py` (every link resolves). Not proofread by a fluent Bulgarian reader | 2026-12-10 | R-DEF-04, R-DOC-05 |
 
 ## Gate results
 

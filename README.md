@@ -2,6 +2,10 @@
 
 *die Stufe*: step, level.
 
+> **За журито на НОИТ (рег. № 221):** започнете от
+> [`docs/noit/jury-guide.md`](docs/noit/jury-guide.md). Другите читатели:
+> [`docs/README.md`](docs/README.md) показва кой документ за какво е.
+
 Stufe is an offline German course for Android. It combines spaced
 repetition (FSRS) with 29 short, targeted exercise types. They take you
 from recognising a word to typing it, conjugating it and using it in a
