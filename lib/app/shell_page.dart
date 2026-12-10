@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
@@ -18,8 +21,19 @@ class ShellPage extends StatelessWidget {
     (Icons.insights_outlined, Icons.insights, S.progress),
   ];
 
-  void _go(int index) =>
-      shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  void _go(int index) {
+    if (index != shell.currentIndex) {
+      unawaited(HapticFeedback.selectionClick());
+    }
+    shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  }
+
+  /// One icon widget per tab: Material hard-cuts between `icon` and
+  /// `selectedIcon`, so the swap is animated here and `selectedIcon` is unset.
+  Widget _icon(int i, bool selected) {
+    final (outlined, filled, _) = _items[i];
+    return _TabIcon(selected: selected, outlined: outlined, filled: filled);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +48,10 @@ class ShellPage extends StatelessWidget {
               onDestinationSelected: _go,
               labelType: NavigationRailLabelType.all,
               destinations: [
-                for (final (icon, selected, label) in _items)
+                for (final (i, item) in _items.indexed)
                   NavigationRailDestination(
-                    icon: Icon(icon),
-                    selectedIcon: Icon(selected),
-                    label: Text(label),
+                    icon: _icon(i, i == shell.currentIndex),
+                    label: Text(item.$3),
                   ),
               ],
             ),
@@ -53,15 +66,47 @@ class ShellPage extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: _go,
+        // Material's default is 500 ms, which feels slow next to the icon pop.
+        animationDuration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : StufeTokens.slow,
         destinations: [
-          for (final (icon, selected, label) in _items)
+          for (final (i, item) in _items.indexed)
             NavigationDestination(
-              icon: Icon(icon),
-              selectedIcon: Icon(selected),
-              label: label,
+              icon: _icon(i, i == shell.currentIndex),
+              label: item.$3,
             ),
         ],
       ),
+    );
+  }
+}
+
+/// The tab icon: outlined when idle, filled when selected, with a short pop
+/// (scale with a small overshoot plus a fade) instead of a cut.
+class _TabIcon extends StatelessWidget {
+  const _TabIcon({
+    required this.selected,
+    required this.outlined,
+    required this.filled,
+  });
+
+  final bool selected;
+  final IconData outlined;
+  final IconData filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    return AnimatedSwitcher(
+      duration: reduced ? Duration.zero : StufeTokens.normal,
+      switchInCurve: Curves.easeOutBack,
+      switchOutCurve: StufeTokens.easeOut,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: ScaleTransition(scale: animation, child: child),
+      ),
+      child: Icon(selected ? filled : outlined, key: ValueKey(selected)),
     );
   }
 }
