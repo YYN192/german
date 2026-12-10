@@ -26,9 +26,10 @@ Install Stufe as described in [`installation.md`](installation.md). You
 do not need an account or an internet connection: everything happens on
 your phone.
 
-In Stufe, German is set in a serif face and everything else (English,
-buttons, numbers, pronunciation) in a sans-serif, so you can always tell
-which words are the ones to learn.
+In Stufe, German words usually use a serif face, while English and
+pronunciation use a sans-serif. This helps the words to learn stand out.
+There are exceptions: article badges and pronoun labels use sans-serif,
+and some numbers use serif.
 
 Stufe has four tabs at the bottom: **Today**, **Learn**, **Library** and
 **Progress**. **Settings** opens from the gear icon at the top of Today.
