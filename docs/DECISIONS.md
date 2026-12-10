@@ -1700,3 +1700,27 @@ Yavor asked Claude Code to settle three points from
 - **Revisit.** When a `bloc_test` release resolves together with a newer
   `build_runner`, take that bump and close this entry.
 - **Deviates from:** nothing.
+
+## Animate the bottom bar icon swap and tick on tab change (2026-12-10, #77)
+
+- **What.** The bottom bar and the wide-screen rail use one icon widget per
+  tab (`_TabIcon` in `lib/app/shell_page.dart`). It swaps outlined for filled
+  with a 200 ms scale-and-fade pop (`easeOutBack` in, `easeOutCubic` out).
+  The bar's indicator runs for 250 ms (`StufeTokens.slow`) instead of
+  Material's 500 ms. A `selectionClick` haptic fires when the tab changes,
+  not when the current tab is tapped again. With system animations off, the
+  swap and the indicator are instant.
+- **Why.** `NavigationBar` swaps `icon` for `selectedIcon` with a hard cut
+  (Flutter source: `animation.isForwardOrCompleted ? selectedIconWidget :
+  unselectedIconWidget`) while the indicator grows for 500 ms, so the icon
+  snapped inside a moving pill. `selectedIcon` is left unset on purpose, so
+  Material keeps one icon widget and does not reset its state.
+- **Why no package.** `bottom_bar`, `animated_bottom_navigation_bar`,
+  `elegant_nav_bar` and `persistent_bottom_nav_bar_v2` each add a dependency
+  and replace Material's bar, which gives the tab semantics, the rail pairing
+  and the theme. Not taken.
+- **Checked.** `test/app/bottom_bar_motion_test.dart` (icon swap, one tick per
+  change, no tick on a re-tap, both icons mid-swap, instant swap with
+  animations off). Not measured: frame times. The feel of the motion was not
+  judged by anyone but Claude on the emulator; Yavor should look at it.
+- **Deviates from:** nothing.
