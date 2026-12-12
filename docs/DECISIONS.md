@@ -1702,7 +1702,8 @@ Yavor asked Claude Code to settle three points from
 - **Deviates from:** nothing.
 - **Update (2026-12-12, #87).** The blocker was the SDK: Flutter 3.47.5
   pins `test_api` 0.7.12, which held `test` below the version that accepts
-  `analyzer` 14. Flutter 3.50.3 lifts it.
+  `analyzer` 14. Flutter 3.50.3 lifts it. `build_runner` 2.17.1 was taken
+  in #72, so this entry is closed.
 
 ## Bulgarian interface and AI tutor version 1 (2026-12-12, #81, #82, #83)
 
