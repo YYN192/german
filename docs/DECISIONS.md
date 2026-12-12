@@ -1773,3 +1773,21 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   animations off). Not measured: frame times. The feel of the motion was not
   judged by anyone but Claude on the emulator; Yavor should look at it.
 - **Deviates from:** nothing.
+
+## Promo site in site/ (2026-12-12, #84)
+
+- **What.** A one-page static site with screenshots of the app on phone
+  mockups. Live at <https://stufe-app.vercel.app> (Vercel free plan, project
+  `stufe-app`, deployed from `site/` by hand).
+- **New dependency (asked for by Yavor).** Magic UI's Android mockup (MIT),
+  ported to `site/android-phone.js`. No other library.
+- **Design.** The first version, built to the taste-skill's design check,
+  looked bland and was replaced by hand. The check was not run on this one.
+- **Slogan.** "Learn German like a med student", picked by Claude on Yavor's
+  request. Yavor to confirm. The poster still has the older wording.
+- **AI tools.** Claude Code, with the design-taste-frontend, frontend-design,
+  humanizer and claude-seo skills. They still need adding to the AI
+  declaration.
+- **Open.** The screenshots show course material whose permission is not
+  settled. They are newer than release v1.1.0.
+- **Deviates from:** nothing.

@@ -1,0 +1,6 @@
+# Stufe
+
+> A free German course for Android, taught through English. Works offline; an optional AI tutor is planned. Licence GPL-3.0.
+
+- [Download](https://github.com/YYN192/german/releases/latest)
+- [Source code](https://github.com/YYN192/german)
