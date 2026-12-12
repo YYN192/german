@@ -74,9 +74,10 @@ Never invent German. Use words from the course, or mark new ones
   Until phase C2 lands, the release build must not request `INTERNET`
   (`tool/ci/check_release_apk.sh` fails it).
 - **Content is data.** No German words in Dart (apart from der/die/das and
-  pronoun labels). New lessons are JSON only. UI text is English, in
-  `lib/core/l10n/strings.dart`; no Bulgarian in the UI until the
-  Bulgarian TestDaF track ships (`docs/VISION.md`, 2026-12-07).
+  pronoun labels). New lessons are JSON only. UI text is English or
+  Bulgarian and lives in `lib/core/l10n/`, never in widgets. Bulgarian is
+  offered only when the interface and guides are fully translated and
+  Yavor has signed them off (`docs/BULGARIAN_PLAN.md`, 2026-12-12).
 - **Architecture** (skill `flutter-bloc`): feature-first
   `lib/features/<f>/{domain,data,presentation}`. `domain/` imports neither
   Flutter nor drift. Repositories return `Result` (`lib/core/result/`) and

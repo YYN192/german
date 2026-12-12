@@ -1701,6 +1701,39 @@ Yavor asked Claude Code to settle three points from
   `build_runner`, take that bump and close this entry.
 - **Deviates from:** nothing.
 
+## Bulgarian interface and AI tutor version 1 (2026-12-12, #81, #82, #83)
+
+Yavor approved the recommendations in `docs/BULGARIAN_PLAN.md` (BG1–BG7)
+and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
+
+- **Bulgarian interface.** A free language setting for every learner, not
+  tied to the TestDaF track, defaulting to the phone's language. It
+  addresses the learner as „ти“. It is offered only when the interface and
+  guides are fully translated and Yavor has signed them off.
+- **How.** ARB files with `gen-l10n`, and `S` kept as a thin facade so
+  call sites stay `S.today`. This adds `flutter_localizations` (part of
+  the Flutter SDK) and replaces the 2026-09 choice of a constants class,
+  which assumed an English-only app.
+- **Content format.** Optional Bulgarian fields beside the English ones;
+  English stays required and is the fallback.
+- **Course materials.** The draft permission for the German teacher now
+  also covers Bulgarian. No guide or explanation text is translated into
+  Bulgarian until it is signed.
+- **AI tutor, version 1.** A text chat in a fifth tab, with the onboarding
+  and recent-lessons context and nothing more. One Supabase Edge Function
+  calls the Claude Messages API. No streaming, chat kept in memory only,
+  our own chat screen with no new package. Access is granted by an admin.
+- **Model.** Claude Haiku 5.5 at low effort to start. The evaluation (T5)
+  confirms or changes it by 2027-02-07. Cost per message: not measured.
+- **Why.** Yavor asked for the whole app in Bulgarian, and the НОИТ
+  criteria (Приложение 6в) score language norms. A small tutor is the one
+  most likely to be live for the jury by 2027-01-29.
+- **Still open.** Who holds the paid API account (by 2027-01-10), the
+  teacher's signature, and which Bulgarian teacher reads the guides.
+- **Deviates from:** BRIEF §1.4 (English-only interface) and VISION
+  (Bulgarian only on the TestDaF track), both amended, with `CLAUDE.md`,
+  `.claude/rules/dart-code.md` and `.greptile/config.json` to match.
+
 ## A Bulgarian jury guide and a docs map (2026-12-10)
 
 - **What.** Added `docs/noit/jury-guide.md` (Bulgarian) and `docs/README.md`.

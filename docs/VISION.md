@@ -107,6 +107,8 @@ them; whether all of it fits is not yet known:
 between 17 Apr and 8 May 2027):
 
 - Bulgarian as the language of instruction on the TestDaF track.
+  *(Amended 2026-12-12: Bulgarian becomes an interface language for every
+  learner, planned before the 2027-02-14 freeze, `docs/BULGARIAN_PLAN.md`.)*
 - Leaderboards for learners with accounts, with friends added by code.
 - Reporting a problem with a question.
 
