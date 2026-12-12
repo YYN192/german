@@ -208,7 +208,8 @@
   `startup-competitors`, десет умения от `marketingskills`,
   `frontend-design` и `book-to-skill`; в хранилището е само
   `.claude/skills/stufe-book/`.
-- Среда: macOS на Mac с Apple Silicon; Flutter 3.47.5, Dart 3.13;
+- Среда: macOS на Mac с Apple Silicon; Flutter 3.47.5, Dart 3.13
+  (от 12.12.2026 г. Flutter 3.50.3, Dart 3.14);
   Android SDK; емулатор Pixel 9 (API 36) и телефон Xiaomi.
 - Изисквания за достъп: акаунт в Anthropic с абонамент за Claude
   Pro; локална инсталация на Claude
