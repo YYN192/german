@@ -36,7 +36,7 @@ reads the guides (BG6).
 | BG4 | **Content format change:** optional Bulgarian fields next to the English ones (§4.4). A format change needs Yavor (`CLAUDE.md`). | Approve; English stays required, Bulgarian optional with English as fallback. |
 | BG5 | **`flutter_localizations`** (part of the Flutter SDK, not a pub package) and the `generate: true` flag in `pubspec.yaml`. `intl` is already a dependency. | Approve; one DECISIONS line. |
 | BG6 | **Who reviews the Bulgarian.** Yavor is a native speaker; a teacher of Bulgarian would add weight for the 6в criterion on language norms. | Yavor reviews every string; ask a Bulgarian teacher to read the guides once before the freeze. |
-| BG7 | **Copyright of the original handouts.** The draft permission (`permission-course-materials.md`) covers only the material "преведено на английски език и преработено". A Bulgarian translation of our English still carries the teacher's selection and wording, most of all in `guides.json`, so it is not covered either (noit-judge, 2026-12-10). | Widen the wording before the teacher signs: add „и на български език“. The draft has the wider wording since 2026-12-12. Until it is signed, L6 does not translate `guides.json` or any explanation text. Never copy from the originals. |
+| BG7 | **Copyright of the original handouts.** The draft permission (`permission-course-materials.md`) covers only the material "преведено на английски език и преработено". A Bulgarian translation of our English still carries the teacher's selection and wording, most of all in `guides.json`, so it is not covered either (noit-judge, 2026-12-10). | Widen the wording before the teacher signs: add „и на български език“. Yavor's draft, kept outside the repository until it is signed, has had the wider wording since 2026-12-12; the signature is what can be checked. Until it is signed, L6 does not translate `guides.json` or any explanation text. Never copy from the originals. |
 
 ## 2. Where we are on 2026-12-10
 
@@ -196,7 +196,9 @@ beside it:
 2. **Draft:** an agent translates with the glossary, the ARB
    descriptions and screenshots of each screen.
 3. **Check:** the `bg-text:bg-check` and `bg-text:bg-score` skills on
-   every file (spelling, punctuation, norms), then
+   every file (spelling, punctuation, norms). These are a personal Claude
+   plugin, not part of the repo; without it, a fluent reader proofreads
+   each file by hand. Then
    `german-checker` on any content diff, because a Bulgarian
    translation can expose a wrong German answer.
 4. **Sign-off:** Yavor reads every string on the emulator, screen by
