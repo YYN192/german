@@ -17,9 +17,8 @@ void main() {
     await setUpApp();
     final real = sl<StudyRepository>();
     gated = GatedStudyRepository(real);
-    sl
-      ..unregister<StudyRepository>()
-      ..registerSingleton<StudyRepository>(gated);
+    await sl.unregister<StudyRepository>();
+    sl.registerSingleton<StudyRepository>(gated);
   });
 
   Future<(SessionBloc, SessionRunning)> toFeedback() async {

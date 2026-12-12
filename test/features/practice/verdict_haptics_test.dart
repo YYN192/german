@@ -49,9 +49,8 @@ void main() {
         );
         await tester.runAsync(() async {
           await setUpApp(now: _now);
-          sl
-            ..unregister<AnswerSounds>()
-            ..registerSingleton<AnswerSounds>(sounds);
+          await sl.unregister<AnswerSounds>();
+          sl.registerSingleton<AnswerSounds>(sounds);
           // One due card and no new items, so the retry comes straight back.
           await sl<SettingsCubit>().update(
             (s) => s.copyWith(newItemsPerDay: 0, answerSounds: soundsOn),

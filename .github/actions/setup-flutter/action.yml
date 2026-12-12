@@ -5,7 +5,7 @@ name: Setup Flutter
 description: Pinned Flutter SDK from git, with SDK and pub caches.
 inputs:
   version:
-    description: Flutter release tag, e.g. 3.47.5
+    description: Flutter release tag, e.g. 3.50.3
     required: true
 runs:
   using: composite
