@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stufe: learn German like a med student</title>
+<meta name="description" content="Learn German like a med student: spaced repetition and short exercises. Stufe is free, works offline, and an AI tutor is coming.">
+<meta name="theme-color" content="#16427e">
+<link rel="canonical" href="https://stufe-app.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stufe-app.vercel.app/">
+<meta property="og:title" content="Stufe: learn German like a med student">
+<meta property="og:description" content="Learn German like a med student, with spaced repetition. Works offline.">
+<meta property="og:image" content="https://stufe-app.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Stufe","applicationCategory":"EducationalApplication","operatingSystem":"Android","softwareVersion":"1.1.0","description":"Offline German course taught through English, with spaced repetition and short exercises.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/YYN192/german/releases/latest","license":"https://www.gnu.org/licenses/gpl-3.0.html"}
+</script>
+<script>
+// iPads report "Macintosh", so touch points tell them apart from a Mac.
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
+</script>
+<script type="module" src="android-phone.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <header class="nav wrap">
+    <a class="logo" href="#main">Stufe</a>
+    <a href="https://github.com/YYN192/german">GitHub</a>
+  </header>
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="h">
+      <h1 id="h">Learn German like a med student</h1>
+      <p class="lead">Repetition is how future doctors remember thousands of facts. Stufe brings each German word back just before you would forget it.</p>
+      <div class="actions">
+        <a class="button apk" href="https://github.com/YYN192/german/releases/latest">Download for Android</a>
+        <a class="quiet" href="https://github.com/YYN192/german">Read the source</a>
+      </div>
+      <p class="ios-note">You are on an iPhone or iPad. Stufe runs only on Android today.</p>
+      <p class="fine">Free and offline. An APK from GitHub for 64-bit phones, soon on Google Play and the App Store.</p>
+    </section>
+
+    <!-- Three phones on three steps: "Stufe" is German for step. -->
+    <div class="stairs wrap">
+      <figure class="step step--1">
+        <android-phone><img src="img/feedback.webp" width="860" height="1930" alt="An exercise in Stufe showing feedback on an answer"></android-phone>
+      </figure>
+      <figure class="step step--2">
+        <android-phone turnable><img src="img/today.webp" width="860" height="1930" alt="Stufe's Today screen with the reviews that are due" draggable="false" fetchpriority="high"></android-phone>
+      </figure>
+      <figure class="step step--3">
+        <android-phone><img src="img/word.webp" width="860" height="1930" alt="A German noun in Stufe with its article and plural"></android-phone>
+      </figure>
+    </div>
+  </main>
+</div>
+
+<section class="climb wrap" aria-labelledby="c">
+  <h2 id="c">Each word climbs four steps</h2>
+  <ol>
+    <li><h3>Pick it</h3><p>You start by choosing the right answer from a few.</p></li>
+    <li><h3>Type it</h3><p>Then you write it yourself, with its ending.</p></li>
+    <li><h3>Use it</h3><p>You put it into a sentence, a few minutes at a time.</p></li>
+    <li><h3>Meet it again</h3><p>It comes back on the day you were about to lose it.</p></li>
+  </ol>
+</section>
+
+<section class="genders" aria-labelledby="g">
+  <h2 id="g" class="wrap">Every noun has a colour</h2>
+  <div class="genders__row">
+    <div class="g g--der"><p lang="de"><b>der</b> Abend</p><span>evening</span></div>
+    <div class="g g--die"><p lang="de"><b>die</b> Adresse</p><span>address</span></div>
+    <div class="g g--das"><p lang="de"><b>das</b> Haus</p><span>house</span></div>
+  </div>
+  <p class="wrap genders__note">You learn each noun with its article and plural, and the three genders keep their colours everywhere in the app.</p>
+</section>
+
+<section class="faq wrap" aria-labelledby="q">
+  <h2 id="q">Questions</h2>
+  <div>
+    <details><summary>What does it cost?</summary><p>Stufe is free and has no ads. A paid AI tutor is planned as an optional extra, and everything else stays free.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>64-bit Android phones. You install the APK from GitHub, and Android will ask you to allow that. Google Play and the App Store are coming soon.</p></details>
+    <details><summary>What happens to my data?</summary><p>Your progress stays on your phone. Today the app has no analytics and does not ask for internet access. Optional online accounts and an AI tutor are planned, and the course will keep working offline without them. Speaking practice uses your phone's own speech recognition, which follows that provider's privacy terms.</p></details>
+    <details><summary>How far does the course go?</summary><p>Unit 1: the alphabet and sounds, der, die and das with plurals, pronouns, du and Sie, the present tense, the accusative and the Perfekt.</p></details>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="e">
+  <div class="wrap">
+    <h2 id="e">Take the first step today</h2>
+    <a class="button apk" href="https://github.com/YYN192/german/releases/latest">Download for Android</a>
+    <p class="ios-note">Stufe runs only on Android today. You can still <a href="https://github.com/YYN192/german">follow the project on GitHub</a>.</p>
+    <p class="fine">Version 1.1.0, open source under GPL-3.0. A НОИТ 2026/27 project.</p>
+  </div>
+</section>
+</body>
+</html>

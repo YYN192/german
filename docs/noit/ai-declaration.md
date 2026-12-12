@@ -207,7 +207,9 @@
   (в профила на Явор, Б18): `startup-pitch`, `startup-positioning`,
   `startup-competitors`, десет умения от `marketingskills`,
   `frontend-design` и `book-to-skill`; в хранилището е само
-  `.claude/skills/stufe-book/`.
+  `.claude/skills/stufe-book/`. За промо страницата `site/` (#84,
+  12.12.2026 г.): `design-taste-frontend`, `frontend-design`,
+  `humanizer` и `claude-seo`.
 - Среда: macOS на Mac с Apple Silicon; Flutter 3.47.5, Dart 3.13
   (от 12.12.2026 г. Flutter 3.50.3, Dart 3.14);
   Android SDK; емулатор Pixel 9 (API 36) и телефон Xiaomi.

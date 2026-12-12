@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stufe-app.vercel.app/sitemap.xml

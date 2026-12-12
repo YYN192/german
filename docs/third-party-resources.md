@@ -32,8 +32,8 @@ https://www.gnu.org/licenses/license-list.en.html (read 2026-12-02).
 
 | Font | Files | Source | Licence | GPL-3.0 |
 |---|---|---|---|---|
-| Stufe Serif, from Source Serif 4 by Adobe (Text: Regular, Italic, SemiBold; Display: Medium, SemiBold), instances at optical size 18 and 60, subset | `assets/fonts/StufeSerif*.ttf` | https://github.com/google/fonts (`ofl/sourceserif4`); upstream https://github.com/adobe-fonts/source-serif; font version 4.004 | SIL OFL 1.1, `assets/fonts/OFL-SourceSerif4.txt` | Compatible (FSF: OFL 1.1). The name table of the original reserves "Source" (Adobe's licence; Google's `OFL.txt` copy omits the line), so the modified instances are renamed "Stufe Serif" |
-| Stufe Sans (Regular, Italic, SemiBold), from Source Sans 3 by Adobe, subset | `assets/fonts/StufeSans-*.ttf` | https://github.com/google/fonts (`ofl/sourcesans3`); upstream https://github.com/adobe-fonts/source-sans; font version 3.052 | SIL OFL 1.1, `assets/fonts/OFL-SourceSans3.txt` (starts with "Based on Source Sans 3 by Adobe") | Compatible. The licence reserves the name "Source", so the modified instances are renamed "Stufe Sans" |
+| Stufe Serif, from Source Serif 4 by Adobe (Text: Regular, Italic, SemiBold; Display: Medium, SemiBold), instances at optical size 18 and 60, subset | `assets/fonts/StufeSerif*.ttf`, `site/fonts/` | https://github.com/google/fonts (`ofl/sourceserif4`); upstream https://github.com/adobe-fonts/source-serif; font version 4.004 | SIL OFL 1.1, `assets/fonts/OFL-SourceSerif4.txt` | Compatible (FSF: OFL 1.1). The name table of the original reserves "Source" (Adobe's licence; Google's `OFL.txt` copy omits the line), so the modified instances are renamed "Stufe Serif" |
+| Stufe Sans (Regular, Italic, SemiBold), from Source Sans 3 by Adobe, subset | `assets/fonts/StufeSans-*.ttf`, `site/fonts/` | https://github.com/google/fonts (`ofl/sourcesans3`); upstream https://github.com/adobe-fonts/source-sans; font version 3.052 | SIL OFL 1.1, `assets/fonts/OFL-SourceSans3.txt` (starts with "Based on Source Sans 3 by Adobe") | Compatible. The licence reserves the name "Source", so the modified instances are renamed "Stufe Sans" |
 
 Noto Sans and Fraunces were removed on 2026-12-09 (PR #71).
 
@@ -46,7 +46,8 @@ commands are recorded in `docs/DECISIONS.md` → Typography v2.
 | Resource | Files | Source | Licence |
 |---|---|---|---|
 | App icon (three steps in the gender colours) | `assets/icon/icon.png`, `assets/icon/icon_foreground.png`, `android/app/src/main/res/*/ic_launcher*.png` | Drawn by Stufe's own script `tool/make_icon.py` (Pillow), then sized by `flutter_launcher_icons` | Own work, GPL-3.0 |
-| Screenshots | `docs/screenshots/*.png` | Taken from the app itself | Own work, GPL-3.0 |
+| Screenshots | `docs/screenshots/*.png`, `site/img/*.webp`, `site/og.png` | Taken from the app itself | Own work, GPL-3.0; the course text they show is under "Course content". The permission for that text is not yet signed, including for the images published on the promo site |
+| Android phone mockup on the promo site | `site/android-phone.js` | Magic UI, https://magicui.design/r/android.json, ported from React | MIT |
 | Material icons used in the UI | from the Flutter SDK (`uses-material-design: true`) | Google, Material Symbols / Icons | Apache-2.0 (Flutter SDK NOTICES); compatible |
 | iOS and macOS app icons | `ios/Runner/Assets.xcassets/`, `macos/Runner/Assets.xcassets/` | Flutter's project template (not shipped yet: Stufe ships on Android only; a native iOS app is planned, `docs/VISION.md`) | Flutter SDK, BSD-3-Clause; compatible |
 

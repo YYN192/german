@@ -1,0 +1,102 @@
+/* The app's own fonts and colours (lib/core/theme). */
+@font-face { font-family: "Stufe Serif"; src: url(fonts/StufeSerifDisplay-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Stufe Sans"; src: url(fonts/StufeSans-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Stufe Sans"; src: url(fonts/StufeSans-SemiBold.ttf); font-weight: 600; font-display: swap; }
+
+:root { --paper: #faf6ee; --ink: #1e1c19; --muted: #5f5a52; --rule: #e2dbcd; --der: #1f5aa6; --die: #b3261e; --das: #2b7432; --deep: #16427e; --amber: #fbe3c2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 "Stufe Sans", system-ui, sans-serif; }
+h1, h2, h3, .logo, .g p { font-family: "Stufe Serif", Georgia, serif; font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #e8942a; outline-offset: 4px; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 24px; top: 12px; z-index: 2; background: var(--paper); color: var(--ink); padding: 8px 12px; }
+
+.hero { background: var(--der); color: var(--paper); overflow: hidden; }
+.nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.logo { font-size: 1.75rem; }
+main { display: grid; }
+.intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 32px; }
+h1 { font-size: clamp(3rem, 5.3vw, 4.75rem); letter-spacing: -0.03em; line-height: 0.98; }
+.lead { font-size: 1.3125rem; max-width: 32ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.button { display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 999px; background: var(--amber); color: var(--ink); font-weight: 600; text-decoration: none; }
+.button:hover { background: #fff; }
+.quiet { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 5px; }
+.fine { font-size: 0.9375rem; max-width: 38ch; opacity: 0.85; }
+.ios-note { display: none; }
+.ios .ios-note { display: block; }
+.ios .apk { display: none; }
+
+/* The stairs: each phone stands one step higher and its step runs to the floor. */
+.stairs { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; margin-top: 56px; }
+.step { margin: 0; display: flex; flex-direction: column; align-items: center; position: relative; animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.step::after { content: ""; align-self: stretch; background: var(--deep); height: var(--h); margin-top: -40px; }
+.step android-phone { position: relative; z-index: 1; width: 86%; max-width: 250px; }
+.step--1 { --h: 70px; }
+.step--2 { --h: 130px; animation-delay: 0.12s; z-index: 1; }
+.step--3 { --h: 190px; animation-delay: 0.24s; }
+@keyframes rise { from { transform: translateY(80px); opacity: 0; } }
+
+@media (min-width: 1000px) {
+  .hero { min-height: max(100svh, 720px); display: flex; flex-direction: column; }
+  .nav { width: min(1200px, 100% - 48px); flex: none; }
+  main { flex: 1; grid-template-columns: 6fr 7fr; gap: 24px; width: min(1200px, 100% - 48px); margin-inline: auto; }
+  main > .wrap { width: auto; margin: 0; }
+  .intro { align-self: center; padding: 0 0 80px; }
+  .stairs { align-self: end; }
+  .step--1 { --h: 90px; }
+  .step--2 { --h: 180px; }
+  .step--3 { --h: 270px; }
+}
+
+.climb { padding-block: clamp(72px, 10vw, 140px); }
+.climb ol { list-style: none; counter-reset: s; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; }
+.climb li { counter-increment: s; border-top: 6px solid var(--ink); padding: 20px 20px 24px 0; }
+.climb li:nth-child(1) { min-height: 170px; }
+.climb li:nth-child(2) { min-height: 230px; }
+.climb li:nth-child(3) { min-height: 290px; }
+.climb li:nth-child(4) { min-height: 350px; border-color: #a85600; }
+.climb h3 { font-size: 1.75rem; margin-bottom: 8px; }
+.climb h3::before { content: counter(s) ". "; }
+.climb p { max-width: 24ch; color: var(--muted); }
+
+.genders h2 { padding-bottom: 40px; }
+.genders__row { display: grid; grid-template-columns: repeat(3, 1fr); color: #fff; }
+.g { padding: clamp(32px, 5vw, 72px) 32px; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; }
+.g--der { background: var(--der); }
+.g--die { background: var(--die); }
+.g--das { background: var(--das); }
+.g p { font-size: clamp(2rem, 3.6vw, 3rem); }
+.g b { display: block; font-size: clamp(5rem, 11vw, 10rem); line-height: 0.9; letter-spacing: -0.04em; }
+.genders__note { padding-top: 28px; }
+
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding-block: clamp(72px, 10vw, 140px); }
+details { border-bottom: 2px solid var(--rule); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.25rem; padding: 20px 0; }
+details p { max-width: 62ch; padding-bottom: 24px; }
+
+.end { background: var(--ink); color: var(--paper); padding-block: clamp(72px, 10vw, 120px); }
+.end .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.end h2 { font-size: clamp(2.5rem, 7vw, 6rem); max-width: 12ch; }
+
+@media (max-width: 800px) {
+  .climb ol { grid-template-columns: 1fr; gap: 0; }
+  .climb li:nth-child(n) { min-height: 0; margin-left: calc((var(--i)) * 24px); }
+  .climb li:nth-child(1) { --i: 0; } .climb li:nth-child(2) { --i: 1; } .climb li:nth-child(3) { --i: 2; } .climb li:nth-child(4) { --i: 3; }
+  .genders__row, .faq { grid-template-columns: 1fr; }
+  .g { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } }
+
+/* Narrow screens: the phones overlap, so each is big enough to read, the middle one in front. */
+@media (max-width: 600px) {
+  h1 { font-size: 2.75rem; }
+  .stairs { width: 100%; padding-inline: 20px; }
+  .step android-phone { width: 122%; }
+  .step--3 { --h: 170px; }
+}
