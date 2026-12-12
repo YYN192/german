@@ -450,10 +450,9 @@ byte-identical, see `docs/DECISIONS.md`).
 
 **Crash traces.** An obfuscated build prints stack traces as addresses.
 Keep the build's `build/symbols/…/app.android-arm64.symbols` and
-translate a trace with it. `flutter symbolize` in Flutter 3.47.5 couldn't
-(not rechecked on 3.50.3)
-read these symbols ("Cannot locate isolate instructions section"), so
-use `native_stack_traces` 0.7.0 directly:
+translate a trace with it. `flutter symbolize` in Flutter 3.47.5 can't
+read these symbols ("Cannot locate isolate instructions section"; not
+rechecked on 3.50.3), so use `native_stack_traces` 0.7.0 directly:
 
 ```bash
 dart pub global activate native_stack_traces 0.7.0

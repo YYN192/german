@@ -5,10 +5,6 @@ analyzer:
     strict-casts: true
     strict-inference: true
     strict-raw-types: true
-  errors:
-    # shortcut: Flutter 3.50 deprecates material.dart for package:material_ui,
-    # a new dependency. This hides all deprecations; remove it with #88.
-    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**

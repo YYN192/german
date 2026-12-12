@@ -1784,9 +1784,9 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   language version does not change.
 - **Why.** `build_runner` 2.17.1 cannot resolve on 3.47.5 (#65).
 - **Lint.** 3.50 deprecates `package:flutter/material.dart` for
-  `package:material_ui`, 78 findings. `deprecated_member_use` is ignored
-  in `analysis_options.yaml` until #88, because the move needs a new
-  dependency. This also hides any other deprecation.
+  `package:material_ui`, 78 findings. Each import has its own
+  `// ignore: deprecated_member_use` until #88, because the move needs a new
+  dependency. Other deprecations still fail the gate.
 - **Checked** on the Mac: format 0 changed, analyze 0 issues, 1085 tests
   passed and 4 skipped, debug APK built. Not run: emulator, release APK
   on a phone, performance.
