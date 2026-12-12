@@ -17,9 +17,10 @@ shows stderr to Claude; anything else lets it through.
 
 The command is split into words the way the shell would (quotes respected),
 then into commands at `;`, `&&`, `||`, `|`, `&` and newlines; `bash -c` /
-`sh -c` strings are checked as commands too. Command substitution (`$(...)`,
-backticks) and scripts' contents are not inspected: this is a guard
-against mistakes, not a sandbox.
+`sh -c` strings are checked as commands too. Redirections (`2>&1`,
+`> file`) are not arguments; their targets only get the secrets check.
+Command substitution (`$(...)`, backticks) and scripts' contents are not
+inspected: this is a guard against mistakes, not a sandbox.
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ import subprocess
 import sys
 
 OPERATORS = {";", "&&", "||", "|", "&", ";;", "|&"}
+REDIRECTS = {">", ">>", "<", ">&", "<&", "&>", "&>>", ">|", "<>", "<<", "<<<"}
 SHELLS = {"bash", "sh", "zsh"}
 WRAPPERS = {"sudo", "time", "exec", "env", "nohup", "command", "python3"} | SHELLS
 # Wrapper flags that take a value (`sudo -u root`, `env -C dir`).
@@ -80,7 +82,18 @@ def commands(text: str) -> list[list[str]]:
     except ValueError:  # unbalanced quotes: fall back to plain splitting
         words = text.split()
     groups, current = [], []
-    for word in words:
+    rest = iter(words)
+    for word in rest:
+        if word in REDIRECTS:
+            if current and current[-1].isdigit():  # the fd in `2>…`
+                current.pop()
+            word = next(rest, "")
+            # shortcut: a quoted ">" looks the same, so the word after it is
+            # dropped too (never a separator); read quotes if that ever bites.
+            if word not in OPERATORS:
+                if " " not in word:
+                    check_secrets(word)  # `cat < key.properties` still reads it
+                continue
         if word in OPERATORS:
             if current:
                 groups.append(current)

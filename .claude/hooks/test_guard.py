@@ -100,6 +100,15 @@ cases = [
     ("git -c a=b commit -n -m x", True, False),
     ("git commit -am 'Fix: no -n here'", False, False),
     ("git push -n origin feature/x", False, False),
+    # Issue #30: redirections are not arguments, but their targets are still read.
+    ("git push 2>&1", ON_MAIN, False),
+    ("git push origin 2>&1", ON_MAIN, False),
+    ("git push 2>/dev/null", ON_MAIN, False),
+    ("git push origin feature/x 2>&1 | tail -1", False, False),
+    ("cat < android/key.properties", True, True),
+    ("echo x > .env", True, True),
+    ("< .env", True, True),
+    ("echo '>' && git push origin main", True, False),
 ]
 
 bad = 0
