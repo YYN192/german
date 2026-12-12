@@ -110,6 +110,8 @@ cases = [
     ("< .env", True, True),
     ("echo '>' && git push origin main", True, False),
     ("git commit -m '>' --no-verify", True, False),
+    ("git push origin '>' main", True, False),
+    ("git push origin '>' HEAD:main", True, False),
 ]
 
 bad = 0

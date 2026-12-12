@@ -70,7 +70,7 @@ def current_branch(cwd: str) -> str:
         return ""
 
 
-def commands(text: str) -> list[list[str]]:
+def commands(text: str, strip: bool = True) -> list[list[str]]:
     """Shell words of `text`, grouped into one list per command."""
     # A backslash at the end of a line continues the command; other
     # newlines separate commands.
@@ -84,12 +84,12 @@ def commands(text: str) -> list[list[str]]:
     groups, current = [], []
     rest = iter(words)
     for word in rest:
-        if word in REDIRECTS:
+        if strip and word in REDIRECTS:
             if current and current[-1].isdigit():  # the fd in `2>…`
                 current.pop()
             word = next(rest, "")
-            # shortcut: a quoted ">" looks the same, so the word after it is
-            # dropped too (never a separator or a flag); read quotes if that ever bites.
+            # A quoted ">" looks the same here; check() also reads the unstripped
+            # words, so nothing dropped in this view goes unchecked.
             flag = word.startswith("-") and word != "-"  # `-m '>' --no-verify`
             if word not in OPERATORS and not flag:
                 if " " not in word:
@@ -243,7 +243,9 @@ def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
 def check(text: str, cwd: str, maintainer: bool, depth: int = 0) -> None:
     # Text fed to a command through a heredoc is data, not a command.
     text = HEREDOC.sub(r"\1", text)
-    for words in commands(text):
+    # Both views, block if either does: with redirections stripped (#30), and
+    # as written, so a quoted ">" cannot hide the word after it.
+    for words in commands(text) + commands(text, strip=False):
         prog, args, inner = program(words)
         if inner is not None:
             if depth < 3:
