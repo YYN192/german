@@ -18,12 +18,13 @@
 |---|---|---|
 | 1 | Прочетете какво прави приложението | [README](../../README.md) („What it does“) |
 | 2 | Инсталирайте APK файла на Android телефон | [installation.md](../installation.md), раздел „From the APK file“ |
-| 3 | Разгледайте как се ползва | [user-guide.md](../user-guide.md) |
+| 3 | Разгледайте как се ползва | [user-guide.md](https://github.com/YYN192/german/blob/main/docs/user-guide.md) |
 | 4 | Стартирайте автоматичните тестове | команди по-долу, резултати в [testing.md](../testing.md) |
 | 5 | Проверете задължителните изисквания | таблицата в точка 2 |
 
-Команди (от корена на хранилището или от `source/` в архива, нужен е
-Flutter SDK):
+Команди (нужен е Flutter SDK): изпълнете ги от корена на хранилището.
+Ако ползвате архива, първо разопаковайте `source/stufe-<commit>.zip`
+и влезте в получената папка `stufe/`:
 
 ```bash
 flutter pub get
@@ -43,30 +44,30 @@ commit, дата и машина. Числото трябва да се изме
 | 2 | Изходни кодове | цялото хранилище; в архива: `src/`, `tests/`, `assets/` и пълно копие в `source/` |
 | 3 | Достъп до онлайн проекти | [online-addresses.md](../online-addresses.md): всеки адрес и състоянието му |
 | 4 | Тестови акаунти | [online-addresses.md](../online-addresses.md), раздел „Test accounts“ |
-| 5 | Лиценз GPL-3.0 | [LICENSE](../../LICENSE) и [Приложение 4](declaration-appendix-4.md) |
-| 6 | Еднократно участие | [Приложение 4](declaration-appendix-4.md) |
+| 5 | Лиценз GPL-3.0 | [LICENSE](../../LICENSE) и [Приложение 4](https://github.com/YYN192/german/blob/main/docs/noit/declaration-appendix-4.md) |
+| 6 | Еднократно участие | Потвърждение от авторите, че проектът не е участвал в национален кръг; вижте R-DQ-06 в [traceability-matrix.md](https://github.com/YYN192/german/blob/main/docs/compliance/traceability-matrix.md) |
 | 7 | Декларация за използване на ИИ | [ai-declaration.md](ai-declaration.md) (Приложение 5) и записите в [ai/](ai/sessions.md) |
 
 Всяко изискване с източника му в Регламента (страница и цитат), статуса
 му и доказателството е в
-[traceability-matrix.md](../compliance/traceability-matrix.md).
+[traceability-matrix.md](https://github.com/YYN192/german/blob/main/docs/compliance/traceability-matrix.md).
 
 ## 3. Къде се оценява всеки критерий (Приложение 6в)
 
-Пълната карта е в [assessment-matrix.md](../compliance/assessment-matrix.md),
-а проверените доказателства са в [evidence-index.md](../compliance/evidence-index.md).
+Пълната карта е в [assessment-matrix.md](https://github.com/YYN192/german/blob/main/docs/compliance/assessment-matrix.md),
+а проверените доказателства са в [evidence-index.md](https://github.com/YYN192/german/blob/main/docs/compliance/evidence-index.md).
 
 | Блок (точки) | Какво да видите | Къде |
 |---|---|---|
-| Общи характеристики (20) | цели, анализ на потребностите, обхват и завършеност | [documentation.md](documentation.md), [VISION.md](../VISION.md), [registration.md](registration.md) |
+| Общи характеристики (20) | цели, анализ на потребностите, обхват и завършеност | [documentation.md](https://github.com/YYN192/german/blob/main/docs/noit/documentation.md), [VISION.md](https://github.com/YYN192/german/blob/main/docs/VISION.md), [registration.md](https://github.com/YYN192/german/blob/main/docs/noit/registration.md) |
 | Проектиране (25): архитектура | слоеве `domain` / `data` / `presentation` във всеки модул, логиката в Cubit/BLoC, не във визуалните компоненти | `lib/features/*/`, [architecture.md](../architecture.md) |
-| Проектиране (25): интерфейс | собствена тема, шрифтове и компоненти | `lib/core/theme/`, `lib/core/widgets/`, [research/](../research/) |
+| Проектиране (25): интерфейс | собствена тема, шрифтове и компоненти | `lib/core/theme/`, `lib/core/widgets/`, [research/](https://github.com/YYN192/german/tree/main/docs/research) |
 | Реализация (35): код и стандарти | форматиране и статичен анализ без забележки | `analysis_options.yaml`, CI в `.github/workflows/ci.yml` |
 | Реализация (35): автоматични тестове | единични, компонентни и интеграционен тест | `test/`, `integration_test/`, [testing.md](../testing.md) |
-| Реализация (35): контрол на версиите | цялата история, задачи, заявки за сливане и преглед | https://github.com/YYN192/german, [CONTRIBUTING.md](../../CONTRIBUTING.md) |
+| Реализация (35): контрол на версиите | цялата история, задачи, заявки за сливане и преглед | https://github.com/YYN192/german, [CONTRIBUTING.md](https://github.com/YYN192/german/blob/main/CONTRIBUTING.md) |
 | Реализация (35): сигурност и грешки | офлайн дизайн (изданието не иска разрешение `INTERNET`), сканиране за тайни, репозиториите връщат `Result` | [security.md](../security.md), `tool/ci/check_release_apk.sh` |
-| Реализация (35): бързодействие | всяко измерване с commit, устройство и режим; неизмереното е записано като „not measured“ | [PERF_LOG.md](../PERF_LOG.md) |
-| Представяне и защита (20) | потребителска документация, документация за НОИТ, рекламни материали, презентация | [user-guide.md](../user-guide.md), [documentation.md](documentation.md), [marketing/](../marketing/), `presentation/` в архива |
+| Реализация (35): бързодействие | всяко измерване с commit, устройство и режим; неизмереното е записано като „not measured“ | [PERF_LOG.md](https://github.com/YYN192/german/blob/main/docs/PERF_LOG.md) |
+| Представяне и защита (20) | потребителска документация, документация за НОИТ, рекламни материали, презентация | [user-guide.md](https://github.com/YYN192/german/blob/main/docs/user-guide.md), [documentation.md](https://github.com/YYN192/german/blob/main/docs/noit/documentation.md), [marketing/](https://github.com/YYN192/german/tree/main/docs/marketing), `presentation/` в архива |
 
 ## 4. Хранилище и архив
 
@@ -99,5 +100,5 @@ Flutter изисква свое разположение на папките, з
 
 Частите, които още не съществуват (акаунти, синхронизация, уеб версия),
 са записани като планирани в [online-addresses.md](../online-addresses.md)
-и в [WORKPLAN.md](../WORKPLAN.md). Проверявайте състоянието им там, а не
+и в [WORKPLAN.md](https://github.com/YYN192/german/blob/main/docs/WORKPLAN.md). Проверявайте състоянието им там, а не
 в описанията на плановете.
