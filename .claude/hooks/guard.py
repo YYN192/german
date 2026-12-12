@@ -17,9 +17,10 @@ shows stderr to Claude; anything else lets it through.
 
 The command is split into words the way the shell would (quotes respected),
 then into commands at `;`, `&&`, `||`, `|`, `&` and newlines; `bash -c` /
-`sh -c` strings are checked as commands too. Command substitution (`$(...)`,
-backticks) and scripts' contents are not inspected: this is a guard
-against mistakes, not a sandbox.
+`sh -c` strings are checked as commands too. Redirections (`2>&1`,
+`> file`) are not arguments; their targets only get the secrets check.
+Command substitution (`$(...)`, backticks) and scripts' contents are not
+inspected: this is a guard against mistakes, not a sandbox.
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ import subprocess
 import sys
 
 OPERATORS = {";", "&&", "||", "|", "&", ";;", "|&"}
+REDIRECTS = {">", ">>", "<", ">&", "<&", "&>", "&>>", ">|", "<>", "<<", "<<<"}
 SHELLS = {"bash", "sh", "zsh"}
 WRAPPERS = {"sudo", "time", "exec", "env", "nohup", "command", "python3"} | SHELLS
 # Wrapper flags that take a value (`sudo -u root`, `env -C dir`).
@@ -68,7 +70,7 @@ def current_branch(cwd: str) -> str:
         return ""
 
 
-def commands(text: str) -> list[list[str]]:
+def commands(text: str, strip: bool = True) -> list[list[str]]:
     """Shell words of `text`, grouped into one list per command."""
     # A backslash at the end of a line continues the command; other
     # newlines separate commands.
@@ -80,7 +82,19 @@ def commands(text: str) -> list[list[str]]:
     except ValueError:  # unbalanced quotes: fall back to plain splitting
         words = text.split()
     groups, current = [], []
-    for word in words:
+    rest = iter(words)
+    for word in rest:
+        if strip and word in REDIRECTS:
+            if current and current[-1].isdigit():  # the fd in `2>…`
+                current.pop()
+            word = next(rest, "")
+            # A quoted ">" looks the same here; check() also reads the unstripped
+            # words, so nothing dropped in this view goes unchecked.
+            flag = word.startswith("-") and word != "-"  # `-m '>' --no-verify`
+            if word not in OPERATORS and not flag:
+                if " " not in word:
+                    check_secrets(word)  # `cat < key.properties` still reads it
+                continue
         if word in OPERATORS:
             if current:
                 groups.append(current)
@@ -229,7 +243,9 @@ def check_git(args: list[str], cwd: str, maintainer: bool) -> None:
 def check(text: str, cwd: str, maintainer: bool, depth: int = 0) -> None:
     # Text fed to a command through a heredoc is data, not a command.
     text = HEREDOC.sub(r"\1", text)
-    for words in commands(text):
+    # Both views, block if either does: with redirections stripped (#30), and
+    # as written, so a quoted ">" cannot hide the word after it.
+    for words in commands(text) + commands(text, strip=False):
         prog, args, inner = program(words)
         if inner is not None:
             if depth < 3:

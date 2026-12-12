@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:animations/animations.dart';
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -421,10 +422,8 @@ class _TopBar extends StatelessWidget {
                     duration: motion,
                     builder: (context, v, _) => Text(
                       '$v',
-                      style: tt.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+                      // Stufe Sans figures are its default; it has no tnum tag.
+                      style: tt.titleSmall,
                     ),
                   ),
                 ],

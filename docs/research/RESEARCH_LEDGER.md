@@ -255,6 +255,52 @@ Audit IDs (SE-, LI-) are in
 | TW-14 | Sound restrained, never the only cue, and optional. (ch. 3, p. 111–121; ch. 8, p. 425–429) | Confirms part 3's sound switch and phone-setting haptics. | Session | In Stufe |
 | TW-25 | Alerts only when needed; calm question titles; the safe choice is the default. (ch. 10, p. 449–455) | Same as TW-12 for dialogs. | Dialogs | LI-1 |
 
+## S15–S17. Typography
+
+Practical Typography (Butterick), Detail in Typography (Hochuli) and Thinking with Type (Lupton), with the two Refactoring UI chapters (S1) that the notes also use. Written 2026-12-09. One row per rule in [`TYPOGRAPHY_BOOKS_NOTES.md`](TYPOGRAPHY_BOOKS_NOTES.md) (rule *n* is `TYP-nn`). The checklist with files is in [`TYPOGRAPHY.md`](TYPOGRAPHY.md).
+
+| ID | Principle and its reasoning | What it means for Stufe | Where | Decision |
+|---|---|---|---|---|
+| TYP-01 | Four choices decide how text looks: size, line spacing, line length and font (Butterick, summary of key rules). | Each is set once, in one place, and not per screen. | Theme (`StufeTypeScale`, `StufeText` in `lib/core/theme/stufe_type.dart`) | In Stufe |
+| TYP-02 | Line spacing of 120–145% of the size; lighter faces and long lines want more (Butterick, Hochuli). | Body roles use 1.40 to 1.44; headings are tighter on purpose. The dark theme adds at most 0.02 (a convention, not measured). | All text (`test/core/type_scale_test.dart` checks 1.20–1.45 for reading roles) | In Stufe |
+| TYP-03 | Line length 45–90 characters; German words are longer, so German wants a slightly longer line (Butterick, Hochuli). | On a phone the line is fixed by the screen. Tablets cap the reading width. | Word detail, Session (`StufeTokens.readingMaxWidth` (640) and `sessionMaxWidth` (560)) | In Stufe |
+| TYP-04 | Phone lines are 30–40 characters, below the range: keep paragraphs short and use the snug end of line spacing. | Explanations are short; body height is 1.40, not more. | Guide, Feedback (`bodyMedium`, `bodyLarge`) | In Stufe |
+| TYP-05 | Phone body text works at 15–17sp. | `bodyMedium` is 15sp, `bodyLarge` and the instruction line 17sp. | All text (`StufeScale`) | In Stufe |
+| TYP-06 | Compare x-heights when pairing fonts; adjust size if they differ (Butterick, Lupton). | Source Serif 4 (0.475) and Source Sans 3 (0.486) match by their OS/2 values; no size correction needed. | Fonts (`docs/research/TYPOGRAPHY.md`) | In Stufe |
+| TYP-07 | Combine size, weight and colour for hierarchy, not size alone (Refactoring UI). | Roles differ by size plus weight or colour; secondary text is muted ink. | All text (`StufeTypeScale`) | In Stufe |
+| TYP-08 | Two weights are enough (Refactoring UI). | Sans 400 and 600 only. The serif has 400, italic and 600 (text) and 500 and 600 (display). | Fonts (`pubspec.yaml`; `test/core/no_stray_type_test.dart` forbids `w700` and heavier) | In Stufe |
+| TYP-09 | De-emphasise with lighter colour, not a tiny size (Refactoring UI). | Glosses, helper text and the date line use `inkMuted`. | Library rows, Today (`inkMuted`; contrast test) | In Stufe |
+| TYP-10 | Emphasise by de-emphasising what competes (Refactoring UI). | Today's date line is 20sp muted, so the 28sp sentence leads. Two 28sp lines did not separate on the emulator. | Today (`TodayHeader`; `DECISIONS.md` 2026-12-09) | In Stufe |
+| TYP-11 | Labels are a last resort: drop them where the value explains itself; keep them quieter than the value (Refactoring UI). | Word detail lost its Plural, Example, Topic and Pattern labels. "Past" stays as a quiet eyebrow. | Word detail (`_Line` in `word_detail_page.dart`) | In Stufe |
+| TYP-12 | A section title can be small: document structure and visual size are separate (Refactoring UI). | Section labels are 14sp small-caps eyebrows. | Settings, Topic, Today (`labelSmall`) | In Stufe |
+| TYP-13 | Choose sizes by hand from a short list (Refactoring UI). | Nine sizes plus the 14sp eyebrow; the German example role is 18sp (see TYPOGRAPHY.md). | Theme (`StufeScale.sizes`) | In Stufe |
+| TYP-14 | At most three cues per level, applied the same way; name styles by role (Lupton). | Every style is a role (`headword`, `lemma`, `eyebrow`), not a look; no screen sets its own. | Theme (`test/core/no_stray_type_test.dart`) | In Stufe |
+| TYP-15 | Small size differences look timid; strong contrast looks decided (Lupton). | Neighbouring roles differ by at least about 15% or by weight plus colour: 56 / 17 in the session, 28 / 20 on Today. | Session, Today (`StufeScale`) | In Stufe |
+| TYP-16 | Headings: two levels, no all caps for sentences, no title case, no underline, no centred headings (Butterick). | UI strings are sentence case; `toUpperCase()` is banned in widgets; titles are left aligned. Underline stays only where it marks a letter or ending the learner must see (see TYPOGRAPHY.md). | All screens (`test/core/no_stray_type_test.dart`) | In Stufe, one exception |
+| TYP-17 | Button pyramid: one solid primary, outline or soft secondary, tertiary as a link (Refactoring UI). | Topic: solid "Practise this topic", outline "Read the guide". Feedback: solid Continue, text buttons Rule and I knew it. | Topic, Feedback (`app_theme.dart` button themes) | In Stufe |
+| TYP-18 | Bold or italic, never both, and rarely (Butterick). | Markup bold is 600; German emphasis and example sentences are italic; nothing is both. | Feedback, Guide (`parseMarkup`) | In Stufe |
+| TYP-19 | All caps and small caps are for short labels and need 5–12% tracking (Butterick, Hochuli). | Eyebrows only, +0.8 at 14sp (5.7%). | Section labels (`labelSmall`) | In Stufe |
+| TYP-20 | Use real small caps from the font, not shrunk capitals (Butterick, Hochuli). | `smcp` and `c2sc` are in both families and enabled by `FontFeature`. | Eyebrows (`test/content/font_coverage_test.dart` reads the GSUB features) | In Stufe |
+| TYP-21 | A caps abbreviation in running text is too loud: use small caps or a smaller size (Hochuli). | "XP" is in 13sp chips. In running prose "XP" and "TTS" are still capitals: not done. | Strings (`strings.dart`) | Open |
+| TYP-22 | Lining, tabular figures for tables, stats and counters (Hochuli, Butterick). | Stufe Sans default figures are tabular lining; a test checks every digit has the same advance. | XP, streak, axes, sliders (`test/core/tabular_figures_test.dart`) | In Stufe |
+| TYP-23 | Oldstyle figures suit running text; lining figures look restless there (Hochuli). | **NA**: the fonts' default figures are lining and the app has no running text with figures that need oldstyle. | — | NA |
+| TYP-24 | A single standard set of figures sized for text is fine (Butterick). | Same as TYP-22. | — | In Stufe |
+| TYP-25 | Curly quotes and apostrophes, never straight (Hochuli, Butterick). | UI strings use “ ” and ’; German quotes use „ “. Some course hints in `assets/content` still hold straight quotes; content is not edited here. | strings.dart, content (`test/core/strings_typography_test.dart`) | In Stufe, content open |
+| TYP-26 | Real ellipsis character (Butterick). | Strings use `…`; the test rejects `...`. | strings.dart (`test/core/strings_typography_test.dart`) | In Stufe |
+| TYP-27 | Hyphen, en dash and em dash are three marks (Butterick). | The en dash is used for ranges and "–" for empty values; `--` is rejected. | strings.dart (`test/core/strings_typography_test.dart`) | In Stufe |
+| TYP-28 | No-break space between a number and its label (Butterick). | `nb()` joins "10 XP", "Step 1", "5 min"; `balanceTail` joins the last two words of headlines. | Today, Progress, Library, Feedback (`lib/core/text/text_helpers.dart`) | In Stufe |
+| TYP-29 | Some marks need a little space before them in some fonts; check by eye (Butterick). | Checked by eye on the emulator; no change was needed. | — | Checked, no change |
+| TYP-30 | One space between sentences (Butterick). | The strings test rejects double spaces. | strings.dart (`test/core/strings_typography_test.dart`) | In Stufe |
+| TYP-31 | Keep kerning on (Butterick). | Flutter's default is on and is not changed. | All text | In Stufe |
+| TYP-32 | Ragged right; justified text needs a long line and hyphenation (Hochuli, Butterick). | No `TextAlign.justify` anywhere. | All text (`test/core/no_stray_type_test.dart`) | In Stufe |
+| TYP-33 | Centre only very short text (Hochuli, Lupton). | Centred: the session prompt word, the tile letter, one short hint line. Paragraphs are left aligned. | Session, Tables (by review) | In Stufe |
+| TYP-34 | Avoid single words alone on a line, stair-step rags and rivers (Hochuli). | `balanceTail` on headlines; rivers are not an issue in ragged-right text. | Today, Guide (`lib/core/text/text_helpers.dart`) | In Stufe |
+| TYP-35 | Small sizes need slightly more letter spacing, large sizes slightly less (Hochuli, Lupton). | `bodySmall` +0.1, `labelMedium` +0.2; display roles −0.2 to −0.5. | Theme (`StufeTypeScale`) | In Stufe |
+| TYP-36 | One font per paragraph; two families are fine; pair by designer and x-height (Butterick, Lupton). | German is Source Serif 4, everything else Source Sans 3 (Stufe Sans); one family per string. | All text (`GermanText`; `test/core/german_rule_test.dart`) | In Stufe |
+| TYP-37 | All caps lose word shape; German capital nouns can sit a little low (Hochuli). | All caps are not used. Lowering capitals in the font is **NA**: it would need a custom font build. | — | Partly NA |
+| TYP-38 | For text people must read, choose familiar letter shapes (Hochuli). | Both families are conventional text faces. | Fonts | In Stufe |
+| TYP-39 | Reference works use bold, italic, small caps and fixed punctuation for fixed jobs (Hochuli). | Word detail: headword, gender badge, IPA in brackets, plural, italic example with gloss. | Word detail (`word_detail_page.dart`) | In Stufe |
+
 ## Overlaps
 
 - **Systems over one-off values**: RUI-08, RUI-18, RUI-23, UIC-02, UIC-26, HD-01, HD-02, VB-04, SD-02. One rule in Stufe: every value comes from the tokens or the text theme.

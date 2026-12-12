@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:stufe/features/practice/presentation/pages/session_page.dart';
 import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import 'fakes.dart';
+import 'finders.dart';
 import 'pump.dart';
 
 /// §11 smoke test: fresh install → Today → a session → 5 answers → the
@@ -20,7 +22,7 @@ import 'pump.dart';
 Future<void> runSmokeScenario(WidgetTester tester, TestApp app) async {
   await tester.pumpWidget(const StufeApp());
   await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
-  expect(find.textContaining('10 new letters'), findsOneWidget);
+  expect(findTextContaining('10 new letters'), findsOneWidget);
 
   await tester.tap(find.byKey(TodayPage.primaryKey));
   await pumpUntil(tester, find.byType(SessionView));
@@ -88,7 +90,7 @@ Future<void> runSmokeScenario(WidgetTester tester, TestApp app) async {
   await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
 
   await tester.tap(find.byIcon(Icons.insights_outlined).last);
-  await pumpUntil(tester, find.text('Last 30 days: 5 answers'));
+  await pumpUntil(tester, findText('Last 30 days: 5 answers'));
 
   await tester.tap(find.byIcon(Icons.wb_sunny_outlined).last);
   await pumpUntil(tester, find.byTooltip('Settings'));

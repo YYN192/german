@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart' hide Evaluation;
 import 'package:stufe/core/text/diff.dart';
@@ -146,7 +147,7 @@ void main() {
       // A wrong first attempt still earns 2 XP (xpFor).
       expect(
         tester.widget<Text>(find.byKey(const Key('feedback-xp'))).data,
-        '+2 XP',
+        '+2\u00A0XP',
       );
       await tester.tap(find.text('I knew it'));
       expect(overridden, isTrue);

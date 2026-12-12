@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 
 /// Every colour, spacing, radius and duration the app uses. No hex

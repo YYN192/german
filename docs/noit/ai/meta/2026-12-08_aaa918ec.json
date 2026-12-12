@@ -1,0 +1,18 @@
+{
+ "id": "aaa918ec-50bc-4499-929e-f0bca281f2e7",
+ "file": "2026-12-08_aaa918ec",
+ "title": "Finish the НОИТ docs PRs (#57, #55)",
+ "start": "2026-12-08T18:11:02.391Z",
+ "end": "2026-12-08T18:34:32.270Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 1,
+ "files_changed": [],
+ "commits_in_period": [
+  "c596eb6 Docs: recheck the НОИТ documentation against the regulation (#55)"
+ ]
+}

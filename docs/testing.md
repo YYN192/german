@@ -35,7 +35,7 @@ under `integration_test/`.
 | Widgets and app flows | `test/app/` (9 files) | Today → session → summary, Library, Settings, the launcher shortcut, tab reloads, edge to edge |
 | Backup | `test/features/backup/backup_test.dart` | Export, import on a fresh database, identical due dates |
 | Accessibility | `test/app/accessibility_test.dart`, `test/features/today/today_page_a11y_test.dart` | Every screen in light and dark theme at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
-| Layout with real fonts | `test/core/gender_badge_layout_test.dart`, `test/features/progress/day_bar_chart_test.dart` | Article badges and charts at up to 2.0× text with the real Noto Sans |
+| Layout with real fonts | `test/core/gender_badge_layout_test.dart`, `test/features/progress/day_bar_chart_test.dart` | Article badges and charts at up to 2.0× text with the real Stufe Sans |
 | Database | `test/db/app_database_test.dart` | The Drift schema and its timestamp storage |
 | Benchmarks (skipped by default) | `test/benchmark/` | Data paths with one year of simulated study (1,674 cards, about 36,000 review logs) |
 | On device | `integration_test/` | Fresh install → session → summary → Progress → backup (`app_smoke_test.dart`); backup off the UI isolate; frame and per-screen timing benchmarks |

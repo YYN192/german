@@ -1,0 +1,23 @@
+{
+ "id": "8dead057-dea3-4c00-a08a-5e7b5bd092ea",
+ "file": "2026-12-08_8dead057",
+ "title": "Fix ArgumentError escaping UserItemsRepository.save()",
+ "start": "2026-12-08T18:07:17.334Z",
+ "end": "2026-12-08T18:08:54.341Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "claude/wizardly-chandrasekhar-6eb709",
+  "content/user-items-argument-error"
+ ],
+ "prompts": 1,
+ "files_changed": [
+  ".claude/worktrees/wizardly-chandrasekhar-6eb709/lib/features/content/data/repositories/user_items_repository_impl.dart",
+  ".claude/worktrees/wizardly-chandrasekhar-6eb709/test/features/content/user_items_repository_impl_test.dart"
+ ],
+ "commits_in_period": [
+  "b288b83 Content: return Err when a user item kind cannot be saved",
+  "7aacd86 CI: enforce the agent workflow with hooks and a PR links check (#47)"
+ ]
+}

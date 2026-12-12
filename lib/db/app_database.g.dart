@@ -1986,7 +1986,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final DateTime startedAt;
   final DateTime? endedAt;
 
-  /// general / topic / quick / soundlab.
+  /// `SessionKind.name`: general / topic / quick / soundlab / catchup / weak.
   final String kind;
   final int itemsDone;
   final int correctFirstTry;

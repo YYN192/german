@@ -1,0 +1,34 @@
+{
+ "id": "10dcfdb1-40c7-4366-84e2-124f1f7ca704",
+ "file": "2026-12-08_10dcfdb1",
+ "title": "NOIT Claude Code setup",
+ "start": "2026-12-08T17:54:16.362Z",
+ "end": "2026-12-08T19:01:50.277Z",
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 4,
+ "files_changed": [],
+ "commits_in_period": [
+  "d0d16fd Docs: add a НОИТ compliance knowledge base and project skills (#60)",
+  "641becb Docs: address review on the compliance matrices and run check_docs in CI",
+  "23003a4 Docs: update compliance rows for the merged #47, #55 and #57",
+  "db3f163 Docs: export the Stufe cloud sessions into the AI log",
+  "5eaabab Docs: correct two compliance citations and the README core/ claim",
+  "e94d85a Docs: add a НОИТ compliance knowledge base and project skills",
+  "d71ddbe Docs: complete the НОИТ AI declaration (#57)",
+  "c596eb6 Docs: recheck the НОИТ documentation against the regulation (#55)",
+  "d3cb091 Docs: pin the AI declaration to main and recount",
+  "b288b83 Content: return Err when a user item kind cannot be saved",
+  "7aacd86 CI: enforce the agent workflow with hooks and a PR links check (#47)",
+  "f2f357e CI: test the PR links check and match every MCP call for paid tools",
+  "d2adc85 Docs: record who wrote the course handouts",
+  "78448a0 Docs: write the authors' answers into the AI declaration",
+  "5ed3f7d Docs: recheck the НОИТ documentation against the regulation",
+  "6481e50 Docs: complete the НОИТ AI declaration up to 2026-12-07",
+  "d5e86db Docs: make the НОИТ regulation the central guideline (#53)"
+ ]
+}

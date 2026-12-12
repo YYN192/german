@@ -83,6 +83,7 @@ for f in installation architecture testing security online-addresses third-party
   copy "docs/$f.md" "docs/$f.md"
 done
 copy docs/noit/ai-declaration.md docs/noit/ai-declaration.md
+copy docs/noit/jury-guide.md docs/noit/jury-guide.md
 copy docs/noit/ai docs/noit/ai
 copy_wt "docs/noit/$REG.pdf" "docs/noit/$REG.pdf"
 copy_wt docs/user-guide.pdf docs/user-guide.pdf

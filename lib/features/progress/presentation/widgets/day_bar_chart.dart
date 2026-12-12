@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -29,7 +30,10 @@ class DayBarChart extends StatelessWidget {
 
   static Size _labelSize(BuildContext context, String text) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: Theme.of(context).textTheme.labelSmall),
+      text: TextSpan(
+        text: text,
+        style: Theme.of(context).textTheme.labelMedium,
+      ),
       textScaler: MediaQuery.textScalerOf(context),
       textDirection: Directionality.of(context),
     )..layout();
@@ -85,7 +89,10 @@ class DayBarChart extends StatelessWidget {
                   maxIncluded: false,
                   getTitlesWidget: (v, meta) => SideTitleWidget(
                     meta: meta,
-                    child: Text('${v.toInt()}', style: tt.labelSmall),
+                    child: Text(
+                      '${v.toInt()}',
+                      style: tt.labelMedium?.copyWith(color: t.inkMuted),
+                    ),
                   ),
                 ),
               ),
@@ -102,7 +109,7 @@ class DayBarChart extends StatelessWidget {
                       meta: meta,
                       child: Text(
                         show ? fmt.format(days[i].day) : '',
-                        style: tt.labelSmall,
+                        style: tt.labelMedium?.copyWith(color: t.inkMuted),
                       ),
                     );
                   },

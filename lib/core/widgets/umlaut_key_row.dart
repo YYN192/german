@@ -1,6 +1,8 @@
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
+import 'package:stufe/core/theme/stufe_type.dart';
 
 /// Inserts [text] at the cursor of [controller] (replacing a selection).
 void insertAtCursor(TextEditingController controller, String text) {
@@ -55,8 +57,7 @@ class UmlautKeyRow extends StatelessWidget {
                         child: Text(
                           k,
                           semanticsLabel: 'Insert $k',
-                          style: const TextStyle(
-                            fontSize: 18,
+                          style: context.stufeText.lemma.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),

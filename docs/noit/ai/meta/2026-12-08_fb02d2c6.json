@@ -1,0 +1,43 @@
+{
+ "id": "fb02d2c6-133d-4085-8d45-593bf8d6f7d7",
+ "file": "2026-12-08_fb02d2c6",
+ "title": "Climbing man brand identity",
+ "start": "2026-12-08T17:57:09.796Z",
+ "end": "2026-12-09T09:46:56.309Z",
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "branches": [
+  "ci/agent-contract"
+ ],
+ "prompts": 9,
+ "files_changed": [],
+ "commits_in_period": [
+  "c6188c7 Docs: name the commit and host for the build_runner test result",
+  "947c9f4 Docs: record why build_runner is held back",
+  "c41c8e8 Deps: Bump the pub-minor group across 1 directory with 2 updates",
+  "3a52f7f Deps: Hold back build_runner at 2.16.1 and merge main",
+  "f15d6c7 Deps: Bump equatable from 2.1.0 to 3.0.0 (#37)",
+  "3329b22 Docs: export the Stufe cloud sessions into the AI log (#62)",
+  "d6144ae Content: return Err when a user item kind cannot be saved (#63)",
+  "3f1da05 Docs: keep channel replies whole and take the export date as an argument",
+  "d0d16fd Docs: add a НОИТ compliance knowledge base and project skills (#60)",
+  "641becb Docs: address review on the compliance matrices and run check_docs in CI",
+  "23003a4 Docs: update compliance rows for the merged #47, #55 and #57",
+  "db3f163 Docs: export the Stufe cloud sessions into the AI log",
+  "5eaabab Docs: correct two compliance citations and the README core/ claim",
+  "e94d85a Docs: add a НОИТ compliance knowledge base and project skills",
+  "d71ddbe Docs: complete the НОИТ AI declaration (#57)",
+  "c596eb6 Docs: recheck the НОИТ documentation against the regulation (#55)",
+  "d3cb091 Docs: pin the AI declaration to main and recount",
+  "b288b83 Content: return Err when a user item kind cannot be saved",
+  "7aacd86 CI: enforce the agent workflow with hooks and a PR links check (#47)",
+  "f2f357e CI: test the PR links check and match every MCP call for paid tools",
+  "d2adc85 Docs: record who wrote the course handouts",
+  "78448a0 Docs: write the authors' answers into the AI declaration",
+  "5ed3f7d Docs: recheck the НОИТ documentation against the regulation",
+  "6481e50 Docs: complete the НОИТ AI declaration up to 2026-12-07",
+  "d5e86db Docs: make the НОИТ regulation the central guideline (#53)"
+ ]
+}

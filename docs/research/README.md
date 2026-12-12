@@ -13,6 +13,7 @@ so every entry keeps its original link.
 | [`IMPLEMENTATION_AUDIT.md`](IMPLEMENTATION_AUDIT.md) | The screen-by-screen audit, the design system, the changes made, the principle-by-principle verification matrix and the progress log |
 | [`TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md`](TAPWORTHY_DESIGN_PRINCIPLES_AND_APPLICATION.md) | *Tapworthy* (S14) chapter by chapter: each principle with its PDF page, what it means for Stufe, a priority and a check |
 | [`STUFE_TAPWORTHY_UI_AUDIT.md`](STUFE_TAPWORTHY_UI_AUDIT.md) | The app checked against S14: reach, slips, position and feedback, screen by screen, with a thumb-first walk through one exercise |
+| [`TYPOGRAPHY_BOOKS_NOTES.md`](TYPOGRAPHY_BOOKS_NOTES.md) | Rules taken from S15–S17 and S1 for the typography redesign (2026-12-09), in our own words, with the source of each |
 | [`STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md`](STUFE_TAPWORTHY_IMPLEMENTATION_REPORT.md) | What the S14 audit changed, before and after, how it was verified, and what is still open |
 
 Older research that this library builds on stays where it was, so
@@ -87,6 +88,35 @@ pages).
 - Covers: a heuristic evaluation and moderated (9 people) and unmoderated (6 people) tests of onboarding, lessons, progress and profile.
 - Status: **Full text, figures partly.** The before/after screen images in the carousel were not viewed. Its "usability improved by 57%" figure is the authors' claim; the page does not say how it was measured, so the ledger does not rely on it.
 - Principles: [KH-01 – KH-05](RESEARCH_LEDGER.md#s6-duolingo-usability-study).
+
+### Typography
+
+**S15. *Practical Typography*** — Matthew Butterick, first published online in 2010. Online book.
+- Source: <https://practicaltypography.com/> (free to read; the author asks readers to pay what they think it is worth). Read on 2026-12-09 from copies of the pages saved as text on Yavor's Mac; the saved pages are not in the repo.
+- Covers: body text (size, line spacing, line length, font choice), headings, small caps and all caps, letter spacing, bold and italic, quotation marks, non-breaking spaces, OpenType features and figures, mixing fonts, tables, screen reading.
+- Chapters used: the summary of key rules, typography in ten minutes, point size, line spacing, line length, headings and hierarchical headings, small caps, all caps, letterspacing, bold or italic, straight and curly quotes, nonbreaking spaces, OpenType features, alternate figures, mixing fonts, tables, screen reading considerations. About 20 of 156 chapters; the rest are about print documents, fonts to buy and the author's own typefaces.
+- Why it matters for Stufe: it states the rules for text that people read, in numbers (120–145% line spacing, 5–12% letter spacing for capitals), and the rules for the small marks (quotes, dashes, spaces).
+- Status: **Partial.** The chapters named above were read; the others were not.
+- Principles: [TYP-01 and following](RESEARCH_LEDGER.md#s15-s17-typography), written in our own words.
+- Informed: the type system in `docs/TYPOGRAPHY_PROMPT.md` and `docs/research/TYPOGRAPHY_BOOKS_NOTES.md` (line spacing, two weights, small-caps labels, quotes, non-breaking spaces).
+
+**S16. *Detail in Typography*** — Jost Hochuli, translated by Charles Whitehouse. Hyphen Press, London, 2008 (ISBN 978-0-907259-34-3, from the copyright page of the copy read). Book (64 pages).
+- Source: published by Hyphen Press, <https://www.hyphenpress.co.uk/> (the publisher's address on the copyright page). Read on 2026-12-09 from a local PDF that is a scan of the book, through optical character recognition (macOS Vision). The OCR text may hold errors; the PDF is not in the repo.
+- Covers: how people read (eye movements), the letter, the word and letter spacing, the line and word spacing, numerals, emphasis, line spacing and the column.
+- Chapters used: the reading process, the letter, the word, the line, numerals, emphasis, linespacing. The qualities of type (p. 54) and the notes were read only in part.
+- Why it matters for Stufe: it is the best short account of detail typography, and it treats reference works (dictionaries) as their own kind of page, which is what Stufe's word pages are.
+- Status: **Partial.** Read through OCR; figures and captions were read only where the OCR gave text.
+- Principles: [TYP-01 and following](RESEARCH_LEDGER.md#s15-s17-typography).
+- Informed: figures (lining and tabular for tables, running text kept calm), caps abbreviations in small caps, ragged-right text, the dictionary conventions for word pages.
+
+**S17. *Thinking with Type: A Critical Guide for Designers, Writers, Editors, and Students*, 2nd edition** — Ellen Lupton, Princeton Architectural Press, New York, 2010 (first edition 2004). Book (224 pages).
+- Source: published by Princeton Architectural Press, <https://www.papress.com/> (the address on the copyright page). Read on 2026-12-09 from a local PDF that is not in the repo.
+- Covers: letter (anatomy, scale, mixing typefaces, numerals), text (kerning, leading, alignment, hierarchy, grids).
+- Chapters used: the sections on scale, hierarchy, leading, alignment and small caps. The grid and history chapters were skimmed only.
+- Why it matters for Stufe: it names the cues that make a hierarchy (space, size, weight, colour, case) and says to use few, consistently. It also explains why text and display sizes of a typeface differ.
+- Status: **Partial.**
+- Principles: [TYP-01 and following](RESEARCH_LEDGER.md#s15-s17-typography).
+- Informed: the three-cues rule, role-based style names, the choice of separate text and display cuts for the German serif.
 
 ### Language-learning pedagogy
 
@@ -183,4 +213,6 @@ principles" and WCAG 2.1 success criterion 2.3.3.
 | Memrise walkthrough video (S10) | Video; cannot be played through a page fetch |
 | Videos in S8 and S9 | Same |
 | Figma kit and Zeroheight docs of Hoo-Dini (S5) | Linked from the page, outside its text; not needed for the principles |
+| Chapters of S15 not named under it (fonts to buy, résumés, business cards, Word how-tos) | About print documents, not a phone app |
+| Grid and history chapters of S17; most pictures in S16 | Skimmed or not opened; the type system does not depend on them |
 | Example figures in S1 and S2 | Text read; pictures that only illustrate a stated rule were not opened. Where a figure holds a value the text does not give, the ledger says "value not taken" |

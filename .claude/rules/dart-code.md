@@ -15,7 +15,8 @@ paths:
   throw across the boundary.
 - States are sealed classes with `Equatable`; no `freezed`. Code
   generation is drift only.
-- UI strings live in `lib/core/l10n/strings.dart` (English). German comes
+- UI strings live in `lib/core/l10n/`: English in `strings.dart` until the
+  ARB files land, then English and Bulgarian ARB. German comes
   from content, never from Dart literals.
 - Colours, spacing and type come from the theme tokens in
   `lib/core/theme/` (`context.tokens`, `StufeTokens`), never inline hex.
