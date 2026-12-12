@@ -17,8 +17,8 @@ no access to Yavor's phone. Nothing in the work needs them.
 
 ## 2. The machine
 
-- **Flutter 3.47.5** exactly (`flutter --version`), the version CI uses.
-  With fvm: `fvm install 3.47.5 && fvm use 3.47.5`.
+- **Flutter 3.50.3** exactly (`flutter --version`), the version CI uses.
+  With fvm: `fvm install 3.50.3 && fvm use 3.50.3`.
 - **Android Studio** with the Android SDK (API 36, build-tools 37.0.0) and
   an emulator. The docs assume one named `Pixel_9_API_36`
   (Device Manager → Pixel 9, API 36).

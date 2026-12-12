@@ -75,9 +75,8 @@ void main() {
     await tester.runAsync(() async {
       await setUpApp();
       repo = GatedStudyRepository(sl<StudyRepository>());
-      sl
-        ..unregister<StudyRepository>()
-        ..registerSingleton<StudyRepository>(repo);
+      await sl.unregister<StudyRepository>();
+      sl.registerSingleton<StudyRepository>(repo);
     });
     await tester.pumpWidget(const StufeApp());
     await pumpUntil(tester, find.byKey(TodayPage.primaryKey));

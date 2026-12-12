@@ -175,7 +175,7 @@ them corrected. Every correction is listed in
 ## Getting started
 
 **Requirements**
-- Flutter **3.47.5** (stable), with Dart 3.13
+- Flutter **3.50.3** (stable), with Dart 3.14
 - The Android SDK (Android Studio or the command-line tools) with an
   emulator or a phone. The minimum is Android 7.0 (API 24); the app
   targets API 36.
@@ -501,7 +501,7 @@ optional Stufe voices cover the new German.
 
 | Area | Choice |
 |---|---|
-| UI | Flutter 3.47, Material 3, Stufe Serif + Stufe Sans |
+| UI | Flutter 3.50, Material 3, Stufe Serif + Stufe Sans |
 | State | `flutter_bloc` 9, `bloc_concurrency`, `equatable` |
 | DI and routing | `get_it`, `go_router` |
 | Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |

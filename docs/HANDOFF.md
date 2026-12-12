@@ -287,6 +287,9 @@ Tools around Claude Code (2026-12-02):
 
 ## Gotchas
 
+- Flutter is **3.50.3** (#87). On Yavor's Mac the SDK is a git checkout at
+  `/opt/homebrew/share/flutter`: upgrade it with `flutter upgrade`, not brew.
+  Deprecation lints are off until #88.
 - **"Blocked by the Stufe session contract"** on an edit: the session has not run
   `stufe-session` yet. Run the skill (or type `/stufe-session`) and retry.
   Markers are kept in the gitignored `.claude/state/sessions/` for 14 days.
