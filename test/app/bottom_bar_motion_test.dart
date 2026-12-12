@@ -39,6 +39,10 @@ void main() {
     matching: find.byIcon(icon),
   );
 
+  Duration? indicatorDuration(WidgetTester tester) => tester
+      .widget<NavigationBar>(find.byType(NavigationBar))
+      .animationDuration;
+
   testWidgets('Given Today is open, when Learn is tapped, then Today goes '
       'back to outlined, Learn turns filled and the bar ticks once', (
     tester,
@@ -66,12 +70,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     haptics.clear();
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Learn'),
-      ),
-    );
+    await tester.tap(find.byType(NavigationDestination).at(1));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(haptics, isEmpty);
@@ -86,6 +85,7 @@ void main() {
 
     expect(inBar(Icons.stairs_outlined), findsOneWidget);
     expect(inBar(Icons.stairs), findsOneWidget);
+    expect(indicatorDuration(tester), const Duration(milliseconds: 250));
   });
 
   testWidgets('Given the system turns animations off, when a tab is tapped, '
@@ -101,5 +101,6 @@ void main() {
 
     expect(inBar(Icons.stairs), findsOneWidget);
     expect(inBar(Icons.stairs_outlined), findsNothing);
+    expect(indicatorDuration(tester), Duration.zero);
   });
 }
