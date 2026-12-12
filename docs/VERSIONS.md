@@ -10,6 +10,111 @@ it. Kept for the final performance report; per-change measurements are in
 |---|---|---|---|---|---|---|---|---|
 | 1.0.0 | 2026-10-02 | `8abd2f6` | 22.54 MB | – | 0.00 MB | 1.0.0 | 399 pass, 2 skipped | 65 |
 | 1.1.0 | 2026-10-04 | `6ef308d` | 27.59 MB | 7.73 MB | 3.79 MB | 1.0.0 | 418 pass, 2 skipped | 6 |
+| 1.2.0 | 2026-12-12 | `2b1a1dc` | 27.48 MB | 8.13 MB | 3.79 MB | 1.4.0 | 1085 pass, 4 skipped | 99 |
+
+## 1.2.0
+
+Docs 31, Today 16, Practice 11, CI 5, Deps 4, Release 3, Build 3, Test 3, Progress 3, Perf 3, CI deps 2, SRS 2, Settings 2, Content 1, Android deps 1, Speech 1, Learn 1, Library 1, Tool 1, Backup 1
+
+- Release: 1.2.0 (1.1.0+3 → 1.2.0+4)
+- Docs: add the promo site in site/ (#90)
+- Deps: Bump build_runner from 2.16.1 to 2.17.1 in the pub-minor group across 1 directory (#72)
+- Build: upgrade Flutter from 3.47.5 to 3.50.3 (#89)
+- CI: drop shell redirections before reading guard arguments (#86)
+- Docs: plan the backend, Bulgarian UI and AI tutor (#85)
+- Docs: a Bulgarian jury guide, a docs map and a fresh changelog (#80)
+- Today: test the bottom bar motion and record the decision (#78)
+- Docs: refresh the user guide and screenshots for the new type system (#76)
+- Docs: add the v1.2.0 release highlights (#74)
+- Today: animate the bottom bar icon swap and add a tab tick
+- Build: Stufe Serif and Stufe Sans type system, German in serif (#71)
+- Deps: Bump drift_dev, fl_chart and go_router (#66)
+- CI: never clobber the files of a published release (#70)
+- CI: draft-first releases with learner notes and a verified publish (#68)
+- Deps: Bump equatable from 2.1.0 to 3.0.0 (#37)
+- Docs: export the Stufe cloud sessions into the AI log (#62)
+- Content: return Err when a user item kind cannot be saved (#63)
+- Docs: add a НОИТ compliance knowledge base and project skills (#60)
+- Docs: complete the НОИТ AI declaration (#57)
+- Docs: recheck the НОИТ documentation against the regulation (#55)
+- CI: enforce the agent workflow with hooks and a PR links check (#47)
+- Docs: make the НОИТ regulation the central guideline (#53)
+- Docs: record the product vision, update the brief and plan (#51)
+- Android deps: Bump the gradle group in /android with 3 updates (#33)
+- CI deps: Bump the actions group across 1 directory with 3 updates (#40)
+- Speech: replace 31 rejected clips and approve all 144 (#50)
+- Docs: refresh the AI log for the 2026-12-02 compliance session
+- Docs: refresh the AI log and keep its not-exported count
+- Build: open the Stufe cmux workspace with New Workspace
+- Docs: document the AI development system
+- Docs: sync NOIT records, changelog and AI log after merges
+- Merge branch 'test/unit-test-design' into ui/overhaul
+- Merge branch 'docs/viktor-contributor' into ui/overhaul
+- Merge origin/main (PR #44 already in ancestor 6717610)
+- Docs: НОИТ 2026-27 compliance, GPL-3.0 licence and AI log
+- Practice: motion, sound, haptics and Tapworthy layout
+- Learn: UI overhaul part 2 and free agent tooling
+- Today: streak, XP, new design system and interface patterns (#44)
+- Practice: record and test the vibration on each verdict
+- Practice: test the leech swipe-away and a session across midnight
+- Today: test the reminder tap with nothing due; note unmeasured loads
+- SRS: move xpFor next to Verdict to break a feature cycle
+- Settings: reminder tap listener survives a failed plugin start
+- Test: scenario helpers follow the dialog-free session exit; XP timed
+- SRS: XP only for graded first attempts, SQL built from xpFor
+- Practice: Don't know on typed answers
+- Today: review fixes for the streak, XP and reminder tap
+- Progress: keep chart tooltips inside the chart
+- Docs: Designing Interfaces read in full and mapped, pattern by pattern
+- Practice: interface patterns from Designing Interfaces
+- Docs: Hooked read in full and mapped to Stufe, principle by principle
+- Settings: a tapped reminder opens a session directly
+- Practice: milestones, memory-hook links and a long-session note
+- Today: saffron seed, ink chart bars, 'day streak' label; screenshots
+- Docs: workplan and handoff for the streak, XP and UI overhaul
+- Practice: no ≤ in a comment the font subset test scans
+- Progress: redesigned page with streak and XP summary
+- Practice: redesigned session, feedback and summary
+- Today: redesigned page with streak and XP
+- Today: new design system tokens and shared components
+- Progress: streak and XP from existing study data
+- Docs: amend R10 for a streak and XP; engagement research
+- Library: remove five unused members
+- Docs: Viktor Devanathan joins as contributor
+- Merge main into test/unit-test-design
+- Test: unit tests check one behaviour each, with I/O isolated
+- CI deps: Bump the actions group across 1 directory with 4 updates (#26)
+- Docs: plan, handoff and README follow the cloud plan
+- Deps: Bump the pub-patch group across 1 directory with 2 updates (#29)
+- CI: guard test expects a HEAD push to be blocked on main
+- Docs: shared Claude Code setup for contributors (#28)
+- Docs: cloud plan milestones created on GitHub
+- Docs: accounts, sync and Stufe Studio plan
+- Test: Today contrast checks in the test font, so they pass on Linux
+- Docs: НОИТ 2026/27 timeline in the workplan
+- Today: the same app bar as every tab; page number under the date
+- Tool: compare the weeks before and after the new Today
+- Docs: Today redesign in the brief, research, decisions and handoff
+- Today: TalkBack reads the page in order
+- Today: keep the load within 10% of before
+- Today: tests for every state, the estimate, catch-up and the flow
+- Today: launcher shortcut and reminders that say what is due
+- Today: the notebook page, one action, catch-up plan and the week
+- Today: SQL aggregates, catch-up and weak sessions, weekly target
+- Today: plan, catch-up pacing and German header as pure domain logic
+- Docs: Today research recommends a notebook page with one action
+- Docs: Learn first-open regression traced: within noise, not code
+- Backup: export, read and restore off the UI isolate
+- Practice: accusative pronouns (mich, dich, ihn …) in E28
+- Perf: E28/E29 checked on the emulator; cubits stop emitting after close
+- Release: log every version in docs/VERSIONS.md
+- Practice: the Perfekt (haben/sein + Partizip II) as a facet and E29
+- Practice: the accusative (den, einen, keinen) as a facet and E28
+- Docs: performance report with graphs, published as an artifact
+- Docs: flutter_tts stays at 4.2.5; fallback if Flutter rejects its KGP
+- Perf: --compare prints – for a missing timing instead of crashing
+- Perf: per-screen tap-to-content benchmark, before/after on the phone
+- Release: gate on debug info in libapp.so, strip flag, crash-trace recipe
 
 ## 1.1.0
 
