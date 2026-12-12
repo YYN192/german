@@ -6,8 +6,8 @@ date. Releases are the tags `v1.0.0` and `v1.1.0`; everything after
 `v1.1.0` is unreleased. Per-release sizes and test counts are in
 [`docs/VERSIONS.md`](docs/VERSIONS.md).
 
-"Unreleased" follows the history of `main` up to `9ea663c`
-(2026-12-07). Until `58503c8` (2026-12-02) that history came from
+"Unreleased" follows the history of `main` up to `9c34155`
+(2026-12-10). Until `58503c8` (2026-12-02) that history came from
 `ui/overhaul`, after merging `origin/main` (`ddf38e6`),
 `docs/viktor-contributor` (`f5a0a9d`) and `test/unit-test-design`
 (`4048517`).
@@ -17,7 +17,7 @@ To refresh it after new commits:
 
 ## Unreleased
 
-74 non-merge commits, 2026-10-04 to 2026-12-07.
+74 non-merge commits, 2026-10-04 to 2026-12-07, then 12 more to 2026-12-10 (up to `9c34155`).
 
 ### Docs
 
@@ -44,6 +44,11 @@ To refresh it after new commits:
 - Record the product vision, update the brief and plan (#51) (`62afd81`, 2026-12-07)
 - Make the НОИТ regulation the central guideline (`be6b3d5`, 2026-12-07)
 - Add the noit-docs agent for the НОИТ structure and documentation (`9ea663c`, 2026-12-07)
+- make the НОИТ regulation the central guideline (#53) (`d5e86db`, 2026-12-08)
+- recheck the НОИТ documentation against the regulation (#55) (`c596eb6`, 2026-12-08)
+- complete the НОИТ AI declaration (#57) (`d71ddbe`, 2026-12-08)
+- add a НОИТ compliance knowledge base and project skills (#60) (`d0d16fd`, 2026-12-08)
+- export the Stufe cloud sessions into the AI log (#62) (`3329b22`, 2026-12-09)
 
 ### Today
 
@@ -115,6 +120,9 @@ To refresh it after new commits:
 ### CI
 
 - Guard test expects a HEAD push to be blocked on main (`7289478`, 2026-10-26)
+- enforce the agent workflow with hooks and a PR links check (#47) (`7aacd86`, 2026-12-08)
+- draft-first releases with learner notes and a verified publish (#68) (`afedc44`, 2026-12-09)
+- never clobber the files of a published release (#70) (`8c4471a`, 2026-12-09)
 
 ### CI deps
 
@@ -128,6 +136,7 @@ To refresh it after new commits:
 ### Build
 
 - Open the Stufe cmux workspace with New Workspace (`be68e62`, 2026-12-03)
+- Stufe Serif and Stufe Sans type system, German in serif (#71) (`9c34155`, 2026-12-10)
 
 ### Speech
 
@@ -136,6 +145,8 @@ To refresh it after new commits:
 ### Deps
 
 - Bump the pub-patch group across 1 directory with 2 updates (#29) (`eeba5fe`, 2026-10-26)
+- Bump equatable from 2.1.0 to 3.0.0 (#37) (`f15d6c7`, 2026-12-09)
+- Bump drift_dev, fl_chart and go_router (#66) (`222b4c0`, 2026-12-09)
 
 ### Learn
 
@@ -148,6 +159,10 @@ To refresh it after new commits:
 ### Tool
 
 - Compare the weeks before and after the new Today (`17f6650`, 2026-10-07)
+
+### Content
+
+- return Err when a user item kind cannot be saved (#63) (`d6144ae`, 2026-12-09)
 
 ## 1.1.0 (2026-10-04, tag `v1.1.0`)
 

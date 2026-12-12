@@ -1733,3 +1733,43 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 - **Deviates from:** BRIEF §1.4 (English-only interface) and VISION
   (Bulgarian only on the TestDaF track), both amended, with `CLAUDE.md`,
   `.claude/rules/dart-code.md` and `.greptile/config.json` to match.
+
+## A Bulgarian jury guide and a docs map (2026-12-10)
+
+- **What.** Added `docs/noit/jury-guide.md` (Bulgarian) and `docs/README.md`.
+  The guide maps each disqualifier (IV.1) and each Приложение 6в block to the
+  file that proves it, and maps repository folders to archive folders
+  (`lib/` to `src/`). `tool/noit_archive.sh` now copies the guide into the
+  archive. The README links both at the top.
+- **Why.** The jury is Bulgarian and has about 20 minutes per project. The
+  README is 630 lines and the docs folder has about 25 top-level files, so
+  the proof was hard to find. The guide only links to evidence that
+  already exists.
+- **What was not done.** No file was moved: the declarations and the
+  compliance matrices cite exact paths, and a broken path in an AI-evidence
+  record is a gate-7 risk. The guide is not yet proofread by a fluent
+  Bulgarian reader.
+
+## Animate the bottom bar icon swap and tick on tab change (2026-12-10, #77)
+
+- **What.** The bottom bar and the wide-screen rail use one icon widget per
+  tab (`_TabIcon` in `lib/app/shell_page.dart`). It swaps outlined for filled
+  with a 200 ms scale-and-fade pop (`easeOutBack` in, `easeOutCubic` out).
+  The bar's indicator runs for 250 ms (`StufeTokens.slow`) instead of
+  Material's 500 ms. A `selectionClick` haptic fires when the tab changes,
+  not when the current tab is tapped again. With system animations off, the
+  swap and the indicator are instant.
+- **Why.** `NavigationBar` swaps `icon` for `selectedIcon` with a hard cut
+  (Flutter source: `animation.isForwardOrCompleted ? selectedIconWidget :
+  unselectedIconWidget`) while the indicator grows for 500 ms, so the icon
+  snapped inside a moving pill. `selectedIcon` is left unset on purpose, so
+  Material keeps one icon widget and does not reset its state.
+- **Why no package.** `bottom_bar`, `animated_bottom_navigation_bar`,
+  `elegant_nav_bar` and `persistent_bottom_nav_bar_v2` each add a dependency
+  and replace Material's bar, which gives the tab semantics, the rail pairing
+  and the theme. Not taken.
+- **Checked.** `test/app/bottom_bar_motion_test.dart` (icon swap, one tick per
+  change, no tick on a re-tap, both icons mid-swap, instant swap with
+  animations off). Not measured: frame times. The feel of the motion was not
+  judged by anyone but Claude on the emulator; Yavor should look at it.
+- **Deviates from:** nothing.
