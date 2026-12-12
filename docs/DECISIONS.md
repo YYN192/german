@@ -8,8 +8,8 @@ bottom of each section.
 
 | Item | Value |
 |---|---|
-| Flutter | 3.47.5 (stable, framework 6a19cca564, 2026-09-17) |
-| Dart | 3.13.4 |
+| Flutter | 3.50.3 (stable, framework 493b58a7f9, 2026-12-10); 3.47.5 until 2026-12-12 |
+| Dart | 3.14.3 |
 | Build hosts | M0–M7 and the start of the optimisation pass: a Linux cloud container (Ubuntu 24.04) with no Android SDK. Since 2026-09-30: Yavor's Mac (Apple M5 Pro) with the Android SDK, the `Pixel_9_API_36` emulator and his Xiaomi over wireless adb |
 
 - **Where the project lives.** The learner asked for the
@@ -1700,6 +1700,10 @@ Yavor asked Claude Code to settle three points from
 - **Revisit.** When a `bloc_test` release resolves together with a newer
   `build_runner`, take that bump and close this entry.
 - **Deviates from:** nothing.
+- **Update (2026-12-12, #87).** The blocker was the SDK: Flutter 3.47.5
+  pins `test_api` 0.7.12, which held `test` below the version that accepts
+  `analyzer` 14. Flutter 3.50.3 lifts it. `build_runner` 2.17.1 was taken
+  in #72, so this entry is closed.
 
 ## Bulgarian interface and AI tutor version 1 (2026-12-12, #81, #82, #83)
 
@@ -1791,3 +1795,18 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 - **Open.** The screenshots show course material whose permission is not
   settled. They are newer than release v1.1.0.
 - **Deviates from:** nothing.
+
+## Flutter 3.50.3 (2026-12-12, #87)
+
+- **What.** CI and Yavor's Mac moved from Flutter 3.47.5 to 3.50.3 (Dart
+  3.14.3). Yavor approved it. `pubspec.yaml` keeps `sdk: ^3.13.4`, so the
+  language version does not change.
+- **Why.** `build_runner` 2.17.1 cannot resolve on 3.47.5 (#65).
+- **Lint.** 3.50 deprecates `package:flutter/material.dart` for
+  `package:material_ui`, 78 findings. Each import has its own
+  `// ignore: deprecated_member_use` until #88, because the move needs a new
+  dependency. Other deprecations still fail the gate.
+- **Checked** on the Mac: format 0 changed, analyze 0 issues, 1085 tests
+  passed and 4 skipped, debug APK built. Not run: emulator, release APK
+  on a phone, performance.
+- **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).

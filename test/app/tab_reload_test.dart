@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stufe/app/app.dart';
@@ -75,9 +76,8 @@ void main() {
     await tester.runAsync(() async {
       await setUpApp();
       repo = GatedStudyRepository(sl<StudyRepository>());
-      sl
-        ..unregister<StudyRepository>()
-        ..registerSingleton<StudyRepository>(repo);
+      await sl.unregister<StudyRepository>();
+      sl.registerSingleton<StudyRepository>(repo);
     });
     await tester.pumpWidget(const StufeApp());
     await pumpUntil(tester, find.byKey(TodayPage.primaryKey));

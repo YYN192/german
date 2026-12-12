@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  FLUTTER_VERSION: 3.47.5
+  FLUTTER_VERSION: 3.50.3
   # Release APK (arm64, obfuscated) may not grow past this. Raise it in the
   # same commit that adds weight on purpose (e.g. bundled audio).
   APK_BUDGET_MB: "28.5"

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
+// ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 

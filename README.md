@@ -175,7 +175,7 @@ them corrected. Every correction is listed in
 ## Getting started
 
 **Requirements**
-- Flutter **3.47.5** (stable), with Dart 3.13
+- Flutter **3.50.3** (stable), with Dart 3.14
 - The Android SDK (Android Studio or the command-line tools) with an
   emulator or a phone. The minimum is Android 7.0 (API 24); the app
   targets API 36.
@@ -451,8 +451,8 @@ byte-identical, see `docs/DECISIONS.md`).
 **Crash traces.** An obfuscated build prints stack traces as addresses.
 Keep the build's `build/symbols/…/app.android-arm64.symbols` and
 translate a trace with it. `flutter symbolize` in Flutter 3.47.5 can't
-read these symbols ("Cannot locate isolate instructions section"), so
-use `native_stack_traces` 0.7.0 directly:
+read these symbols ("Cannot locate isolate instructions section"; not
+rechecked on 3.50.3), so use `native_stack_traces` 0.7.0 directly:
 
 ```bash
 dart pub global activate native_stack_traces 0.7.0
@@ -501,7 +501,7 @@ optional Stufe voices cover the new German.
 
 | Area | Choice |
 |---|---|
-| UI | Flutter 3.47, Material 3, Stufe Serif + Stufe Sans |
+| UI | Flutter 3.50, Material 3, Stufe Serif + Stufe Sans |
 | State | `flutter_bloc` 9, `bloc_concurrency`, `equatable` |
 | DI and routing | `get_it`, `go_router` |
 | Storage | `drift` (SQLite on a background isolate), timestamps as ISO-8601 UTC text |

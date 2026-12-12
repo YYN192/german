@@ -107,7 +107,7 @@ Developers who ran the phone benchmarks also have a second app,
 
 ## Build from source
 
-You need Flutter 3.47.5 (stable, Dart 3.13) and the Android SDK.
+You need Flutter 3.50.3 (stable, Dart 3.14) and the Android SDK.
 
 ```bash
 git clone https://github.com/YYN192/german.git
