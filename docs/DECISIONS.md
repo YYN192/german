@@ -1701,6 +1701,22 @@ Yavor asked Claude Code to settle three points from
   `build_runner`, take that bump and close this entry.
 - **Deviates from:** nothing.
 
+## A Bulgarian jury guide and a docs map (2026-12-10)
+
+- **What.** Added `docs/noit/jury-guide.md` (Bulgarian) and `docs/README.md`.
+  The guide maps each disqualifier (IV.1) and each Приложение 6в block to the
+  file that proves it, and maps repository folders to archive folders
+  (`lib/` to `src/`). `tool/noit_archive.sh` now copies the guide into the
+  archive. The README links both at the top.
+- **Why.** The jury is Bulgarian and has about 20 minutes per project. The
+  README is 630 lines and the docs folder has about 25 top-level files, so
+  the proof was hard to find. The guide only links to evidence that
+  already exists.
+- **What was not done.** No file was moved: the declarations and the
+  compliance matrices cite exact paths, and a broken path in an AI-evidence
+  record is a gate-7 risk. The guide is not yet proofread by a fluent
+  Bulgarian reader.
+
 ## Animate the bottom bar icon swap and tick on tab change (2026-12-10, #77)
 
 - **What.** The bottom bar and the wide-screen rail use one icon widget per
