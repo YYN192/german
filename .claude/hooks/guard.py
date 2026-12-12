@@ -89,8 +89,9 @@ def commands(text: str) -> list[list[str]]:
                 current.pop()
             word = next(rest, "")
             # shortcut: a quoted ">" looks the same, so the word after it is
-            # dropped too (never a separator); read quotes if that ever bites.
-            if word not in OPERATORS:
+            # dropped too (never a separator or a flag); read quotes if that ever bites.
+            flag = word.startswith("-") and word != "-"  # `-m '>' --no-verify`
+            if word not in OPERATORS and not flag:
                 if " " not in word:
                     check_secrets(word)  # `cat < key.properties` still reads it
                 continue
