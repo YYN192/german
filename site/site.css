@@ -44,11 +44,13 @@ h1 { font-size: clamp(3rem, 5.3vw, 4.75rem); letter-spacing: -0.03em; line-heigh
 
 @media (min-width: 1000px) {
   .hero { min-height: max(100svh, 720px); display: flex; flex-direction: column; }
-  .nav { width: min(1200px, 100% - 48px); flex: none; }
-  main { flex: 1; grid-template-columns: 6fr 7fr; gap: 24px; width: min(1200px, 100% - 48px); margin-inline: auto; }
+  .nav { width: min(1340px, 100% - 48px); flex: none; }
+  main { flex: 1; grid-template-columns: 5fr 7fr; gap: 24px; width: min(1340px, 100% - 48px); margin-inline: auto; }
   main > .wrap { width: auto; margin: 0; }
   .intro { align-self: center; padding: 0 0 80px; }
   .stairs { align-self: end; }
+  /* The height cap keeps short screens from pushing the stairs below the fold. */
+  .step android-phone { width: min(96%, 30svh); max-width: 270px; }
   .step--1 { --h: 90px; }
   .step--2 { --h: 180px; }
   .step--3 { --h: 270px; }
