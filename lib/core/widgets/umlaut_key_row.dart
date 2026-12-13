@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/theme/stufe_type.dart';
 
@@ -38,7 +39,9 @@ class UmlautKeyRow extends StatelessWidget {
           for (final k in keys)
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                // 1 dp a side keeps seven keys ≥ 48 dp wide on a 390 dp
+                // screen (2 dp left them at 47.1, #10).
+                padding: const EdgeInsets.symmetric(horizontal: 1),
                 child: Material(
                   color: t.paperRaised,
                   shape: RoundedRectangleBorder(
@@ -56,7 +59,7 @@ class UmlautKeyRow extends StatelessWidget {
                       child: Center(
                         child: Text(
                           k,
-                          semanticsLabel: 'Insert $k',
+                          semanticsLabel: S.insertLetter(k),
                           style: context.stufeText.lemma.copyWith(
                             fontWeight: FontWeight.w600,
                           ),

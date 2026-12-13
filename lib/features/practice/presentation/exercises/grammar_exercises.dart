@@ -87,30 +87,38 @@ class _MultiFieldAnswerState extends State<MultiFieldAnswer> {
             child: Row(
               children: [
                 if (widget.labelWidth > 0)
-                  SizedBox(
-                    width: widget.labelWidth,
-                    child: widget.germanLabels
-                        ? GermanText(label, role: GermanRole.lemma)
-                        : Text(label, style: tt.titleMedium),
+                  // The field below carries this label for TalkBack.
+                  ExcludeSemantics(
+                    child: SizedBox(
+                      width: widget.labelWidth,
+                      child: widget.germanLabels
+                          ? GermanText(label, role: GermanRole.lemma)
+                          : Text(label, style: tt.titleMedium),
+                    ),
                   ),
                 Expanded(
-                  child: TextField(
-                    controller: _controllers[i],
-                    focusNode: _focus[i],
-                    autofocus: i == 0,
-                    readOnly: widget.revealed,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    textInputAction: i == last
-                        ? TextInputAction.done
-                        : TextInputAction.next,
-                    onSubmitted: (_) =>
-                        i == last ? _check() : _focus[i + 1].requestFocus(),
-                    style: context.stufeText.body,
-                    decoration: InputDecoration(
-                      isDense: true,
-                      labelText: widget.labelWidth > 0 ? null : label,
-                      hintText: widget.labelWidth > 0 ? '…' : null,
+                  child: Semantics(
+                    attributedLabel: widget.labelWidth == 0
+                        ? null
+                        : mixedLabel([widget.germanLabels ? De(label) : label]),
+                    child: TextField(
+                      controller: _controllers[i],
+                      focusNode: _focus[i],
+                      autofocus: i == 0,
+                      readOnly: widget.revealed,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: i == last
+                          ? TextInputAction.done
+                          : TextInputAction.next,
+                      onSubmitted: (_) =>
+                          i == last ? _check() : _focus[i + 1].requestFocus(),
+                      style: context.stufeText.body,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        labelText: widget.labelWidth > 0 ? null : label,
+                        hintText: widget.labelWidth > 0 ? '…' : null,
+                      ),
                     ),
                   ),
                 ),
@@ -178,7 +186,9 @@ class _GenderRuleViewState extends State<GenderRuleView> {
         children: [
           const Instruction('Which article? Think of the rule.'),
           Semantics(
-            label: lemma,
+            attributedLabel: start == null
+                ? mixedLabel([De(lemma)])
+                : highlightLabel(lemma, lemma.substring(start)),
             excludeSemantics: true,
             child: Text.rich(
               TextSpan(
@@ -544,28 +554,41 @@ class _PronounSwapViewState extends State<PronounSwapView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Instruction('Replace the highlighted subject with a pronoun'),
-          Text.rich(
-            TextSpan(
-              style: germanStyle(context, GermanRole.lemma),
-              children: [
-                TextSpan(
-                  text: s.subject,
-                  style: TextStyle(
-                    color: t.ending,
-                    backgroundColor: t.endingTint,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                TextSpan(text: ' ${s.rest}'),
-              ],
+          Semantics(
+            attributedLabel: highlightLabel(
+              '${s.subject} ${s.rest}',
+              s.subject,
             ),
-            locale: const Locale('de'),
+            excludeSemantics: true,
+            child: Text.rich(
+              TextSpan(
+                style: germanStyle(context, GermanRole.lemma),
+                children: [
+                  TextSpan(
+                    text: s.subject,
+                    style: TextStyle(
+                      color: t.ending,
+                      backgroundColor: t.endingTint,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  TextSpan(text: ' ${s.rest}'),
+                ],
+              ),
+              locale: const Locale('de'),
+            ),
           ),
           const SizedBox(height: StufeTokens.md),
-          GermanText(
-            widget.revealed ? '${s.answer} ${s.rest}' : '_____ ${s.rest}',
-            role: GermanRole.lemma,
-            style: TextStyle(color: widget.revealed ? t.correct : t.inkMuted),
+          Semantics(
+            attributedLabel: widget.revealed
+                ? mixedLabel([De('${s.answer} ${s.rest}')])
+                : gapLabel('', s.rest),
+            excludeSemantics: true,
+            child: GermanText(
+              widget.revealed ? '${s.answer} ${s.rest}' : '_____ ${s.rest}',
+              role: GermanRole.lemma,
+              style: TextStyle(color: widget.revealed ? t.correct : t.inkMuted),
+            ),
           ),
         ],
       ),
@@ -830,7 +853,8 @@ class _AccusativeViewState extends State<AccusativeView> {
         children: [
           Instruction(e.choice ? S.pickObjectArticle : S.typeObjectArticle),
           Semantics(
-            label: '${e.before} blank ${e.after}',
+            attributedLabel: gapLabel(e.before, e.after),
+            excludeSemantics: true,
             child: Text.rich(
               TextSpan(
                 style: germanStyle(context, GermanRole.lemma),
@@ -932,7 +956,8 @@ class _PerfektViewState extends State<PerfektView> {
           if (e.choice) ...[
             const SizedBox(height: StufeTokens.md),
             Semantics(
-              label: '${e.person.shortPronoun} blank ${e.participle}',
+              attributedLabel: gapLabel(e.person.shortPronoun, e.participle),
+              excludeSemantics: true,
               child: GermanText(
                 '${e.person.shortPronoun} '
                 '${widget.revealed ? e.auxiliary : '_____'} ${e.participle}',

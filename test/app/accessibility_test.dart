@@ -15,25 +15,7 @@ import 'package:stufe/features/today/presentation/pages/today_page.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
-
-/// Checks the Android accessibility guidelines on what is on screen.
-Future<void> checkGuidelines(WidgetTester tester, String screen) async {
-  await expectLater(
-    tester,
-    meetsGuideline(androidTapTargetGuideline),
-    reason: '$screen: tap targets ≥ 48 dp',
-  );
-  await expectLater(
-    tester,
-    meetsGuideline(labeledTapTargetGuideline),
-    reason: '$screen: every tap target has a label',
-  );
-  await expectLater(
-    tester,
-    meetsGuideline(textContrastGuideline),
-    reason: '$screen: text contrast',
-  );
-}
+import '../helpers/talkback.dart';
 
 void main() {
   for (final dark in [false, true]) {
@@ -55,7 +37,7 @@ void main() {
       await tester.pumpWidget(const StufeApp());
       await pumpUntil(tester, find.byKey(TodayPage.primaryKey));
       await tester.pumpAndSettle();
-      await checkGuidelines(tester, 'Today');
+      await checkTalkBack(tester, 'Today');
 
       for (final (icon, name) in [
         (Icons.stairs_outlined, 'Learn'),
@@ -68,7 +50,7 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
         await tester.pumpAndSettle();
-        await checkGuidelines(tester, name);
+        await checkTalkBack(tester, name);
       }
       handle.dispose();
     });
@@ -102,7 +84,7 @@ void main() {
         await tester.tap(f);
         await pumpUntil(tester, until);
         await tester.pumpAndSettle();
-        await checkGuidelines(tester, screen);
+        await checkTalkBack(tester, screen);
       }
 
       Future<void> back() async {
@@ -176,12 +158,12 @@ void main() {
             (bloc.state as SessionRunning).exercise != null,
       );
       await tester.pumpAndSettle();
-      await checkGuidelines(tester, 'Exercise');
+      await checkTalkBack(tester, 'Exercise');
       final exercise = (bloc.state as SessionRunning).exercise!;
       bloc.add(AnswerSubmitted(wrongAnswerFor(exercise)));
       await pumpUntil(tester, find.text('Not quite'));
       await tester.pumpAndSettle();
-      await checkGuidelines(tester, 'Feedback');
+      await checkTalkBack(tester, 'Feedback');
       await tester.pump(const Duration(seconds: 15));
       handle.dispose();
     });

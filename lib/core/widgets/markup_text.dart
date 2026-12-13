@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import 'package:stufe/core/theme/stufe_type.dart';
 
@@ -54,6 +55,33 @@ class MarkupText extends StatelessWidget {
   }
 }
 
+/// German inside a [mixedLabel].
+final class De {
+  const De(this.text);
+  final String text;
+}
+
+/// A TalkBack label of English strings and [De] parts, the German ones
+/// marked so TalkBack reads them with a German voice (#10). Use it where a
+/// `Semantics` label replaces German text.
+AttributedString mixedLabel(List<Object> parts) {
+  final b = StringBuffer();
+  final attributes = <StringAttribute>[];
+  for (final p in parts) {
+    final (text, german) = p is De ? (p.text, true) : (p as String, false);
+    if (german && text.isNotEmpty) {
+      attributes.add(
+        LocaleStringAttribute(
+          range: TextRange(start: b.length, end: b.length + text.length),
+          locale: GermanText.german,
+        ),
+      );
+    }
+    b.write(text);
+  }
+  return AttributedString(b.toString(), attributes: attributes);
+}
+
 /// The German roles of `StufeText`.
 enum GermanRole { hero, headword, word, lemma, body, small }
 
@@ -65,6 +93,8 @@ enum GermanRole { hero, headword, word, lemma, body, small }
 /// derived from the passed style: 28sp and up use the display cut, the rest
 /// the text cut. Size, colour and height are kept.
 class GermanText extends StatelessWidget {
+  static const german = Locale('de');
+
   const GermanText(
     this.text, {
     this.style,
@@ -117,9 +147,11 @@ class GermanText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final big = role == GermanRole.hero || role == GermanRole.headword;
-    return Text(
-      text,
-      locale: const Locale('de'),
+    // The span's locale is what reaches TalkBack (a LocaleSpan on
+    // Android); Text.locale only picks glyphs (#10).
+    return Text.rich(
+      TextSpan(text: text, locale: german),
+      locale: german,
       style: resolve(context, style: style, role: role),
       textAlign: textAlign,
       maxLines: maxLines,

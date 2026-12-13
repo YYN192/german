@@ -5,6 +5,7 @@ import 'package:stufe/core/text/diff.dart';
 import 'package:stufe/core/theme/app_theme.dart';
 import 'package:stufe/core/widgets/diff_text.dart';
 import 'package:stufe/core/widgets/gender_badge.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/core/widgets/umlaut_key_row.dart';
 import 'package:stufe/features/content/domain/entities/curriculum.dart';
 import 'package:stufe/features/content/domain/entities/enums.dart';
@@ -14,6 +15,7 @@ import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/widgets/feedback_panel.dart';
 
 import '../helpers/content_fixture.dart';
+import '../helpers/talkback.dart';
 import '../helpers/widget_harness.dart';
 
 Widget _app(Widget child, {bool genderColors = true}) => MaterialApp(
@@ -38,12 +40,32 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('Given a badge, then TalkBack reads the article with a '
+        'German voice and the gender with the English one (#10)', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_app(const GenderBadge(gender: Gender.neuter)));
+      expect(germanParts(tester, 'neuter, das'), ['das']);
+      handle.dispose();
+    });
+
     testWidgets('Given gender colours off, then the article text still '
         'shows', (tester) async {
       await tester.pumpWidget(
         _app(const GenderBadge(gender: Gender.neuter), genderColors: false),
       );
       expect(find.text('das'), findsOneWidget);
+    });
+  });
+
+  group('GermanText', () {
+    testWidgets('Given German text, then its semantics carry the German '
+        'locale, so TalkBack switches voice (#10)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_app(const GermanText('die Ameise')));
+      expect(germanParts(tester, 'die Ameise'), ['die Ameise']);
+      handle.dispose();
     });
   });
 
@@ -87,6 +109,18 @@ void main() {
       insertAtCursor(c, 'Ü');
 
       expect(c.text, 'Ü');
+    });
+
+    testWidgets('Given the key row, then a capital key says "capital", so '
+        'TalkBack users can tell ä from Ä (#10)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _app(UmlautKeyRow(controller: TextEditingController())),
+      );
+      expect(find.bySemanticsLabel('Insert ä'), findsOneWidget);
+      expect(find.bySemanticsLabel('Insert capital Ä'), findsOneWidget);
+      expect(find.bySemanticsLabel('Insert ß'), findsOneWidget);
+      handle.dispose();
     });
 
     testWidgets('Given the key row, when ö is tapped, then it is typed into '
@@ -161,6 +195,8 @@ void main() {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(_app(DiffText(diff: diffChars('Kind', 'Kinnd'))));
       expect(find.bySemanticsLabel('Your answer: Kinnd'), findsOneWidget);
+      expect(find.bySemanticsLabel('Correct answer: Kind'), findsOneWidget);
+      expect(germanParts(tester, 'Your answer: Kinnd'), ['Kinnd']);
       final rich = tester.widgetList<RichText>(find.byType(RichText)).first;
       final spans = <TextSpan>[];
       rich.text.visitChildren((s) {

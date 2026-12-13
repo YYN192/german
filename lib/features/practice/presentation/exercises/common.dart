@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/theme/motion.dart';
@@ -329,14 +330,13 @@ class ChoiceButton extends StatefulWidget {
     required this.child,
     required this.onTap,
     this.state = ChoiceState.idle,
-    this.semanticLabel,
     super.key,
   });
 
+  /// Also TalkBack's label: German text in it keeps its German locale.
   final Widget child;
   final VoidCallback? onTap;
   final ChoiceState state;
-  final String? semanticLabel;
 
   @override
   State<ChoiceButton> createState() => _ChoiceButtonState();
@@ -375,7 +375,9 @@ class _ChoiceButtonState extends State<ChoiceButton> {
       padding: const EdgeInsets.only(bottom: StufeTokens.sm + 2),
       child: Semantics(
         button: true,
-        label: widget.semanticLabel,
+        // Locked after Check: TalkBack says "disabled", not "double-tap".
+        enabled: widget.onTap != null,
+        value: choiceStateSemantics(widget.state),
         child: ShakeWhen(
           active: widget.state == ChoiceState.pickedWrong,
           child: SettleWhen(
@@ -434,6 +436,24 @@ class _ChoiceButtonState extends State<ChoiceButton> {
     );
   }
 }
+
+/// A sentence with a gap, for TalkBack: "Er hat blank Computer." (#10).
+AttributedString gapLabel(String before, String after) => mixedLabel([
+  if (before.trim().isNotEmpty) ...[De(before.trim()), ' '],
+  S.blank,
+  if (after.trim().isNotEmpty) ...[' ', De(after.trim())],
+]);
+
+/// "Der Vogel singt., highlighted Der Vogel": what an underline shows.
+AttributedString highlightLabel(String text, String part) =>
+    mixedLabel([De(text), ', ${S.highlightedLabel} ', De(part)]);
+
+/// What a choice's colour and icon say, for TalkBack (#10).
+String? choiceStateSemantics(ChoiceState state) => switch (state) {
+  ChoiceState.pickedCorrect || ChoiceState.revealCorrect => S.choiceCorrect,
+  ChoiceState.pickedWrong => S.choiceWrong,
+  ChoiceState.idle || ChoiceState.dimmed => null,
+};
 
 /// Maps a picked/revealed state for option [i].
 ChoiceState choiceStateFor(

@@ -98,6 +98,8 @@ class _Alphabet extends StatelessWidget {
         return Semantics(
           button: true,
           label: '${l.glyph}: ${l.spokenName}',
+          // excludeSemantics drops the InkWell's tap: give it back (#10).
+          onTap: () => _say(context, l.spokenName),
           excludeSemantics: true,
           child: Card(
             margin: EdgeInsets.zero,
@@ -157,6 +159,7 @@ class _Sounds extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: r.spelling,
+                      locale: GermanText.german,
                       style: GermanText.resolve(
                         context,
                         role: GermanRole.lemma,
