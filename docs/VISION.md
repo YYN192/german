@@ -22,8 +22,13 @@ students anywhere, starting with German.
 
 **Name:** Stufe. In Bulgarian: „Stufe: немски стъпка по стъпка“; in
 English: "Stufe: German, step by step" (*die Stufe* means "the step").
-The motto is in English or Bulgarian, never in German. Candidates (not
-chosen): "Every word, right before you forget it", "Learn German like an
+The motto is in English or Bulgarian, never in German.
+
+**Subtitle** (2026-12-13, #96): "One step ahead of forgetting"; in
+Bulgarian „Една стъпка пред забравата“. It names what the app does
+(each word comes back just before you would forget it) and echoes the
+name. Candidates (not chosen): "Learn German like a med student",
+"Every word, right before you forget it", "Learn German like an
 engineer".
 
 ## 2. Who it is for

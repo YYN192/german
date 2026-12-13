@@ -1,5 +1,7 @@
 # Stufe user guide
 
+**One step ahead of forgetting.**
+
 *die Stufe*: step, level.
 
 Stufe teaches German through English, a few minutes a day. It asks you

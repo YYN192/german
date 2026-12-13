@@ -1810,3 +1810,25 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   passed and 4 skipped, debug APK built. Not run: emulator, release APK
   on a phone, performance.
 - **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).
+
+## Subtitle: "One step ahead of forgetting" (2026-12-13, #96)
+
+- **What.** The subtitle under the name, in the app's About page, the
+  README, the user guide and the GitHub description, is "One step ahead
+  of forgetting". In Bulgarian: „Една стъпка пред забравата“. Chosen by
+  Yavor after Claude compared about 60 candidates, using the
+  tagline-writing (dragoon0x/studio) and copywriting
+  (coreyhaines31/marketingskills) skills and the content-creation skill.
+- **Why not "Learn German like a med student"** (the slogan picked on
+  2026-12-12, see "Promo site"). It is vivid, but in Bulgaria „медик“
+  also suggests cramming, the opposite of spaced repetition, and it
+  needs a line of explanation. The new line says what Stufe does and
+  repeats the name's meaning (*die Stufe*, the step).
+- **Bulgarian wording.** „стъпка“, not „крачка“: „една крачка пред“ is
+  the slightly more common idiom, but „стъпка“ echoes the registered
+  name „Stufe: немски стъпка по стъпка“. „пред забравата“ keeps the
+  English image of staying ahead; „преди да забравиш“ is longer and
+  loses it.
+- **Unchanged.** The registered НОИТ name, the promo site headline and
+  the A3 poster (its PDF and PNG would need a new render).
+- **Deviates from:** nothing.
