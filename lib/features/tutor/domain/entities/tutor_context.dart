@@ -5,7 +5,9 @@ import 'package:stufe/features/tutor/domain/entities/learner_profile.dart';
 enum UiLanguage { en, bg }
 
 /// The facet a learner gets wrong, as the scheduler stores it
-/// (`Facet.key`), with every `form:<person>` facet sent as `form`.
+/// (`Facet.key`), with every `form:<person>` facet sent as `form`. Only
+/// facets of items that have a German word: sound rules, minimal pairs,
+/// gender rules, sequences and own cards are not sent.
 enum MistakeKind {
   meaning,
   production,
@@ -14,17 +16,12 @@ enum MistakeKind {
   number,
   dictation,
   conjugation,
-  // `name` clashes with Enum.name, so the letter-name facet has its own.
-  letterName,
-  rule,
-  discriminate,
-  apply,
-  produce,
-  order,
-  recall,
-  acc,
+  form,
   perfekt,
-  form;
+  acc,
+  produce,
+  // `name` clashes with Enum.name, so the letter-name facet has its own.
+  letterName;
 
   /// The value in the tutor contract.
   String get wire => this == letterName ? 'name' : name;
@@ -40,7 +37,8 @@ final class MissedItem extends Equatable {
 
   final String itemId;
 
-  /// The course's German text without punctuation.
+  /// The item's German text with everything but letters, spaces and
+  /// hyphens removed (`docs/contracts/tutor-chat.md` names the source).
   final String lemma;
   final MistakeKind kind;
 

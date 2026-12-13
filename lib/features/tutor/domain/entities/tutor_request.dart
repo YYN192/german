@@ -6,20 +6,6 @@ import 'package:stufe/features/tutor/domain/entities/tutor_context.dart';
 import 'package:stufe/features/tutor/domain/entities/tutor_message.dart';
 import 'package:stufe/features/tutor/domain/entities/tutor_reply.dart';
 
-/// The caps of `docs/contracts/tutor-chat.md`. Starting values; the
-/// contract, its fixtures and these change together.
-abstract final class TutorLimits {
-  static const version = 1;
-  static const learnerMessages = 20;
-  static const userChars = 600;
-  static const assistantChars = 2000;
-  static const recentTopics = 5;
-  static const missed = 20;
-  static const lemmaChars = 40;
-  static const minMinutesPerDay = 5;
-  static const maxMinutesPerDay = 60;
-}
-
 /// One message to the tutor: the whole chat so far, ending with the new
 /// learner message, plus the context. The server stores no chat text, so
 /// the app sends the history every time.
@@ -111,6 +97,10 @@ List<Object?> _list(Object? v, String field, int max) =>
 String _matching(Object? v, String field, RegExp pattern) =>
     v is String && pattern.hasMatch(v) ? v : _bad(field);
 
+/// A JSON number without a fraction. `15.0` counts as 15: JavaScript's
+/// JSON.parse cannot tell them apart, so the server cannot either.
+int? _whole(Object? v) => v is num && v % 1 == 0 ? v.toInt() : null;
+
 E _oneOf<E>(List<E> values, String Function(E) wire, Object? v, String f) =>
     values.firstWhere((e) => wire(e) == v, orElse: () => _bad(f));
 
@@ -123,7 +113,7 @@ T? _optional<T>(
 
 TutorRequest _request(Object? json) {
   final m = _object(json, '', {'version', 'chatId', 'context', 'messages'});
-  if (m['version'] != TutorLimits.version) _bad('version');
+  if (_whole(m['version']) != TutorLimits.version) _bad('version');
   return TutorRequest(
     chatId: _matching(m['chatId'], 'chatId', _uuidV4),
     context: _context(m['context']),
@@ -170,12 +160,13 @@ TutorContext _context(Object? json) {
       minutesPerDay: _optional(
         m,
         'minutesPerDay',
-        (v, f) =>
-            v is int &&
-                v >= TutorLimits.minMinutesPerDay &&
-                v <= TutorLimits.maxMinutesPerDay
-            ? v
-            : _bad(f),
+        (v, f) => switch (_whole(v)) {
+          final n?
+              when n >= TutorLimits.minMinutesPerDay &&
+                  n <= TutorLimits.maxMinutesPerDay =>
+            n,
+          _ => _bad(f),
+        },
       ),
     ),
     uiLanguage: _optional(
@@ -239,7 +230,7 @@ List<TutorMessage> _messages(Object? json) {
     final max = role == TutorRole.user
         ? TutorLimits.userChars
         : TutorLimits.assistantChars;
-    if (text is! String || text.trim().isEmpty || text.length > max) {
+    if (text is! String || isBlankTutorText(text) || text.length > max) {
       _bad('$field.text');
     }
     messages.add(TutorMessage(role, text));

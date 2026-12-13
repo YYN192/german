@@ -69,8 +69,8 @@ void main() {
         profile: LearnerProfile(level: CefrLevel.a1Plus),
         missed: [
           MissedItem(
-            itemId: 'noun-ameise',
-            lemma: 'Ameise',
+            itemId: 'letter-a',
+            lemma: 'A',
             kind: MistakeKind.letterName,
           ),
         ],

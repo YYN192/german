@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'package:stufe/core/result/result.dart';
+import 'package:stufe/features/tutor/domain/entities/tutor_message.dart';
 
 /// The error codes of `docs/contracts/tutor-chat.md`, with the HTTP
 /// status the server sends each with.
@@ -56,7 +57,8 @@ final class TutorReply extends Equatable {
       final left = body['remainingToday'];
       final validLeft = left == null || (left is int && left >= 0);
       if (text is! String ||
-          text.trim().isEmpty ||
+          isBlankTutorText(text) ||
+          text.length > TutorLimits.assistantChars ||
           !body.containsKey('remainingToday') ||
           !validLeft) {
         return unexpected;
