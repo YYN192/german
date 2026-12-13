@@ -1,0 +1,11 @@
+{
+  "description": "A 200 body without remainingToday.",
+  "status": 200,
+  "body": {
+    "reply": "Ameise means ant. It is die Ameise, and the plural is die Ameisen."
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

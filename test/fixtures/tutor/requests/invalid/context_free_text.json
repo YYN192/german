@@ -1,0 +1,22 @@
+{
+  "description": "Free-text onboarding answers are never sent.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "about": "I want to talk to my grandmother."
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "context.about"
+  }
+}

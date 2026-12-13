@@ -1,0 +1,26 @@
+{
+  "description": "A lemma of exactly 40 characters (letters and hyphens).",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "missed": [
+        {
+          "itemId": "noun-ameise",
+          "lemma": "Ameise-Ameise-Ameise-Ameise-Ameise-Ameis",
+          "kind": "meaning"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}

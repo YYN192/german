@@ -1,0 +1,179 @@
+{
+  "description": "21 learner messages, one over the cap.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {},
+    "messages": [
+      {
+        "role": "user",
+        "text": "Question 1: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 2: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 3: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 4: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 5: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 6: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 7: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 8: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 9: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 10: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 11: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 12: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 13: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 14: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 15: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 16: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 17: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 18: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 19: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 20: what is the plural of Ameise?"
+      },
+      {
+        "role": "assistant",
+        "text": "It is die Ameisen."
+      },
+      {
+        "role": "user",
+        "text": "Question 21: what is the plural of Ameise?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "messages"
+  }
+}

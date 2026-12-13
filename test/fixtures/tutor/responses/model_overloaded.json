@@ -1,0 +1,11 @@
+{
+  "description": "The server error model_overloaded.",
+  "status": 503,
+  "body": {
+    "error": "model_overloaded"
+  },
+  "expect": {
+    "code": "model_overloaded",
+    "detail": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "The server error not_allowed.",
+  "status": 403,
+  "body": {
+    "error": "not_allowed"
+  },
+  "expect": {
+    "code": "not_allowed",
+    "detail": null
+  }
+}

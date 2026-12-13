@@ -1,0 +1,11 @@
+{
+  "description": "The server error no_account.",
+  "status": 401,
+  "body": {
+    "error": "no_account"
+  },
+  "expect": {
+    "code": "no_account",
+    "detail": null
+  }
+}

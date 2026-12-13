@@ -61,3 +61,12 @@ final class SpeechFailure extends Failure {
 final class BackupFailure extends Failure {
   const BackupFailure(super.message);
 }
+
+/// A tutor request that was turned down. [code] is a wire code from
+/// `docs/contracts/tutor-chat.md` (`TutorErrorCode` in the tutor
+/// feature); [message] holds its detail: the field for
+/// `invalid_request`, `day` or `month` for `limit_reached`, else empty.
+final class TutorFailure extends Failure {
+  const TutorFailure(this.code, super.message);
+  final String code;
+}

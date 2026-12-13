@@ -1,0 +1,19 @@
+{
+  "description": "chatId in upper case.",
+  "request": {
+    "version": 1,
+    "chatId": "6F1C2B9E-3D4A-4F5B-8C6D-7E8F9A0B1C2D",
+    "context": {},
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "chatId"
+  }
+}

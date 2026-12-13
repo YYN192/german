@@ -1810,3 +1810,33 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   passed and 4 skipped, debug APK built. Not run: emulator, release APK
   on a phone, performance.
 - **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).
+
+## The tutor chat contract, version 1 (2026-12-13, #82)
+
+- **What.** `docs/contracts/tutor-chat.md` fixes the request, the reply,
+  the nine error codes and the caps for the `tutor-chat` function.
+  Fixtures in `test/fixtures/tutor/` (73 requests, 20 responses) are
+  shared with the Deno tests of T1. The Dart side is pure domain code
+  with in-memory fakes; nothing calls a network or a model.
+- **Item ids allow hyphens.** Plan §4.2 gave item ids
+  `^[a-z0-9_]{1,40}$`, which rejects every course item id
+  (`noun-ameise`). The contract uses `^[a-z0-9][a-z0-9_-]{0,39}$`.
+- **Own cards are never sent.** `missed` rejects ids that start with
+  `user-`: their text is the learner's own, not a course word, and could
+  carry personal details or instructions into the prompt.
+- **Provisional `goal` and `reason` lists.** Onboarding has no spec yet,
+  so both lists hold placeholder values. The onboarding spec replaces
+  them through a contract change.
+- **Mistake kinds are the scheduler's facet keys,** with every
+  `form:<person>` sent as `form`, so T3 maps them without a new list.
+- **Tutor turns are capped at 2000 characters.** The plan capped
+  messages at 600; that cap stays for the learner. The app sends the
+  tutor's replies back as history, and the server cannot check them, so
+  they get a cap of their own.
+- **`chatId`.** A random UUID v4 per chat, the "random session id" of
+  `TUTOR_PRIVACY.md`.
+- **`TutorFailure` in `lib/core/result/result.dart`.** `Failure` is
+  sealed, so the tutor's failure type has to live there. It is the one
+  file outside the issue's paths.
+- **Deviates from:** `docs/TUTOR_V1_PLAN.md` §4.2 (the item id pattern
+  and the tutor-turn cap).

@@ -275,6 +275,11 @@ Tools around Claude Code (2026-12-02):
 - `lib/features/{learn,library,progress,settings,backup,speech}/`:
   the other screens and their cubits; `speech/` also plays the bundled
   clips (`BundledSpeech`, `just_audio`).
+- `lib/features/tutor/domain/`: the AI tutor's contract in Dart
+  (`docs/contracts/tutor-chat.md`): request and reply entities, the
+  checks the server also runs, `TutorRepository` and
+  `LearnerProfileSource` with in-memory fakes. No screen, no network
+  yet; fixtures shared with the server are in `test/fixtures/tutor/`.
 - `lib/db/`: the Drift schema (nine tables, version 1) and its generated
   code. Phase C1 adds schema v2 for sync (`docs/CLOUD_DECISION.md` → Sync).
 - Tests mirror `lib/`; shared helpers are in `test/helpers/` (`setUpApp`,

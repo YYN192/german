@@ -1,0 +1,12 @@
+{
+  "description": "A 200 body with an empty reply.",
+  "status": 200,
+  "body": {
+    "reply": "",
+    "remainingToday": 3
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

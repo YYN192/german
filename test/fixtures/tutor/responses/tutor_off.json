@@ -1,0 +1,11 @@
+{
+  "description": "The server error tutor_off.",
+  "status": 503,
+  "body": {
+    "error": "tutor_off"
+  },
+  "expect": {
+    "code": "tutor_off",
+    "detail": null
+  }
+}

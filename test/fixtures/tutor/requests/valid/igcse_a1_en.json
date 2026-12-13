@@ -1,0 +1,23 @@
+{
+  "description": "Other enum values: igcse, A1, en, exam, school.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "goal": "exam",
+      "reason": "school",
+      "level": "A1",
+      "uiLanguage": "en"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}

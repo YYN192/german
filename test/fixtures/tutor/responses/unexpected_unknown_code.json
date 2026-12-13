@@ -1,0 +1,11 @@
+{
+  "description": "A code this contract does not know.",
+  "status": 500,
+  "body": {
+    "error": "database_down"
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}
