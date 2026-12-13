@@ -17,8 +17,8 @@ More detail: the README sections "Project structure" and "Architecture",
 │   presentation  pages, widgets, Cubits, SessionBloc           │
 │        │ calls use cases and repositories                     │
 │   domain        entities, use cases, services (pure Dart)     │
-│        │ through repository interfaces                        │
-│   data          repository implementations                    │
+│        │ through domain interfaces                            │
+│   data          repository implementations and adapters       │
 │        ├── Drift / SQLite (background isolate)  ← all progress │
 │        ├── JSON content in the APK (assets/content)           │
 │        ├── bundled audio clips (assets/audio, optional)       │
