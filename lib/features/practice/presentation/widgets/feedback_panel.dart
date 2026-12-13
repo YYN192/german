@@ -271,7 +271,7 @@ class _Details extends StatelessWidget {
 /// False where the answer shown is English (a meaning, "Singular only",
 /// "long"), so TalkBack does not read it with a German voice (#10).
 bool _expectedIsGerman(Exercise e) => switch (e) {
-  FlashcardExercise() ||
+  FlashcardExercise(:final frontGerman) => !frontGerman,
   NumberCheckExercise() ||
   SoundRuleExercise() ||
   VowelLengthExercise() ||

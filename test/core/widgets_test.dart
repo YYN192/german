@@ -111,6 +111,23 @@ void main() {
       expect(c.text, 'Ü');
     });
 
+    for (final width in [296.0, 328.0, 343.0]) {
+      testWidgets('Given a ${width.round()} dp row (a 360 or 375 dp phone), '
+          'then every key is a 48 dp tap target (#10)', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(
+          _app(
+            SizedBox(
+              width: width,
+              child: UmlautKeyRow(controller: TextEditingController()),
+            ),
+          ),
+        );
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        handle.dispose();
+      });
+    }
+
     testWidgets('Given the key row, then a capital key says "capital", so '
         'TalkBack users can tell ä from Ä (#10)', (tester) async {
       final handle = tester.ensureSemantics();

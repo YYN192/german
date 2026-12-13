@@ -33,6 +33,7 @@ before a submission.
 | E-23 | `docs/screenshots/`; `lib/core/theme/` | UI layout, own components, light and dark themes | Files exist | 2026-12-08 | A-12, A-21, A-24 |
 | E-24 | `lib/core/l10n/strings.dart`; `.claude/agents/german-checker.md` | One place for UI text; German review | Files exist | 2026-12-08 | A-23 |
 | E-25 | `test/app/accessibility_test.dart` | Tap-target, label and contrast guidelines in both themes | Read | 2026-12-08 | A-22 |
+| E-25b | `test/app/talkback_flow_test.dart`, `test/features/practice/exercise_semantics_test.dart` | TalkBack: every exercise type, its feedback, the summary, Today and Progress meet the guidelines and every announced button can be pressed; German parts carry the German locale | `flutter test`: pass | 2026-12-13 | A-22 |
 | E-26 | `docs/research/` | Design sources and the screen audit | Files exist | 2026-12-08 | A-12, A-21 |
 | E-27 | `docs/marketing/poster/stufe-poster-a3.pdf` | Promotional material | File exists | 2026-12-08 | A-28 |
 | E-28 | Git history; issues and PRs on GitHub | Use of version control | `git log` | 2026-12-08 | A-IV2-2 |

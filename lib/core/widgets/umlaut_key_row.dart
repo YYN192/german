@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
 
@@ -31,46 +33,61 @@ class UmlautKeyRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final radius = BorderRadius.circular(StufeTokens.radiusSm);
     return Semantics(
       container: true,
       label: 'German letters',
-      child: Row(
-        children: [
-          for (final k in keys)
-            Expanded(
-              child: Padding(
-                // 1 dp a side keeps seven keys ≥ 48 dp wide on a 390 dp
-                // screen (2 dp left them at 47.1, #10).
-                padding: const EdgeInsets.symmetric(horizontal: 1),
-                child: Material(
-                  color: t.paperRaised,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(StufeTokens.radiusSm),
-                    side: BorderSide(color: t.rule),
-                  ),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(StufeTokens.radiusSm),
-                    onTap: () {
-                      insertAtCursor(controller, k);
-                      focusNode?.requestFocus();
-                    },
-                    child: SizedBox(
-                      height: StufeTokens.tapTarget,
-                      child: Center(
-                        child: Text(
-                          k,
-                          semanticsLabel: S.insertLetter(k),
-                          style: context.stufeText.lemma.copyWith(
-                            fontWeight: FontWeight.w600,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // The whole slot, gap included, is the tap target: seven keys are
+          // ≥ 48 dp from a 336 dp row, and a narrower row scrolls (#10).
+          final slot = box.hasBoundedWidth
+              ? math.max(box.maxWidth / keys.length, StufeTokens.tapTarget)
+              : StufeTokens.tapTarget;
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final k in keys)
+                  SizedBox(
+                    width: slot,
+                    height: StufeTokens.tapTarget,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(
+                        borderRadius: radius,
+                        onTap: () {
+                          insertAtCursor(controller, k);
+                          focusNode?.requestFocus();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: Ink(
+                            decoration: ShapeDecoration(
+                              color: t.paperRaised,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: radius,
+                                side: BorderSide(color: t.rule),
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                k,
+                                semanticsLabel: S.insertLetter(k),
+                                style: context.stufeText.lemma.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
+              ],
             ),
-        ],
+          );
+        },
       ),
     );
   }
