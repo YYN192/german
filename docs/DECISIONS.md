@@ -1810,3 +1810,20 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   passed and 4 skipped, debug APK built. Not run: emulator, release APK
   on a phone, performance.
 - **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).
+
+## A refused microphone turns speaking off (2026-12-13, #9)
+
+- **What.** When Android reports the microphone refused, Stufe now sets
+  Settings → Speaking exercises to off and saves it. The "Say it" message
+  says how to turn it back on.
+- **Why.** The recogniser state lived only in memory. On the emulator
+  (Pixel 9, Android 16) a refusal hid "Say it" until the app restarted;
+  then "Say it" came back and Android asked a second time. BRIEF §7.2
+  says to hide the speaking steps after a refusal; the saved setting
+  makes that last.
+- **Also.** A silent "Say it" in airplane mode switched every later
+  attempt to the online recogniser for the rest of the run, so offline
+  recognition stopped working after one miss. The online fallback is now
+  remembered only when the recogniser says German is missing on the
+  device.
+- **Deviates from:** nothing.
