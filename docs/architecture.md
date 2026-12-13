@@ -19,7 +19,7 @@ More detail: the README sections "Project structure" and "Architecture",
 │   domain        entities, use cases, services (pure Dart)     │
 │        │ through domain interfaces                            │
 │   data          repository implementations and adapters       │
-│        ├── Drift / SQLite (background isolate)  ← all progress │
+│        ├── Drift / SQLite (background isolate) ← all progress │
 │        ├── JSON content in the APK (assets/content)           │
 │        ├── bundled audio clips (assets/audio, optional)       │
 │        └── platform: TTS, speech recognition, notifications,  │
