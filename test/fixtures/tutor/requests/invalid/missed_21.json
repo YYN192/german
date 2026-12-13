@@ -9,107 +9,107 @@
         {
           "itemId": "noun-ameise",
           "lemma": "Ameise",
-          "kind": "gender"
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-bild",
+          "lemma": "Bild",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-computer",
+          "lemma": "Computer",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-dach",
+          "lemma": "Dach",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-elefant",
+          "lemma": "Elefant",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-fisch",
+          "lemma": "Fisch",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-gans",
+          "lemma": "Gans",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-hexe",
+          "lemma": "Hexe",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-igel",
+          "lemma": "Igel",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-jacke",
+          "lemma": "Jacke",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-kind",
+          "lemma": "Kind",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-lampe",
+          "lemma": "Lampe",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-mond",
+          "lemma": "Mond",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-nest",
+          "lemma": "Nest",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-obst",
+          "lemma": "Obst",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-pferd",
+          "lemma": "Pferd",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-quadrat",
+          "lemma": "Quadrat",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-rucksack",
+          "lemma": "Rucksack",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-skorpion",
+          "lemma": "Skorpion",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-tiger",
+          "lemma": "Tiger",
+          "kind": "meaning"
         },
         {
-          "itemId": "noun-ameise",
-          "lemma": "Ameise",
-          "kind": "gender"
+          "itemId": "noun-uhr",
+          "lemma": "Uhr",
+          "kind": "meaning"
         }
       ]
     },

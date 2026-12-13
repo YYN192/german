@@ -7,10 +7,8 @@ import 'package:stufe/features/tutor/domain/repositories/tutor_repository.dart';
 /// runs with no personal keys. It checks each request like the server,
 /// keeps a daily count and answers with [reply].
 final class InMemoryTutorRepository implements TutorRepository {
-  InMemoryTutorRepository({
-    this.dailyLimit,
-    this.reply = 'This is the offline test tutor. It does not call a model.',
-  });
+  // No default reply: text the learner sees lives in lib/core/l10n/.
+  InMemoryTutorRepository({required this.reply, this.dailyLimit});
 
   /// Null means no limit, like a jury account.
   final int? dailyLimit;

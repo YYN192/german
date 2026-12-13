@@ -8,6 +8,7 @@ import 'package:stufe/features/tutor/domain/entities/tutor_request.dart';
 import 'package:stufe/features/tutor/domain/fakes/fake_learner_profile_source.dart';
 import 'package:stufe/features/tutor/domain/fakes/in_memory_tutor_repository.dart';
 
+const _reply = 'A test reply.';
 const _chatId = '6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d';
 
 TutorRequest _request([String text = 'What does Ameise mean?']) => TutorRequest(
@@ -26,7 +27,7 @@ void main() {
 
   test('Given a daily limit of 2, when one message is sent, then the reply '
       'says 1 is left', () async {
-    final repo = InMemoryTutorRepository(dailyLimit: 2);
+    final repo = InMemoryTutorRepository(reply: _reply, dailyLimit: 2);
 
     final reply = await repo.send(_request());
 
@@ -36,7 +37,7 @@ void main() {
 
   test('Given the limit is used, when another message is sent, then it is '
       'limit_reached for the day', () async {
-    final repo = InMemoryTutorRepository(dailyLimit: 1);
+    final repo = InMemoryTutorRepository(reply: _reply, dailyLimit: 1);
     await repo.send(_request());
 
     final result = await repo.send(_request());
@@ -48,7 +49,7 @@ void main() {
 
   test('Given no limit, when a message is sent, then remainingToday is '
       'null', () async {
-    final repo = InMemoryTutorRepository();
+    final repo = InMemoryTutorRepository(reply: _reply);
 
     final reply = await repo.send(_request());
 
@@ -57,7 +58,7 @@ void main() {
 
   test('Given a message over 600 characters, when sent, then it is '
       'invalid_request and not counted', () async {
-    final repo = InMemoryTutorRepository(dailyLimit: 5);
+    final repo = InMemoryTutorRepository(reply: _reply, dailyLimit: 5);
 
     final result = await repo.send(_request('x' * 601));
 
@@ -69,7 +70,7 @@ void main() {
 
   test('Given failNext is set, when two messages are sent, then only the '
       'first fails', () async {
-    final repo = InMemoryTutorRepository()
+    final repo = InMemoryTutorRepository(reply: _reply)
       ..failNext = TutorFailure(TutorErrorCode.modelOverloaded.wire, '');
 
     final first = await repo.send(_request());

@@ -95,6 +95,9 @@ A `missed` entry has exactly these three keys:
   `order`, `recall`, `acc`, `perfekt`, or `form` for every
   `form:<person>` facet.
 
+Duplicates in `recentTopics` or `missed` are allowed; the app does not
+send them, and the server does not check for them.
+
 Any other key in `context` or in a `missed` entry is rejected, not
 ignored. So are the fields that `TUTOR_PRIVACY.md` never lets leave the
 device: name, email, birth year or age band, location, school,

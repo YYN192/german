@@ -1,5 +1,5 @@
 {
-  "description": "A lemma of exactly 40 characters (letters and hyphens).",
+  "description": "A lemma of exactly 40 characters: course words joined only as a synthetic length test.",
   "request": {
     "version": 1,
     "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
@@ -8,7 +8,7 @@
       "missed": [
         {
           "itemId": "noun-ameise",
-          "lemma": "Ameise-Ameise-Ameise-Ameise-Ameise-Ameis",
+          "lemma": "Auf Wiedersehen Guten Morgen Ameise Dach",
           "kind": "meaning"
         }
       ]
