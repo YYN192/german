@@ -1836,4 +1836,5 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   They are not lesson words. A new word still comes from JSON only.
 - **Limit.** Lesson words and sentences stay out of Dart.
 - **Deviates from:** BRIEF §1 rule 8 and the "Content is data" rule in
-  `CLAUDE.md`, which allow only der/die/das and pronoun labels.
+  `CLAUDE.md`, which allowed only der/die/das and pronoun labels. Both,
+  and `docs/CONTENT_GUIDE.md`, state the new rule since 2026-12-14.

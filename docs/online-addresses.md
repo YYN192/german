@@ -23,7 +23,7 @@ Accounts, sync, Stufe Studio and a web version are planned
 | Supabase project (sync, sign-in) | none | – | Planned, phase C2 |
 | Stufe Studio (content management) | none | – | Planned, phase C5 |
 | Web version of the app | none | – | Planned, phase C6 |
-| Promo page | https://stufe-app.vercel.app | 2026-12-14: HTTP 200 | Live: a static page from `site/` on Vercel, deployed from `main`. We might buy our own domain; none is bought or chosen yet (`docs/VISION.md` §4). Stays listed and online (`docs/DECISIONS.md`, 2026-12-14) |
+| Promo page | https://stufe-app.vercel.app | 2026-12-14: `curl -s -o /dev/null -w '%{http_code}' https://stufe-app.vercel.app` gave 200 | Live: a static page from `site/`. Vercel project `stufe-app` on Yavor's account (`yyn192`), connected to this repository with Root Directory `site`; a push to `main` deploys it (checked in Vercel on 2026-12-14). We might buy our own domain; none is bought or chosen yet (`docs/VISION.md` §4). Stays listed and online (`docs/DECISIONS.md`, 2026-12-14) |
 
 ## Test accounts
 

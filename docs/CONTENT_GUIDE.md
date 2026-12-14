@@ -1,8 +1,9 @@
 # Content guide: adding a lesson
 
 All German in Stufe lives in `assets/content/**.json`. The app and its
-exercises contain no German words (apart from the articles der/die/das and
-the pronoun labels). Adding **Lesson 2** means adding JSON files and nothing
+exercises contain no German words, apart from grammar forms: articles,
+pronoun labels, verb endings and the Perfekt auxiliaries
+(`docs/DECISIONS.md`, 2026-12-14). Adding **Lesson 2** means adding JSON files and nothing
 else: no Dart code changes.
 
 After any content change, run:

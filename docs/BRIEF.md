@@ -42,7 +42,7 @@ This is not an app that looks busy but teaches nothing.
 5. **Architecture: Clean Architecture + BLoC**, feature-first, following the local skills `flutter-bloc` (architecture, responsive layout) and `flutter-distinctive-design` (visual design) in `~/.claude/skills/`. **Load both skills before you write Dart.** For tests, `flutter-tester` exists, but its examples use Riverpod and Mockito. Translate them to `bloc_test` + `mocktail`.
 6. **Audio:** the device's own TTS (`flutter_tts`) and speech recognizer (`speech_to_text`), plus the optional bundled Stufe voices (pre-rendered clips, shipped 2026-10-03, `docs/TTS_DECISION.md`). The system voices are to be dropped once the Stufe voices cover all content. Speech is recognised on the device where possible; Stufe never uploads audio itself. *(Amended 2026-12-07.)*
 7. **Local persistence:** SQLite through `drift`. Backup/restore is a single JSON export/import file, and it keeps working without an account. Sync and content packs follow the rules in `docs/CLOUD_DECISION.md`. *(Amended 2026-10-23.)*
-8. **Extensible content:** adding "Lesson 6" later means adding JSON files and nothing else. No exercise may hard-code German words. Exercises get their data from content.
+8. **Extensible content:** adding "Lesson 6" later means adding JSON files and nothing else. No exercise may hard-code German words. Exercises get their data from content. *(Amended 2026-12-14 by Yavor, `docs/DECISIONS.md`: grammar forms may be in Dart: articles, pronoun labels, verb endings and the Perfekt auxiliaries.)*
 9. **applicationId:** don't use `com.example.*` (it blocks a Play release). Use `dev.yyn192.stufe`.
 10. **Learners under 18.** Accounts and Stufe Plus follow `docs/TUTOR_PRIVACY.md`: no account or tutor under 13, a parent's email consent from 13 to 15, the learner's own consent from 16; Stufe adds no name, email or age to the tutor's requests (what the learner types or says in the chat is sent as it is, and the tutor screen says so), Stufe uploads no audio, and the server stores no conversation text. The tutor says it is an AI. *(Added 2026-12-07.)*
 11. **НОИТ requirements** (`.claude/skills/noit-grader/references/`): GPL-3.0, full source, test accounts for every role (learner, Plus learner, Studio author, Studio reviewer/admin), and every online part reachable from 30.01 to 08.06.2027. *(Added 2026-12-07.)*
@@ -798,7 +798,7 @@ In the Library, "**＋ My card**" lets the learner add a noun (article, singular
 ## 8. Content system
 
 ### 8.1 Principles
-- All German content lives in `assets/content/**.json`. The UI and domain never contain German literals, except the grammar-agnostic article strings `der/die/das`, derived from `Gender`, and the pronoun labels.
+- All German content lives in `assets/content/**.json`. The UI and domain never contain German literals, except grammar forms: the articles (der, die, das, den, ein, kein, …), the pronoun labels, the verb endings and the Perfekt auxiliaries. *(Amended 2026-12-14 by Yavor, `docs/DECISIONS.md`.)*
 - Every item has a stable `id`. IDs are **never reused** after deletion, because progress is keyed on them.
 - Everything is typed at the edge: DTO `fromJson` → entity. Malformed content → `ContentFailure`, with the file path and item id in the message, surfaced as a red "Content error" screen in debug builds.
 
