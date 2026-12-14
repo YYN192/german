@@ -1,7 +1,7 @@
 # How work happens in this repository
 
 Questions, bug reports and German mistakes are welcome from anyone: open
-an issue. Everyone taking part follows the
+an issue ([`SUPPORT.md`](SUPPORT.md) says which). Everyone taking part follows the
 [code of conduct](CODE_OF_CONDUCT.md). Report security problems as
 [`SECURITY.md`](SECURITY.md) says, not in an issue.
 
@@ -103,9 +103,10 @@ CI. How AI agents must work here is in `docs/AI_SYSTEM.md` and
 | **Bug** | The app behaves differently from how it should |
 | **German content error** | A wrong or missing word, article, plural, form, sentence or translation in the JSON; needs a source |
 | **Pronunciation / audio problem** | Wrong sound, unnatural voice, no sound, English spoken by the German voice |
-| **Feature** | New capability for the learner; must fit the fixed rules (offline, no gamification, content as data, speaking never schedules) |
+| **Feature** | New capability for the learner; must fit the fixed rules (offline, no leagues or hearts, content as data, speaking never schedules) |
 | **Performance** | Measured slowness or size; unmeasured hunches become a Task "measure X" |
 | **Task** | Engineering, docs, research, chores |
+| **Question** | How something works; answered and closed, with no Linear twin |
 
 Blank issues are switched off so every issue has the fields above.
 
@@ -179,8 +180,9 @@ git push -u origin HEAD && gh pr create --fill
   **Squash and merge** when `CI result` is green (only squash merges are
   enabled; the branch is deleted after merging).
 - Only the maintainer pushes to `main` directly; contributors always go
-  through a PR. GitHub does not enforce this yet (the repo is public since
-  2026-12-07, so branch protection is possible; Yavor decides): it is kept by review, and for Claude sessions by the
+  through a PR. The ruleset "Protect main" (on since 2026-12-14) blocks
+  force-push and deletion and requires `CI result`; repository admins can
+  bypass it. The rest is kept by review, and for Claude sessions by the
   guard hook in `.claude/settings.json`. Direct pushes are rated
   afterwards by **Commit rating**.
 

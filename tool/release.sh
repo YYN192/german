@@ -64,4 +64,4 @@ fi
 echo
 echo "Built v$new. Install with: adb install -r $asset"
 echo "Keep build/symbols/v$new: it de-obfuscates crash traces of this build"
-echo "(README → Release builds → Crash traces)."
+echo "(docs/HANDOFF.md → Crash traces)."

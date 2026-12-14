@@ -16,7 +16,7 @@
 #   I.2.1 asks for „изпълними кодове“). Build it from the same commit.
 #
 # Layout (Flutter needs lib/ and test/, so they are mapped, not renamed):
-#   README.md LICENSE CHANGELOG.md SECURITY.md
+#   README.md LICENSE CHANGELOG.md SECURITY.md SUPPORT.md
 #   src/                 ← lib/
 #   tests/test/          ← test/
 #   tests/integration_test/, tests/test_driver/
@@ -73,13 +73,13 @@ copy_wt() { # copy from the working tree (generated binaries)
   fi
 }
 
-for f in README.md LICENSE CHANGELOG.md SECURITY.md; do copy "$f" "$f"; done
+for f in README.md LICENSE CHANGELOG.md SECURITY.md SUPPORT.md; do copy "$f" "$f"; done
 copy lib src
 copy test tests/test
 copy integration_test tests/integration_test
 copy test_driver tests/test_driver
 copy assets assets
-for f in installation architecture testing security online-addresses third-party-resources; do
+for f in installation architecture testing security online-addresses third-party-resources user-guide VERSIONS; do
   copy "docs/$f.md" "docs/$f.md"
 done
 copy docs/noit/ai-declaration.md docs/noit/ai-declaration.md

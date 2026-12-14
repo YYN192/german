@@ -133,10 +133,10 @@ the end.
 - Branch from `main` as `area/short-description` (for example
   `db/schema-v2`), open a PR with the template, `Closes #N`. Squash merge
   only; `CI result` is the gate.
-- Only Yavor pushes to `main` directly or runs `tool/release.sh`. This is
-  a project rule kept by review, not something GitHub enforces yet (the
-  repo is public since 2026-12-07, so branch protection is now possible;
-  turning it on is Yavor's decision). For Claude sessions, the hook
+- Only Yavor pushes to `main` directly or runs `tool/release.sh`. GitHub's
+  ruleset "Protect main" (on since 2026-12-14) blocks force-push and
+  deletion and requires `CI result`, but admins can bypass it, so the rule
+  is also kept by review. For Claude sessions, the hook
   `.claude/hooks/guard.py` blocks both in any checkout without the
   gitignored marker `.claude/maintainer.local`; it only sees Claude's
   Bash calls, not a person's own terminal.

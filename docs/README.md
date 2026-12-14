@@ -49,7 +49,9 @@ points to the proof for every rule of the regulation.
 
 [`HANDOFF.md`](HANDOFF.md) (start here), [`ONBOARDING.md`](ONBOARDING.md),
 [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md), [`AI_SYSTEM.md`](AI_SYSTEM.md),
-and [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
+[`../CONTRIBUTING.md`](../CONTRIBUTING.md), [`../SUPPORT.md`](../SUPPORT.md),
+[`../SECURITY.md`](../SECURITY.md), [`../CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md)
+and [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ## Research and working notes
 
