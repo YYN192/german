@@ -415,7 +415,7 @@ Format of each entry: **Purpose · Prompt → Response · Grading · Facets · N
 
 **E12 — Say it (speech recognition, practice only)**
 - **Purpose:** retrieval-first speaking (R4) with an intelligibility check.
-- **Prompt → response:** show the English (production mode) or the German text (read-aloud mode) → the learner taps 🎤 and speaks → the German on-device recogniser transcribes → compare the normalised transcript with the accepted answers (ignoring case and punctuation) → show ✅ "Understood as: …" or ❌ "Heard: …". The model audio then plays automatically, **after** the attempt, never before.
+- **Prompt → response:** show the English (production mode) or the German text (read-aloud mode) → the learner taps 🎤 and speaks → the phone's German recogniser transcribes (on-device first, then with that requirement dropped; DECISIONS 2026-12-14) → compare the normalised transcript with the accepted answers (ignoring case and punctuation) → show ✅ "Understood as: …" or ❌ "Heard: …". The model audio then plays automatically, **after** the attempt, never before.
 - **Grading:** **not fed into FSRS.** Speech recognisers are too noisy to be trusted with a schedule. Log the result for stats only.
 - **Where it appears:** as an optional "Say it" step after correct production answers (setting on) and in the Sound lab.
 - **Notes:** say honestly in the UI that this checks *intelligibility to a recogniser*, not native-like pronunciation.
