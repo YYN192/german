@@ -1,8 +1,10 @@
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:stufe/core/l10n/strings.dart';
+import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 
 /// ▶ button that speaks German text (disabled with a tooltip when no
@@ -44,9 +46,12 @@ class SpeakerButton extends StatelessWidget {
               }
             }
           : null,
-      icon: Icon(
-        slow ? Icons.slow_motion_video : Icons.volume_up_rounded,
-        semanticLabel: label ?? '$tooltip: $text',
+      // "Play: die Ameise", the German in a German voice (#10).
+      icon: Semantics(
+        attributedLabel: label != null
+            ? AttributedString(label!)
+            : mixedLabel(['$tooltip: ', De(text)]),
+        child: Icon(slow ? Icons.slow_motion_video : Icons.volume_up_rounded),
       ),
     );
   }

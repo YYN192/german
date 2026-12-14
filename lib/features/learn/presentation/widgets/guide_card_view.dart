@@ -321,6 +321,7 @@ class _ReferenceView extends StatelessWidget {
                       onTap: () => speech.speak(ex.text),
                       child: Text.rich(
                         TextSpan(
+                          locale: GermanText.german,
                           children: [
                             TextSpan(text: ex.before),
                             TextSpan(

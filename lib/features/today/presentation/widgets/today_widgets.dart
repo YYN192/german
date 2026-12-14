@@ -447,6 +447,8 @@ class CourseStepView extends StatelessWidget {
               step.topicTitle,
               percent,
             ),
+            // excludeSemantics drops the InkWell's tap: give it back (#10).
+            onTap: onOpen,
             excludeSemantics: true,
             child: InkWell(
               onTap: onOpen,

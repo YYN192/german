@@ -483,7 +483,7 @@ class AboutPage extends StatelessWidget {
         padding: const EdgeInsets.all(StufeTokens.lg).withBottomInset(context),
         children: [
           Text('Stufe', style: tt.headlineMedium),
-          Text('One step ahead of forgetting.', style: tt.titleMedium),
+          Text(S.subtitle, style: tt.titleMedium),
           const SizedBox(height: StufeTokens.sm),
           const Text(
             'die Stufe = step, level. An offline German course with spaced '

@@ -2,6 +2,7 @@
 /// class instead of ARB, since the UI is English-only).
 abstract final class S {
   static const appName = 'Stufe';
+  static const subtitle = 'One step ahead of forgetting.';
 
   /// [one] for exactly 1, otherwise [many] (default: [one] + s), so a
   /// count never reads "1 entries".
@@ -228,6 +229,26 @@ abstract final class S {
   static const pickAuxiliary = 'Perfekt: haben or sein?';
   static const typePerfekt = 'Put it in the Perfekt';
   static const sessionFailed = 'Something went wrong';
+
+  // TalkBack only (#10): what colour and icons show on screen.
+  static const choiceCorrect = 'correct answer';
+  static const choiceWrong = 'your answer, wrong';
+  static const partCorrect = 'right';
+  static const partAlmost = 'almost';
+  static const partWrong = 'wrong';
+  static const blank = 'blank';
+  static const highlightedLabel = 'highlighted';
+  static const yourAnswerLabel = 'Your answer: ';
+  static const correctAnswerLabel = 'Correct answer: ';
+
+  /// "1 minute 22 seconds": TalkBack may read "1m 22s" as metres.
+  static String durationSpoken(int minutes, int seconds) => [
+    if (minutes > 0) '$minutes ${plural(minutes, 'minute')}',
+    if (seconds > 0 || minutes == 0) '$seconds ${plural(seconds, 'second')}',
+  ].join(' ');
+  static String insertLetter(String letter) => letter != letter.toLowerCase()
+      ? 'Insert capital $letter'
+      : 'Insert $letter';
 
   // Summary
   static const summaryTitle = 'Session summary';

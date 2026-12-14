@@ -387,11 +387,14 @@ class _TopBar extends StatelessWidget {
               label:
                   'Progress ${(progress * 100).round()} percent, '
                   '${S.itemsLeft(left)}',
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(end: progress),
-                duration: motion,
-                curve: StufeTokens.easeOut,
-                builder: (context, v, _) => LinearProgressIndicator(value: v),
+              // The bar's own "0" value would be read before the label.
+              child: ExcludeSemantics(
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: progress),
+                  duration: motion,
+                  curve: StufeTokens.easeOut,
+                  builder: (context, v, _) => LinearProgressIndicator(value: v),
+                ),
               ),
             ),
           ),

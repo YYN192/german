@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
+import 'package:stufe/core/l10n/strings.dart';
 import 'package:stufe/core/text/diff.dart';
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -27,7 +28,10 @@ class DiffText extends StatelessWidget {
       children: [
         if (showActual)
           Semantics(
-            label: 'Your answer: ${actual.map((s) => s.text).join()}',
+            attributedLabel: mixedLabel([
+              S.yourAnswerLabel,
+              De(actual.map((s) => s.text).join()),
+            ]),
             excludeSemantics: true,
             child: Text.rich(
               TextSpan(
@@ -54,25 +58,32 @@ class DiffText extends StatelessWidget {
               locale: const Locale('de'),
             ),
           ),
-        Text.rich(
-          TextSpan(
-            children: [
-              for (final s in expected)
-                TextSpan(
-                  text: s.text,
-                  style: s.op == DiffOp.missing
-                      ? base.copyWith(
-                          color: t.correct,
-                          backgroundColor: t.correctContainer,
-                          fontWeight: FontWeight.w600,
-                          decoration: TextDecoration.underline,
-                          decorationColor: t.correct,
-                        )
-                      : base,
-                ),
-            ],
+        Semantics(
+          attributedLabel: mixedLabel([
+            S.correctAnswerLabel,
+            De(expected.map((s) => s.text).join()),
+          ]),
+          excludeSemantics: true,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                for (final s in expected)
+                  TextSpan(
+                    text: s.text,
+                    style: s.op == DiffOp.missing
+                        ? base.copyWith(
+                            color: t.correct,
+                            backgroundColor: t.correctContainer,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                            decorationColor: t.correct,
+                          )
+                        : base,
+                  ),
+              ],
+            ),
+            locale: const Locale('de'),
           ),
-          locale: const Locale('de'),
         ),
       ],
     );
