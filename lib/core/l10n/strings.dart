@@ -2,6 +2,7 @@
 /// class instead of ARB, since the UI is English-only).
 abstract final class S {
   static const appName = 'Stufe';
+  static const subtitle = 'One step ahead of forgetting.';
 
   /// [one] for exactly 1, otherwise [many] (default: [one] + s), so a
   /// count never reads "1 entries".
