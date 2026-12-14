@@ -55,7 +55,9 @@ final class TutorReply extends Equatable {
     if (status == 200) {
       final text = body['reply'];
       final left = body['remainingToday'];
-      final validLeft = left == null || (left is int && left >= 0);
+      // 12.0 counts as 12, like the request's numbers.
+      final validLeft =
+          left == null || (left is num && left % 1 == 0 && left >= 0);
       if (text is! String ||
           isBlankTutorText(text) ||
           text.length > TutorLimits.assistantChars ||
@@ -63,7 +65,9 @@ final class TutorReply extends Equatable {
           !validLeft) {
         return unexpected;
       }
-      return Ok(TutorReply(text: text, remainingToday: left as int?));
+      return Ok(
+        TutorReply(text: text, remainingToday: (left as num?)?.toInt()),
+      );
     }
     final code = TutorErrorCode.fromWire(body['error']);
     if (code == null || code.status != status) return unexpected;

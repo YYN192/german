@@ -1947,7 +1947,7 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 
 - **What.** `docs/contracts/tutor-chat.md` fixes the request, the reply,
   the nine error codes and the caps for the `tutor-chat` function.
-  Fixtures in `test/fixtures/tutor/` (81 requests, 23 responses) are
+  Fixtures in `test/fixtures/tutor/` (81 requests, 24 responses) are
   shared with the Deno tests of T1. The Dart side is pure domain code
   with in-memory fakes; nothing calls a network or a model.
 - **Item ids allow hyphens.** Plan §4.2 gave item ids

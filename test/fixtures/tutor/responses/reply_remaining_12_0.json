@@ -1,0 +1,6 @@
+{
+  "description": "A count written as 12.0 is the whole number 12.",
+  "status": 200,
+  "body": { "reply": "Ameise ends in -e.", "remainingToday": 12.0 },
+  "expect": { "reply": "Ameise ends in -e.", "remainingToday": 12 }
+}

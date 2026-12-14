@@ -181,8 +181,8 @@ can add one without breaking older apps:
   a longer one; the app treats one as `unexpected_response`.
 - `remainingToday`: how many messages the learner can still send today,
   after this one: the smaller of what is left of the day's and the
-  month's limit. `null` means no limit (accounts with the `jury` flag).
-  The key is always present.
+  month's limit. A whole number; `12.0` counts as 12. `null` means no
+  limit (accounts with the `jury` flag). The key is always present.
 
 No streaming in version 1 (plan decision T-D5).
 
