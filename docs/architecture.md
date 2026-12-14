@@ -5,8 +5,7 @@ Architecture with BLoC state management, organised by feature. This file
 describes the code as it is on 2026-12-13 (version 1.2.0, `main`,
 `bb887d5`). Parts that are planned but not built are marked **planned**.
 
-More detail: the README sections "Project structure" and "Architecture",
-`docs/HANDOFF.md` → "Map of the code", the original specification
+More detail: `docs/HANDOFF.md` → "Map of the code", the original specification
 `docs/BRIEF.md` §6, and every deviation from it in `docs/DECISIONS.md`.
 
 ## The system today
@@ -69,6 +68,28 @@ the content `Gender` enum.
 | `features/speech` | Text-to-speech (phone voice or bundled clips), speech recognition for "Say it", availability checks | `flutter_tts`, `just_audio`, `speech_to_text` |
 
 ## How the parts interact
+
+```mermaid
+flowchart TD
+    UI["Pages and widgets"] -->|events, calls| SM["Cubits · SessionBloc"]
+    subgraph domain["Domain (pure Dart)"]
+        UC["Use cases"]
+        S["Services and entities<br/>exercises, evaluators, planner"]
+        I["Interfaces<br/>repositories · scheduler · phone services"]
+    end
+    SM --> UC
+    SM --> S
+    SM --> I
+    UC --> S
+    UC --> I
+    I -.implemented by.-> Repo["Data: repositories"]
+    I -.implemented by.-> Adapt["Data: adapters<br/>FSRS · speech · audio · reminders<br/>backup files · shortcuts"]
+    Repo --> DB[("drift / SQLite<br/>background isolate")]
+    Repo --> Content[["JSON course<br/>assets/content"]]
+    Adapt --> Phone["Plugins, package:fsrs<br/>and assets/audio"]
+    SM -.notify.-> PC(["ProgressChanges"])
+    PC -.reload.-> SM
+```
 
 **A study session.**
 

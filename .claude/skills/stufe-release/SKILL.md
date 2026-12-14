@@ -33,7 +33,8 @@ attaches the signed APK and its SHA-256, checks GitHub's digest, then
    `"added": true`). Numbers only from `docs/VERSIONS.md` or
    `docs/PERF_LOG.md`. It goes into the notes above the commit list, so it
    must be on `main` before the tag: open a PR (ask first) and let Yavor
-   merge it.
+   merge it. In the same PR, move `CHANGELOG.md`'s "Unreleased" lines
+   under `## [X.Y.Z] - date` and update the links at the bottom.
 5. **Checklist.** Copy it into your reply and mark each line done or N/A
    with a reason:
    - [ ] CI green on the head of `main`; `stufe-gates` pass locally

@@ -1,7 +1,6 @@
 # Merges Dependabot's weekly *patch* group for Dart packages once CI passed
-# and every other check on the PR is green. GitHub's own auto-merge needs a
-# branch protection rule, which a private repo on the Free plan cannot have,
-# so this workflow does the waiting. Minor/major updates and action updates
+# and every other check on the PR is green (GitHub's own auto-merge is not
+# switched on for this repository). Minor/major updates and action updates
 # always wait for Yavor.
 name: Dependabot auto-merge
 

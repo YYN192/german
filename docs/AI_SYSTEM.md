@@ -77,8 +77,8 @@ are off, because the `@claude` workflows have no cmux, Linear or mflux.
 Any hook error lets the call through, so a broken hook never stops work.
 A subagent inherits its parent's start. Nothing here can stop a person
 or a non-Claude agent from editing files directly; CI and review are the
-backstop. `CI result` is a required gate by project rule, not by GitHub
-branch protection (see `CLAUDE.md`).
+backstop. `CI result` is a required check on `main` since 2026-12-14,
+though repository admins can bypass it (see `CLAUDE.md`).
 
 ## Attribution of the latest development batch
 

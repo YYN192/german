@@ -7,6 +7,7 @@ results. Every number below names where and when it was measured.
 
 | Date | Commit | Where | Result | Source |
 |---|---|---|---|---|
+| 2026-12-14 | `cbc6185` (v1.2.1 + #116 docs) | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,232 passed, 4 skipped | Run for the repository tidy-up (#116) |
 | 2026-12-14 | `337c397` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,086 passed, 4 skipped | Run while updating the documentation (#94) |
 | 2026-12-07 | `9ea663c` | Mac | `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,031 passed, 4 skipped | Run by the noit-docs check on branch `docs/noit-documentation` |
 | 2026-12-02 | `58503c8` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,031 passed, 4 skipped | Merged `test/unit-test-design` and UI overhaul parts 1–4 |

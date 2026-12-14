@@ -1,0 +1,15 @@
+name: Question
+description: Ask how something works, in the app or in this repository.
+title: "Question: "
+labels: ["type:question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions and answers here are public. Leave out personal details.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true

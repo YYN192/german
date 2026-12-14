@@ -35,9 +35,9 @@ body:
     attributes:
       label: Fits the project's fixed rules
       options:
-        - label: Works offline; no INTERNET permission, account or tracking
+        - label: Learning works offline without an account or tracking (no INTERNET permission until accounts, phase C2)
           required: true
-        - label: No gamification (XP, streaks, hearts, timers)
+        - label: No leagues, hearts, gems, pressure timers or guilt wording (BRIEF R10)
           required: true
         - label: New German content goes into JSON, not Dart
           required: true
