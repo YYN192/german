@@ -32,9 +32,9 @@ Unit 1 is complete and runs on Yavor's Xiaomi (release key since
 permission in release builds; the cloud plan adds optional accounts from
 phase C2 (`docs/WORKPLAN.md`).
 
-Gates at commit `58503c8` on the Mac: `dart format` clean, `flutter
-analyze --fatal-infos` 0 issues, `flutter test` 1,031 pass and 4 skipped
-(benchmarks). The integration smoke test passes on the emulator.
+The latest gate results, with commit and test count, are in
+`docs/testing.md` → "Latest results". The integration smoke test passes on
+the emulator.
 
 | Milestone | What | Proof in the repo |
 |---|---|---|
@@ -115,7 +115,7 @@ flutter build apk --release --target-platform android-arm64 \
 # → build/app/outputs/flutter-apk/app-release.apk (~27.6 MB)
 # → build/symbols/app.android-arm64.symbols: copy it next to the APK you
 #   ship (build/ is wiped by `flutter clean`); it is the only way to read
-#   a crash stack trace from that exact build (README → Crash traces).
+#   a crash stack trace from that exact build ("Crash traces" below).
 # --strip only silences gen_snapshot's DWARF warning: AGP already strips
 #   libapp.so, and check_release_apk.sh fails if debug info survives.
 
@@ -131,6 +131,20 @@ $BT/apksigner verify --print-certs $APK    # which key signed it
 plugin declares it; debug and profile builds keep it for hot reload.
 Enum names survive `--obfuscate` (the database and backups store them;
 `Enum.name` is language-defined), so obfuscation is safe for stored data.
+
+### Crash traces
+
+An obfuscated build prints stack traces as addresses. Keep the build's
+`build/symbols/…/app.android-arm64.symbols` and translate a trace with it.
+`flutter symbolize` in Flutter 3.47.5 can't read these symbols ("Cannot
+locate isolate instructions section"; not rechecked on 3.50.3), so use
+`native_stack_traces` 0.7.0 directly:
+
+```bash
+dart pub global activate native_stack_traces 0.7.0
+dart pub global run native_stack_traces:decode translate \
+  -d build/symbols/v1.1.0/app.android-arm64.symbols -i trace.txt
+```
 
 ### Signing
 
@@ -171,7 +185,7 @@ different key:
    `backup_test.dart`).
 
 **Sideloading on the Xiaomi:** `adb install -r app-release.apk` over USB
-or wireless debugging (README → "Installing on a phone"), or copy the
+or wireless debugging (`docs/installation.md`), or copy the
 APK to the phone and open it in the file manager (allow "Install unknown
 apps" for that app when asked).
 

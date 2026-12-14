@@ -63,8 +63,8 @@ documentation gaps.
 
 ## What you may fix yourself
 
-- `CHANGELOG.md`, built only from `git log` and tags. No invented
-  releases.
+- `CHANGELOG.md` (Keep a Changelog), with every entry checked against
+  `git log`, the tags and `docs/releases/`. No invented releases.
 - The Приложение 1 docs as Markdown under `docs/`: `installation.md`,
   `architecture.md`, `testing.md`, `security.md` (may point to
   `SECURITY.md`), `online-addresses.md`, `third-party-resources.md`.

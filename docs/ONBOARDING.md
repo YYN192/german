@@ -8,7 +8,7 @@ one that does not.
 
 | What | Why | Who sets it up |
 |---|---|---|
-| A GitHub account, with two-factor sign-in | The repository `YYN192/german` is private | You; then Yavor invites you as a collaborator and you accept the email |
+| A GitHub account, with two-factor sign-in | To push branches to `YYN192/german` (public since 2026-12-07; reading needs no invitation) | You; then Yavor invites you as a collaborator and you accept the email |
 | Your own Claude plan with Claude Code (Pro or Max) | Your sessions run on your plan; accounts are never shared | You |
 | `gh` signed in (`gh auth login`) | Issues, PRs and CI from the terminal and from Claude | You |
 
@@ -79,9 +79,10 @@ through a PR like code.
    is large, implements, runs the gates, records decisions and opens a PR
    after asking you.
 3. CI, Security and Claude review run on the PR. Yavor reviews and merges
-   (squash). You never push to `main` yourself. That is a project rule
-   kept by review: GitHub cannot enforce it on this plan, and the guard
-   hook only stops your Claude sessions, not your own terminal.
+   (squash). You never push to `main` yourself. GitHub refuses a
+   force-push, a deletion or a commit without a passing `CI result`; the
+   rest of the rule is kept by review, and the guard hook only stops your
+   Claude sessions, not your own terminal.
 4. Before you stop for the day: `/stufe-handoff`.
 
 Other skills: `/stufe-gates`, `/stufe-content` (German content),

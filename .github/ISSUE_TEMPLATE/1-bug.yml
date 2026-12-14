@@ -52,17 +52,22 @@ body:
     attributes:
       label: Build
       options:
-        - Release on the phone (Xiaomi)
-        - Release on the emulator
-        - Debug / profile
+        - APK from GitHub Releases
+        - Built from source (release)
+        - Built from source (debug or profile)
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version or commit
-      description: Settings → About, or the git tag / commit you built.
-      placeholder: v1.1.0 or 82186ec
+      description: The release you downloaded, or the git tag / commit you built.
+      placeholder: v1.2.1 or cbc6185
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 9, Android 16; or an emulator"
   - type: textarea
     id: logs
     attributes:

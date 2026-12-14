@@ -9,7 +9,7 @@ secret leaks, the guards on the repository) is in
 
 | Threat | Protection | Evidence |
 |---|---|---|
-| Data sent off the phone | The release APK does not request `INTERNET`. A plugin cannot add it back: `android/app/src/release/AndroidManifest.xml` removes it with `tools:node="remove"`. | `tool/ci/check_release_apk.sh` fails the CI build if the permission is present; `aapt2 dump permissions` (`docs/HANDOFF.md`) |
+| Data sent off the phone | The release APK does not request `INTERNET`. A plugin cannot add it back: `android/app/src/release/AndroidManifest.xml` removes it with `tools:node="remove"`. One exception outside Stufe: "Say it" uses the phone's speech recogniser, so it may use the network. Stufe asks it to work offline first and retries without that when an attempt fails (`lib/features/speech/data/speech_to_text_service.dart`). Before Android 12, or on a phone with no on-device recogniser, "offline" is only a preference passed to the default recogniser (`speech_to_text` 7.5.0, Android plugin). | `tool/ci/check_release_apk.sh` fails the CI build if the permission is present; `aapt2 dump permissions` (`docs/HANDOFF.md`) |
 | Tracking | No analytics, no ads, no crash reporting, no account | `pubspec.yaml` has no such package |
 | Network attacks (injection, XSS, CSRF, session theft) | Not applicable today: no server, no web view, no network code in the release build | As above |
 | Malformed backup files | Import reads a JSON document through a typed codec, shows a confirmation ("Import backup?", "Replace progress") and replaces progress only after it parsed | `lib/features/backup/domain/services/backup_codec.dart`, `test/features/backup/backup_test.dart` |
@@ -39,7 +39,9 @@ From [`../SECURITY.md`](../SECURITY.md):
   and `zizmor` audit workflow changes.
 - **Public repository** (since 2026-12-07): problems are reported
   privately, and pull requests from forks get no repository secrets.
-  GitHub's secret scanning and code scanning are not turned on yet.
+  Since 2026-12-14 GitHub's secret scanning with push protection and
+  CodeQL (workflows, Python, JavaScript; not Dart or Kotlin) are on, and
+  a ruleset protects `main` (admins can bypass it).
 
 ## Planned with accounts (phase C2 onward, not built)
 

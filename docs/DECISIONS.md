@@ -2025,3 +2025,28 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   notice says only "version 3".
 - **Closes** the open point about About in the #112 entry above.
 - **Deviates from:** nothing.
+
+## Public repository tidy-up (2026-12-14, #116)
+
+- **Changelog.** `CHANGELOG.md` now follows Keep a Changelog and lists what a
+  learner can notice. It was a generated list of commit subjects that did not
+  show 1.2.0. Every commit stays in git history and in the НОИТ bundle.
+- **README.** Shortened; the diagram moved to `architecture.md`. Build,
+  signing and crash-trace details live in HANDOFF; test counts only in `docs/testing.md`, so they cannot drift.
+- **Support.** `SUPPORT.md`, a Question issue form and the `type:question`
+  label. Discussions stay off: nobody has time to moderate them.
+- **Feature form.** The "no gamification" box contradicted R10 as amended on
+  2026-12-01; it now names what R10 still bans.
+- **Not added.** `CITATION.cff`, Contributor Covenant (the short code of
+  conduct fits school-age users) and `FUNDING.yml`: no account that
+  can receive money was named, and Yavor chose to leave it out.
+- **Deviates from:** nothing in the brief. It replaces the old rule that
+  `CHANGELOG.md` is generated from `git log`.
+- **Repository settings** (Yavor's approval, 2026-12-14): secret scanning
+  with push protection, CodeQL default setup, the `education` topic and the
+  ruleset "Protect main" (no force-push or deletion, `CI result` required,
+  admins bypass so `tool/release.sh` keeps working). CodeQL's Kotlin
+  analysis failed to build and GitHub left it out.
+- **Project board.** The "Stufe" board is public since 2026-12-14 (28
+  items, all issues of this repository, no drafts), because the docs point
+  to it.

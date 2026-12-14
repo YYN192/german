@@ -28,6 +28,9 @@
 - name: "type:dependencies"
   color: "0366d6"
   description: "Dependency updates (Dependabot)"
+- name: "type:question"
+  color: "cc317c"
+  description: "A question about the app or the repository"
 
 # --- area: where in the project (one or more) ---
 - name: "area:content"
