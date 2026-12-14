@@ -9,10 +9,11 @@ import 'package:stufe/features/practice/presentation/widgets/session_widgets.dar
 import 'package:stufe/features/progress/domain/services/streak.dart';
 
 SessionSummary _summary({
+  int itemsDone = 12,
   Duration elapsed = const Duration(minutes: 6),
   List<Milestone> milestones = const [],
 }) => SessionSummary(
-  itemsDone: 12,
+  itemsDone: itemsDone,
   firstAttempts: 10,
   correctFirstTry: 8,
   elapsed: elapsed,
@@ -86,6 +87,16 @@ void main() {
     expect(find.byKey(const Key('summary-long')), findsOneWidget);
 
     await _pump(tester, _summary(elapsed: const Duration(minutes: 44)));
+    expect(find.byKey(const Key('summary-long')), findsNothing);
+  });
+
+  testWidgets('Given a long session with nothing done, then no long-session '
+      'note shows', (tester) async {
+    await _pump(
+      tester,
+      _summary(itemsDone: 0, elapsed: const Duration(minutes: 50)),
+    );
+
     expect(find.byKey(const Key('summary-long')), findsNothing);
   });
 }
