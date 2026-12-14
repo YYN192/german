@@ -247,7 +247,7 @@ the address the phone actually announces.
 │   ├── app/                    # GetIt setup, bootstrap, go_router, shell, StufeApp
 │   ├── core/                   # shared by every feature; only the gender badge uses a content entity
 │   │   ├── events/             # ProgressChanges: "stored progress changed" signal
-│   │   ├── l10n/strings.dart   # every English UI string
+│   │   ├── l10n/strings.dart   # most English UI strings (the rest: #81)
 │   │   ├── random/ result/ time/   # Rng, Result/Failure, Clock
 │   │   ├── text/               # normalisation, diff, tokens
 │   │   ├── theme/              # tokens (colours, spacing), light/dark themes
@@ -261,14 +261,17 @@ the address the phone actually announces.
 │       ├── backup/             # JSON export/import
 │       └── speech/             # TTS and speech recognition
 ├── assets/
-│   ├── content/                # all German: course.json + lesson01/*.json
+│   ├── content/                # the course: course.json + lesson01/*.json
+│   ├── audio/                  # optional bundled "Stufe voices" clips
+│   ├── sounds/                 # answer-sound WAVs
 │   ├── fonts/                  # Stufe Serif, Stufe Sans (SIL OFL)
 │   └── icon/
-├── test/                       # mirrors lib/; helpers in test/helpers/
-├── integration_test/           # on-device smoke test and frame benchmark
-├── test_driver/                # driver for the frame benchmark
-├── tool/                       # icon generator, benchmark runners
+├── test/                       # app/, content/, core/, db/, features/, integration/, benchmark/, helpers/
+├── integration_test/           # on-device smoke, backup and grammar tests; performance benchmarks
+├── test_driver/                # drivers for the benchmarks and screenshots
+├── tool/                       # benchmarks, release, CI checks, git hooks, audio, fonts, icon, AI log
 │   └── tts_research/           # pronunciation-audio research kit + listening page
+├── site/                       # the promo website
 ├── docs/                       # plan, handoff, decisions, research, perf log; archive/
 ├── android/                    # the shipping platform
 └── ios/ macos/                 # Flutter scaffolding only, not supported
@@ -287,42 +290,67 @@ features/<name>/
 
 ```mermaid
 flowchart TD
-    UI["Pages & widgets"] -->|events / calls| SM["Cubits · SessionBloc"]
-    SM -->|use cases| D["Domain: entities, use cases, services"]
-    D -->|interfaces| R["Repository interfaces"]
-    Impl["Data: repository implementations"] -.implements.-> R
-    Impl --> DB[("drift / SQLite<br/>background isolate")]
-    Impl --> Assets[["JSON content<br/>assets/content"]]
-    Impl --> Platform["TTS · STT · notifications · files"]
-    PC(["ProgressChanges"]) -.reload.-> SM
+    UI["Pages and widgets"] -->|events, calls| SM["Cubits · SessionBloc"]
+    subgraph domain["Domain (pure Dart)"]
+        UC["Use cases"]
+        S["Services and entities<br/>exercises, evaluators, planner"]
+        I["Interfaces<br/>repositories · scheduler · phone services"]
+    end
+    SM --> UC
+    SM --> S
+    SM --> I
+    UC --> S
+    UC --> I
+    I -.implemented by.-> Repo["Data: repositories"]
+    I -.implemented by.-> Adapt["Data: adapters<br/>FSRS · speech · audio · reminders<br/>backup files · shortcuts"]
+    Repo --> DB[("drift / SQLite<br/>background isolate")]
+    Repo --> Content[["JSON course<br/>assets/content"]]
+    Adapt --> Phone["Plugins, package:fsrs<br/>and assets/audio"]
+    SM -.notify.-> PC(["ProgressChanges"])
+    PC -.reload.-> SM
 ```
 
-- **Clean layers.** `domain/` is pure Dart and imports neither Flutter
-  nor drift. Drift row types never leave `data/`. `core/` never imports
-  a feature.
-- **Errors are values.** Repositories never throw. They return a sealed
-  `Result<T>` (`Ok` / `Err` with a typed `Failure`).
-- **State.** One cubit per screen, with sealed, immutable `Equatable`
-  states (Loading / Ready / Failed). The session is a `Bloc`, because
-  order matters (submit → feedback → continue). All of its events go
-  through **one sequential queue**, so a double tap or a Finish during a
-  save can't record an answer twice.
+- **Clean layers.** `domain/` imports neither Flutter nor drift. Drift
+  row types never leave `data/`. `core/` has one import from a feature:
+  the gender badge uses the content `Gender` enum.
+- **Errors are values.** Repository methods return a sealed `Result<T>`
+  (`Ok` / `Err` with a typed `Failure`), so callers handle expected
+  failures without exceptions.
+- **State.** Cubits hold immutable `Equatable` states. Today, Learn,
+  Progress, the word page, Sound lab and the session use sealed state
+  classes (for example Loading / Ready / Failed). Library, "My cards" and
+  backup keep one state class with fields. A cubit calls a use case or
+  reads a repository directly. The session is a `Bloc`, because order
+  matters (submit → feedback → continue). All of its events go through
+  **one sequential queue**, so a double tap or a Finish during a save
+  can't record an answer twice.
 - **Dependency injection.** [GetIt](lib/app/di.dart) is grouped by
-  feature. Screen cubits are factories provided by `BlocProvider`, so
-  they close with their route. Platform services (TTS, STT, reminders,
-  backup files) are injected, which lets tests swap in fakes.
-- **Routing.** go_router with a `StatefulShellRoute.indexedStack` for
-  the four tabs. Sessions, guides, word pages and settings open above
-  the shell.
+  feature. go_router provides each screen's cubit with `BlocProvider`, so
+  it closes with its route. The settings and speech-availability cubits
+  live as long as the app. The database, content source, clock and phone
+  services are passed in, which lets tests swap in fakes.
+- **Routing.** A go_router `StatefulShellRoute` keeps the four tabs alive
+  and cross-fades between them: a bottom bar on phones, a rail on wide
+  screens. Sessions, guides, word pages and settings open above the shell.
 - **Time and randomness are injected** (`Clock`, `Rng`), so a test can
-  simulate 30 days of study in milliseconds.
+  simulate 30 days of study without waiting.
 - **Startup.** `main()` registers dependencies, then `bootstrap()` loads
   settings and content in parallel, loads your own cards and suspends
   cards whose item disappeared. Only then does `runApp` draw the first
   frame. The launch screen uses the app's own colours in light and dark
   mode.
-- **Content is data.** Apart from the articles and the pronoun labels,
-  there is no German in the Dart code. A new lesson is JSON only.
+- **Content is data.** German words, sentences and guides are JSON. The
+  Dart code holds only grammar (articles, pronouns, conjugation endings,
+  auxiliaries such as `ist` / `hat`, and explanations that quote them) and
+  a few fixed samples such as the voice test phrase
+  (`docs/DECISIONS.md`, 2026-12-14). A new lesson
+  is JSON files listed in `course.json`, their folder added to
+  `pubspec.yaml`, and the audio list updated
+  (`test/content/audio_coverage_test.dart` checks it). No new Dart is
+  needed for the existing exercise types.
+
+[`docs/architecture.md`](docs/architecture.md) has the module table and
+how a study session flows.
 
 Deviations from the original brief and every judgement call are recorded
 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -483,7 +511,7 @@ What the release APK asks for today, and why:
 
 | Permission | Why |
 |---|---|
-| `RECORD_AUDIO` | "Say it" and speaking steps. Asked on first use; refusing hides the speaking steps and changes nothing else. |
+| `RECORD_AUDIO` | "Say it" and speaking steps. Asked on first use; refusing turns the speaking steps off and changes nothing else. |
 | `POST_NOTIFICATIONS` | The optional daily reminder (Android 13+). Asked only when you turn it on. |
 | `RECEIVE_BOOT_COMPLETED` | Keeps the reminder after a restart. |
 | `VIBRATE` | Reminder notification. |

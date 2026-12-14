@@ -43,8 +43,8 @@ Optional, but recommended:
   button, **Open TTS settings**. Or use the voices built into Stufe:
   Settings → Speech → Voice → **Stufe voices**.
 - **The microphone.** The first time you tap **Say it**, Android asks
-  for it. If you refuse, the speaking steps disappear and nothing else
-  changes.
+  for it. If you refuse, Stufe turns the speaking steps off (Settings →
+  Speaking exercises) and nothing else changes.
 
 ## 2. Today: your page for the day
 
@@ -235,7 +235,8 @@ or choose Settings → Speech → Voice → Stufe voices. Your own cards
 always use the phone's voice.
 
 **"Say it" doesn't work.** Allow the microphone in Android Settings →
-Apps → Stufe → Permissions. For speaking practice without internet,
+Apps → Stufe → Permissions, then turn on Settings → Speaking exercises
+in Stufe. For speaking practice without internet,
 install German in your phone's offline speech recognition settings.
 
 **The reminder doesn't arrive.** Allow notifications for Stufe. Some

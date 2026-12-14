@@ -431,3 +431,16 @@ phone with `tool/perf_screens.py` before quoting a number.
 All three APKs were built in clean git worktrees (no `android/key.properties`,
 so the debug key signed them). Frame time and cold start on the phone:
 not measured.
+
+## Answer sounds bundled: APK size (2026-12-13)
+
+`assets/sounds/` was missing from `pubspec.yaml` since `c810dbb`, so no
+build had the four answer sounds. Both APKs below were built one after
+the other in clean git worktrees with the flags of CI's "Release APK
+checks" (no `android/key.properties`, so the debug key signed them).
+
+| Date | Commit | Device | Mode | Metric | Value | Note |
+|---|---|---|---|---|---|---|
+| 2026-12-13 | bb887d5 | Mac build | release arm64, obfuscated, debug-signed | APK size | 27,480,364 B | before: no `assets/sounds/` entry |
+| 2026-12-13 | 6e65fe3 | Mac build | release arm64, obfuscated, debug-signed | APK size | **27,533,766 B** (+53,402 B, +0.2%) | four WAV files, 52,654 B of audio files; budget 28.5 MB |
+| 2026-12-13 | 6e65fe3 | Pixel 9 emulator, API 36 | release | frames in the answer-sound `AudioTrack` after one right answer | 5,292 | the length of `correct.wav`; from logcat. Nobody listened to it |

@@ -16,6 +16,14 @@ final class SpeechToTextService implements SpeechRecognizer {
   final SpeechToText _stt;
   bool _onDeviceFailed = false;
 
+  /// Errors that mean the on-device recogniser has no German. Silence or a
+  /// miss must not switch every later attempt online: in airplane mode
+  /// that broke speaking for the rest of the run (#9).
+  static const _noOfflineGerman = {
+    'error_language_not_supported',
+    'error_language_unavailable',
+  };
+
   @override
   Future<RecognizerState> initialize() async {
     try {
@@ -58,8 +66,9 @@ final class SpeechToTextService implements SpeechRecognizer {
       onPartial: onPartial,
     );
     if (attempt.failed && !_onDeviceFailed) {
-      // No offline model: retry once without onDevice.
-      _onDeviceFailed = true;
+      // Retry once without onDevice; remember it only when German is
+      // missing on the device.
+      _onDeviceFailed = _noOfflineGerman.contains(attempt.error);
       return (await _listenOnce(
         localeId,
         onDevice: false,
@@ -69,22 +78,22 @@ final class SpeechToTextService implements SpeechRecognizer {
     return attempt.text;
   }
 
-  Future<({String text, bool failed})> _listenOnce(
+  Future<({String text, bool failed, String? error})> _listenOnce(
     String localeId, {
     required bool onDevice,
     void Function(String partial)? onPartial,
   }) async {
-    final done = Completer<({String text, bool failed})>();
+    final done = Completer<({String text, bool failed, String? error})>();
     var last = '';
-    void finish({required bool failed}) {
+    void finish({required bool failed, String? error}) {
       if (!done.isCompleted) {
-        done.complete((text: last, failed: failed));
+        done.complete((text: last, failed: failed, error: error));
       }
     }
 
     _stt
       ..errorListener = (error) {
-        finish(failed: last.isEmpty);
+        finish(failed: last.isEmpty, error: error.errorMsg);
       }
       ..statusListener = (status) {
         if (status == SpeechToText.doneStatus ||
@@ -119,7 +128,7 @@ final class SpeechToTextService implements SpeechRecognizer {
     }
     return done.future.timeout(
       const Duration(seconds: 9),
-      onTimeout: () => (text: last, failed: false),
+      onTimeout: () => (text: last, failed: false, error: null),
     );
   }
 
