@@ -1042,7 +1042,7 @@
 - Заявка: задание от Явор за професионално хранилище и одобрение на
   предложения план; изнася се в `docs/noit/ai/requests/` от куката на
   Claude Code.
-- Използване: подаванията към #116.
+- Използване: подаванията към #116 и #124 (`CITATION.cff`).
 - Проверка: `dart format`, `flutter analyze --fatal-infos`,
   `flutter test`, `tool/ci/check_docs.py`; подагентът `noit-docs` прегледа
   `README.md` и `CHANGELOG.md`. [ЗА ПОТВЪРЖДЕНИЕ: преглед от Явор.]
