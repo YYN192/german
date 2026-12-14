@@ -245,7 +245,7 @@ the address the phone actually announces.
 │   ├── app/                    # GetIt setup, bootstrap, go_router, shell, StufeApp
 │   ├── core/                   # shared by every feature; only the gender badge uses a content entity
 │   │   ├── events/             # ProgressChanges: "stored progress changed" signal
-│   │   ├── l10n/strings.dart   # every English UI string
+│   │   ├── l10n/strings.dart   # most English UI strings (the rest: #81)
 │   │   ├── random/ result/ time/   # Rng, Result/Failure, Clock
 │   │   ├── text/               # normalisation, diff, tokens
 │   │   ├── theme/              # tokens (colours, spacing), light/dark themes

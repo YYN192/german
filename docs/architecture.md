@@ -55,7 +55,7 @@ the content `Gender` enum.
 | Module | Responsibility | Talks to |
 |---|---|---|
 | `lib/app/` | Dependency injection (GetIt, `di.dart`), startup (`bootstrap.dart`: loads settings and content in parallel, registers font and audio licences), routing (go_router, four tabs), the app widget | Every feature, through GetIt |
-| `lib/core/` | `Result` and typed `Failure`s, injected `Clock` and `Rng`, text normalisation, character diff and Damerau–Levenshtein distance, theme tokens and motion, shared widgets (gender badge, umlaut key row, diff text, stat chip), the `ProgressChanges` signal, all UI strings (`l10n/strings.dart`) | Only the content `Gender` enum (gender badge) |
+| `lib/core/` | `Result` and typed `Failure`s, injected `Clock` and `Rng`, text normalisation, character diff and Damerau–Levenshtein distance, theme tokens and motion, shared widgets (gender badge, umlaut key row, diff text, stat chip), the `ProgressChanges` signal, most UI strings (`l10n/strings.dart`; the rest move there in #81) | Only the content `Gender` enum (gender badge) |
 | `lib/db/` | Drift schema: nine tables (`StudyCards`, `ReviewLogs`, `ItemNotes`, `Sessions`, `SpeechAttempts`, `SettingsEntries`, `TopicProgress`, `ItemIntros`, `UserItems`), schema version 1; generated code committed | Opened in `main.dart`, registered in `di.dart`, queried only by `data/` |
 | `features/content` | Parses the JSON course into entities (`Curriculum`), conjugation and noun rules, the learner's own cards | Asset files; `UserItems` table |
 | `features/srs` | Facets (one card per thing to recall, e.g. a noun's article), `StudyCard`, the FSRS adapter, the facet unlocker (new-item pacing), the study repository | `StudyCards`, `ReviewLogs`; used by practice, today, progress |
