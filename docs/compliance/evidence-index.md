@@ -44,7 +44,7 @@ before a submission.
 | E-33 | `docs/noit/declaration-appendix-4.md` | Приложение 4 draft | Exists (merged in #55) | 2026-12-08 | R-GEN-03, R-REG-08 |
 | E-34 | `docs/noit/jury-guide.md`, `docs/README.md` | A Bulgarian entry point for the jury, and a map of `docs/`; they add no new claim, only links to the evidence above | `python3 tool/ci/check_docs.py` (every link resolves). Not proofread by a fluent Bulgarian reader | 2026-12-10 | R-DEF-04, R-DOC-05 |
 | E-35 | `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | How to report a problem, the GPL-3.0 licence of contributions, AI disclosure for contributors | Read; `python3 tool/ci/check_docs.py` | 2026-12-14 | R-GEN-05, R-DQ-05, R-DEF-06 |
-| E-36 | `lib/features/settings/presentation/pages/settings_pages.dart` (`AboutPage`); `test/features/settings/about_page_test.dart` | The app shows the GPL notice (copyright, version 3, no warranty, right to share and change), the source address, and the licence text on its Licences page (#113) | `flutter test test/features/settings/about_page_test.dart`: pass; About and the GPL text seen on the emulator (debug build). Not checked in a release APK | 2026-12-14 | R-GEN-05, R-DQ-05 |
+| E-36 | `lib/features/settings/presentation/pages/settings_pages.dart` (`AboutPage`); `test/features/settings/about_page_test.dart` | The app shows the GPL notice (copyright, version 3, no warranty, right to share and change), the source address, and the licence text on its Licences page (#113) | `flutter test test/features/settings/about_page_test.dart`: pass; release APK (arm64, debug key): `NOTICES.Z` holds the whole GPL under `stufe`, `check_release_apk.sh` passes, and the text was opened from About on the emulator | 2026-12-14 | R-GEN-05, R-DQ-05 |
 
 ## Gate results
 
