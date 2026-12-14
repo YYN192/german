@@ -1819,6 +1819,7 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   least one week before the regional round until at least one month after
   the final (R-DQ-03). A dead listed address disqualifies the project.
 - **So.** Keep the Vercel project `stufe-app` online for that whole time.
-  If the site moves to its own domain, this address must still answer or
-  redirect there.
+  We might buy our own domain; none is bought or chosen yet. If we do,
+  this address must still answer or redirect there, and the new one is
+  added to `docs/online-addresses.md`.
 - **Deviates from:** nothing.
