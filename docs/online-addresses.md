@@ -6,13 +6,13 @@ reachable at the addresses in this file, signed out, during the whole
 checking period, and test accounts for every role (Регламент 2026–2027,
 IV.1 and II.2 „Софтуерни приложения").
 
-## Status on 2026-12-07
+## Status on 2026-12-14
 
-Stufe has **no online part yet**. The app works fully offline, the
-release APK does not request `INTERNET`, and there are no accounts, so
-there are no test accounts to give. Accounts, sync, Stufe Studio and a
-web version are planned (`docs/CLOUD_DECISION.md`, `docs/WORKPLAN.md`
-phases C2–C7).
+The app has **no online part yet**; only the promo page is online. The
+app works fully offline, the release APK does not request `INTERNET`,
+and there are no accounts, so there are no test accounts to give.
+Accounts, sync, Stufe Studio and a web version are planned
+(`docs/CLOUD_DECISION.md`, `docs/WORKPLAN.md` phases C2–C7).
 
 | Part | Address | Signed-out check | Status |
 |---|---|---|---|
@@ -23,7 +23,7 @@ phases C2–C7).
 | Supabase project (sync, sign-in) | none | – | Planned, phase C2 |
 | Stufe Studio (content management) | none | – | Planned, phase C5 |
 | Web version of the app | none | – | Planned, phase C6 |
-| Project or promotional site | none | – | Planned for later, on its own domain (not chosen), hosted on Vercel for now (`docs/VISION.md` §4); not in the workplan |
+| Promo page | https://stufe-app.vercel.app | 2026-12-14: HTTP 200 | Live: a static page from `site/` on Vercel, deployed from `main`. Its own domain is not chosen (`docs/VISION.md` §4) |
 
 ## Test accounts
 
