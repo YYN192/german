@@ -2050,3 +2050,23 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 - **Project board.** The "Stufe" board is public since 2026-12-14 (28
   items, all issues of this repository, no drafts), because the docs point
   to it.
+
+## SDK floors equal the pinned toolchain (2026-12-14)
+
+- **What.** `pubspec.yaml` now asks for `sdk: ^3.14.3` and
+  `flutter: ">=3.50.3"`, the versions CI pins. This replaces `^3.13.4` in
+  the Flutter 3.50.3 entry above, so the language version moves from 3.13
+  to 3.14.
+- **Why.** Dependabot's PR #101 failed "pubspec.lock is up to date". Its
+  four bloc patches need Dart 3.14. Dependabot updates the lock file with
+  pub's `dependency_services apply`, which copies the old `sdks` section
+  instead of computing it again. With the floors at the toolchain, no
+  package CI can resolve raises that section.
+- **Also.** The auto-merge job gets `actions: read` and `statuses: read`.
+  Its one real attempt (2026-11-02) failed with "Resource not accessible by
+  integration", so it has never merged a PR.
+- **Checked** on the Mac: with this change merged into the branches of #101
+  and #102, `flutter pub get` leaves `pubspec.lock` unchanged and analyze
+  reports 0 issues. The permission fix can only be checked on a real
+  Dependabot patch PR after the merge.
+- **Deviates from:** nothing.
