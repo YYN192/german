@@ -1810,3 +1810,15 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   passed and 4 skipped, debug APK built. Not run: emulator, release APK
   on a phone, performance.
 - **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).
+
+## The promo page is listed as an online address (2026-12-14, #94)
+
+- **What.** `docs/online-addresses.md` lists https://stufe-app.vercel.app.
+  Yavor decided to keep it listed.
+- **Why it matters.** A listed address must answer signed out from at
+  least one week before the regional round until at least one month after
+  the final (R-DQ-03). A dead listed address disqualifies the project.
+- **So.** Keep the Vercel project `stufe-app` online for that whole time.
+  If the site moves to its own domain, this address must still answer or
+  redirect there.
+- **Deviates from:** nothing.
