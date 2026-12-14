@@ -26,6 +26,15 @@ void main() {
     expect(find.text(S.subtitle), findsOneWidget);
   });
 
+  testWidgets('Given the About page, then it says speech may go online', (
+    t,
+  ) async {
+    await pumpAbout(t);
+
+    expect(find.text(S.privacyPoints), findsOneWidget);
+    expect(S.privacyPoints, contains('online service'));
+  });
+
   testWidgets('Given the About page, then it shows the GPL notice', (t) async {
     await pumpAbout(t);
 

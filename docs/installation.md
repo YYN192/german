@@ -14,6 +14,8 @@ server: everything it does works offline on the phone.
 - Optional: a German text-to-speech voice for listening exercises, and
   German offline speech recognition for "Say it". Stufe works without
   both; see [After installing](#after-installing).
+  "Say it" may still use the recogniser's online service; see **Privacy**
+  in the [user guide](user-guide.md).
 
 ## Install
 

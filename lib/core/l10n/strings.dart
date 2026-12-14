@@ -4,6 +4,20 @@ abstract final class S {
   static const appName = 'Stufe';
   static const subtitle = 'One step ahead of forgetting.';
 
+  static const privacy = 'Privacy';
+  static const privacyPoints =
+      '• No accounts, no ads, no analytics. Stufe has no internet '
+      'permission in its release build.\n'
+      '• Your progress stays on this device. Backups are files you save or '
+      'share yourself.\n'
+      '• Audio uses your phone’s own text-to-speech engine, or, if you '
+      'choose “Stufe voices”, recordings built into the app.\n'
+      '• “Say it” uses your phone’s speech recogniser. Stufe asks it to work '
+      'offline first and asks again without that if an attempt fails. The '
+      'recogniser may then, and on some phones even on the first try, send '
+      'what you say to its online service. Stufe itself sends nothing. You '
+      'can turn Speaking exercises off in Settings.';
+
   // The GPL's "Appropriate Legal Notices" (sections 0 and 5d), on About.
   static const licence = 'Licence';
   static const licences = 'Licences';

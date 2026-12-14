@@ -10,6 +10,11 @@ history; sizes and test counts per release are in
 
 ## [Unreleased]
 
+### Changed
+
+- About now says that the phone's speech recogniser may go online in
+  "Say it".
+
 ## [1.2.1] - 2026-12-14
 
 ### Added

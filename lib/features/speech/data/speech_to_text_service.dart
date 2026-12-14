@@ -7,9 +7,10 @@ import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 
 /// Android system speech recogniser through `speech_to_text` (§7.2).
 ///
-/// Nothing is sent anywhere by Stufe. The system recogniser itself may use
-/// an online service when no offline German model is installed; About →
-/// Privacy says so, and speaking can be turned off.
+/// Nothing is sent anywhere by Stufe, but the system recogniser may use an
+/// online service: [listen] retries without `onDevice` after any failed
+/// attempt, and the plugin itself uses the default recogniser where the
+/// phone has no on-device one. Kept and disclosed (DECISIONS, 2026-12-14).
 final class SpeechToTextService implements SpeechRecognizer {
   SpeechToTextService([SpeechToText? stt]) : _stt = stt ?? SpeechToText();
 
