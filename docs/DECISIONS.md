@@ -1823,3 +1823,15 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   this address must still answer or redirect there, and the new one is
   added to `docs/online-addresses.md`.
 - **Deviates from:** nothing.
+
+## Verb endings and auxiliaries are allowed in Dart (2026-12-14, #94)
+
+- **What.** Dart may hold the present-tense verb endings
+  (`conjugation.dart`) and the Perfekt auxiliaries `haben` and `sein` with
+  their forms `hat` and `ist` (`perfekt_rules.dart`,
+  `vocabulary_generators.dart`). Yavor approved this.
+- **Why.** They are grammar rules that the app applies to any verb. They
+  are not lesson words. A new verb still comes from JSON only.
+- **Limit.** Lesson words and sentences stay out of Dart.
+- **Deviates from:** BRIEF §1 rule 8 and the "Content is data" rule in
+  `CLAUDE.md`, which allow only der/die/das and pronoun labels.
