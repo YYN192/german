@@ -338,8 +338,10 @@ flowchart TD
   frame. The launch screen uses the app's own colours in light and dark
   mode.
 - **Content is data.** German words, sentences and guides are JSON. The
-  Dart code holds only grammar machinery: articles, pronoun labels, the
-  conjugation endings and auxiliaries such as `ist` / `hat`. A new lesson
+  Dart code holds only grammar (articles, pronouns, conjugation endings,
+  auxiliaries such as `ist` / `hat`, and explanations that quote them) and
+  a few fixed samples such as the voice test phrase
+  (`docs/DECISIONS.md`, 2026-12-14). A new lesson
   is JSON files listed in `course.json`, their folder added to
   `pubspec.yaml`, and the audio list updated
   (`test/content/audio_coverage_test.dart` checks it). No new Dart is

@@ -1834,6 +1834,15 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   (`enums.dart`, `typed_answer_evaluator.dart`). Yavor approved this.
 - **Why.** They are grammar rules that the app applies to any verb or noun.
   They are not lesson words. A new word still comes from JSON only.
+- **Also in Dart** (found by the review of #95 and a search of `lib/`, all
+  older than this entry, allowed by Yavor the same day):
+  - the other pronoun forms (`Sie`, `Ihnen`, `Ihr`, `Ihre`, `mich`) and
+    the `und` that joins two names in the pronoun exercise;
+  - English explanations and labels that quote these forms, and the grammar
+    terms `Perfekt`, `Partizip II` and `haben / sein`;
+  - fixed samples that are not lesson content: `Guten Tag!` (voice test),
+    `Züge` (plural hint on "My cards"), `die Stufe` (About) and the font
+    test strings (the 2026-12-09 typography exception).
 - **Limit.** Lesson words and sentences stay out of Dart.
 - **Deviates from:** BRIEF §1 rule 8 and the "Content is data" rule in
   `CLAUDE.md`, which allowed only der/die/das and pronoun labels. Both,

@@ -94,8 +94,9 @@ and the files it lists into one immutable `Curriculum`. The learner's own
 cards are added from the database.
 Progress is keyed on stable item ids (`"$itemId|$facetKey"`), so content
 can be corrected without losing progress (`docs/CONTENT_GUIDE.md` §7).
-The only German in Dart is grammar machinery: articles, pronoun labels,
-conjugation endings and auxiliaries.
+The only German in Dart is grammar (articles, pronouns, conjugation
+endings, auxiliaries and explanations that quote them) and a few fixed
+samples such as the voice test phrase (`docs/DECISIONS.md`, 2026-12-14).
 
 **Time and randomness** are injected (`Clock`, `Rng`), so tests can run
 30 simulated days in milliseconds.

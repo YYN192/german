@@ -798,7 +798,7 @@ In the Library, "**＋ My card**" lets the learner add a noun (article, singular
 ## 8. Content system
 
 ### 8.1 Principles
-- All German content lives in `assets/content/**.json`. The UI and domain never contain German literals, except grammar forms: the articles (der, die, das, den, ein, kein, …), the pronoun labels, the verb endings and the Perfekt auxiliaries. *(Amended 2026-12-14 by Yavor, `docs/DECISIONS.md`.)*
+- All German content lives in `assets/content/**.json`. The UI and domain never contain German literals, except grammar forms: the articles (der, die, das, den, ein, kein, …), the pronoun labels, the verb endings and the Perfekt auxiliaries, plus the terms and fixed samples listed in DECISIONS. *(Amended 2026-12-14 by Yavor, `docs/DECISIONS.md`.)*
 - Every item has a stable `id`. IDs are **never reused** after deletion, because progress is keyed on them.
 - Everything is typed at the edge: DTO `fromJson` → entity. Malformed content → `ContentFailure`, with the file path and item id in the message, surfaced as a red "Content error" screen in debug builds.
 
