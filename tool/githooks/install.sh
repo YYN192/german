@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup per clone: use the hooks in tool/githooks and fetch a
-# pinned gitleaks into .git/tools (inside .git: never committed, survives
-# `flutter clean`, nothing installed globally).
+# pinned gitleaks into tools/ in the common git dir (.git/tools in the main
+# checkout: never committed, survives `flutter clean`, nothing installed globally).
 #   bash tool/githooks/install.sh
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"

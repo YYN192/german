@@ -15,7 +15,8 @@ bash tool/githooks/install.sh
 ```
 
 This points Git at `tool/githooks/` and fetches a pinned `gitleaks` into
-`.git/tools/` (nothing is installed globally):
+`.git/tools/` of the main checkout, also when run from a worktree (nothing is
+installed globally):
 
 | Hook | Runs | Time |
 |---|---|---|
