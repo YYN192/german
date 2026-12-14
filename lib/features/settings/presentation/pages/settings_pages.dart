@@ -73,6 +73,8 @@ class SettingsPage extends StatelessWidget {
     final t = context.tokens;
     void set(Settings Function(Settings) f) => cubit.update(f);
 
+    // A refusal can be undone here; other failures need the phone fixed.
+    final micDenied = speech.recognizer.status == RecognizerStatus.denied;
     final recognizerHint = switch (speech.recognizer.status) {
       RecognizerStatus.denied =>
         'Microphone permission was denied. Allow it in Android settings to '
@@ -288,8 +290,13 @@ class SettingsPage extends StatelessWidget {
             title: const Text('Speaking exercises'),
             subtitle: Text(recognizerHint),
             value: settings.speakingEnabled && speech.speakingPossible,
-            onChanged: speech.speakingPossible
-                ? (v) => set((s) => s.copyWith(speakingEnabled: v))
+            onChanged: speech.speakingPossible || micDenied
+                ? (v) {
+                    if (micDenied) {
+                      context.read<SpeechAvailabilityCubit>().retryRecognizer();
+                    }
+                    set((s) => s.copyWith(speakingEnabled: v));
+                  }
                 : null,
           ),
           const _Header('Display'),

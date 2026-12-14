@@ -1815,7 +1815,9 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 
 - **What.** When Android reports the microphone refused, Stufe now sets
   Settings → Speaking exercises to off and saves it. The "Say it" message
-  says how to turn it back on.
+  says how to turn it back on. The switch stays usable after a refusal,
+  and turning it on makes the next "Say it" ask again (2026-12-14, review
+  of #108).
 - **Why.** The recogniser state lived only in memory. On the emulator
   (Pixel 9, Android 16) a refusal hid "Say it" until the app restarted;
   then "Say it" came back and Android asked a second time. BRIEF §7.2
