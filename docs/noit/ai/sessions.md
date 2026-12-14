@@ -6,7 +6,7 @@ Evidence for НОИТ Приложение 5, section В. Each row links the pro
 commits made in that period (`meta/`). Other AI agents are added manually
 in the same format. Dates are UTC.
 
-Sessions: 36. Prompts: 381. Not exported: 93 sessions in the same folders that were not about Stufe (school, devices, other projects).
+Sessions: 38. Prompts: 390. Not exported: 121 sessions in the same folders that were not about Stufe (school, devices, other projects).
 
 | Start | Session | Title | Models | Prompts | Files | Commits | Records |
 |---|---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Sessions: 36. Prompts: 381. Not exported: 93 sessions in the same folders that w
 | 2026-12-02 12:18 | `e95971a5` | Language-learning app redesign research | opus-5-5, sonnet-5-5 | 11 | 12 | 11 | [prompts](requests/2026-12-02_e95971a5.md), [replies](outputs/2026-12-02_e95971a5.md) |
 | 2026-12-03 13:56 | `166fc8e2` | cmux interface configuration | sonnet-5-5 | 4 | 2 | 3 | [prompts](requests/2026-12-03_166fc8e2.md), [replies](outputs/2026-12-03_166fc8e2.md) |
 | 2026-12-03 17:39 | `c427c1a8` | App roadmap | sonnet-5-5 | 24 | 3 | 45 | [prompts](requests/2026-12-03_c427c1a8.md), [replies](outputs/2026-12-03_c427c1a8.md) |
+| 2026-12-07 17:15 | `02d8e2ed` | Side chat | sonnet-5-5 | 2 | 0 | 0 | [prompts](requests/2026-12-07_02d8e2ed.md), [replies](outputs/2026-12-07_02d8e2ed.md) |
 | 2026-12-07 17:15 | `248a5df4` | btw: neither of us have a edusoft profile we registered with sch... | sonnet-5-5 | 24 | 1 | 31 | [prompts](requests/2026-12-07_248a5df4.md), [replies](outputs/2026-12-07_248a5df4.md) |
 | 2026-12-07 17:15 | `82dacad8` | /advisor opus | sonnet-5-5 | 39 | 1 | 52 | [prompts](requests/2026-12-07_82dacad8.md), [replies](outputs/2026-12-07_82dacad8.md) |
 | 2026-12-08 17:54 | `10dcfdb1` | NOIT Claude Code setup | sonnet-5-5 | 4 | 0 | 17 | [prompts](requests/2026-12-08_10dcfdb1.md), [replies](outputs/2026-12-08_10dcfdb1.md) |
@@ -46,3 +47,4 @@ Sessions: 36. Prompts: 381. Not exported: 93 sessions in the same folders that w
 | 2026-12-09 09:09 | `57a06760` | Docs: export the Stufe cloud sessions into the AI log | sonnet-5-5 | 5 | 0 | 1 | [prompts](requests/2026-12-09_57a06760.md), [replies](outputs/2026-12-09_57a06760.md) |
 | 2026-12-09 09:18 | `73b3e0ab` | Proper app typography skills | sonnet-5-5 | 19 | 2 | 50 | [prompts](requests/2026-12-09_73b3e0ab.md), [replies](outputs/2026-12-09_73b3e0ab.md) |
 | 2026-12-09 09:35 | `7baf0479` | GitHub releases automation workflow | sonnet-5-5 | 11 | 7 | 28 | [prompts](requests/2026-12-09_7baf0479.md), [replies](outputs/2026-12-09_7baf0479.md) |
+| 2026-12-14 15:37 | `d9535302` | Add the GPL notice and source link to About | sonnet-5-5 | 7 | 0 | 12 | [prompts](requests/2026-12-14_d9535302.md), [replies](outputs/2026-12-14_d9535302.md) |
