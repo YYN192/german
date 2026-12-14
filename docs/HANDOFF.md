@@ -295,6 +295,10 @@ Tools around Claude Code (2026-12-02):
 - Flutter is **3.50.3** (#87). On Yavor's Mac the SDK is a git checkout at
   `/opt/homebrew/share/flutter`: upgrade it with `flutter upgrade`, not brew.
   The `material.dart` imports carry an `ignore` until #88.
+- **A Flutter upgrade** also raises `environment.sdk` and
+  `environment.flutter` in `pubspec.yaml` to the new versions. Dependabot
+  never rewrites the lock file's `sdks` section, so a floor below what a new
+  package needs fails "pubspec.lock is up to date".
 - **"Blocked by the Stufe session contract"** on an edit: the session has not run
   `stufe-session` yet. Run the skill (or type `/stufe-session`) and retry.
   Markers are kept in the gitignored `.claude/state/sessions/` for 14 days.

@@ -5,7 +5,11 @@ publish_to: 'none'
 version: 1.2.1+5
 
 environment:
-  sdk: ^3.13.4
+  # Both floors are the pinned toolchain (FLUTTER_VERSION in ci.yml); raise them
+  # with every Flutter upgrade. Dependabot keeps the lock file's `sdks` section
+  # as it is, so a floor below what a new package needs fails CI.
+  sdk: ^3.14.3
+  flutter: ">=3.50.3"
 
 dependencies:
   flutter:

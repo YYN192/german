@@ -27,7 +27,10 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      # What `gh pr checks` reads: check runs, their workflow runs, statuses.
       checks: read
+      actions: read
+      statuses: read
     steps:
       - name: Merge when every check is green
         env:
