@@ -24,7 +24,7 @@ The repository is public (since 2026-12-07) and has one maintainer
 issue, pull request or commit message.
 
 1. Open the repository's **Security** tab and use **Report a
-   vulnerability**. Only the maintainer sees the report.
+   vulnerability**. Only the repository's admins see the report.
 2. If that button is not there, open an issue that says only that you
    have a security problem to report, with no details. The maintainer
    will arrange a private way to send them.

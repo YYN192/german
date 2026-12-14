@@ -52,17 +52,6 @@ flutter pub get
 bash tool/githooks/install.sh
 ```
 
-Before a pull request, these must pass:
-
-```bash
-dart format --set-exit-if-changed lib test integration_test test_driver tool
-flutter analyze --fatal-infos
-flutter test
-```
-
-Never run `flutter drive` or the integration tests on a phone with real
-progress: they uninstall the app. Use an emulator.
-
 This points Git at `tool/githooks/` and fetches a pinned `gitleaks` into
 `.git/tools/` of the main checkout, also when run from a worktree (nothing is
 installed globally):
@@ -74,6 +63,17 @@ installed globally):
 | `pre-push` | `flutter analyze --fatal-infos` and `flutter test`, unless only docs changed | ~20 s |
 
 `--no-verify` skips a hook once; CI runs the same checks anyway.
+
+Before a pull request, these must pass:
+
+```bash
+dart format --set-exit-if-changed lib test integration_test test_driver tool
+flutter analyze --fatal-infos
+flutter test
+```
+
+Never run `flutter drive` or the integration tests on a phone with real
+progress: they uninstall the app. Use an emulator.
 
 ## Issues
 
