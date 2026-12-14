@@ -11,9 +11,12 @@ import 'package:stufe/features/practice/domain/services/answer_sounds.dart';
 final class JustAudioAnswerSounds implements AnswerSounds {
   final _players = <AnswerSound, Future<AudioPlayer>>{};
 
+  static String assetFor(AnswerSound sound) =>
+      'assets/sounds/${sound.name}.wav';
+
   Future<AudioPlayer> _load(AnswerSound sound) async {
     final p = AudioPlayer(handleAudioSessionActivation: false);
-    await p.setAsset('assets/sounds/${sound.name}.wav');
+    await p.setAsset(assetFor(sound));
     return p;
   }
 

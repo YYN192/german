@@ -58,6 +58,8 @@ flutter:
   assets:
     - assets/content/
     - assets/content/lesson01/
+    # Answer sounds, written by tool/make_ui_sounds.py.
+    - assets/sounds/
     # Optional bundled audio ("Stufe voices"), rendered by tool/tts/render.sh.
     - assets/audio/
     - assets/audio/de-m1/
