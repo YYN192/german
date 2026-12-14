@@ -12,12 +12,13 @@ One page, `index.html` with `site.css`, redesigned by hand on 2026-12-12.
 `download.html` only redirects to it.
 
 To change it: edit, serve locally, look at screenshots at 390 and 1440, then
-deploy.
+open a pull request.
 
 ## Deploy
 
-From `site/`: `vercel deploy --prod` (Vercel project `stufe-app`, free plan).
-It is not connected to GitHub, so a push does not redeploy it.
+Merge to `main`. The Vercel project `stufe-app` (free plan) is connected to
+GitHub and deploys this folder, because its Root Directory is set to `site`.
+Without that setting it deploys the repository root and the page returns 404.
 
 ## Still open
 
