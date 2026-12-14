@@ -66,7 +66,7 @@ class VerbFormText extends StatelessWidget {
       );
     }
     return Text.rich(
-      TextSpan(children: spans),
+      TextSpan(children: spans, locale: GermanText.german),
       locale: const Locale('de'),
       semanticsLabel: a.form,
     );

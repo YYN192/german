@@ -261,7 +261,6 @@ class _LetterNameViewState extends State<LetterNameView> {
                 correct: e.correctIndex,
                 revealed: widget.revealed,
               ),
-              semanticLabel: 'Option ${i + 1}',
               onTap: widget.revealed
                   ? null
                   : () {
@@ -315,28 +314,31 @@ class MarkedWordText extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final base = style ?? germanStyle(context, GermanRole.hero);
-    return Text.rich(
-      TextSpan(
-        style: base,
-        children: [
-          TextSpan(text: word.before),
-          TextSpan(
-            text: word.highlight,
-            style: TextStyle(
-              color: t.ending,
-              backgroundColor: t.endingTint,
-              fontWeight: FontWeight.w600,
-              decoration: TextDecoration.underline,
-              decorationColor: t.ending,
+    return Semantics(
+      attributedLabel: highlightLabel(word.text, word.highlight),
+      excludeSemantics: true,
+      child: Text.rich(
+        TextSpan(
+          style: base,
+          children: [
+            TextSpan(text: word.before),
+            TextSpan(
+              text: word.highlight,
+              style: TextStyle(
+                color: t.ending,
+                backgroundColor: t.endingTint,
+                fontWeight: FontWeight.w600,
+                decoration: TextDecoration.underline,
+                decorationColor: t.ending,
+              ),
             ),
-          ),
-          TextSpan(text: word.after),
-        ],
+            TextSpan(text: word.after),
+          ],
+        ),
+        locale: const Locale('de'),
+        textAlign: TextAlign.center,
+        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
       ),
-      locale: const Locale('de'),
-      textAlign: TextAlign.center,
-      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-      semanticsLabel: '${word.text}, highlighted ${word.highlight}',
     );
   }
 }
@@ -383,7 +385,6 @@ class _SoundRuleViewState extends State<SoundRuleView> {
                 correct: e.correctIndex,
                 revealed: widget.revealed,
               ),
-              semanticLabel: '[${e.options[i].ipa}] ${e.options[i].hint}',
               onTap: widget.revealed
                   ? null
                   : () {
@@ -561,7 +562,6 @@ class _MinimalPairViewState extends State<MinimalPairView> {
                     correct: e.targetIndex,
                     revealed: widget.revealed,
                   ),
-                  semanticLabel: e.options[i],
                   onTap: widget.revealed
                       ? null
                       : () {

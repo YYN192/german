@@ -56,7 +56,7 @@ are in `evidence-index.md` (E-nn).
 | A-19 | Ниво на стабилност и сигурност, защита от популярни атаки | Validated backup import, no network surface in release, dependency scanning in CI | E-07, E-14, E-21 | Partial | With accounts (C2): RLS tests and an auth threat model |
 | A-20 | Адекватна обработка на грешки и непредвидени събития | `Result`/`Failure` at every repository boundary | E-31 | Evidence | – |
 | A-21 | UI/UX: Разпределение на компонентите; Авторски компоненти и дизайн | Own tokens and components (`StatChip`, `ChoiceButton`), thumb-zone layout | E-23, E-26 | Evidence | – |
-| A-22 | Лесно четене, въвеждане и възприемане на информацията | Accessibility tests in light and dark theme (Android tap-target, label and contrast guidelines) | E-25 | Evidence | TalkBack walk-through on the phone (issue #10) |
+| A-22 | Лесно четене, въвеждане и възприемане на информацията | Accessibility tests in light and dark theme (Android tap-target, label and contrast guidelines); TalkBack audit of a whole session with fixes (2026-12-13) | E-25, E-25b | Evidence | TalkBack walk-through on the phone (issue #10) |
 | A-23 | Спазени са книжовно-езиковите норми | English UI strings in one file; German checked by the `german-checker` agent | E-24 | Partial | See Q-02; a Bulgarian proofread of the НОИТ documentation |
 | A-24 | съвместимост, разделителна способност на екрана, цветови режими | Responsive layouts, dark and light themes, edge to edge | E-23 | Partial | Screenshots on a tablet and in dark mode as proof |
 | A-IV2-1 | „автоматични тестове“ (IV.2, p. 12) | Unit, widget and integration tests, run in CI | E-13, E-18, E-21 | Evidence | – |

@@ -199,7 +199,7 @@ Work that is not part of a phase but must be done before the freeze.
 | Typography v2: Source Serif 4 and Stufe Sans, nine-step scale, German-serif rule, tests, emulator check at 1.0, 1.6 and 2.0 text (`docs/research/TYPOGRAPHY.md`) | #69 | done on `ui/typography-v2` 2026-12-09 – phone not checked, frame time and cold start not measured |
 | Render Stufe-voice clips for the 319 strings in `tool/tts/pending.txt` (the accusative, Perfekt and Today sentences); until then they use the phone voice | – | needs Mac – `tool/tts/render.sh` |
 | Microphone permission and offline recognition on the Xiaomi | #9 | doing – emulator (Pixel 9, Android 16, 2026-12-13): prompt only on the first "Say it" pass; refusal hides "Say it" and the session completes pass; refusal after a restart failed (asked again), fixed by saving Speaking exercises off; offline fallback after a silent attempt fixed. Phone: grant remembered and airplane mode not checked yet |
-| TalkBack through a full session on the phone | #10 | needs Yavor |
+| TalkBack through a full session on the phone | #10 | doing – 2026-12-13: code audit, fixes and tests for every exercise type, feedback, summary, Today and Progress; walked on the emulator's accessibility tree (DECISIONS → "TalkBack through a whole session"). The pass on the Xiaomi with Yavor is still open |
 | Release 1.2.0 (accusative, Perfekt, Today redesign) with `tool/release.sh`, then install it on the phone after a fresh backup | – | needs Yavor |
 | Tap-to-sound latency of the Stufe voices on a device | – | todo – not measured |
 | Did the Today redesign help? `python3 tool/today_compare.py <backup.json> 2026-10-07`, about six weeks after it shipped (from 2026-11-18); raw numbers, no graphs | – | needs Yavor – a backup from the phone |

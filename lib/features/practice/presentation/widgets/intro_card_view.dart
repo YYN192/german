@@ -137,6 +137,7 @@ class _IntroCardViewState extends State<IntroCardView> {
                 for (final ex in item.examples)
                   Text.rich(
                     TextSpan(
+                      locale: GermanText.german,
                       children: [
                         TextSpan(text: ex.before),
                         TextSpan(

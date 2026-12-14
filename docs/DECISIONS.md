@@ -1866,3 +1866,55 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   remembered only when the recogniser says German is missing on the
   device.
 - **Deviates from:** nothing.
+
+## TalkBack through a whole session (2026-12-13, #10)
+
+- **What.** An audit of every exercise type (all 33), the feedback panel,
+  the summary, Today and Progress, in widget tests and on the emulator's
+  accessibility tree. Fixes:
+  - *Buttons TalkBack could not press.* `Semantics(button: true,
+    excludeSemantics: true)` around an `InkWell` drops the InkWell's tap.
+    The article buttons (E04, E06), Today's course step, the Progress topic
+    rows and the Tables letters were announced as buttons a double-tap
+    could not press. Each now gives the tap back (`onTap` on the
+    `Semantics`) or lets the InkWell's own node through. A new test helper,
+    `expectButtonsActivatable`, fails on any enabled button without a tap
+    action, and `test/app/accessibility_test.dart` runs it on every screen.
+  - *Progress cards merged their rows.* A Material `Card` is a semantic
+    container by default, so each section was one long node and its topic
+    rows could not be opened. `_Section` now sets `semanticContainer:
+    false`; its title is a heading, and the topic rows are 48 dp (they were
+    29 dp, unseen by the tap-target check while merged).
+  - *German read with the English voice.* `Text(locale: …)` only picks
+    glyphs; TalkBack gets a language only from a `TextSpan`'s `locale`
+    (a `LocaleSpan` on Android). `GermanText` now sets it, so the comment
+    that promised a German voice is true. Where a `Semantics` label
+    replaces German text (the gender badge, gaps, highlights, the diff,
+    speaker buttons), `mixedLabel` marks the German parts. Answers shown in
+    English in the feedback (a meaning, "Singular only", "long") keep the
+    English voice. Whether the phone's TTS switches voice is for the phone
+    pass.
+  - *Colour-only states.* After Check, choice and article buttons say
+    "correct answer" or "your answer, wrong", and locked options are
+    disabled. Part lines (grid, Perfekt, animal families) start with
+    "right", "almost" or "wrong", which the screen shows only as an icon.
+  - *Read twice or not at all.* `ChoiceButton.semanticLabel` is removed:
+    every caller repeated the option's own text, which TalkBack then read
+    twice, and the text widget keeps the German locale. Gaps no longer read
+    "blank" plus underscores; grid fields are named by their pronoun, not
+    "…"; the pronoun swap and E06 say what is highlighted; the umlaut keys
+    say "capital" for Ä, Ö and Ü.
+  - *Umlaut keys under 48 dp.* Seven keys were 47.1 dp wide on a 390 dp
+    screen and less on Yavor's 375 dp phone. The whole slot, gap included,
+    is now the tap target; a row narrower than 336 dp scrolls sideways.
+  - *Summary.* Each stat is one stop ("Items done, 12"); the time is
+    spoken as "1 minute 22 seconds", since "1m" can be read as metres; the
+    title is a heading. The session bar no longer reads a stray "0" first.
+- **Why.** BRIEF §10 and §13 ask for TalkBack support; the regulation's
+  criteria reward a usable interface. The old guideline test passed while
+  these were broken, because a button without a tap action and nodes
+  merged into a card are invisible to `labeledTapTargetGuideline`.
+- **Tests.** `test/features/practice/exercise_semantics_test.dart` (every
+  exercise type and its feedback), `test/app/talkback_flow_test.dart`
+  (Today → session → summary → Progress), and unit tests in
+  `test/core/widgets_test.dart` and `strings_test.dart`.
