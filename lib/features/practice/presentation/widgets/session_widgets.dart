@@ -208,7 +208,7 @@ class SessionSummaryView extends StatelessWidget {
                   style: tt.bodyLarge?.copyWith(color: t.inkMuted),
                 ),
               ),
-            if (summary.elapsed >= _longSession)
+            if (summary.itemsDone > 0 && summary.elapsed >= _longSession)
               Padding(
                 key: const Key('summary-long'),
                 padding: const EdgeInsets.only(top: StufeTokens.sm),
