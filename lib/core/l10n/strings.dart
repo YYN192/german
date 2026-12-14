@@ -253,6 +253,10 @@ abstract final class S {
   static const noAudio = 'Audio needs a German voice (see Today)';
   static const sayIt = 'Say it';
   static const listening = 'Listening…';
+  static const micDenied =
+      'Microphone permission denied, so speaking steps are now off. To use '
+      'them, allow the microphone for Stufe in Android settings, then turn '
+      'on Speaking exercises in Settings.';
   static String understoodAs(String t) => 'Understood as: $t';
   static String heard(String t) => 'Heard: $t';
   static const sayItNote =
