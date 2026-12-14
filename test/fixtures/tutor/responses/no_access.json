@@ -1,0 +1,11 @@
+{
+  "description": "The server error no_access.",
+  "status": 403,
+  "body": {
+    "error": "no_access"
+  },
+  "expect": {
+    "code": "no_access",
+    "detail": null
+  }
+}

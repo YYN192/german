@@ -1,0 +1,12 @@
+{
+  "description": "A jury account: no limit.",
+  "status": 200,
+  "body": {
+    "reply": "Ameise means ant. It is die Ameise, and the plural is die Ameisen.",
+    "remainingToday": null
+  },
+  "expect": {
+    "reply": "Ameise means ant. It is die Ameise, and the plural is die Ameisen.",
+    "remainingToday": null
+  }
+}

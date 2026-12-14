@@ -1,0 +1,24 @@
+{
+  "description": "A recent topic with a hyphen.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "recentTopics": [
+        "gender-die"
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "context.recentTopics[0]"
+  }
+}

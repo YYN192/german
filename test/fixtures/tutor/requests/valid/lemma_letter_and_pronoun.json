@@ -1,0 +1,31 @@
+{
+  "description": "A letter (its glyph) and a pronoun.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "missed": [
+        {
+          "itemId": "letter-a",
+          "lemma": "A",
+          "kind": "name"
+        },
+        {
+          "itemId": "pron-ich",
+          "lemma": "ich",
+          "kind": "produce"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}

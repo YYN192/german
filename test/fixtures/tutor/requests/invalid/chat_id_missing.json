@@ -1,0 +1,18 @@
+{
+  "description": "No chatId.",
+  "request": {
+    "version": 1,
+    "context": {},
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "chatId"
+  }
+}

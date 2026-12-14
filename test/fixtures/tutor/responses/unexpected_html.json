@@ -1,0 +1,9 @@
+{
+  "description": "A proxy error page instead of JSON.",
+  "status": 502,
+  "body": "<html>Bad gateway</html>",
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

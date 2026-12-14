@@ -1,0 +1,26 @@
+{
+  "description": "An item id of exactly 40 characters.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "missed": [
+        {
+          "itemId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "lemma": "Ameise",
+          "kind": "meaning"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}

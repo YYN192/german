@@ -1,0 +1,12 @@
+{
+  "description": "A reply of spaces and a line break.",
+  "status": 200,
+  "body": {
+    "reply": " \n ",
+    "remainingToday": 5
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

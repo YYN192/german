@@ -1,0 +1,55 @@
+{
+  "description": "Every context field at a normal value.",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "testdaf",
+      "goal": "level",
+      "reason": "university",
+      "examMonth": "2027-06",
+      "level": "A1+",
+      "minutesPerDay": 15,
+      "uiLanguage": "bg",
+      "currentTopic": "gender_die",
+      "recentTopics": [
+        "gender_der",
+        "nouns_basics",
+        "alphabet_words",
+        "sounds",
+        "alphabet"
+      ],
+      "missed": [
+        {
+          "itemId": "noun-ameise",
+          "lemma": "Ameise",
+          "kind": "gender"
+        },
+        {
+          "itemId": "verb-heissen",
+          "lemma": "heißen",
+          "kind": "form"
+        },
+        {
+          "itemId": "noun-uebung",
+          "lemma": "Übung",
+          "kind": "plural"
+        },
+        {
+          "itemId": "phrase-guten-morgen",
+          "lemma": "Guten Morgen",
+          "kind": "production"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}

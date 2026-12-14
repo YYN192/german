@@ -1,0 +1,19 @@
+{
+  "description": "chatId is not a UUID v4.",
+  "request": {
+    "version": 1,
+    "chatId": "chat-1",
+    "context": {},
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "status": 400,
+    "code": "invalid_request",
+    "field": "chatId"
+  }
+}

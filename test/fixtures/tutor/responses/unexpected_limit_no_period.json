@@ -1,0 +1,11 @@
+{
+  "description": "limit_reached without its period.",
+  "status": 429,
+  "body": {
+    "error": "limit_reached"
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

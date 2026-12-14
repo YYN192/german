@@ -114,6 +114,10 @@ functions.invoke                         3. entitlement (Plus or jury)
 
 ### 4.2 The trust boundary
 
+Where this section and `docs/contracts/tutor-chat.md` (2026-12-13)
+differ, build the contract: item ids allow hyphens, the tutor's turns are
+capped at 2000 characters, and it lists the mistake kinds.
+
 The server stores no conversation text, so the app sends the history
 with every message. The server treats both the history and the context
 as untrusted:

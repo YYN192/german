@@ -1,0 +1,12 @@
+{
+  "description": "A reply with 12 messages left today.",
+  "status": 200,
+  "body": {
+    "reply": "Ameise means ant. It is die Ameise, and the plural is die Ameisen.",
+    "remainingToday": 12
+  },
+  "expect": {
+    "reply": "Ameise means ant. It is die Ameise, and the plural is die Ameisen.",
+    "remainingToday": 12
+  }
+}

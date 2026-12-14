@@ -1,0 +1,12 @@
+{
+  "description": "The server error invalid_request.",
+  "status": 400,
+  "body": {
+    "error": "invalid_request",
+    "field": "context.level"
+  },
+  "expect": {
+    "code": "invalid_request",
+    "detail": "context.level"
+  }
+}

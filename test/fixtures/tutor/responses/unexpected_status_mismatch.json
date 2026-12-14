@@ -1,0 +1,11 @@
+{
+  "description": "A known code with the wrong status.",
+  "status": 500,
+  "body": {
+    "error": "flagged"
+  },
+  "expect": {
+    "code": "unexpected_response",
+    "detail": null
+  }
+}

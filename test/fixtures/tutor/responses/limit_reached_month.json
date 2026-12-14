@@ -1,0 +1,12 @@
+{
+  "description": "The month's messages are used.",
+  "status": 429,
+  "body": {
+    "error": "limit_reached",
+    "period": "month"
+  },
+  "expect": {
+    "code": "limit_reached",
+    "detail": "month"
+  }
+}

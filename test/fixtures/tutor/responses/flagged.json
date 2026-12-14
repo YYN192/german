@@ -1,0 +1,11 @@
+{
+  "description": "The server error flagged.",
+  "status": 422,
+  "body": {
+    "error": "flagged"
+  },
+  "expect": {
+    "code": "flagged",
+    "detail": null
+  }
+}

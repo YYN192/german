@@ -1,0 +1,26 @@
+{
+  "description": "A phrase with its full stop removed (chunk-aus-deutschland).",
+  "request": {
+    "version": 1,
+    "chatId": "6f1c2b9e-3d4a-4f5b-8c6d-7e8f9a0b1c2d",
+    "context": {
+      "track": "igcse",
+      "missed": [
+        {
+          "itemId": "chunk-aus-deutschland",
+          "lemma": "Ich komme aus Deutschland",
+          "kind": "production"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "text": "What does Ameise mean?"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true
+  }
+}
