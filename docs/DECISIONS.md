@@ -1338,6 +1338,8 @@ MCP, fal/Higgsfield art, Claude in the cloud), with no money spent.
   `docs/noit/registration.md`) lists two participants; Viktor needs his
   own edusoft profile and signs the declarations (annexes 2/3, 4, 5).
   His agreement to GPL-3.0 is still to be recorded.
+- *Amended 2026-12-14:* Yavor confirmed that Viktor agrees to GPL-3.0.
+  This is Yavor's statement; Viktor's own written record is still to come.
 
 ## Motion, vibration and sound (2026-12-02, `docs/research/IMPLEMENTATION_AUDIT.md` → part 3)
 
