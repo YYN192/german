@@ -4,6 +4,18 @@ abstract final class S {
   static const appName = 'Stufe';
   static const subtitle = 'One step ahead of forgetting.';
 
+  // The GPL's "Appropriate Legal Notices" (sections 0 and 5d), on About.
+  static const licence = 'Licence';
+  static const licences = 'Licences';
+  static const copyright = '© 2026 Yavor Nikolov and Viktor Devanathan';
+  static const licenceNotice =
+      'Stufe is free software: you may share and change it under the GNU '
+      'General Public License version 3. It comes with no warranty, to the '
+      'extent permitted by law. To read the licence, open Licences and choose '
+      '“stufe”.';
+  static const sourceCode = 'Source code';
+  static const sourceUrl = 'https://github.com/YYN192/german';
+
   /// [one] for exactly 1, otherwise [many] (default: [one] + s), so a
   /// count never reads "1 entries".
   static String plural(int n, String one, [String? many]) =>

@@ -343,10 +343,9 @@ class SettingsPage extends StatelessWidget {
             onTap: () => context.push(Routes.about),
           ),
           ListTile(
-            title: const Text('Licences'),
+            title: const Text(S.licences),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () =>
-                showLicensePage(context: context, applicationName: S.appName),
+            onTap: () => _showLicences(context),
           ),
           if (kDebugMode) ...[
             const _Header('Debug'),
@@ -470,6 +469,13 @@ class _SliderTile extends StatelessWidget {
   }
 }
 
+/// The bundle already holds the root LICENSE (the GPL), listed as "stufe".
+void _showLicences(BuildContext context) => showLicensePage(
+  context: context,
+  applicationName: S.appName,
+  applicationLegalese: S.copyright,
+);
+
 /// About and privacy (§7.2: be honest about the system recogniser).
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -503,6 +509,22 @@ class AboutPage extends StatelessWidget {
             'for on-device recognition and sends nothing anywhere itself. If '
             'no offline German model is installed, the system recogniser may '
             'use an online service. You can turn speaking off in Settings.',
+          ),
+          const SizedBox(height: StufeTokens.xl),
+          Text(S.licence, style: tt.titleLarge),
+          const SizedBox(height: StufeTokens.sm),
+          const Text(S.copyright),
+          const Text(S.licenceNotice),
+          const SizedBox(height: StufeTokens.sm),
+          const Text(S.sourceCode),
+          // Selectable, not a link: the release build has no INTERNET.
+          const SelectableText(S.sourceUrl),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => _showLicences(context),
+              child: const Text(S.licences),
+            ),
           ),
           const SizedBox(height: StufeTokens.xl),
           Text('Fonts', style: tt.titleLarge),

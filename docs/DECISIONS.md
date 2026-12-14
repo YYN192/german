@@ -2008,3 +2008,18 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 - **`LICENSE`** matches GitHub's GPL-3.0 text (checked 2026-12-14). Open:
   "version 3 only" or "or later" is not stated, and the About page shows
   no GPL notice or source link.
+
+## The GPL notice in the app (2026-12-14, #113)
+
+- **What.** About shows the GPL's "Appropriate Legal Notices" (GPL-3.0
+  section 5(d)): "© 2026 Yavor Nikolov and Viktor Devanathan", the right to
+  share and change under the GNU GPL version 3, no warranty, and how to read
+  the licence. It also shows the source address as selectable text, because
+  the release build has no `INTERNET`.
+- **Licence text.** No new asset or registration. Flutter already bundles the
+  root `LICENSE` as package `stufe` on the Licences page. A test fails if
+  that stops.
+- **Not decided.** "Version 3 only" or "or later" is Yavor's choice; the
+  notice says only "version 3".
+- **Closes** the open point about About in the #112 entry above.
+- **Deviates from:** nothing.

@@ -210,7 +210,9 @@ theme: System, Light or Dark.
 the time you choose. It stops if you don't open Stufe for a week.
 
 **Your data**: see the next section. **About**: About Stufe & privacy,
-and Licences.
+and Licences. About Stufe also shows the copyright, the GNU GPL version 3
+notice and the address of the source code. The licence text is in
+Licences, under “stufe”.
 
 ## 8. Your data: backup, restore, reset
 
