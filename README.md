@@ -617,6 +617,7 @@ How work is tracked and checked is in
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Issues, labels, branches, commits, releases and every workflow |
 | [`docs/ONBOARDING.md`](docs/ONBOARDING.md), [`docs/prompts/`](docs/prompts/) | Joining the project with Claude Code; ready-to-paste prompts |
 | [`SECURITY.md`](SECURITY.md) | Reporting, leaked secrets, what guards the repository |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | How people treat each other here, and how to report a problem |
 | [`docs/archive/`](docs/archive/) | Finished prompts and the task tables of earlier plans |
 
 ## Roadmap
@@ -659,7 +660,9 @@ accusative (E28), the Perfekt (E29) and the redesigned Today page.
 ## Licences
 
 Stufe is free software under the GNU General Public License, version 3
-([`LICENSE`](LICENSE)), as the НОИТ regulation requires. Every
+([`LICENSE`](LICENSE)), as the НОИТ regulation requires.
+Copyright © 2026 Yavor Nikolov and Viktor Devanathan. Stufe comes with no
+warranty, to the extent the law allows; see the licence. Every
 third-party library, font and asset, with its source and licence, is
 listed in [`docs/third-party-resources.md`](docs/third-party-resources.md).
 The bundled fonts, Stufe Serif (from Adobe's Source Serif 4) and Stufe Sans (from Source Sans 3), are under the SIL Open Font
