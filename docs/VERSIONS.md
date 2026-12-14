@@ -11,6 +11,27 @@ it. Kept for the final performance report; per-change measurements are in
 | 1.0.0 | 2026-10-02 | `8abd2f6` | 22.54 MB | – | 0.00 MB | 1.0.0 | 399 pass, 2 skipped | 65 |
 | 1.1.0 | 2026-10-04 | `6ef308d` | 27.59 MB | 7.73 MB | 3.79 MB | 1.0.0 | 418 pass, 2 skipped | 6 |
 | 1.2.0 | 2026-12-12 | `2b1a1dc` | 27.48 MB | 8.13 MB | 3.79 MB | 1.4.0 | 1085 pass, 4 skipped | 99 |
+| 1.2.1 | 2026-12-14 | `d7a8300` | 27.53 MB | 8.13 MB | 3.79 MB | 1.4.0 | 1232 pass, 4 skipped | 15 |
+
+## 1.2.1
+
+Docs 6, Practice 3, Release 2, Settings 2, Speech 1, CI 1
+
+- Release: 1.2.1 (1.2.0+4 → 1.2.1+5)
+- Docs: add the 1.2.1 release highlights
+- Settings: show the GPL notice and source address on About (#115)
+- Docs: bring the policy docs in line with a public repository (#114)
+- Practice: leave long pauses out of the session time (#111)
+- Docs: add the tutor-chat contract, fixtures and domain fakes (#99)
+- Settings: use the subtitle "One step ahead of forgetting" (#97)
+- Practice: make a whole session usable with TalkBack (#98)
+- Speech: remember a refused microphone, keep offline recognition (#108)
+- Docs: say the promo site deploys from main (#109)
+- Docs: bring the architecture and jury documentation up to date (#95)
+- Practice: bundle the answer sounds so they play (#105)
+- CI: fix git hook setup in worktrees (#107)
+- Docs: make the promo page's phones larger on desktop (#93)
+- Release: log 1.2.0 (size, tests, commits)
 
 ## 1.2.0
 
