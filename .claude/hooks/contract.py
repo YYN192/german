@@ -87,20 +87,36 @@ def prune_markers() -> None:
             pass  # removed by a parallel session, or unreadable: skip it
 
 
+def git(*args: str) -> str:
+    try:
+        return subprocess.run(
+            ["git", *args], capture_output=True, text=True,
+            cwd=project_dir(), timeout=5,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def hooks_active() -> bool:
+    """core.hooksPath is tool/githooks of this checkout or of the main one
+    (a Claude Code worktree overrides it with the latter's absolute path)."""
+    hooks = git("config", "core.hooksPath")
+    if not hooks:
+        return False
+    roots = [project_dir()]
+    common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
+    if common:
+        roots.append(Path(common).parent)
+    return (project_dir() / hooks).resolve() in [(r / "tool" / "githooks").resolve() for r in roots]
+
+
 def machine_gaps() -> list[str]:
     gaps = []
     if not os.environ.get("CMUX_WORKSPACE_ID"):
         gaps.append("not running inside cmux (run the 'Stufe: workspace' command there when you can)")
     if not shutil.which("mflux-generate"):
         gaps.append("mflux is not installed, so `stufe-assets` cannot generate (ask Yavor: `uv tool install mflux`)")
-    try:
-        hooks = subprocess.run(
-            ["git", "config", "core.hooksPath"], capture_output=True, text=True,
-            cwd=project_dir(), timeout=5,
-        ).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        hooks = ""
-    if hooks != "tool/githooks":
+    if not hooks_active():
         gaps.append("git hooks are not installed (run `bash tool/githooks/install.sh`)")
     return gaps
 

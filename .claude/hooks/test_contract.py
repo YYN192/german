@@ -13,10 +13,13 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "contract.py"
 failures = 0
+# No GIT_* or global config: under a git hook they would point at the real repo.
+CLEAN_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+CLEAN_ENV["GIT_CONFIG_GLOBAL"] = os.devnull
 
 
 def run(cmd: str, payload, project: Path, extra_env=None) -> subprocess.CompletedProcess:
-    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "CMUX_WORKSPACE_ID")}
+    env = {k: v for k, v in CLEAN_ENV.items() if k not in ("GITHUB_ACTIONS", "CMUX_WORKSPACE_ID")}
     env["CLAUDE_PROJECT_DIR"] = str(project)
     env.update(extra_env or {})
     data = payload if isinstance(payload, str) else json.dumps(payload)
@@ -102,6 +105,29 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a stale marker is pruned", not stale.exists())
     quiet = run("session-start", {"session_id": "s9"}, root, {"GITHUB_ACTIONS": "true"})
     check("session start is silent in GitHub Actions", quiet.stdout == "")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp).resolve()
+    repo, tree = root / "repo", root / "tree"
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=repo, env=CLEAN_ENV, check=True, capture_output=True)
+
+    repo.mkdir()
+    git("init", "-q")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x")
+    git("worktree", "add", "-q", "--detach", str(tree))
+
+    def warned(project: Path) -> bool:
+        return "git hooks are not installed" in run("session-start", {"session_id": "s9"}, project).stdout
+
+    check("unset hooksPath is reported", warned(repo))
+    git("config", "core.hooksPath", "tool/githooks")
+    check("relative hooksPath is accepted", not warned(repo) and not warned(tree))
+    git("config", "core.hooksPath", str(repo / "tool" / "githooks"))
+    check("the main checkout's absolute hooksPath is accepted", not warned(repo) and not warned(tree))
+    git("config", "core.hooksPath", str(root / "other" / "tool" / "githooks"))
+    check("another folder's tool/githooks is reported", warned(repo) and warned(tree))
 
 print(f"{failures} failure(s)")
 sys.exit(1 if failures else 0)
