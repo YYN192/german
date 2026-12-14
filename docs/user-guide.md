@@ -26,7 +26,8 @@ are in `docs/screenshots/`.)
 
 Install Stufe as described in [`installation.md`](installation.md). You
 do not need an account or an internet connection: everything happens on
-your phone.
+your phone, except that "Say it" uses the phone's speech recogniser,
+which may go online (see **Privacy** in section 9).
 
 In Stufe, German words usually use a serif face, while English and
 pronunciation use a sans-serif. This helps the words to learn stand out.

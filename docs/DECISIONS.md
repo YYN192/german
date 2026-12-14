@@ -2039,3 +2039,5 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   only a missing German model. The About text said the latter before.
 - **Not changed.** The registration record (`docs/noit/registration.md`) is
   what was submitted; its "работи изцяло без интернет" refers to the course.
+  The goal „да учи без интернет … без да предоставя лични данни“ in
+  `docs/noit/documentation.md` 4.1 stays too: speaking is optional.
