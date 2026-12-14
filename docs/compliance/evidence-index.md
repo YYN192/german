@@ -22,7 +22,7 @@ before a submission.
 | E-12 | `README.md` ("What it does", "The 29 exercise types"); `lib/features/practice/domain/entities/exercise_type.dart` | What the product does; the exercise codes | Read the headings; counted the codes in `ExerciseType`: 32 (29 numbered plus E05b, E08b, E10b) | 2026-12-08 | R-DIR-01, A-01, A-03, A-06 |
 | E-13 | `flutter test` on this branch | Automatic tests pass | See "Gate results" below | 2026-12-08 | A-03, A-04, A-25, A-IV2-1 |
 | E-14 | `tool/ci/check_release_apk.sh` | Release APK has no `INTERNET` permission | Read the check (line 14) | 2026-12-08 | R-DEF-06, R-DIR-03, A-10 |
-| E-15 | `docs/online-addresses.md` | Every online address and its test accounts | Read; each listed address answered signed out | 2026-12-08 | R-DIR-03, R-DQ-03, R-DQ-04 |
+| E-15 | `docs/online-addresses.md` | Every online address and its test accounts | Read; each listed address answered signed out | 2026-12-14 | R-DIR-03, R-DQ-03, R-DQ-04 |
 | E-16 | `docs/noit/ai/` and `tool/ai_log/` | Exported, redacted records of every Claude Code session | Folder exists; secret scan not re-run | 2026-12-08 | R-DQ-07, R-AI-04, R-AI-05, R-AI-07 |
 | E-17 | `docs/architecture.md`, `lib/features/` | Layers, modules, interactions | Read the headings; ten feature folders | 2026-12-08 | A-07, A-08, A-09 |
 | E-18 | `docs/testing.md` | Test strategy and results | Read the headings | 2026-12-08 | A-25, A-IV2-1 |
@@ -51,4 +51,5 @@ Fresh results for E-13 and E-22 are written here by the
 
 | Date | Commit | Format | Analyze | Test |
 |---|---|---|---|---|
+| 2026-12-14 | `337c397` (main; Mac, Flutter 3.50.3) | 268 files, 0 changed | 0 issues (`--fatal-infos`) | 1,086 passed, 4 skipped (benchmarks), 0 failed |
 | 2026-12-08 | `d5e86db` (main; Mac, Flutter stable) | 252 files, 0 changed | 0 issues (`--fatal-infos`) | 1,031 passed, 4 skipped (benchmarks), 0 failed |

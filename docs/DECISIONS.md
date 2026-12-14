@@ -1811,6 +1811,62 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   on a phone, performance.
 - **Still warns:** `flutter_tts` applies the Kotlin Gradle plugin (#18).
 
+## The promo page is listed as an online address (2026-12-14, #94)
+
+- **What.** `docs/online-addresses.md` lists https://stufe-app.vercel.app.
+  Yavor decided to keep it listed.
+- **Why it matters.** A listed address must answer signed out from at
+  least one week before the regional round until at least one month after
+  the final (R-DQ-03). A dead listed address disqualifies the project.
+- **So.** Keep the Vercel project `stufe-app` online for that whole time.
+  We might buy our own domain; none is bought or chosen yet. If we do,
+  this address must still answer or redirect there, and the new one is
+  added to `docs/online-addresses.md`.
+- **Deviates from:** nothing.
+
+## Verb endings, auxiliaries and article forms are allowed in Dart (2026-12-14, #94)
+
+- **What.** Dart may hold the present-tense verb endings
+  (`conjugation.dart`), the Perfekt auxiliaries `haben` and `sein` with
+  their forms `hat` and `ist` (`perfekt_rules.dart`,
+  `vocabulary_generators.dart`), and the other article forms: `den`,
+  `dem`, `des`, `ein`, `eine`, `einen`, `kein`, `keine` and `keinen`
+  (`enums.dart`, `typed_answer_evaluator.dart`). Yavor approved this.
+- **Why.** They are grammar rules that the app applies to any verb or noun.
+  They are not lesson words. A new word still comes from JSON only.
+- **Also in Dart** (found by the review of #95 and a search of `lib/`, all
+  older than this entry, allowed by Yavor the same day):
+  - the other pronoun forms (`Sie`, `Ihnen`, `Ihr`, `Ihre`, `mich`) and
+    the `und` that joins two names in the pronoun exercise;
+  - English explanations and labels that quote these forms, and the grammar
+    terms `Perfekt`, `Partizip II` and `haben / sein`;
+  - fixed samples that are not lesson content: `Guten Tag!` (voice test),
+    `Züge` (plural hint on "My cards"), `die Stufe` (About) and the font
+    test strings (the 2026-12-09 typography exception).
+- **Limit.** Lesson words and sentences stay out of Dart.
+- **Deviates from:** BRIEF §1 rule 8 and the "Content is data" rule in
+  `CLAUDE.md`, which allowed only der/die/das and pronoun labels. Both,
+  and `docs/CONTENT_GUIDE.md`, state the new rule since 2026-12-14.
+
+## A refused microphone turns speaking off (2026-12-13, #9)
+
+- **What.** When Android reports the microphone refused, Stufe now sets
+  Settings → Speaking exercises to off and saves it. The "Say it" message
+  says how to turn it back on. The switch stays usable after a refusal,
+  and turning it on makes the next "Say it" ask again (2026-12-14, review
+  of #108).
+- **Why.** The recogniser state lived only in memory. On the emulator
+  (Pixel 9, Android 16) a refusal hid "Say it" until the app restarted;
+  then "Say it" came back and Android asked a second time. BRIEF §7.2
+  says to hide the speaking steps after a refusal; the saved setting
+  makes that last.
+- **Also.** A silent "Say it" in airplane mode switched every later
+  attempt to the online recogniser for the rest of the run, so offline
+  recognition stopped working after one miss. The online fallback is now
+  remembered only when the recogniser says German is missing on the
+  device.
+- **Deviates from:** nothing.
+
 ## TalkBack through a whole session (2026-12-13, #10)
 
 - **What.** An audit of every exercise type (all 33), the feedback panel,

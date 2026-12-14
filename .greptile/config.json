@@ -12,7 +12,7 @@
   "rules": [
     {
       "id": "no-german-in-dart",
-      "rule": "No German words in Dart code apart from der/die/das and pronoun labels. German belongs in JSON under assets/content. UI text is English or Bulgarian and lives in lib/core/l10n/, never in widgets. Bulgarian is offered to learners only when fully translated and signed off (docs/BULGARIAN_PLAN.md).",
+      "rule": "No German words in Dart code apart from grammar forms (articles, pronouns, verb endings, Perfekt auxiliaries and grammar terms) and the fixed samples listed in docs/DECISIONS.md (2026-12-14). German belongs in JSON under assets/content. UI text is English or Bulgarian and lives in lib/core/l10n/, never in widgets. Bulgarian is offered to learners only when fully translated and signed off (docs/BULGARIAN_PLAN.md).",
       "scope": ["lib/**"],
       "severity": "high"
     },
