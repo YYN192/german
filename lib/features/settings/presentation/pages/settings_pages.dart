@@ -64,6 +64,8 @@ class _Header extends StatelessWidget {
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
+  static const speakingKey = Key('speaking-exercises');
+
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsCubit>().state;
@@ -287,6 +289,7 @@ class SettingsPage extends StatelessWidget {
             onChanged: (v) => set((s) => s.copyWith(varyVoices: v)),
           ),
           SwitchListTile(
+            key: speakingKey,
             title: const Text('Speaking exercises'),
             subtitle: Text(recognizerHint),
             value: settings.speakingEnabled && speech.speakingPossible,

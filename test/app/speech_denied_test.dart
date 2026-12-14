@@ -51,7 +51,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byTooltip(S.settings));
     await pumpUntil(tester, find.byType(SettingsPage));
-    final toggle = find.widgetWithText(SwitchListTile, 'Speaking exercises');
+    final toggle = find.byKey(SettingsPage.speakingKey);
     await tester.scrollUntilVisible(
       toggle,
       200,
