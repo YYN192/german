@@ -1,6 +1,6 @@
-# Security checks that GitHub's own scanners would do on a public repo but
-# cannot do on this private, personal one (secret scanning and code
-# scanning need an organization with paid add-ons; see docs/DECISIONS.md):
+# Security checks that run as part of CI. They date from when the repository
+# was private; it is public since 2026-12-07, and GitHub's own secret
+# scanning and CodeQL are also on since 2026-12-14 (repository settings).
 #   - gitleaks: secrets in the whole history (config: .gitleaks.toml)
 #   - OSV-Scanner: known vulnerabilities in pubspec.lock (Dependabot alerts
 #     cover the same database; this one fails the run instead of only alerting)

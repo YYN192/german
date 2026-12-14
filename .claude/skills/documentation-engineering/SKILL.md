@@ -23,13 +23,14 @@ each kind of change, update the listed files if they describe it:
 | changes security, permissions, backup or data kept | `docs/security.md`, README "Privacy and permissions", `docs/online-addresses.md` if an address or account changes |
 | adds or changes a dependency, font, image, sound or copied text | `docs/third-party-resources.md`; a DECISIONS entry for a new dependency |
 | changes tests or CI | `docs/testing.md`, `CONTRIBUTING.md` if a workflow changes |
-| changes install, build, signing or release | `docs/installation.md`, README "Getting started" / "Release builds", `docs/VERSIONS.md` |
+| changes install, build, signing or release | `docs/installation.md`, README "Download" / "Getting started", HANDOFF "Build, run and release", `docs/VERSIONS.md` |
 | changes how content is written | `docs/CONTENT_GUIDE.md` |
 | measures something | `docs/PERF_LOG.md` (date, commit, device, mode) |
 | uses a new AI tool | `docs/noit/ai-declaration.md` and `docs/AI_SYSTEM.md` |
 
-`CHANGELOG.md` is generated from `git log`; never write it by hand. A
-change that touches a НОИТ rule also goes through the `noit-compliance`
+`CHANGELOG.md` follows Keep a Changelog: a change a learner can notice
+adds a line under "Unreleased", and only released tags get a version
+heading. A change that touches a НОИТ rule also goes through the `noit-compliance`
 skill.
 
 ## 2. Write it

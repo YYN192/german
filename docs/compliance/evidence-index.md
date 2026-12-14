@@ -10,7 +10,7 @@ before a submission.
 |---|---|---|---|---|---|
 | E-01 | `LICENSE` | GPL-3.0, unmodified | `diff` against https://www.gnu.org/licenses/gpl-3.0.txt: identical | 2026-12-08 | R-GEN-05, R-DQ-05 |
 | E-02 | https://github.com/YYN192/german | Full source is public; version control | Signed-out `curl`: HTTP 200 | 2026-12-08 | R-DEF-03, R-DQ-02, A-IV2-2 |
-| E-03 | `README.md`, `CHANGELOG.md` | Archive root files of Приложение 1 | Files exist | 2026-12-08 | R-DOC-05 |
+| E-03 | `README.md`, `CHANGELOG.md` | Archive root files of Приложение 1 | Files exist | 2026-12-14 | R-DOC-05 |
 | E-04 | https://github.com/YYN192/german/releases (v1.1.0, 2026-10-04) | A released, installable build | `gh release list`; signed-out `curl`: HTTP 200 | 2026-12-08 | R-DEF-01, A-04, A-18 |
 | E-05 | `integration_test/app_smoke_test.dart` | The app starts and a session runs end to end | File exists; runs only on the emulator (not run 2026-12-08) | 2026-12-08 | R-DEF-02 |
 | E-06 | `docs/installation.md` (install; "Uninstall" section) | Means to install and uninstall | Read | 2026-12-08 | R-DIR-02, A-18 |
@@ -19,7 +19,7 @@ before a submission.
 | E-09 | `docs/noit/ai-declaration.md` | Приложение 5 draft | Sections А, Б, В present (#57, merged 2026-12-08); unsigned | 2026-12-08 | R-DQ-07, R-AI-01 to R-AI-06 |
 | E-10 | `docs/noit/documentation.md` | Приложение 1 documentation draft | Exists; rechecked in #55 (merged 2026-12-08) | 2026-12-08 | R-DEF-04, R-DOC-01, R-DOC-02, A-27 |
 | E-11 | `docs/user-guide.md` | User manual (Markdown) | Exists (183 non-empty lines) | 2026-12-08 | R-DEF-05, A-26 |
-| E-12 | `README.md` ("What it does", "The 29 exercise types"); `lib/features/practice/domain/entities/exercise_type.dart` | What the product does; the exercise codes | Read the headings; counted the codes in `ExerciseType`: 32 (29 numbered plus E05b, E08b, E10b) | 2026-12-08 | R-DIR-01, A-01, A-03, A-06 |
+| E-12 | `README.md` ("What it does", "The 29 exercise types"); `lib/features/practice/domain/entities/exercise_type.dart` | What the product does; the exercise codes | Read the headings; counted the codes in `ExerciseType`: 32 (29 numbered plus E05b, E08b, E10b) | 2026-12-14 | R-DIR-01, A-01, A-03, A-06 |
 | E-13 | `flutter test` on this branch | Automatic tests pass | See "Gate results" below | 2026-12-08 | A-03, A-04, A-25, A-IV2-1 |
 | E-14 | `tool/ci/check_release_apk.sh` | Release APK has no `INTERNET` permission | Read the check (line 14) | 2026-12-08 | R-DEF-06, R-DIR-03, A-10 |
 | E-15 | `docs/online-addresses.md` | Every online address and its test accounts | Read; each listed address answered signed out | 2026-12-14 | R-DIR-03, R-DQ-03, R-DQ-04 |

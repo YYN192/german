@@ -69,15 +69,9 @@ has a `.sha256` file. The signing certificate's SHA-256 is in
 | Over-privileged workflows | Read-only `GITHUB_TOKEN` by default; write scopes granted per job only |
 | Strangers using the maintainer's tokens | `@claude` answers only the owner; pull requests from forks get no repository secrets |
 | Network access sneaking into the app (until C2) | `android/app/src/release/AndroidManifest.xml` removes `INTERNET`; CI fails the build if the APK requests it |
-
-Not turned on yet (checked 2026-12-14), although GitHub offers them free
-to public repositories:
-
-- secret scanning and push protection;
-- CodeQL code scanning (it covers the workflows, Kotlin and Python here,
-  not Dart);
-- branch protection on `main`: review and local hooks guard it, GitHub
-  does not.
+| Secrets pushed to GitHub | Secret scanning and push protection (repository setting, on since 2026-12-14) |
+| Unsafe code in workflows and scripts | CodeQL default setup, on since 2026-12-14: workflows, Python and JavaScript. It does not cover Dart, and its Kotlin analysis did not build |
+| `main` rewritten, deleted or changed untested | Ruleset "Protect main", on since 2026-12-14: no force-push or deletion, and `CI result` must pass. Repository admins can bypass it, so the release script still works; review is kept by project rule |
 
 ## Supported versions
 
