@@ -219,7 +219,8 @@ Work that is not part of a phase but must be done before the freeze.
 issues):
 
 - **Licence.** Decided 2026-12-02: GPL-3.0 in `LICENSE`. Viktor's
-  agreement as co-author still has to be recorded.
+  agreement as co-author: confirmed by Yavor on 2026-12-14; Viktor's own
+  written record is still to come. Open: "version 3 only" or "or later".
 - **Jury access.** Done 2026-12-07: the repository is public
   (https://github.com/YYN192/german), so the jury can read the version
   history.
