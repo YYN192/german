@@ -14,7 +14,7 @@ before a submission.
 | E-04 | https://github.com/YYN192/german/releases (v1.1.0, 2026-10-04) | A released, installable build | `gh release list`; signed-out `curl`: HTTP 200 | 2026-12-08 | R-DEF-01, A-04, A-18 |
 | E-05 | `integration_test/app_smoke_test.dart` | The app starts and a session runs end to end | File exists; runs only on the emulator (not run 2026-12-08) | 2026-12-08 | R-DEF-02 |
 | E-06 | `docs/installation.md` (install; "Uninstall" section) | Means to install and uninstall | Read | 2026-12-08 | R-DIR-02, A-18 |
-| E-07 | `docs/security.md` | Protection of data, offline design, supply chain | Read the headings | 2026-12-08 | R-DEF-06, A-10, A-15, A-19 |
+| E-07 | `docs/security.md` | Protection of data, offline design, supply chain | Read the headings | 2026-12-14 | R-DEF-06, A-10, A-15, A-19 |
 | E-08 | `docs/third-party-resources.md` | Licence inventory of dependencies and assets | Exists; rechecked in #55 (merged 2026-12-08), completeness not re-verified here | 2026-12-08 | R-GEN-03, R-GEN-04, R-DQ-01, R-DQ-05, R-REG-08 |
 | E-09 | `docs/noit/ai-declaration.md` | Приложение 5 draft | Sections А, Б, В present (#57, merged 2026-12-08); unsigned | 2026-12-08 | R-DQ-07, R-AI-01 to R-AI-06 |
 | E-10 | `docs/noit/documentation.md` | Приложение 1 documentation draft | Exists; rechecked in #55 (merged 2026-12-08) | 2026-12-08 | R-DEF-04, R-DOC-01, R-DOC-02, A-27 |
@@ -43,6 +43,7 @@ before a submission.
 | E-32 | `tool/noit_archive.sh` and its run `bash tool/noit_archive.sh 221 HEAD` | The Приложение 1 archive can be built; lists what is missing | Ran: built `build/noit/221.zip` (git bundle, `src/`, `tests/`, docs); reported 6 missing items | 2026-12-08 | R-DQ-02, R-DOC-04, R-DOC-05 |
 | E-33 | `docs/noit/declaration-appendix-4.md` | Приложение 4 draft | Exists (merged in #55) | 2026-12-08 | R-GEN-03, R-REG-08 |
 | E-34 | `docs/noit/jury-guide.md`, `docs/README.md` | A Bulgarian entry point for the jury, and a map of `docs/`; they add no new claim, only links to the evidence above | `python3 tool/ci/check_docs.py` (every link resolves). Not proofread by a fluent Bulgarian reader | 2026-12-10 | R-DEF-04, R-DOC-05 |
+| E-35 | `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | How to report a problem, the GPL-3.0 licence of contributions, AI disclosure for contributors | Read; `python3 tool/ci/check_docs.py` | 2026-12-14 | R-GEN-05, R-DQ-05, R-DEF-06 |
 
 ## Gate results
 

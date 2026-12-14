@@ -17,11 +17,36 @@ accounts sync through Supabase. Then:
 
 The table below is updated when C2 lands.
 
-## Reporting
+## Reporting a problem
 
-This repository is private and has one maintainer (Yavor). Report a problem to
-the maintainer directly (GitHub @YYN192), not in an issue or a commit
-message. Never paste a secret anywhere on GitHub, even to report it.
+The repository is public (since 2026-12-07) and has one maintainer
+(Yavor, GitHub @YYN192). Do not describe a vulnerability in a public
+issue, pull request or commit message.
+
+1. Open the repository's **Security** tab and use **Report a
+   vulnerability**. Only the maintainer sees the report.
+2. If that button is not there, open an issue that says only that you
+   have a security problem to report, with no details. The maintainer
+   will arrange a private way to send them.
+
+Say what you did, what happened, the app or commit version, and what an
+attacker could get. Never paste a real secret, even in a private report;
+say where it is. Stufe is a student project: there is no bug bounty and
+no guaranteed reply time. Please give us time to fix the problem before
+you publish it.
+
+In scope: the Android app and its released APKs, the promo site
+(https://stufe-app.vercel.app), and this repository with its workflows.
+Test only on your own device and data. Problems in third-party services
+or libraries go to their own maintainers; tell us too if Stufe is
+affected.
+
+## Checking a download
+
+Get the APK only from this repository's GitHub releases. Each release
+has a `.sha256` file. The signing certificate's SHA-256 is in
+[`docs/HANDOFF.md`](docs/HANDOFF.md) under Signing
+(`apksigner verify --print-certs`).
 
 ## If a secret was committed
 
@@ -29,8 +54,9 @@ message. Never paste a secret anywhere on GitHub, even to report it.
    caches and clones keep it).
 2. Then remove it from history (`git filter-repo`) and force-push, and
    tell anyone with a clone to re-clone.
-3. The Android upload key cannot be rotated by Play once used there; it
-   lives only in `android/key.properties` + the keystore, both gitignored.
+3. The Android release key is hard to replace: phones accept an update
+   only when it is signed with the same key. It lives only in
+   `android/key.properties` and the keystore, both gitignored.
 
 ## What guards the repository
 
@@ -41,12 +67,17 @@ message. Never paste a secret anywhere on GitHub, even to report it.
 | Outdated dependencies | Dependabot version updates, weekly (`.github/dependabot.yml`) |
 | Compromised or moved Actions | Every action pinned to a full commit SHA (repo setting enforces it); `actionlint` + `zizmor` audit workflow changes |
 | Over-privileged workflows | Read-only `GITHUB_TOKEN` by default; write scopes granted per job only |
+| Strangers using the maintainer's tokens | `@claude` answers only the owner; pull requests from forks get no repository secrets |
 | Network access sneaking into the app (until C2) | `android/app/src/release/AndroidManifest.xml` removes `INTERNET`; CI fails the build if the APK requests it |
 
-GitHub's own secret scanning and code scanning are not available for a
-private repository on a personal Free account (they need an organization
-with GitHub Secret Protection / Code Security). The workflows above cover
-the same ground. CodeQL would not analyse Dart in any case.
+Not turned on yet (checked 2026-12-14), although GitHub offers them free
+to public repositories:
+
+- secret scanning and push protection;
+- CodeQL code scanning (it covers the workflows, Kotlin and Python here,
+  not Dart);
+- branch protection on `main`: review and local hooks guard it, GitHub
+  does not.
 
 ## Supported versions
 

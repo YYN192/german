@@ -1,6 +1,6 @@
 # Security
 
-How Stufe protects its users' data and the project, as of 2026-12-02.
+How Stufe protects its users' data and the project, as of 2026-12-14.
 The repository's own policy (reporting a problem, what to do if a
 secret leaks, the guards on the repository) is in
 [`../SECURITY.md`](../SECURITY.md); this file adds the app's side.
@@ -37,6 +37,9 @@ From [`../SECURITY.md`](../SECURITY.md):
 - **Workflows:** every GitHub Action pinned to a full commit SHA; only
   allow-listed actions run; read-only token by default; `actionlint`
   and `zizmor` audit workflow changes.
+- **Public repository** (since 2026-12-07): problems are reported
+  privately, and pull requests from forks get no repository secrets.
+  GitHub's secret scanning and code scanning are not turned on yet.
 
 ## Planned with accounts (phase C2 onward, not built)
 

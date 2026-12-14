@@ -1974,3 +1974,19 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   file outside the issue's paths.
 - **Deviates from:** `docs/TUTOR_V1_PLAN.md` §4.2 (the item id pattern
   and the tutor-turn cap).
+
+## Policy docs for a public repository (2026-12-14, #112)
+
+- **What.** `SECURITY.md` and `docs/security.md` now describe a public
+  repository (R-DEF-06). `CONTRIBUTING.md` says outside code is normally
+  not merged during НОИТ, contributions are GPL-3.0 (R-GEN-05, R-DQ-05)
+  and AI use is disclosed. New `CODE_OF_CONDUCT.md`; a copyright and
+  no-warranty notice in the README.
+- **Why a short own code of conduct.** The Contributor Covenant would add
+  a third-party text to list and attribute. Ours is one page.
+- **No email address is published.** Reports go through GitHub.
+- **Private vulnerability reporting** is on since 2026-12-14 (Yavor
+  approved).
+- **`LICENSE`** matches GitHub's GPL-3.0 text (checked 2026-12-14). Open:
+  "version 3 only" or "or later" is not stated, and the About page shows
+  no GPL notice or source link.
