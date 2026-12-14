@@ -509,7 +509,7 @@ What the release APK asks for today, and why:
 
 | Permission | Why |
 |---|---|
-| `RECORD_AUDIO` | "Say it" and speaking steps. Asked on first use; refusing hides the speaking steps and changes nothing else. |
+| `RECORD_AUDIO` | "Say it" and speaking steps. Asked on first use; refusing turns the speaking steps off and changes nothing else. |
 | `POST_NOTIFICATIONS` | The optional daily reminder (Android 13+). Asked only when you turn it on. |
 | `RECEIVE_BOOT_COMPLETED` | Keeps the reminder after a restart. |
 | `VIBRATE` | Reminder notification. |

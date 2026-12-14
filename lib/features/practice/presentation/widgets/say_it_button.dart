@@ -86,9 +86,7 @@ class _SayItButtonState extends State<SayItButton> {
       setState(() {
         _listening = false;
         _problem = switch (state.status) {
-          RecognizerStatus.denied =>
-            'Microphone permission denied. Speaking steps are hidden; you '
-                'can turn them off in Settings.',
+          RecognizerStatus.denied => S.micDenied,
           RecognizerStatus.noGerman =>
             'Install German offline speech recognition: Google app → '
                 'Settings → Voice → Offline speech recognition → German.',

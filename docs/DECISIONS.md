@@ -1847,3 +1847,22 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
 - **Deviates from:** BRIEF §1 rule 8 and the "Content is data" rule in
   `CLAUDE.md`, which allowed only der/die/das and pronoun labels. Both,
   and `docs/CONTENT_GUIDE.md`, state the new rule since 2026-12-14.
+
+## A refused microphone turns speaking off (2026-12-13, #9)
+
+- **What.** When Android reports the microphone refused, Stufe now sets
+  Settings → Speaking exercises to off and saves it. The "Say it" message
+  says how to turn it back on. The switch stays usable after a refusal,
+  and turning it on makes the next "Say it" ask again (2026-12-14, review
+  of #108).
+- **Why.** The recogniser state lived only in memory. On the emulator
+  (Pixel 9, Android 16) a refusal hid "Say it" until the app restarted;
+  then "Say it" came back and Android asked a second time. BRIEF §7.2
+  says to hide the speaking steps after a refusal; the saved setting
+  makes that last.
+- **Also.** A silent "Say it" in airplane mode switched every later
+  attempt to the online recogniser for the rest of the run, so offline
+  recognition stopped working after one miss. The online fallback is now
+  remembered only when the recogniser says German is missing on the
+  device.
+- **Deviates from:** nothing.
