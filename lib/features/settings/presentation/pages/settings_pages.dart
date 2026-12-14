@@ -496,20 +496,9 @@ class AboutPage extends StatelessWidget {
             'repetition (FSRS) and short, targeted exercises.',
           ),
           const SizedBox(height: StufeTokens.xl),
-          Text('Privacy', style: tt.titleLarge),
+          Text(S.privacy, style: tt.titleLarge),
           const SizedBox(height: StufeTokens.sm),
-          const Text(
-            '• No accounts, no ads, no analytics. Stufe has no internet '
-            'permission in its release build.\n'
-            '• Your progress stays on this device. Backups are files you '
-            'save or share yourself.\n'
-            '• Audio uses your phone\'s own text-to-speech engine, or, if '
-            'you choose “Stufe voices”, recordings built into the app.\n'
-            '• Speaking steps use your phone\'s speech recogniser. Stufe asks '
-            'for on-device recognition and sends nothing anywhere itself. If '
-            'no offline German model is installed, the system recogniser may '
-            'use an online service. You can turn speaking off in Settings.',
-          ),
+          const Text(S.privacyPoints),
           const SizedBox(height: StufeTokens.xl),
           Text(S.licence, style: tt.titleLarge),
           const SizedBox(height: StufeTokens.sm),

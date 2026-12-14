@@ -30,7 +30,7 @@ are in `evidence-index.md` (E-nn).
 | A-03 | Пълнота на предоставената функционалност | Unit 1 complete: 32 exercise codes in `ExerciseType` (E01–E29 plus the variants E05b, E08b, E10b; README counts the 29 numbered types), Library, Progress, Settings, backup, reminders | E-12, E-13 | Partial | Accounts, sync and Studio (C2–C8) are planned, not built |
 | A-04 | Степен на завършеност, достоверност, актуалност | Released v1.1.0 (2026-10-04); every screen works offline | E-04, E-13 | Partial | A new release from the submitted commit |
 | A-05 | Приложимост | Used daily on a real phone with real progress | E-19, E-20 | Partial | Feedback from real learners other than the authors |
-| A-06 | Използват се нови технологии или по иновативен начин | FSRS (package `fsrs`), on-device speech recognition, bundled neural TTS voices | E-12, E-19 | Evidence | Explain the FSRS choice against SM-2 in 4.5 of the documentation |
+| A-06 | Използват се нови технологии или по иновативен начин | FSRS (package `fsrs`), the phone's speech recogniser (offline first), bundled neural TTS voices | E-12, E-19 | Evidence | Explain the FSRS choice against SM-2 in 4.5 of the documentation |
 
 ## Проектиране (25 т.)
 

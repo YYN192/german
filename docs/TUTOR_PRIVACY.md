@@ -58,7 +58,7 @@ school-approved privacy text (WORKPLAN, pilot) is still needed.
 |---|---|
 | Track, goal, exam month, level estimate, minutes a day, reason (chosen from a fixed list), and the interface language | Stufe never adds the name, email, birth year, age band, location or school from the account |
 | Up to 20 items the learner gets wrong most often, as course words with the kind of mistake | Free-text answers from onboarding |
-| The current lesson's topic and up to five recent ones | Audio: Stufe never uploads audio. Speech is turned into text by the system recognizer (`speech_to_text`); it runs on the device where an offline model exists, otherwise the phone's recognizer service (for example Google's) may process it, as BRIEF §7.2 says and the privacy page must state. Replies are read by the phone's or Stufe's voices |
+| The current lesson's topic and up to five recent ones | Audio: Stufe never uploads audio. Speech is turned into text by the system recognizer (`speech_to_text`); Stufe asks for it on the device first and asks again without that if an attempt fails, so the phone's recognizer service (for example Google's) may process it, as BRIEF §7.2 says and the privacy page must state. Replies are read by the phone's or Stufe's voices |
 | The conversation of this session, as text. Whatever the learner says in it is sent too, so the tutor's first screen tells learners not to share their full name, address or school, and the tutor steers off such details | The learner's database or review history |
 
 - Requests carry a random session id, not the user id.

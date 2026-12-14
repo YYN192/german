@@ -2025,3 +2025,17 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   notice says only "version 3".
 - **Closes** the open point about About in the #112 entry above.
 - **Deviates from:** nothing.
+
+## "Say it" keeps the online retry, and says so (2026-12-14, #119)
+
+- **Decision (Yavor).** The retry without `onDevice` stays. Every place that
+  describes privacy now says the phone's recogniser may go online.
+- **Why.** Speaking keeps working on phones with no offline German. A strict
+  on-device mode needs more than removing the retry: `speech_to_text` 7.5.0
+  uses the default recogniser with only `EXTRA_PREFER_OFFLINE` below Android
+  12 or when the phone has no on-device recogniser. It would take a native
+  check that turns speaking off on those phones.
+- **Wording.** The retry follows any failed attempt, silence included, not
+  only a missing German model. The About text said the latter before.
+- **Not changed.** The registration record (`docs/noit/registration.md`) is
+  what was submitted; its "работи изцяло без интернет" refers to the course.

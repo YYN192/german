@@ -119,7 +119,8 @@ it: **Again**, **Hard**, **Good** or **Easy**.
 
 **Say it** (speaking) checks whether a speech recogniser understands
 you, not whether you sound native. Speaking never changes when a word
-comes back.
+comes back. It uses your phone's speech recogniser, which may send what
+you say to its online service (see **Privacy** below).
 
 **A word that keeps slipping.** After several misses, Stufe offers
 "Make it stick": write a short memory hook (an image or a story that
@@ -249,5 +250,10 @@ background; allow Stufe there.
 already paces a large backlog for you.
 
 **Privacy.** Stufe has no ads, no analytics and no account. The release
-app does not even have permission to use the internet. See Settings →
-About Stufe & privacy.
+app does not even have permission to use the internet. The one thing
+that can go online is your phone's speech recogniser, which is not part
+of Stufe: Stufe asks it to work offline first and asks again without that
+if an attempt fails. It may then, and on some phones even on the first
+try, send what you say to its online service. Turn off Settings →
+Speaking exercises if you do not want that. See also Settings → About
+Stufe & privacy.
