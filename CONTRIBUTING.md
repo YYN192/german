@@ -1,5 +1,42 @@
 # How work happens in this repository
 
+Questions, bug reports and German mistakes are welcome from anyone: open
+an issue. Everyone taking part follows the
+[code of conduct](CODE_OF_CONDUCT.md). Report security problems as
+[`SECURITY.md`](SECURITY.md) says, not in an issue.
+
+## Before you write code
+
+Stufe is an entry in НОИТ 2026/27, where the authors declare that the
+code is their own work. So open an issue and ask first. Code from outside
+the team is normally not merged during the competition; if any is, it is
+credited and declared.
+
+## Licence of contributions
+
+Stufe is under the GNU General Public License, version 3
+([`LICENSE`](LICENSE)). By sending a contribution you agree that it is
+distributed under that licence, and you confirm that you have the right
+to send it.
+
+- Anything you did not create (code, text, images, audio, fonts) needs a
+  licence that allows GPL-3.0 distribution, and a row in
+  [`docs/third-party-resources.md`](docs/third-party-resources.md) in the
+  same pull request.
+- Do not copy sentences or word lists from textbooks or courses without
+  written permission.
+
+## AI assistance
+
+AI tools are allowed and must be disclosed (НОИТ Приложение 5). Say in
+the pull request which tool you used. Claude Code sessions in this
+repository are exported to `docs/noit/ai/`, **including your prompts, and
+that folder is public**, so keep personal data and secrets out of them.
+Record work done with other tools there and in
+[`docs/noit/ai-declaration.md`](docs/noit/ai-declaration.md).
+
+## Team process
+
 One maintainer (Yavor); other contributors, now Viktor Devanathan
 (co-author for НОИТ), work through pull requests that Yavor reviews, and
 everyone is helped by Claude sessions. This page is the contract for
@@ -11,6 +48,7 @@ as data) are in [`docs/HANDOFF.md`](docs/HANDOFF.md) and
 ## Setup (once per clone)
 
 ```bash
+flutter pub get
 bash tool/githooks/install.sh
 ```
 
@@ -25,6 +63,17 @@ installed globally):
 | `pre-push` | `flutter analyze --fatal-infos` and `flutter test`, unless only docs changed | ~20 s |
 
 `--no-verify` skips a hook once; CI runs the same checks anyway.
+
+Before a pull request, these must pass:
+
+```bash
+dart format --set-exit-if-changed lib test integration_test test_driver tool
+flutter analyze --fatal-infos
+flutter test
+```
+
+Never run `flutter drive` or the integration tests on a phone with real
+progress: they uninstall the app. Use an emulator.
 
 ## Issues
 
@@ -125,7 +174,8 @@ git push -u origin HEAD && gh pr create --fill
 
 - PR title = the squash-commit subject (`Area: what changed`), body uses
   the template, `Closes #N` links the issue.
-- CI, **Security** and **Claude review** run on every PR; merge with
+- CI, **Security** and **Claude review** run on every PR (Claude review
+  skips pull requests from forks, which get no secrets); merge with
   **Squash and merge** when `CI result` is green (only squash merges are
   enabled; the branch is deleted after merging).
 - Only the maintainer pushes to `main` directly; contributors always go
