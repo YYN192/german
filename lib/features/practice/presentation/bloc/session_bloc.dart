@@ -26,6 +26,10 @@ import 'package:stufe/features/srs/domain/usecases/srs_usecases.dart';
 part 'session_event.dart';
 part 'session_state.dart';
 
+/// The most one pause between two session events adds to the session time:
+/// a phone left overnight is not study (docs/DECISIONS.md).
+const _idleCap = Duration(minutes: 2);
+
 /// Runs one study session (§3.3). Event-driven because the order matters:
 /// submit → feedback → continue → next. Answers are processed
 /// sequentially, so a double tap on Check cannot grade twice (§6.3).
@@ -52,8 +56,9 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     // handlers share the queue, the pending answer and the counters. With a
     // handler per type, Finish could run while Continue was still saving
     // the same answer and save it twice (W1, docs/DECISIONS.md).
-    on<SessionEvent>(
-      (event, emit) => switch (event) {
+    on<SessionEvent>((event, emit) {
+      _countTime();
+      return switch (event) {
         SessionStarted() => _onStarted(event, emit),
         IntroContinued() => _onIntroContinued(event, emit),
         AnswerSubmitted() => _onAnswer(event, emit),
@@ -62,9 +67,8 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
         LeechResolved() => _onLeechResolved(event, emit),
         SpeechAttemptLogged() => _onSpeech(event, emit),
         SessionFinishRequested() => _onFinish(event, emit),
-      },
-      transformer: sequential(),
-    );
+      };
+    }, transformer: sequential());
   }
 
   final CurriculumStore _curriculum;
@@ -90,7 +94,8 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   final List<String> _newLearned = [];
   final Map<String, String> _toWatch = {};
   late GenContext _ctx;
-  late DateTime _startedAt;
+  late DateTime _lastEventAt;
+  Duration _studyTime = Duration.zero;
   String _sessionId = '';
   SessionKind _kind = SessionKind.general;
   String? _topicId;
@@ -109,6 +114,20 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
 
   Curriculum get _c => _curriculum.current;
 
+  /// Adds the pause since the previous event, up to [_idleCap]. A device
+  /// clock set back adds nothing.
+  void _countTime() {
+    if (_sessionId.isEmpty) {
+      return;
+    }
+    final now = _clock.nowUtc();
+    final gap = now.difference(_lastEventAt);
+    if (!gap.isNegative) {
+      _studyTime += gap < _idleCap ? gap : _idleCap;
+    }
+    _lastEventAt = now;
+  }
+
   Future<void> _onStarted(
     SessionStarted event,
     Emitter<SessionState> emit,
@@ -117,8 +136,9 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     _kind = event.kind;
     _topicId = event.topicId;
     _sessionId = _newId();
-    _startedAt = _clock.nowUtc();
-    _studiedBefore = _repo.studiedDays(_startedAt);
+    _lastEventAt = _clock.nowUtc();
+    _studyTime = Duration.zero;
+    _studiedBefore = _repo.studiedDays(_lastEventAt);
     final r = await _build(
       curriculum: _c,
       settings: _settings(),
@@ -551,7 +571,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
           itemsDone: _done,
           firstAttempts: _firstAttempts,
           correctFirstTry: _correctFirstTry,
-          elapsed: _clock.nowUtc().difference(_startedAt),
+          elapsed: _studyTime,
           newLearned: List.unmodifiable(_newLearned),
           toWatch: [
             for (final MapEntry(:key, :value) in _toWatch.entries)

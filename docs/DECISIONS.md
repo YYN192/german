@@ -1156,7 +1156,7 @@ weekly target to judgement. Calls made while building it:
   summary shows milestones the learner reached (a reward of the self):
   today counts, 7/30/100/365 days, a new best streak, every 1,000 XP. Words
   to watch link to the memory-hook editor (an investment after the
-  reward). A note after 45 minutes suggests spreading practice
+  reward). A note after 45 minutes (of counted time since 2026-12-14, see "Session time leaves out long pauses") suggests spreading practice
   (the book's duty to notice overuse). The reminder offer says it can be
   turned off (autonomy).
 - **Refused, and why.** Fake scarcity, pre-filled progress, random
@@ -1974,3 +1974,21 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   file outside the issue's paths.
 - **Deviates from:** `docs/TUTOR_V1_PLAN.md` §4.2 (the item id pattern
   and the tutor-turn cap).
+
+## Session time leaves out long pauses (2026-12-14)
+
+- **Problem.** The summary's time was wall-clock time from start to end. A
+  session left open overnight showed "1188m 48s", 0 items done and the
+  long-session note.
+- **Rule.** Each pause between two session events (start, answer, continue,
+  finish and the like) adds at most 2 minutes. This covers both a
+  backgrounded app and a phone left open, with no lifecycle listener. The
+  long-session note also needs at least one item done.
+- **Why 2 minutes.** A judgement, not a measurement: enough to read a long
+  feedback panel or intro card, small next to the 45-minute note.
+- **Limit.** A real pause longer than 2 minutes counts as 2 minutes, and a
+  pause shorter than that counts even if the learner was away.
+- **Scope.** The time is shown in the summary only and is not stored.
+  `sessions.endedAt` is still the real end time. Per-answer `responseMs` and
+  FSRS scheduling are unchanged.
+- **Deviates from:** nothing.
