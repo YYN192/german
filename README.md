@@ -1,5 +1,7 @@
 # Stufe
 
+**One step ahead of forgetting.**
+
 *die Stufe*: step, level.
 
 [![CI](https://github.com/YYN192/german/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/YYN192/german/actions/workflows/ci.yml)

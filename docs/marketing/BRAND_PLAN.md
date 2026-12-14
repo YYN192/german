@@ -34,11 +34,14 @@ everywhere; no all-caps labels.
 
 ## Poster layout (A3 portrait)
 
+The two lines under the wordmark changed on 2026-12-13 (#96). The poster's
+PDF and PNG still show "German, step by step." until they are rendered again.
+
 ```
 +------------------------------------------+
 | Stufe                      [card mark]   |  wordmark, huge, left
-| German, step by step.                    |
-| Немски, стъпка по стъпка.                |
+| One step ahead of forgetting.            |
+| Една стъпка пред забравата.              |
 |                                          |
 |                     ┌die Stufe┐  ⚑       |
 |            ┌das Buch┐  ladder+climber    |  the one bold element:
