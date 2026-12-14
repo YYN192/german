@@ -15,6 +15,7 @@ import 'package:stufe/features/content/domain/curriculum_store.dart';
 import 'package:stufe/features/settings/domain/entities/settings.dart';
 import 'package:stufe/features/settings/domain/services/reminder_scheduler.dart';
 import 'package:stufe/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:stufe/features/speech/domain/services/speech_recognizer.dart';
 import 'package:stufe/features/speech/presentation/cubit/speech_availability_cubit.dart';
 import 'package:stufe/features/today/domain/services/app_shortcuts.dart';
 import 'package:stufe/features/today/domain/usecases/quick_limit.dart';
@@ -92,6 +93,17 @@ class _StufeAppState extends State<StufeApp> {
               listener: (context, settings) => context
                   .read<SpeechAvailabilityCubit>()
                   .updateSettings(settings),
+            ),
+            BlocListener<SpeechAvailabilityCubit, SpeechAvailability>(
+              // The recogniser state lives in memory only: without this a
+              // refused microphone came back after a restart and Android
+              // asked again (#9). Settings can turn speaking back on.
+              listenWhen: (a, b) =>
+                  a.recognizer.status != b.recognizer.status &&
+                  b.recognizer.status == RecognizerStatus.denied,
+              listener: (context, _) => context.read<SettingsCubit>().update(
+                (s) => s.copyWith(speakingEnabled: false),
+              ),
             ),
             BlocListener<SettingsCubit, Settings>(
               listenWhen: (a, b) =>

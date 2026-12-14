@@ -68,7 +68,7 @@ adb install -r stufe-v1.1.0-arm64.apk
   voice data → German. Or switch to the voices built into Stufe: Settings
   → Speech → Voice → Stufe voices.
 - **Microphone (optional).** The first "Say it" asks for the microphone.
-  Refusing hides the speaking steps and changes nothing else.
+  Refusing turns the speaking steps off and changes nothing else.
 - **Reminder (optional).** Settings → Reminder → Daily reminder asks for
   the notification permission on Android 13 and newer.
 

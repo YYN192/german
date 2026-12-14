@@ -210,6 +210,11 @@ class SpeechAvailabilityCubit extends Cubit<SpeechAvailability> {
     return r;
   }
 
+  /// Forgets a refusal, so the next 🎤 tap asks Android again.
+  void retryRecognizer() => emit(
+    state.copyWith(recognizer: const RecognizerState(RecognizerStatus.unknown)),
+  );
+
   Future<String> listen({void Function(String partial)? onPartial}) async {
     final r = await ensureRecognizer();
     if (r.status != RecognizerStatus.ready) {

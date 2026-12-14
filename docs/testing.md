@@ -7,6 +7,7 @@ results. Every number below names where and when it was measured.
 
 | Date | Commit | Where | Result | Source |
 |---|---|---|---|---|
+| 2026-12-14 | `337c397` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,086 passed, 4 skipped | Run while updating the documentation (#94) |
 | 2026-12-07 | `9ea663c` | Mac | `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,031 passed, 4 skipped | Run by the noit-docs check on branch `docs/noit-documentation` |
 | 2026-12-02 | `58503c8` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 1,031 passed, 4 skipped | Merged `test/unit-test-design` and UI overhaul parts 1–4 |
 | 2026-12-02 | `f414ac3` | Mac | `dart format` 0 changed, `flutter analyze --fatal-infos` 0 issues, `flutter test` 685 passed, 4 skipped | `docs/research/IMPLEMENTATION_AUDIT.md` (progress log) |
@@ -21,7 +22,7 @@ the commit that is submitted to НОИТ; the archive script
 
 ## What is tested
 
-74 test files under `test/` (2026-12-02, `find test -name '*_test.dart'`),
+86 test files under `test/` (2026-12-14, `find test -name '*_test.dart'`),
 split into unit/widget tests (`test/features/`, `test/core/`, `test/db/`),
 whole-app integration tests (`test/integration/`), content checks
 (`test/content/`), and app flows (`test/app/`), plus 6 on-device tests
@@ -29,10 +30,10 @@ under `integration_test/`.
 
 | Kind | Where | What it proves |
 |---|---|---|
-| Content integrity | `test/content/` (4 files) | Every id, reference, plural, verb table and cloze gap is valid; every item of the brief's curriculum (§9) is present; every character the app can show is in the bundled font; every German string has an audio clip or is listed as pending |
+| Content integrity | `test/content/` (5 files) | Every id, reference, plural, verb table and cloze gap is valid; every item of the brief's curriculum (§9) is present; every character the app can show is in the bundled font; every German string has an audio clip or is listed as pending |
 | Domain logic | `test/features/*/` | The FSRS adapter, the facet unlocker, a 30-day study simulation, every exercise generator × stage, the answer evaluators, the session builder, Today's planner, catch-up and week, streak and XP, conjugation rules |
-| Bloc and concurrency | `test/features/practice/` (17 files) | The session flow; a double tap or a Finish during a save cannot record an answer twice (`session_concurrency_test.dart`); a session across midnight; the leech flow |
-| Widgets and app flows | `test/app/` (9 files) | Today → session → summary, Library, Settings, the launcher shortcut, tab reloads, edge to edge |
+| Bloc and concurrency | `test/features/practice/` (14 files), `test/integration/` | The session flow; a double tap or a Finish during a save cannot record an answer twice (`session_concurrency_test.dart`); a session across midnight; the leech flow |
+| Widgets and app flows | `test/app/` (11 files) | Today → session → summary, Library, Settings, the launcher shortcut, tab reloads, edge to edge |
 | Backup | `test/features/backup/backup_test.dart` | Export, import on a fresh database, identical due dates |
 | Accessibility | `test/app/accessibility_test.dart`, `test/features/today/today_page_a11y_test.dart` | Every screen in light and dark theme at 1.0× and 1.6× text: 48 dp tap targets, labels, contrast |
 | Layout with real fonts | `test/core/gender_badge_layout_test.dart`, `test/features/progress/day_bar_chart_test.dart` | Article badges and charts at up to 2.0× text with the real Stufe Sans |

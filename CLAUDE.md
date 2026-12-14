@@ -73,10 +73,12 @@ Never invent German. Use words from the course, or mark new ones
 - **Offline-first.** Every screen works with no network and no account.
   Until phase C2 lands, the release build must not request `INTERNET`
   (`tool/ci/check_release_apk.sh` fails it).
-- **Content is data.** No German words in Dart (apart from der/die/das and
-  pronoun labels). New lessons are JSON only. UI text is English or
-  Bulgarian and lives in `lib/core/l10n/`, never in widgets. Bulgarian is
-  offered only when the interface and guides are fully translated and
+- **Content is data.** No German words in Dart, apart from grammar forms:
+  articles (der, die, das, den, ein, kein, …), pronoun labels, verb
+  endings and the Perfekt auxiliaries, plus the terms and fixed samples
+  listed in `docs/DECISIONS.md` (2026-12-14).
+  New lessons are JSON only. UI text is English or Bulgarian and lives in
+  `lib/core/l10n/`, never in widgets. Bulgarian is offered only when the interface and guides are fully translated and
   Yavor has signed them off (`docs/BULGARIAN_PLAN.md`, 2026-12-12).
 - **Architecture** (skill `flutter-bloc`): feature-first
   `lib/features/<f>/{domain,data,presentation}`. `domain/` imports neither
