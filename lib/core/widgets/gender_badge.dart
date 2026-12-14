@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use, material_ui move is #88
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import 'package:stufe/core/theme/stufe_tokens.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
@@ -22,15 +23,17 @@ class GenderBadge extends StatelessWidget {
   final bool plural;
   final GenderBadgeSize size;
 
-  static String semanticLabel(Gender? gender, {bool plural = false}) {
-    if (plural || gender == null) {
-      return 'plural, die';
-    }
-    return switch (gender) {
-      Gender.masculine => 'masculine, der',
-      Gender.feminine => 'feminine, die',
-      Gender.neuter => 'neuter, das',
-    };
+  /// "masculine, der": the gender in English, the article in a German
+  /// voice, so TalkBack says what the colour and shape show (#10).
+  static AttributedString semanticLabel(Gender? gender, {bool plural = false}) {
+    final (String name, String article) = plural || gender == null
+        ? ('plural', 'die')
+        : switch (gender) {
+            Gender.masculine => ('masculine', 'der'),
+            Gender.feminine => ('feminine', 'die'),
+            Gender.neuter => ('neuter', 'das'),
+          };
+    return mixedLabel(['$name, ', De(article)]);
   }
 
   /// Width of a list column that holds a der, die or das badge of [size]
@@ -108,7 +111,7 @@ class GenderBadge extends StatelessWidget {
         ? fontSize * _pointWidth
         : 0.0;
     return Semantics(
-      label: semanticLabel(gender, plural: plural),
+      attributedLabel: semanticLabel(gender, plural: plural),
       excludeSemantics: true,
       child: Container(
         padding: pad.copyWith(left: pad.left + extraLeft),

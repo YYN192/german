@@ -13,6 +13,10 @@ void main() {
       ('planBoth(3, 5)', S.planBoth(3, 5), '3 reviews and 5 new.'),
       ('minutes(1)', S.minutes(1), 'About 1 minute.'),
       ('minutes(6)', S.minutes(6), 'About 6 minutes.'),
+      ('durationSpoken(0, 9)', S.durationSpoken(0, 9), '9 seconds'),
+      ('durationSpoken(1, 22)', S.durationSpoken(1, 22), '1 minute 22 seconds'),
+      ('durationSpoken(2, 0)', S.durationSpoken(2, 0), '2 minutes'),
+      ('durationSpoken(0, 1)', S.durationSpoken(0, 1), '1 second'),
       (
         'finishedStats(1, 1, 1)',
         S.finishedStats(1, 1, 1),

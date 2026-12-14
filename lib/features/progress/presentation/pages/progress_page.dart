@@ -52,12 +52,15 @@ class _Section extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return Card(
       margin: const EdgeInsets.only(bottom: StufeTokens.md),
+      // A merged card swallowed the topic rows' taps: TalkBack reads the
+      // title, the note and each row on its own instead (#10).
+      semanticContainer: false,
       child: Padding(
         padding: const EdgeInsets.all(StufeTokens.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: tt.titleMedium),
+            Semantics(header: true, child: Text(title, style: tt.titleMedium)),
             if (note != null)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
@@ -206,13 +209,18 @@ class _ProgressList extends StatelessWidget {
           children: [
             for (final m in s.mastery)
               Semantics(
+                button: true,
                 label: '${m.title}: ${(m.share * 100).round()}% mastered',
+                // excludeSemantics drops the InkWell's tap: give it back.
+                onTap: () => context.push(Routes.topic(m.topicId)),
                 excludeSemantics: true,
                 child: InkWell(
                   onTap: () => context.push(Routes.topic(m.topicId)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: StufeTokens.xs,
+                  // A 48 dp row: these were 29 dp, unseen by the tap-target
+                  // check while the card merged them (#10).
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: StufeTokens.tapTarget,
                     ),
                     child: Row(
                       children: [

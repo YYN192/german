@@ -262,7 +262,6 @@ class _MeaningChoiceViewState extends State<MeaningChoiceView> {
                 correct: e.correctIndex,
                 revealed: widget.revealed,
               ),
-              semanticLabel: e.options[i].text,
               onTap: widget.revealed
                   ? null
                   : () {
@@ -422,10 +421,12 @@ class ArticleButton extends StatelessWidget {
       ChoiceState.pickedWrong => t.wrong,
       _ => t.rule,
     };
+    // The badge inside gives the label ("masculine, der"); the InkWell
+    // gives the tap. Excluding the children here dropped the tap (#10).
     return Semantics(
       button: true,
-      label: GenderBadge.semanticLabel(gender),
-      excludeSemantics: true,
+      enabled: onTap != null,
+      value: choiceStateSemantics(state),
       child: Material(
         color: t.paperRaised,
         shape: RoundedRectangleBorder(
@@ -509,7 +510,6 @@ class _PluralViewState extends State<PluralView> {
                       correct: e.correctIndex,
                       revealed: widget.revealed,
                     ),
-                    semanticLabel: 'die ${e.options[i]}',
                     onTap: widget.revealed
                         ? null
                         : () {
@@ -631,7 +631,8 @@ class _ClozeViewState extends State<ClozeView> {
         children: [
           const Instruction(S.fillGap),
           Semantics(
-            label: '${e.before} blank ${e.after}',
+            attributedLabel: gapLabel(e.before, e.after),
+            excludeSemantics: true,
             child: Text.rich(
               TextSpan(
                 style: germanStyle(context, GermanRole.lemma),

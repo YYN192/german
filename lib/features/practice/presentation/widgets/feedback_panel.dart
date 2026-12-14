@@ -9,6 +9,7 @@ import 'package:stufe/core/theme/stufe_type.dart';
 import 'package:stufe/core/widgets/diff_text.dart';
 import 'package:stufe/core/widgets/markup_text.dart';
 import 'package:stufe/features/practice/domain/entities/evaluation.dart';
+import 'package:stufe/features/practice/domain/entities/exercise.dart';
 import 'package:stufe/features/practice/domain/usecases/session_usecases.dart';
 import 'package:stufe/features/practice/presentation/exercises/common.dart';
 import 'package:stufe/features/speech/presentation/widgets/speaker_button.dart';
@@ -194,7 +195,16 @@ class _Details extends StatelessWidget {
         children: [
           if (e.expected.isNotEmpty)
             e is Correct || e.diff.isEmpty || pending.overridden
-                ? GermanText(e.expected, role: GermanRole.word)
+                ? _expectedIsGerman(pending.exercise)
+                      ? GermanText(e.expected, role: GermanRole.word)
+                      // Same look, but TalkBack keeps the English voice.
+                      : Text(
+                          e.expected,
+                          style: GermanText.resolve(
+                            context,
+                            role: GermanRole.word,
+                          ),
+                        )
                 // The learner's mistake shakes once, after the panel has
                 // slid in, to point at it (DECISIONS: motion).
                 : ShakeWhen(
@@ -257,6 +267,19 @@ class _Details extends StatelessWidget {
     );
   }
 }
+
+/// False where the answer shown is English (a meaning, "Singular only",
+/// "long"), so TalkBack does not read it with a German voice (#10).
+bool _expectedIsGerman(Exercise e) => switch (e) {
+  FlashcardExercise(:final frontGerman) => !frontGerman,
+  NumberCheckExercise() ||
+  SoundRuleExercise() ||
+  VowelLengthExercise() ||
+  VerbGroupSortExercise() => false,
+  MeaningChoiceExercise(:final options, :final correctIndex) =>
+    options[correctIndex].german,
+  _ => true,
+};
 
 /// Rule and "I knew it" on the left, which may wrap; Continue, in the
 /// verdict's colour, keeps its place on the right.
@@ -329,48 +352,60 @@ class _PartLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final tt = Theme.of(context).textTheme;
-    final (IconData icon, Color color) = switch (part.verdict) {
-      PartVerdict.correct => (Icons.check, t.correct),
-      PartVerdict.almost => (Icons.adjust, t.almost),
-      PartVerdict.wrong => (Icons.close, t.wrong),
+    final (IconData icon, Color color, String verdict) = switch (part.verdict) {
+      PartVerdict.correct => (Icons.check, t.correct, S.partCorrect),
+      PartVerdict.almost => (Icons.adjust, t.almost, S.partAlmost),
+      PartVerdict.wrong => (Icons.close, t.wrong, S.partWrong),
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18, color: color),
-          const SizedBox(width: 6),
-          if (part.label.isNotEmpty)
-            SizedBox(
-              width: 88,
-              child: Text(
-                part.label,
-                style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+    // One TalkBack stop per part, starting with the verdict the icon shows
+    // ("wrong, Male, der Hengst, you: x"), #10.
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 18, color: color, semanticLabel: verdict),
+            const SizedBox(width: 6),
+            if (part.label.isNotEmpty)
+              SizedBox(
+                width: 88,
+                child: Text(
+                  part.label,
+                  style: tt.bodyMedium?.copyWith(color: t.inkMuted),
+                ),
+              ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GermanText(
+                    part.expected,
+                    role: GermanRole.body,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  if (part.verdict != PartVerdict.correct &&
+                      part.given.isNotEmpty)
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          const TextSpan(text: 'you: '),
+                          TextSpan(text: part.given, locale: GermanText.german),
+                        ],
+                      ),
+                      style: GermanText.resolve(
+                        context,
+                        role: GermanRole.small,
+                        style: TextStyle(color: color),
+                      ),
+                    ),
+                  if (part.reason != null)
+                    Text(part.reason!, style: tt.bodySmall),
+                ],
               ),
             ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                GermanText(
-                  part.expected,
-                  role: GermanRole.body,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                if (part.verdict != PartVerdict.correct &&
-                    part.given.isNotEmpty)
-                  GermanText(
-                    'you: ${part.given}',
-                    role: GermanRole.small,
-                    style: TextStyle(color: color),
-                  ),
-                if (part.reason != null)
-                  Text(part.reason!, style: tt.bodySmall),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -103,6 +103,10 @@ String formatDuration(Duration d) {
   return m == 0 ? '${s}s' : '${m}m ${s.toString().padLeft(2, '0')}s';
 }
 
+/// [formatDuration] as TalkBack should say it.
+String spokenDuration(Duration d) =>
+    S.durationSpoken(d.inMinutes, d.inSeconds % 60);
+
 /// Past this, the summary suggests spreading practice over days instead
 /// (Hooked, ch. 6: a habit-forming product should notice overuse).
 const _longSession = Duration(minutes: 45);
@@ -145,13 +149,21 @@ class SessionSummaryView extends StatelessWidget {
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
     final t = context.tokens;
-    Widget stat(String label, String value) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: StufeTokens.sm),
-      child: Row(
-        children: [
-          Expanded(child: Text(label, style: tt.bodyLarge)),
-          Text(nb(value), textAlign: TextAlign.end, style: tt.titleLarge),
-        ],
+    // One TalkBack stop per row: "Items done, 12", not two (#10).
+    Widget stat(String label, String value, {String? spoken}) => MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: StufeTokens.sm),
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: tt.bodyLarge)),
+            Text(
+              nb(value),
+              textAlign: TextAlign.end,
+              style: tt.titleLarge,
+              semanticsLabel: spoken,
+            ),
+          ],
+        ),
       ),
     );
     return SingleChildScrollView(
@@ -161,7 +173,10 @@ class SessionSummaryView extends StatelessWidget {
         // The summary arrives once, top to bottom: the end of a session is
         // the one place a little ceremony fits (DECISIONS: motion).
         children: _staggered(context, [
-          Text(S.summaryTitle, style: tt.headlineMedium),
+          Semantics(
+            header: true,
+            child: Text(S.summaryTitle, style: tt.headlineMedium),
+          ),
           const SizedBox(height: StufeTokens.lg),
           if (emptyReason == null) ...[
             Wrap(
@@ -212,7 +227,11 @@ class SessionSummaryView extends StatelessWidget {
                   ? '–'
                   : '${(summary.accuracy * 100).round()}%',
             ),
-            stat(S.time, formatDuration(summary.elapsed)),
+            stat(
+              S.time,
+              formatDuration(summary.elapsed),
+              spoken: spokenDuration(summary.elapsed),
+            ),
             if (summary.sprintMedianMs case final ms?)
               stat(
                 'Article sprint: median time',

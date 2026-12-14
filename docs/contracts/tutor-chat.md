@@ -51,7 +51,7 @@ the `Authorization` header and this JSON body:
 
 | Field | Rule |
 |---|---|
-| `version` | the integer `1` |
+| `version` | the number `1`. `1.0` counts too: JavaScript cannot tell them apart |
 | `chatId` | a random UUID v4, lower case. "New chat" makes a new one. It is the "random session id" of `TUTOR_PRIVACY.md`: it lets a report name its chat without the user id. |
 | `context` | an object, required, may be empty (below) |
 | `messages` | the whole chat so far, oldest first, ending with the new learner message (below) |
@@ -72,7 +72,7 @@ sent and means the same as an absent one.
 | `reason` | `school`, `university`, `work`, `travel`, `family`, `interest` or `other` (provisional) |
 | `examMonth` | `YYYY-MM`, month 01–12 |
 | `level` | `A1`, `A1+` or `A2` |
-| `minutesPerDay` | a JSON integer from 5 to 60 |
+| `minutesPerDay` | a whole number from 5 to 60; `15.0` counts as 15 |
 | `uiLanguage` | `en` or `bg` |
 | `currentTopic` | a topic id: `^[a-z0-9_]{1,40}$` |
 | `recentTopics` | up to 5 topic ids, most recent first |
@@ -84,16 +84,30 @@ A `missed` entry has exactly these three keys:
   start with `user-` (the learner's own cards) are rejected: their text
   is written by the learner, so it is neither a course word nor safe to
   repeat in the prompt.
-- `lemma`: the German word or phrase as the course writes it, without
-  punctuation: letters `A–Z a–z Ä Ö Ü ä ö ü ß`, single spaces or hyphens
-  between them, 1–40 characters. The app strips `?`, `!` and commas
-  from phrases before sending.
+- `lemma`: the German word or phrase as the course writes it: letters
+  `A–Z a–z Ä Ö Ü ä ö ü ß`, single spaces or hyphens between them, 1–40
+  characters. Before sending, the app removes every other character
+  (`?`, `!`, commas, full stops). The source depends on the item type:
+
+  | Item | `lemma` comes from |
+  |---|---|
+  | noun | `lemma`, without the article |
+  | verb | `infinitive` |
+  | word, phrase, chunk | `german` |
+  | letter | `glyph` |
+  | pronoun | `pronoun` |
+
+  Sound rules, minimal pairs, gender rules, sequences and own cards have
+  no single German word, so they are never sent. Every course item of
+  the types above fits the pattern (checked 2026-12-14; the longest is
+  30 characters).
 - `kind`: the facet the learner gets wrong, as the scheduler stores it
   (`lib/features/srs/domain/entities/facet.dart`): `meaning`,
   `production`, `gender`, `plural`, `number`, `dictation`,
-  `conjugation`, `name`, `rule`, `discriminate`, `apply`, `produce`,
-  `order`, `recall`, `acc`, `perfekt`, or `form` for every
-  `form:<person>` facet.
+  `conjugation`, `name`, `produce`, `acc`, `perfekt`, or `form` for
+  every `form:<person>` facet. The facets `rule`, `discriminate`,
+  `apply`, `order` and `recall` belong to items without a German word
+  and are not kinds here.
 
 Duplicates in `recentTopics` or `missed` are allowed; the app does not
 send them, and the server does not check for them.
@@ -131,8 +145,12 @@ untrusted.
 | `role` | `user` or `assistant`; there is no `system` role |
 | Order | the first is `user`, roles alternate, the last is `user` (the new message) |
 | Learner messages per chat | 1 to 20, counting the new one |
-| `user` text | 1–600 characters, not only spaces or line breaks |
-| `assistant` text | 1–2000 characters, not only spaces or line breaks |
+| `user` text | 1–600 characters, not blank |
+| `assistant` text | 1–2000 characters, not blank |
+
+"Blank" means nothing but spaces, tabs and line breaks (U+0020, U+0009,
+U+000A, U+000D). Every other character counts as text, so Dart and
+JavaScript agree.
 
 "Characters" are UTF-16 code units: `String.length` in Dart and in
 JavaScript, so both sides count the same.
@@ -158,8 +176,9 @@ can add one without breaking older apps:
 { "reply": "Ameise ends in -e, and most nouns ending in -e are die.", "remainingToday": 12 }
 ```
 
-- `reply`: the tutor's text, not empty. The app adds it to the chat as an
-  `assistant` message.
+- `reply`: the tutor's text, not blank and at most 2000 characters, so
+  it can be sent back as an `assistant` message. The server never sends
+  a longer one; the app treats one as `unexpected_response`.
 - `remainingToday`: how many messages the learner can still send today,
   after this one: the smaller of what is left of the day's and the
   month's limit. `null` means no limit (accounts with the `jury` flag).
