@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Stufe, please cite it as below."
+title: Stufe
+abstract: >-
+  An offline German course for Android, taught through English, with spaced
+  repetition (FSRS) and short, targeted exercises.
+type: software
+authors:
+  - family-names: Nikolov
+    given-names: Yavor
+  - family-names: Devanathan
+    given-names: Viktor
+repository-code: "https://github.com/YYN192/german"
+url: "https://stufe-app.vercel.app"

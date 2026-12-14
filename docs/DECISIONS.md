@@ -2037,9 +2037,12 @@ and `docs/TUTOR_V1_PLAN.md` (T-D1–T-D6). Nothing is built yet.
   label. Discussions stay off: nobody has time to moderate them.
 - **Feature form.** The "no gamification" box contradicted R10 as amended on
   2026-12-01; it now names what R10 still bans.
-- **Not added.** `CITATION.cff`, Contributor Covenant (the short code of
-  conduct fits school-age users) and `FUNDING.yml`: no account that
-  can receive money was named, and Yavor chose to leave it out.
+- **Not added.** Contributor Covenant (the short code of conduct fits
+  school-age users) and `FUNDING.yml`: no account that can receive money was
+  named, and Yavor chose to leave it out.
+- **`CITATION.cff`** was left out at first and added the same day at Yavor's
+  request (#124). It has no version, release date or licence field: the
+  first two would go stale, and "only" or "or later" is not decided.
 - **Deviates from:** nothing in the brief. It replaces the old rule that
   `CHANGELOG.md` is generated from `git log`.
 - **Repository settings** (Yavor's approval, 2026-12-14): secret scanning
